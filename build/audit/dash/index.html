@@ -1,0 +1,127 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.au{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.au h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.au h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.au .lede{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0;max-width:72ch}
+.au .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.au .tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.au .tile .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.au .tile .v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:var(--cds-gap-xs)}
+.au .tile .s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.au .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.au .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.au .chart{position:relative;min-height:520px}
+.au .chart svg{display:block;width:100%}
+.au .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.au .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);max-width:260px;z-index:2}
+.au .tw{overflow-x:auto}
+.au table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.au th,.au td{text-align:left;padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.au th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.au td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.au .row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-sm)}
+.au .pill{display:inline-block;padding:0 6px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line)}
+.au .bad{color:var(--color-bad)}.au .warn{color:var(--color-warn)}.au .ok{color:var(--color-ok)}
+.au details>summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+</style>
+<div class="au" data-read lang="pt-BR">
+  <header id="topo">
+    <h1>Auditoria do B&amp;M Online · linha de base</h1>
+    <p class="lede">Medição de 01/12/2026 (versão bm-v14) em 15 critérios de 0 a 100. Meta do rework: todos em 90 ou mais, em duas medições seguidas. Média atual de <b data-draw="t_media" data-source="resumo" data-field="media">—</b>, com <b data-draw="t_aprov" data-source="resumo" data-field="aprovados">—</b> de 15 critérios na meta; o mais distante é <b data-draw="t_pior" data-source="resumo" data-field="pior">—</b>.</p>
+  </header>
+
+  <section class="tiles" id="numeros" aria-label="Resumo">
+    <div class="tile"><div class="k">Nota média</div><div class="v" data-draw="k_media" data-source="resumo" data-field="media">—</div><div class="s">meta: 90 em cada critério</div></div>
+    <div class="tile"><div class="k">Critérios na meta (≥90)</div><div class="v"><span data-draw="k_aprov" data-source="resumo" data-field="aprovados">—</span> / 15</div><div class="s">abaixo de 50: <span data-draw="k_crit" data-source="resumo" data-field="criticos">—</span></div></div>
+    <div class="tile"><div class="k">Regras conferidas corretas</div><div class="v"><span data-draw="k_regras" data-source="regras_resumo" data-field="pct">—</span>%</div><div class="s"><span data-draw="k_regras_n" data-source="regras_resumo" data-field="corretas">—</span> de <span data-draw="k_regras_t" data-source="regras_resumo" data-field="total">—</span> regras do livro</div></div>
+    <div class="tile"><div class="k">Bugs em aberto</div><div class="v" data-draw="k_bugs" data-source="bugs_resumo" data-field="abertos">—</div><div class="s">altos: <span data-draw="k_bugs_a" data-source="bugs_resumo" data-field="altos">—</span> · corrigidos: <span data-draw="k_bugs_c" data-source="bugs_resumo" data-field="corrigidos">—</span></div></div>
+  </section>
+
+  <section class="card" id="notas">
+    <h2>Nota de cada critério contra a meta de 90</h2>
+    <p class="note">Aponte uma barra para ver o que falta. A linha tracejada é a meta.</p>
+    <div class="chart" data-draw="barras" data-source="criterios"></div>
+  </section>
+
+  <section class="card" id="detalhe">
+    <h2>Subindicadores e evidências</h2>
+    <div class="row"><label for="fc" class="note" style="margin:0">Critério</label><select id="fc" class="dash-select" data-draw="fsel" aria-label="Critério" data-source="criterios"></select></div>
+    <div class="tw"><table data-source="subindicadores" data-row-key="indicador"><thead><tr><th data-field="criterio">Crit.</th><th data-field="indicador">Subindicador</th><th data-field="pontos">Pontos</th><th data-field="max">Máx.</th><th data-field="evidencia">Evidência</th></tr></thead><tbody data-draw="subs"></tbody></table></div>
+  </section>
+
+  <section class="card" id="plano">
+    <h2>Plano de rework em ciclos</h2>
+    <p class="note">Cada ciclo é publicável sozinho e deve subir os critérios indicados sem derrubar outro. O ganho é a estimativa de pontos.</p>
+    <div class="tw"><table data-source="plano" data-row-key="ciclo"><thead><tr><th data-field="ciclo">Ciclo</th><th data-field="tema">Tema</th><th data-field="criterios">Critérios</th><th data-field="entregas">Entregas</th><th data-field="ganho">Ganho estimado</th></tr></thead><tbody data-draw="plano"></tbody></table></div>
+  </section>
+
+  <section class="card" id="bugs">
+    <h2>Registro de bugs</h2>
+    <div class="row"><label for="fb" class="note" style="margin:0">Mostrar</label><select id="fb" class="dash-select" aria-label="Filtrar bugs"><option value="aberto">Em aberto</option><option value="">Todos</option><option value="corrigido">Corrigidos</option></select></div>
+    <div class="tw"><table data-source="bugs" data-row-key="n"><thead><tr><th data-field="n">#</th><th data-field="bug">Bug</th><th data-field="severidade">Sev.</th><th data-field="criterio">Crit.</th><th data-field="status">Status</th></tr></thead><tbody data-draw="bugs"></tbody></table></div>
+  </section>
+
+  <section class="card" id="regras">
+    <h2>Matriz de conformidade das regras</h2>
+    <p class="note">Regras mecânicas do Livro de Regras e dos Volumes conferidas contra o código da ficha. Só leituras de confiabilidade alta contam como corretas.</p>
+    <div class="row"><label for="fr" class="note" style="margin:0">Mostrar</label><select id="fr" class="dash-select" aria-label="Filtrar regras"><option value="pend">Pendências</option><option value="">Todas</option></select></div>
+    <div class="tw"><table data-source="matriz" data-row-key="regra"><thead><tr><th data-field="regra">Regra</th><th data-field="fonte">Fonte</th><th data-field="status">Status</th><th data-field="nota">Nota</th></tr></thead><tbody data-draw="regras"></tbody></table></div>
+  </section>
+
+  <details class="card" id="metodo">
+    <summary>Como foi medido</summary>
+    <p class="note" style="margin-top:var(--cds-gap-sm)">Servidor local que imita o Firebase (brotli e os mesmos cabeçalhos de cache). Lighthouse mobile, mediana de 3 execuções, no início e na ficha. axe-core em 18 rotas do site e 6 abas da ficha, em português e inglês, a 360 e 1440 px. Fluxos com asserções no Playwright: criação guiada, beber poção, rolar, exportar e importar, troca de Caminho, Interlúdio, XSS em 15 campos, offline e troca de idioma. Teclado: 40 tabulações em 5 telas. Regras: 62 regras comparadas com o texto do livro em inglês. Sem evidência, o subindicador vale 0. Os scripts ficam em site/build/audit/ e rodam com python3 site/build/audit/run_all.py.</p>
+  </details>
+</div>
+<script>
+dash.calc('resumo',{title:'Resumo do placar',description:'Média das 15 notas, quantos critérios estão em 90 ou mais e qual está mais longe da meta.',inputs:['criterios'],fn:(criterios)=>{const n=criterios.map(r=>+r.nota);const media=Math.round(n.reduce((a,b)=>a+b,0)/n.length*10)/10;const pior=criterios.slice().sort((a,b)=>a.nota-b.nota)[0];return [{media,aprovados:n.filter(x=>x>=90).length,criticos:n.filter(x=>x<50).length,pior:pior?pior.id+' '+pior.criterio+' ('+pior.nota+')':''}]}});
+dash.calc('regras_resumo',{title:'Regras corretas',description:'Quantas regras da matriz estão corretas no código.',inputs:['matriz'],fn:(matriz)=>{const c=matriz.filter(r=>r.status==='correta').length;return [{total:matriz.length,corretas:c,pct:Math.round(c/matriz.length*100)}]}});
+dash.calc('bugs_resumo',{title:'Bugs por status',description:'Bugs em aberto, altos em aberto e corrigidos.',inputs:['bugs'],fn:(bugs)=>{const ab=bugs.filter(b=>!/corrigido/.test(b.status));return [{abertos:ab.length,altos:ab.filter(b=>/alto|crítico/.test(b.severidade)).length,corrigidos:bugs.length-ab.length}]}});
+</script>
+<script>
+window.AU={
+  one:(id,f)=>(el)=>{const d=dash.data(id);if(d.status!=='ok'||!d.data||!d.data[0]){el.textContent='—';el.classList.toggle('dash-skeleton',d.status==='loading');return}el.classList.remove('dash-skeleton');el.textContent=f(d.data[0])},
+  fmt:d3.format(',.1~f')
+};
+[['t_media','resumo',r=>AU.fmt(r.media).replace('.',',')],['k_media','resumo',r=>AU.fmt(r.media).replace('.',',')],['t_aprov','resumo',r=>r.aprovados],['k_aprov','resumo',r=>r.aprovados],['k_crit','resumo',r=>r.criticos],['t_pior','resumo',r=>r.pior],
+ ['k_regras','regras_resumo',r=>r.pct],['k_regras_n','regras_resumo',r=>r.corretas],['k_regras_t','regras_resumo',r=>r.total],
+ ['k_bugs','bugs_resumo',r=>r.abertos],['k_bugs_a','bugs_resumo',r=>r.altos],['k_bugs_c','bugs_resumo',r=>r.corrigidos]].forEach(([n,id,f])=>dash.draw(n,AU.one(id,f)));
+</script>
+<script>
+dash.draw('barras',{mount(el){const tip=document.createElement('div');tip.className='tip';tip.hidden=true;el.appendChild(tip);return {tip}},update(el,{tip}){
+  el.querySelectorAll('svg,.msg').forEach(x=>x.remove());const d=dash.data('criterios');
+  if(d.status!=='ok'){const m=document.createElement('p');m.className='note msg';m.textContent=d.status==='error'?'Não foi possível carregar as notas.':'—';el.appendChild(m);return}
+  const rows=d.data.map(r=>({...r,nota:+r.nota}));const W=el.clientWidth||600,rowH=30,top=8,H=top+rows.length*rowH+28;
+  const svg=d3.select(el).append('svg').attr('viewBox',[0,0,W,H]).attr('height',H).attr('role','img').attr('aria-label','Barras horizontais com a nota de 0 a 100 de cada um dos 15 critérios e a meta de 90');
+  const lab=r=>r.id+' · '+r.criterio;const tmp=svg.append('g');let lw=0;rows.forEach(r=>{const t=tmp.append('text').text(lab(r));lw=Math.max(lw,t.node().getComputedTextLength())});tmp.remove();
+  const narrow=W<520;const L=narrow?44:Math.min(lw+12,W*0.45),R=36;
+  const x=d3.scaleLinear().domain([0,100]).range([L,W-R]);const y=(i)=>top+i*rowH;
+  svg.append('g').attr('transform',`translate(0,${top+rows.length*rowH})`).call(d3.axisBottom(x).ticks(5).tickSize(0)).call(g=>g.select('.domain').remove());
+  svg.append('g').selectAll('line').data([0,25,50,75,100]).join('line').attr('x1',x).attr('x2',x).attr('y1',top).attr('y2',top+rows.length*rowH).style('stroke','var(--cds-chart-grid)');
+  const col=v=>v>=90?'var(--color-ok)':v>=75?dash.colors[0]:v>=50?'var(--color-warn)':'var(--cds-chart-status-critical)';
+  const g=svg.append('g').selectAll('g').data(rows).join('g').attr('transform',(r,i)=>`translate(0,${y(i)})`);
+  g.append('text').attr('x',L-8).attr('y',rowH/2).attr('dy','0.35em').attr('text-anchor','end').text(r=>narrow?r.id:lab(r));
+  g.append('rect').attr('x',x(0)).attr('y',5).attr('height',rowH-10).attr('width',r=>Math.max(0,x(r.nota)-x(0))).attr('rx',3).style('fill',r=>col(r.nota));
+  g.append('text').attr('x',r=>x(r.nota)+4).attr('y',rowH/2).attr('dy','0.35em').style('font-variant-numeric','tabular-nums').text(r=>r.nota);
+  svg.append('line').attr('x1',x(90)).attr('x2',x(90)).attr('y1',top-4).attr('y2',top+rows.length*rowH).style('stroke','var(--cds-chart-reference)').style('stroke-dasharray','4 3').style('stroke-width',1.5);
+  g.append('rect').attr('x',0).attr('y',0).attr('width',W).attr('height',rowH).style('fill','transparent')
+   .on('pointerenter pointermove',(ev,r)=>{tip.hidden=false;tip.replaceChildren();const b=document.createElement('b');b.textContent=r.id+' · '+r.criterio;const p=document.createElement('div');p.textContent=`Nota ${r.nota} · faixa ${r.faixa} · faltam ${r.falta} para 90`;tip.append(b,p);const [mx,my]=d3.pointer(ev,el);tip.style.left=Math.min(mx+12,el.clientWidth-270)+'px';tip.style.top=(my+12)+'px'})
+   .on('pointerleave',()=>{tip.hidden=true});
+}});
+</script>
+<script>
+const AUtd=(tr,v,cls)=>{const td=document.createElement('td');td.textContent=v;if(cls)td.className=cls;tr.appendChild(td)};
+dash.draw('fsel',(sel)=>{const d=dash.data('criterios');const cur=sel.value;sel.replaceChildren(new Option('Todos os critérios',''),...(d.status==='ok'?d.data:[]).map(r=>new Option(r.id+' · '+r.criterio+' ('+r.nota+')',r.id)));sel.value=cur;sel.onchange=()=>dash.draw('subs')});
+dash.draw('subs',(tb)=>{const d=dash.data('subindicadores');tb.replaceChildren();if(d.status!=='ok'){const tr=document.createElement('tr');AUtd(tr,d.status==='error'?'Não foi possível carregar os subindicadores.':'—');tb.appendChild(tr);return}
+  const f=(document.getElementById('fc')||{}).value||'';d.data.filter(r=>!f||r.criterio===f).forEach(r=>{const tr=document.createElement('tr');AUtd(tr,r.criterio);AUtd(tr,r.indicador);AUtd(tr,AU.fmt(+r.pontos).replace('.',','),'n'+((+r.pontos)/(+r.max)<0.5?' bad':''));AUtd(tr,r.max,'n');AUtd(tr,r.evidencia);tb.appendChild(tr)})});
+dash.draw('plano',(tb)=>{const d=dash.data('plano');tb.replaceChildren();if(d.status!=='ok'){const tr=document.createElement('tr');AUtd(tr,d.status==='error'?'Não foi possível carregar o plano.':'—');tb.appendChild(tr);return}
+  d.data.forEach(r=>{const tr=document.createElement('tr');AUtd(tr,r.ciclo,'n');AUtd(tr,r.tema);AUtd(tr,r.criterios);AUtd(tr,r.entregas);AUtd(tr,r.ganho);tb.appendChild(tr)})});
+dash.draw('bugs',(tb)=>{const d=dash.data('bugs');tb.replaceChildren();if(d.status!=='ok'){const tr=document.createElement('tr');AUtd(tr,d.status==='error'?'Não foi possível carregar os bugs.':'—');tb.appendChild(tr);return}
+  const f=(document.getElementById('fb')||{}).value;d.data.filter(r=>!f||(f==='aberto'?!/corrigido/.test(r.status):/corrigido/.test(r.status))).forEach(r=>{const tr=document.createElement('tr');AUtd(tr,r.n,'n');AUtd(tr,r.bug);AUtd(tr,r.severidade,/alto|crítico/.test(r.severidade)?'bad':'');AUtd(tr,r.criterio);AUtd(tr,r.status,/corrigido/.test(r.status)?'ok':'');tb.appendChild(tr)})});
+dash.draw('regras',(tb)=>{const d=dash.data('matriz');tb.replaceChildren();if(d.status!=='ok'){const tr=document.createElement('tr');AUtd(tr,d.status==='error'?'Não foi possível carregar a matriz.':'—');tb.appendChild(tr);return}
+  const f=(document.getElementById('fr')||{}).value;d.data.filter(r=>!f||r.status!=='correta').forEach(r=>{const tr=document.createElement('tr');AUtd(tr,r.regra);AUtd(tr,r.fonte);AUtd(tr,r.status,r.status==='correta'?'ok':r.status==='diverge do livro'?'bad':'warn');AUtd(tr,r.nota);tb.appendChild(tr)})});
+document.querySelectorAll('#fb').forEach(s=>s.addEventListener('change',()=>dash.draw('bugs')));
+document.querySelectorAll('#fr').forEach(s=>s.addEventListener('change',()=>dash.draw('regras')));
+</script>

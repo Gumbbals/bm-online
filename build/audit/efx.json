@@ -1,0 +1,62 @@
+[
+ {
+  "flow": "Vidente: Percepção 1 + habilidade 1 = 2",
+  "pass": true,
+  "info": "2"
+ },
+ {
+  "flow": "Sem Face, Seq. 6: Percepção 4, Destreza 2, Aparência 2, Manipulação 4",
+  "pass": true,
+  "info": "{'Perception': '4', 'Dexterity': '2', 'Appearance': '2', 'Manipulation': '4'}"
+ },
+ {
+  "flow": "card lista os 4 ganhos",
+  "pass": true,
+  "info": "Attribute gains from abilities |  | The attribute gains written in your Sequences' abilities are added to the sheet automatically, on top of the Attribute Value Increase. Untick one only if the Narrator ruled it out at your table. |  | Appearance +1 · Faceless Attributes · Fool Pathway · Sequence 6 "
+ },
+ {
+  "flow": "desligar um ganho tira o ponto",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "ficha antiga: sem contagem dupla enquanto não decide",
+  "pass": true,
+  "info": "2"
+ },
+ {
+  "flow": "ficha antiga: pergunta antes de mexer",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "converter: extra vira automático, valor igual",
+  "pass": true,
+  "info": "('2', {'Perception': 0}, 2)"
+ },
+ {
+  "flow": "manter: extra fica e o automático desliga",
+  "pass": true,
+  "info": "{'Fool-9-Perception': True}"
+ },
+ {
+  "flow": "vários caminhos: só os ganhos das Sequências bebidas",
+  "pass": true,
+  "info": "['Fool-6-Appearance', 'Fool-6-Manipulation', 'Fool-8-Dexterity', 'Fool-9-Perception']"
+ },
+ {
+  "flow": "Visionário: ganhos que repetem o aumento automático ficam em “Não somados”",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "PT sem inglês no card",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "flow": "sem erros de página",
+  "pass": true,
+  "info": "[]"
+ }
+]

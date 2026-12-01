@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beyonders-mysteries.web.app/sitemap.xml

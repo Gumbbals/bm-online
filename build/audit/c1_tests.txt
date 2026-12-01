@@ -1,0 +1,40 @@
+PASS migração: 10 fichas antigas aparecem 10
+PASS migração: ficha antiga salva ganha v e rev, sem perder campos {'v': 1, 'rev': 2, 'name': 'Antiga 3 editada', 'dname': 'Antiga 3 editada', 'notes': 'nnn'}
+PASS lixeira local: excluir move para a lixeira (9, 1)
+PASS lixeira local: restaurar 
+PASS lixeira local: excluir de vez 
+PASS lixeira local: some sozinha depois de 30 dias 
+PASS conflito local: a 2ª aba avisa em vez de apagar a 1ª (1, 'Versão A')
+PASS conflito local: guardar como cópia mantém as duas versões ['Versão A', 'Versão B (cópia)']
+PASS nuvem: entrar com Google (falso) http://127.0.0.1:8790/index.html#/fichas
+PASS nuvem: criar ficha na nuvem mx48y6ta0glwk8g
+PASS conflito na nuvem: avisa e não apaga (1, 'Nuvem A')
+PASS conflito na nuvem: gravar por cima de propósito (2, 'Nuvem B')
+PASS lixeira na nuvem: excluir marca trashed e tira o link público 1796102366968
+PASS lixeira na nuvem: restaurar 
+PASS sem erros de página []
+PASS criação guiada: cria a ficha http://127.0.0.1:8790/index.html#/ficha/Lmx48znjchlbn32
+PASS ficha: beber a próxima poção gain 0->1
+PASS ficha: rolagem comum 2
+PASS ficha: exportar e importar sem perda campos diferentes: []
+PASS ficha: troca de caminho Visionary
+PASS ficha: Interlúdio sess 2
+PASS segurança: XSS nos campos da ficha 0 execuções
+PASS segurança: XSS na lista de fichas do site 0 execuções
+PASS offline: ficha abre sem rede 14677
+FAIL offline: site abre sem rede Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:8790/index.html#/fichas
+PASS i18n: trocar idioma não perde dados Lang
+PASS sem erros de página nos fluxos []
+pages 96 with errors 12
+('/index.html#/', 'pt', 360, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/ficha.html?pt#journal', 'pt', 360, ['nav: Page.wait_for_function: Timeout 15000ms exceeded.'])
+('/discord/', 'pt', 360, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/index.html#/', 'en', 360, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/ficha.html?en#journal', 'en', 360, ['nav: Page.wait_for_function: Timeout 15000ms exceeded.'])
+('/discord/', 'en', 360, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/index.html#/', 'pt', 1440, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/ficha.html?pt#journal', 'pt', 1440, ['nav: Page.wait_for_function: Timeout 15000ms exceeded.'])
+('/discord/', 'pt', 1440, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/index.html#/', 'en', 1440, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])
+('/ficha.html?en#journal', 'en', 1440, ['nav: Page.wait_for_function: Timeout 15000ms exceeded.'])
+('/discord/', 'en', 1440, ['console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'])

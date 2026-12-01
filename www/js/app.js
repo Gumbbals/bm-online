@@ -1,0 +1,306 @@
+import {base,$,$$,esc,L,setLang,onLang,t,core,caminhos,caminho,N,pathName,sym,toast,copy,fmtDate,mountSheet,metaOf,LINKS,ICON,discordInfo,bindSocial} from './util.js';
+import * as eng from './eng.js';
+import * as soc from './soc.js';
+import * as move from './move.js';
+import {tarot,cmdk,bindCmdk,tour,credits,pathArt,emptyState,x as xt} from './x.js';
+import * as store from './store.js';
+import {viewCampaigns,viewCampaign} from './camp.js';
+import {viewCompendium} from './comp.js';
+
+const app=$('#app');let cleanup=[];let MODE='local';let TOKEN=0,curTok=0;
+// Cada renderização tem um token; limpezas registradas por uma renderização já substituída rodam na hora.
+const addClean=f=>{if(curTok!==TOKEN){try{f()}catch(e){}return}cleanup.push(f)};
+export const ctx={get mode(){return MODE},store,addClean,go:h=>{location.hash=h}};
+
+// ---------- moldura ----------
+function frame(){const s=t(),r=route()[0]||'';
+ {const b=$('#srch');if(b){$('.lbl',b).textContent=xt().search;b.setAttribute('aria-label',xt().cmdTitle);b.onclick=()=>cmdk()}}
+ const items=[['',s.nav.home],['fichas',s.nav.sheets],['criar',s.nav.create],['campanhas',s.nav.camps],['compendio',s.nav.comp]];
+ $('#nav').innerHTML=items.map(([k,l])=>`<a href="#/${k}" ${(r===k||(k==='fichas'&&r==='ficha')||(k==='campanhas'&&r==='campanha'))?'aria-current="page"':''}>${esc(l)}</a>`).join('');
+ $('#lang').innerHTML=`<span class="${L==='pt'?'on':''}">PT</span><span class="${L==='en'?'on':''}">EN</span>`;$('#lang').setAttribute('aria-label',L==='pt'?'Switch to English':'Mudar para português');
+ const u=store.user();const a=$('#acct');
+ if(u){a.href='#/conta';a.innerHTML=`<span class="av">${esc((u.name||'?')[0].toUpperCase())}</span><span class="nm">${esc(u.name)}</span>`;a.title=s.account}
+ else{a.href='#/entrar';a.textContent=s.signin;a.removeAttribute('title')}
+ const f2=s.foot2,so=s.social;eng.chip();
+ $('#social').innerHTML=`<a class="iconbtn" href="discord/" data-discord title="${esc(so.discordT)}" aria-label="${esc(so.discordT)}">${ICON.discord}</a><a class="iconbtn" href="${LINKS.apoia}" target="_blank" rel="noopener" title="${esc(so.apoiaT)}" aria-label="${esc(so.apoiaT)}">${ICON.apoia}</a><a class="iconbtn" href="${LINKS.live}" target="_blank" rel="noopener" title="${esc(so.liveT)}" aria-label="${esc(so.liveT)}">${ICON.live}</a>`;
+ $('#foot').innerHTML=`<div class="fcol"><a class="brand" href="#/" aria-label="B&amp;M Online">${BRAND}<span><b>B&amp;M</b> Online</span></a><p class="legal">${esc(f2.legal)}</p></div>
+  <nav class="fcol flinks" aria-label="Links"><a href="#/sobre">${esc(f2.about)}</a><a href="#/privacidade">${esc(f2.privacy)}</a><a href="${L==='pt'?'caminhos/':'en/pathways/'}">${esc(L==='pt'?'Os 22 Caminhos':'The 22 Pathways')}</a><a href="#/perfil">${esc(eng.e().nav)}</a><a href="#/comunidade">${esc(soc.tx().comH)}</a><a href="#/apoiadores">${esc(soc.tx().supH)}</a><a href="#/galeria">${esc(eng.e().galH)}</a><a href="#/teste">${esc(eng.e().quizNav)}</a><a href="#/novidades">${esc(eng.e().newsH)}${eng.newsUnseen()?` <span class="dot" aria-label="${esc(eng.e().newsNew)}"></span>`:''}</a><a href="#/creditos">${esc(xt().credT)}</a><a href="#" data-report>${esc(eng.e().report)}</a><a href="${LINKS.books}" target="_blank" rel="noopener">${esc(f2.books)}</a></nav>
+  <div class="fcol fsoc"><a class="btn ghost sm" href="discord/" data-discord>${ICON.discord}<span class="lbl">${esc(so.discord)}</span></a><a class="btn ghost sm" href="${LINKS.apoia}" target="_blank" rel="noopener" title="${esc(so.apoiaT)}">${ICON.apoia}<span class="lbl">${esc(so.apoia)}</span></a><a class="btn ghost sm" href="${LINKS.live}" target="_blank" rel="noopener" title="${esc(so.liveT)}">${ICON.live}<span class="lbl">${esc(so.live)}</span></a></div>`;
+ bindSocial(document);fitHeader();
+}
+// Mede o cabeçalho e aperta em etapas até a navegação não encostar nas ferramentas, em qualquer largura ou zoom.
+function fitHeader(){const bar=$('.bar'),nav=$('#nav'),tools=$('.tools'),H=document.documentElement;if(!bar||!nav||!tools)return;
+ H.classList.remove('hd1','hd2','hd3','hm1','hm2','hm3');
+ if(matchMedia('(max-width:1100px)').matches){const cut=()=>tools.getBoundingClientRect().right>bar.getBoundingClientRect().right-parseFloat(getComputedStyle(bar).paddingRight||0)+1||bar.scrollWidth>bar.clientWidth+1;for(const c of ['hm1','hm2','hm3']){if(!cut())break;H.classList.add(c)}return}
+ const over=()=>{const a=nav.lastElementChild;if(!a)return false;return a.getBoundingClientRect().right+14>tools.getBoundingClientRect().left||bar.scrollWidth>bar.clientWidth+1};
+ for(const c of ['hd1','hd2','hd3']){if(!over())break;H.classList.add(c)}}
+{let ft=null;const later=()=>{clearTimeout(ft);ft=setTimeout(fitHeader,60)};addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeader);
+ try{new ResizeObserver(later).observe(document.querySelector('.tools'))}catch(e){}}
+const BRAND=`<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke="currentColor" stroke-width="1.2"/><path d="M24 24 24 14M24 24l7 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="24" r="1.8" fill="currentColor"/></svg>`;
+$('#lang').onclick=()=>{setLang(L==='pt'?'en':'pt');eng.ev('lang')};
+addEventListener('bm-ev',x=>{try{eng.ev(x.detail.k,x.detail)}catch(e){}});
+document.addEventListener('click',x=>{const b=x.target.closest('[data-report]');if(b){x.preventDefault();eng.report()}});
+$('#menu').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#menu').setAttribute('aria-expanded',n.classList.contains('open'))};
+onLang(()=>{frame();render(true)});
+
+// ---------- rotas ----------
+const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
+let lastKey='',firstView=true;
+async function render(langOnly){
+ const r=route(),key=r.join('/');
+ // A ficha aberta não recarrega só por troca de idioma (a própria ficha traduz).
+ if(langOnly&&r[0]==='ficha'){sheetbarText();return}
+ const tok=++TOKEN;curTok=tok;
+ cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[];
+ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');frame();
+ if(!langOnly&&key!==lastKey){scrollTo(0,0)}lastKey=key;
+ // Cada tela ganha um contêiner novo: os ouvintes de eventos da tela anterior somem com ele.
+ const view=document.createElement('div');view.className=firstView?'view in':'view';
+ // o herói pré-renderizado no index.html é reaproveitado (não pisca e não vira um novo LCP)
+ const pre=firstView&&!r[0]?$('#app .hero'):null;firstView=false;
+ app.replaceChildren(view);if(pre)view.appendChild(pre);else view.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
+ if(r[0]){try{await core()}catch(e){if(tok===TOKEN)view.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}}
+ if(tok!==TOKEN)return;
+ const v=ROUTES[r[0]||'']||notFound;
+ try{await v(view,r.slice(1),ctx)}catch(e){console.error(e);if(tok===TOKEN)view.innerHTML=`<div class="notice bad">${esc(t().err)}</div><a class="btn ghost" href="#/">${esc(t().nav.home)}</a>`}
+ if(tok!==TOKEN)return;
+ const h1=$('h1',view);document.title=!r[0]?'B&M Online':((h1&&(h1.dataset.title||h1.textContent))||'B&M Online').trim()+' · B&M Online';
+ view.classList.add('in');
+}
+addEventListener('hashchange',()=>render());
+// Versão nova publicada enquanto a aba estava aberta: avisa e deixa recarregar quando a pessoa quiser.
+addEventListener('bm-sw-update',()=>{if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='upd';b.setAttribute('role','status');
+ b.innerHTML=`<span>${esc(L==='pt'?'Há uma versão nova do site.':'A new version of the site is available.')}</span><button type="button" class="btn sm">${esc(L==='pt'?'Recarregar':'Reload')}</button><button type="button" class="x" aria-label="${esc(L==='pt'?'Fechar':'Close')}">×</button>`;
+ b.querySelector('.btn').onclick=()=>location.reload();b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)});
+function sheetbarText(){const s=t().sheet,bk=$('#bk');if(bk&&!bk.dataset.ro)bk.textContent='← '+s.back;const st=$('#st');if(st&&st.dataset.k)st.textContent=s[st.dataset.k]}
+async function notFound(el){const s=t().nf;el.innerHTML=`<div class="emptyart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 4"/><path d="M60 60V34M60 60l14 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="currentColor"/></svg><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p><a class="btn" href="#/">${esc(s.back)}</a></div>`}
+async function about(el){const s=t().about;el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1>${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}<p><a class="btn ghost" href="${LINKS.books}" target="_blank" rel="noopener">${ICON.book}${esc(s.books)}</a></p></article>`}
+async function privacy(el){const s=t().privacy;el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1>${s.items.map(([h,p])=>`<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('')}</article>`}
+export const rerender=()=>render();
+
+// ---------- névoa ----------
+(function fog(){const c=$('#fog'),g=c.getContext('2d');let W,H,blobs=[];const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;blobs=Array.from({length:7},(_,i)=>({x:Math.random()*W,y:H*(.35+Math.random()*.7),r:180+Math.random()*260,v:.06+Math.random()*.12,a:.035+Math.random()*.04}))};
+ const draw=()=>{g.clearRect(0,0,W,H);const gr=g.createRadialGradient(W*.5,-H*.2,0,W*.5,-H*.2,H*1.2);gr.addColorStop(0,'rgba(64,58,104,.35)');gr.addColorStop(1,'rgba(13,14,22,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(const b of blobs){const q=g.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);q.addColorStop(0,`rgba(170,163,190,${b.a})`);q.addColorStop(1,'rgba(170,163,190,0)');g.fillStyle=q;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill();b.x+=b.v;if(b.x-b.r>W)b.x=-b.r}
+  if(!red&&!document.hidden)requestAnimationFrame(draw)};
+ size();addEventListener('resize',size);draw();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!red)draw()});})();
+
+// ---------- início ----------
+async function home(el){const s=t().home,h2=t().home2;
+ const heroT=`<div class="herot"><h1 data-title="B&M Online"><span>${esc(s.eyebrow)}</span>${esc(s.title)}</h1><p class="lead">${esc(s.lead)}</p>
+  <div class="row" style="margin-top:26px"><a class="btn lg" href="#/criar">${esc(s.cta1)}</a><a class="btn ghost lg" href="#/fichas">${esc(s.cta2)}</a></div></div>`;
+ if(!$('.hero .herot',el))el.innerHTML=`<section class="hero">${heroT}<div class="ring"></div></section>`;
+ let S;try{({S}=await core())}catch(e){el.insertAdjacentHTML('beforeend',`<p class="notice bad">${esc(t().loadErr)}</p>`);return}if(!el.isConnected)return;
+ const names=S.P.map(p=>p[0]);const n=names.length;
+ const ring=names.map((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return `<a class="sym" href="#/compendio/caminhos/${encodeURIComponent(k)}" style="left:${50+41*Math.cos(a)}%;top:${50+41*Math.sin(a)}%;--d:${i*40}ms" title="${esc(pathName(k))}" aria-label="${esc(pathName(k))}">${sym(k)}</a>`}).join('');
+ const ticks=Array.from({length:60},(_,i)=>{const a=i*Math.PI/30,r1=i%5?30.5:29;return `<line x1="${50+r1*Math.cos(a)}" y1="${50+r1*Math.sin(a)}" x2="${50+32*Math.cos(a)}" y2="${50+32*Math.sin(a)}" stroke="currentColor" stroke-width="${i%5?.25:.5}"/>`}).join('');
+ const rom=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].map((x,i)=>{const a=-Math.PI/2+i*Math.PI/6;return `<text x="${50+25*Math.cos(a)}" y="${50+25*Math.sin(a)+1.4}" text-anchor="middle" font-family="Cinzel,serif" font-size="3.6" fill="currentColor">${x}</text>`}).join('');
+ const feat=h2.feats.map((f,i)=>`<section class="fx ${i%2?'rev':''}"><div class="fxt"><div class="kick">${esc(f[0])}</div><h2>${esc(f[1])}</h2><ul class="ticks">${f[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" href="${f[4]}">${esc(f[3])} →</a></div>
+  <a class="fxi" href="${f[4]}" tabindex="-1" aria-hidden="true"><img src="img/feat-${f[5]}-${L}.webp" alt="" width="1200" height="760" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></a></section>`).join('');
+ {const rg=$('.ring',el);if(rg.querySelector('svg'))rg.insertAdjacentHTML('beforeend',ring);else rg.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width=".3" opacity=".5"/><circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width=".6"/><circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" stroke-width=".25" opacity=".6"/>${ticks}${rom}
+  <g class="hands"><path class="mh" d="M50 50 50 33" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path class="hh" d="M50 50 61 56" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="50" cy="50" r="1.6" fill="currentColor"/></svg>${ring}`}
+ el.insertAdjacentHTML('beforeend',`
+  <section class="today" id="today" aria-labelledby="today-h"></section>
+  <section class="tarot" id="tarot" aria-labelledby="tarot-h"></section>
+  <section class="qzcta"><div><h2>${esc(eng.e().quizH)}</h2><p class="sub">${esc(eng.e().quizS)}</p></div><a class="btn" href="#/teste">${esc(eng.e().quizNav)}</a></section>
+  <section class="statsbar">${h2.stats(S.STATS).map(([v,l])=>`<div><b>${v.toLocaleString(L==='pt'?'pt-BR':'en')}</b><span>${esc(l)}</span></div>`).join('')}</section>
+  ${feat}
+  <section class="duo"><div class="panel support"><div class="kick">${esc(h2.supK)}</div><h2>${esc(h2.supT)}</h2><p class="sub">${esc(h2.supP)}</p><div class="payopts"><div class="payopt"><a class="btn" href="${LINKS.apoia}" target="_blank" rel="noopener">${ICON.apoia}${esc(h2.supA)}</a><p class="muted sm">${esc(h2.supAN)}</p></div><div class="payopt"><a class="btn ghost" href="${LINKS.live}" target="_blank" rel="noopener">${ICON.live}${esc(h2.supB)}</a><p class="muted sm">${esc(h2.supLN)}</p></div></div></div>
+   <div class="panel dsc"><div class="kick">${esc(h2.dsK)}</div><h2>${esc(h2.dsT)}</h2><p class="sub">${esc(h2.dsP)}</p><div class="dsrow"><span class="gicon" id="gicon"></span><div><b id="gname">Project Beyonders &amp; Mysteries</b><div class="muted sm" id="gcount">&nbsp;</div></div></div><a class="btn" href="discord/" data-discord>${ICON.discord}<span class="lbl">${esc(h2.dsB)}</span></a></div></section>`);
+ bindSocial(el);eng.today($('#today',el));tarot($('#tarot',el));setTimeout(()=>{if(el.isConnected)tour()},900);
+ // relógio com a hora local
+ const now=new Date(),mm=now.getMinutes(),hh=now.getHours()%12;const mh=$('.mh',el),hhd=$('.hh',el);
+ if(mh&&hhd){mh.setAttribute('transform',`rotate(${mm*6} 50 50)`);hhd.setAttribute('d','M50 50 50 39');hhd.setAttribute('transform',`rotate(${hh*30+mm/2} 50 50)`)}
+ discordInfo().then(i=>{if(!i||!el.isConnected)return;const g=i.guild||{};$('#gname',el).textContent=g.name||'';$('#gcount',el).textContent=t().social.members(i.approximate_member_count??'—',i.approximate_presence_count??'—');
+  if(g.icon)$('#gicon',el).innerHTML=`<img src="https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=96" alt="" width="48" height="48">`});
+}
+
+// ---------- login ----------
+async function login(el,_,c){const s=t().auth;
+ if(store.user()){location.hash='#/fichas';return}
+ if(c.mode!=='cloud'){el.innerHTML=`<div class="auth"><h1>${esc(s.title)}</h1><p class="notice">${esc(s.local)}</p><a class="btn" href="#/fichas">${esc(t().nav.sheets)}</a></div>`;return}
+ let up=false;
+ const draw=()=>{el.innerHTML=`<div class="auth panel"><h1 style="font-size:32px">${esc(up?s.up:s.title)}</h1><p class="sub">${esc(s.sub)}</p>
+  <button class="btn gbtn" id="g" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6c1.9-5.6 7.2-9.7 13.6-9.7z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.4-.8-3-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.4 0-11.7-4.1-13.6-9.7l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>${esc(s.google)}</button>
+  <div class="or">${esc(s.or)}</div>
+  <form id="fm" novalidate>${up?`<label class="f">${esc(s.name)}<input type="text" id="nm" autocomplete="nickname" maxlength="40"></label>`:''}
+   <label class="f">${esc(s.email)}<input type="email" id="em" autocomplete="email" required></label>
+   <label class="f">${esc(s.pass)}<input type="password" id="pw" autocomplete="${up?'new-password':'current-password'}" required minlength="6"></label>
+   <p class="err" id="er"></p><button class="btn" style="width:100%" type="submit">${esc(up?s.up:s.in)}</button></form>
+  <div class="row" style="justify-content:space-between;margin-top:14px"><button class="link" id="sw" type="button">${esc(up?s.toIn:s.toUp)}</button>${up?'':`<button class="link" id="fg" type="button">${esc(s.forgot)}</button>`}</div></div>`;
+  const er=$('#er',el),fail=e=>{console.warn(e);er.textContent=s.errs[e.code]||s.errs.def};
+  $('#g',el).onclick=async()=>{er.textContent='';try{await store.signIn.google()}catch(e){fail(e)}};
+  $('#sw',el).onclick=()=>{up=!up;draw()};
+  const fg=$('#fg',el);if(fg)fg.onclick=async()=>{const m=$('#em',el).value.trim();if(!m){er.textContent=s.errs['auth/invalid-email'];return}try{await store.signIn.reset(m);er.textContent='';toast(s.sent)}catch(e){fail(e)}};
+  $('#fm',el).onsubmit=async e=>{e.preventDefault();er.textContent='';const m=$('#em',el).value.trim(),p=$('#pw',el).value;
+   try{if(up)await store.signIn.create(m,p,($('#nm',el).value||'').trim());else await store.signIn.email(m,p)}catch(x){fail(x)}}};
+ draw();
+}
+async function account(el){const s=t().acct;const u=store.user();if(!u){location.hash='#/entrar';return}
+ el.innerHTML=`<div class="auth panel"><h1 style="font-size:32px">${esc(s.title)}</h1><p class="sub">${esc(u.email)}</p>
+  <form id="fm"><label class="f">${esc(s.name)}<input type="text" id="nm" maxlength="40" value="${esc(u.name)}"></label><button class="btn ghost" type="submit">${esc(s.save)}</button></form>
+  <hr style="border:0;border-top:1px solid var(--line2);margin:20px 0"><button class="btn bad" id="out" type="button">${esc(s.out)}</button></div>`;
+ $('#fm',el).onsubmit=async e=>{e.preventDefault();const v=$('#nm',el).value.trim();if(!v)return;await store.rename(v);toast(s.saved);frame()};
+ $('#out',el).onclick=async()=>{await store.signIn.out();location.hash='#/'};
+}
+
+// ---------- lista de fichas ----------
+function seqLabel(m){const s=t();if(m.seq===null||m.seq===undefined)return s.sheets.noPotion;return `${N(m.seqName||'')} · ${s.wiz.seq} ${m.seq}`}
+export function sheetCard(m,actions=''){const s=t().sheets;
+ return `<div class="panel"><a class="sc" href="#/ficha/${encodeURIComponent(m.id)}"><div class="sy${m.ico?' pic':''}">${m.ico&&/^data:image\/(webp|jpeg|png);base64,/.test(m.ico)?`<img src="${m.ico}" alt="" width="56" height="56">`:sym(m.path||'Fool')}</div><div style="min-width:0"><h3>${esc(m.name||s.unnamed)}</h3><div class="meta">${esc(pathName(m.path||'Fool'))}</div><div class="meta">${esc(seqLabel(m))}</div>${m.campaign?`<span class="badge">${esc(s.camp)}</span>`:''}${m.local?`<span class="badge dim">${esc(t().sheets.localBadge)}</span>`:''}</div></a>${miniStats(m.sum)}${actions}</div>`}
+function miniStats(sm){if(!sm||sm.integ==null)return '';const st=t().camp.stats;const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
+ return `<div class="bars"><div title="${esc(st.free)}"><span>${esc(st.free)}</span><i><u style="width:${pct(sm.free,sm.integ)}%"></u></i><b>${sm.free??'—'}/${sm.integ}</b></div><div title="${esc(st.spi)}"><span>${esc(st.spi)}</span><i class="sp"><u style="width:${pct(sm.spiCur,sm.spi)}%"></u></i><b>${sm.spiCur??'—'}/${sm.spi??0}</b></div><div title="${esc(st.det)}"><span>${esc(st.det)}</span><i class="dt"><u style="width:${pct(sm.detT,sm.det)}%"></u></i><b>${sm.detT??'—'}/${sm.det??'—'}</b></div></div>`}
+async function sheets(el,_,c){const s=t().sheets;const u=store.user();
+ let list=[],trash=[];try{list=await store.listSheets()}catch(e){console.error(e)}try{trash=await store.listTrash()}catch(e){console.warn(e)}
+ const nLocal=u?store.local.count():0;
+ el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div>
+  <div class="row"><a class="btn" href="#/criar">${esc(s.newW)}</a><button class="btn ghost" id="blank" type="button">${esc(s.newB)}</button><button class="btn ghost" id="imp" type="button">${esc(s.imp)}</button></div></div>
+  ${!u?`<div class="notice">${esc(s.localNote)} ${c.mode==='cloud'?`<a href="#/entrar">${esc(s.localSign)}</a>`:''}</div>`:''}
+  ${nLocal?`<div class="notice row"><span class="sp">${esc(s.move(nLocal))}</span><button class="btn sm" id="mv" type="button">${esc(s.moveBtn)}</button></div>`:''}
+  <div id="impbox" hidden class="panel" style="margin-bottom:18px"><h3>${esc(s.impT)}</h3><p class="sub sm">${esc(s.impSub)}</p><textarea id="impt" spellcheck="false"></textarea><p class="err" id="impe"></p><button class="btn" id="impgo" type="button">${esc(s.impGo)}</button></div>
+  <div class="grid" id="list">${list.length?list.map(m=>sheetCard(m,`<div class="cardact"><span class="muted sm sp">${esc(s.upd)} ${esc(fmtDate(m.updated))}</span><button class="btn ghost sm" data-card="${esc(m.id)}" type="button">${esc(eng.e().cardBtn)}</button><button class="btn ghost sm" data-dup="${esc(m.id)}" type="button">${esc(s.dup)}</button><button class="btn bad sm" data-del="${esc(m.id)}" type="button">${esc(s.del)}</button></div>`)).join(''):emptyState('sheets')}</div>
+  ${trash.length?`<details class="panel trash" id="trash" style="margin-top:22px"><summary><b>${esc(s.trash)}</b> <span class="muted sm">· ${trash.length}</span></summary><p class="sub sm">${esc(s.trashNote)}</p>${trash.map(m=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0;flex-wrap:wrap"><span class="sp">${esc(m.name||s.unnamed)} <span class="muted sm">· ${esc(pathName(m.path||'Fool'))} · ${esc(s.daysLeft(store.trashLeft(m)))}</span></span><span class="row"><button class="btn sm" data-rst="${esc(m.id)}" type="button">${esc(s.restore)}</button><button class="btn bad sm" data-prg="${esc(m.id)}" type="button">${esc(s.purge)}</button></span></div>`).join('')}</details>`:''}`;
+ $('#blank',el).onclick=async e=>{e.currentTarget.disabled=true;const id=await store.createSheet({name:'',path:'Fool',seq:9,seqName:'Seer',tier:'Low Sequence',sum:{}},{});eng.ev('sheet');location.hash='#/ficha/'+encodeURIComponent(id)};
+ $('#imp',el).onclick=()=>{$('#impbox',el).hidden=!$('#impbox',el).hidden;$('#impt',el).focus()};
+ $('#impgo',el).onclick=async()=>{try{const d=JSON.parse($('#impt',el).value.trim());if(!d||typeof d!=='object'||!d.attr)throw 0;delete d._id;
+   const id=await store.createSheet({name:d.name||'',path:d.path||'Fool',seq:null,seqName:'',tier:d.tier||'',sum:{}},d);location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){$('#impe',el).textContent=s.impErr}};
+ const mv=$('#mv',el);if(mv)mv.onclick=async()=>{mv.disabled=true;const n=await store.importLocal(store.local.list().map(x=>x.id));toast(s.moved(n));render()};
+ el.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.card){const m=list.find(x=>x.id===b.dataset.card);if(m)eng.sheetCardDialog(m);return}
+  if(b.dataset.dup){const o=await store.getSheet(b.dataset.dup);if(!o)return;const {data,id,owner,ownerName,created,updated,campaign,gm,local,...meta}=o;meta.name=(meta.name||s.unnamed)+' (2)';const d=Object.assign({},data,{name:meta.name});await store.createSheet(meta,d,local?'local':'cloud');render()}
+  if(b.dataset.del){const box=b.parentElement;box.innerHTML=`<span class="sp sm" style="color:var(--bad)">${esc(s.mvQ)}</span><button class="btn bad sm" data-delok="${esc(b.dataset.del)}" type="button">${esc(s.mvYes)}</button><button class="btn ghost sm" data-delno="1" type="button">${esc(s.no)}</button>`}
+  if(b.dataset.delok){await store.deleteSheet(b.dataset.delok);toast(s.trashed);render()}
+  if(b.dataset.rst){b.disabled=true;await store.restoreSheet(b.dataset.rst);toast(s.restored);render()}
+  if(b.dataset.prg){const box=b.parentElement;box.innerHTML=`<span class="sp sm" style="color:var(--bad)">${esc(s.purgeQ)}</span><button class="btn bad sm" data-prgok="${esc(b.dataset.prg)}" type="button">${esc(s.purge)}</button><button class="btn ghost sm" data-delno="1" type="button">${esc(s.no)}</button>`}
+  if(b.dataset.prgok){await store.purgeSheet(b.dataset.prgok);render()}
+  if(b.dataset.delno)render()});
+}
+
+// ---------- ficha aberta ----------
+async function publicView(el,[id]){const s=eng.e();let o=null;try{o=await store.getPublicSheet(id)}catch(e){}
+ if(!o){el.innerHTML=`<p class="notice bad">${esc(s.pubNo)}</p><a class="btn ghost" href="#/">${esc(t().nav.home)}</a>`;return}
+ el.innerHTML=`<div class="sheetbar"><h1 class="sp" style="font-size:22px;margin:0">${esc(o.name||t().sheets.unnamed)}</h1><a class="btn sm" href="#/criar">${esc(s.pubMake)}</a></div><div class="notice">${esc(s.pubNote)}${o.ownerName?' · '+esc(o.ownerName):''}</div><div id="fb"></div>`;
+ const sh=mountSheet($('#fb',el),{data:o.data||{},onState:()=>{}});addClean(()=>{try{sh.destroy()}catch(e){}})}
+async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
+ let o=null;try{o=await store.getSheet(id)}catch(e){console.warn(e)}
+ if(!o){el.innerHTML=`<p class="notice bad">${esc(s.notFound)}</p><a class="btn ghost" href="#/fichas">← ${esc(s.back)}</a>`;return}
+ const ro=!o.local&&u&&o.owner!==u.uid;
+ let camps=[];if(!o.local&&!ro&&store.cloud()){try{camps=(await store.myCampaigns())}catch(e){}}
+ el.innerHTML=`<div class="sheetbar"><a class="btn ghost sm" id="bk" ${ro?'data-ro="1"':''} href="${ro&&o.campaign?'#/campanha/'+encodeURIComponent(o.campaign):'#/fichas'}">← ${esc(ro?t().nav.camps:s.back)}</a><h2 class="sp" id="nmh">${esc(o.name||t().sheets.unnamed)}</h2>
+  ${!o.local&&!ro?`<label class="row sm">${esc(s.camp)} <select id="cp"><option value="">${esc(s.none)}</option>${camps.map(c=>`<option value="${esc(c.id)}" ${o.campaign===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
+  ${!o.local&&!ro?`<button class="btn ghost sm" type="button" id="pub" aria-pressed="${o.pub?'true':'false'}">${esc(o.pub?eng.e().pubStop:eng.e().pubBtn)}</button><button class="btn ghost sm" type="button" id="shw" aria-pressed="${o.pub&&o.show?'true':'false'}" ${o.pub?'':'hidden'}>${esc(o.pub&&o.show?soc.tx().showStop:soc.tx().showBtn)}</button>`:''}
+  <span class="status" id="st" data-k="${ro?'':o.local?'local':'saved'}">${ro?'':esc(o.local?s.local:s.saved)}</span></div>
+  ${ro?`<div class="notice">${esc(s.ro)}</div>`:''}<div id="fb"></div>`;
+ const st=$('#st',el);let timer=null,pending=null,curCamp=o.campaign||null,rev=o.rev??0,held=null;
+ const okSt=()=>{st.className='status ok';st.dataset.k=o.local?'local':'saved';st.textContent=o.local?s.local:s.saved};
+ const showConflict=()=>{if($('#cf',el))return;const box=document.createElement('div');box.className='notice bad';box.id='cf';box.setAttribute('role','alert');
+  box.innerHTML=`<p style="margin:0 0 8px">${esc(s.conflict)}</p><div class="row" style="flex-wrap:wrap"><button class="btn sm" type="button" id="cfk">${esc(s.keepBoth)}</button><button class="btn ghost sm" type="button" id="cfo">${esc(s.overwrite)}</button></div>`;
+  $('.sheetbar',el).after(box);
+  $('#cfk',box).onclick=async()=>{const p=held;if(!p)return;try{const meta={...p.meta,name:(p.meta.name||t().sheets.unnamed)+s.copySuffix};await store.createSheet(meta,{...p.data,name:meta.name},o.local?'local':'cloud');held=null;toast(s.keptCopy);render()}catch(x){console.error(x);toast(s.err)}};
+  $('#cfo',box).onclick=async()=>{const p=pending||held;if(!p)return;try{rev=await store.saveSheet(id,p.meta,p.data,{force:true});held=null;pending=null;box.remove();okSt()}catch(x){console.error(x);toast(s.err)}}};
+ const flush=async()=>{if(!pending)return;const p=pending;if(held){held=p;pending=null;return}pending=null;st.className='status';st.textContent=s.saving;
+  try{if(JSON.stringify(p.data).length>880000)throw Object.assign(new Error('big'),{big:1});const r=await store.saveSheet(id,p.meta,p.data,{rev});if(r!=null)rev=r;lastMeta=p.meta;if(shown)store.refreshShow(id,p.meta).catch(()=>{});okSt()}
+  catch(e){if(e.code==='conflict'){held=p;st.className='status bad';st.textContent=s.conflictSt;showConflict();return}console.error(e);st.className='status bad';st.textContent=e.big?s.big:s.err}};
+ let hadIco=!!((o.data||{}).ico),shown=!!(o.pub&&o.show),lastMeta={name:o.name,path:o.path,seq:o.seq,seqName:o.seqName,ico:o.ico};
+ {const sb=$('#shw',el);if(sb)sb.onclick=async()=>{const on=!shown;sb.disabled=true;try{await store.setShow(id,on?lastMeta:null);shown=on;sb.setAttribute('aria-pressed',on?'true':'false');sb.textContent=on?soc.tx().showStop:soc.tx().showBtn;toast(on?soc.tx().showOn:soc.tx().showOff);if(on)eng.ev('show')}catch(x){console.error(x);toast(soc.tx().showFail)}sb.disabled=false}}
+ {const pb=$('#pub',el);if(pb)pb.onclick=async()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.disabled=true;try{await store.setPublic(id,on);pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?eng.e().pubStop:eng.e().pubBtn;{const sb=$('#shw',el);if(sb){sb.hidden=!on;if(!on){shown=false;sb.setAttribute('aria-pressed','false');sb.textContent=soc.tx().showBtn}}}if(on){await copy(base()+'#/ver/'+encodeURIComponent(id));toast(eng.e().pubOn)}else toast(eng.e().pubOff)}catch(x){console.error(x);toast(eng.e().pubFail)}pb.disabled=false}}
+ const sh=mountSheet($('#fb',el),{data:o.data||{},onState:(state,info)=>{if(ro)return;if(info&&info.ico&&hadIco===false){eng.ev('pic')}hadIco=!!(info&&info.ico);$('#nmh',el).textContent=state.name||t().sheets.unnamed;pending={meta:metaOf(info,state),data:state};clearTimeout(timer);timer=setTimeout(flush,1200)},
+  onRoll:(text,ch)=>{if(!ro&&curCamp&&store.user())store.addRoll(curCamp,text,ch).catch(e=>console.warn(e))}});
+ addClean(()=>{sh.destroy();clearTimeout(timer);flush()});
+ const cp=$('#cp',el);if(cp)cp.onchange=async()=>{const c=camps.find(x=>x.id===cp.value)||null;try{await store.attachSheet(id,c);curCamp=c?c.id:null;toast(c?t().camp.attached:'✓')}catch(e){console.error(e);toast(s.err)}};
+ const unload=()=>flush();addEventListener('pagehide',unload);addClean(()=>removeEventListener('pagehide',unload));
+}
+
+// ---------- criação guiada ----------
+const WKEY='bm-wiz';
+// Pontos gratuitos de criação (7/5/3 de atributos, 13/8/5 de habilidades e os de antecedentes) ainda não distribuídos.
+const freePts=i=>{const sum=o=>Object.values(o||{}).reduce((t,x)=>t+Math.max(0,(x.allot||0)-(x.used||0)),0);return {a:sum(i&&i.ag),b:sum(i&&i.ab),g:Math.max(0,((i&&i.bgT)||0)-((i&&i.bgTot)||0))}};
+async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
+ let W;try{W=JSON.parse(localStorage.getItem(WKEY)||'null')}catch(e){}
+ const want=args[0]&&S.P.some(x=>x[0]===args[0])?args[0]:null;
+ if(!W||!W.d||want)W={step:want?1:0,d:{tier:'Low Sequence',path:want||'Fool',buy:0,det:1,detT:1}};
+ if(want)history.replaceState(null,'','#/criar');
+ let info=null;const saveW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(W))}catch(e){}};
+ el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div><button class="btn ghost sm" id="rs" type="button">${esc(s.reset)}</button></div>
+  <nav class="steps" id="steps" aria-label="${esc(s.title)}"></nav><div class="budget" id="bud">${esc(s.frameLoad)}</div><div id="body"></div><div id="fb" hidden></div><div class="wnav" id="wn"></div>`;
+ const body=$('#body',el),fb=$('#fb',el);
+ const sh=mountSheet(fb,{data:W.d,focus:['attr'],wiz:true,onReady:i=>{info=i;bud()},onState:(st,i)=>{W.d=st;info=i;saveW();bud();if(W.step===7)draw()}});
+ addClean(()=>sh.destroy());
+ const patch=p=>{Object.assign(W.d,p);saveW();sh.send({bmPatch:p})};
+ const T=k=>S.TIERS[k];
+ // Cada pendência aponta o passo que a resolve; as de passos ainda não alcançados não aparecem em vermelho.
+ const stepOf=en=>/Determination/.test(en)?3:/ceiling|Supernatural Gift/.test(en)?4:/can't go above/.test(en)?5:/Sequence Points/.test(en)?2:/Out of range/.test(en)?6:7;
+ let openIss=false;
+ function bud(){if(!info){return}const w=info.warns||[],we=info.warnsEN||w;const items=w.map((x,i)=>({tx:x,st:stepOf(we[i]||'')}));
+  const now=items.filter(x=>x.st<=W.step),later=items.filter(x=>x.st>W.step);
+  const fr=freePts(info),frN=fr.a+fr.b+fr.g;
+  const chip=!items.length?(frN>0&&W.step>=4?`<span class="later">${esc(s.freeShort(frN))}</span>`:info.left>0&&W.step>=7?`<span class="later">${esc(s.unspent(info.left).split('.')[0])}</span>`:`<span class="ok">${esc(s.ok)}</span>`):`<button type="button" class="isschip ${now.length?'bad':'later'}" id="issb" aria-expanded="${openIss}">${esc(now.length?s.issues(now.length):s.laterN(later.length))} ▾</button>`;
+  $('#bud',el).innerHTML=`<span>${esc(s.left)}: <b class="${info.left<0?'bad':''}">${info.left}</b> / ${info.cu}</span><span>${info.seq===null?esc(t().sheets.noPotion):`${esc(s.seq)} <b>${info.seq}</b> · ${esc(N(info.name))}`}</span>${chip}
+   ${items.length&&openIss?`<div class="isslist">${items.map(x=>`<div class="${x.st<=W.step?'bad':''}"><span>${esc(x.tx)}</span><button type="button" class="link" data-go="${x.st}">${esc(s.fixAt(x.st+1,s.steps[x.st]))}</button></div>`).join('')}</div>`:''}`}
+ function steps(){$('#steps',el).innerHTML=s.steps.map((x,i)=>`<button type="button" data-go="${i}" class="${i===W.step?'on':i<W.step?'done':''}" ${i===W.step?'aria-current="step"':''}><i>${i+1}</i>${esc(x)}</button>`).join('')}
+ const optB=(k,v,title,txt)=>`<button type="button" class="opt" data-k="${k}" data-v="${esc(v)}" aria-pressed="${W.d[k]===v}"><b>${esc(title)}</b>${txt?`<span>${esc(txt)}</span>`:''}</button>`;
+ async function draw(){steps();const d=W.d,st=W.step;let h='';
+  // Alta Sequência: na etapa da Sequência, o card de múltiplos caminhos da própria ficha aparece abaixo (trocas feitas antes da campanha)
+  const mseq=(()=>{const tr=T(d.tier);return tr.sp?10-(tr.sp+Math.min(d.buy||0,tr.cap-tr.sp)):null})(),multi=st===2&&mseq!==null&&mseq<=4;
+  fb.hidden=!((st>=4&&st<=6)||multi);
+  if(st===0){h=`<div class="panel"><h2>${esc(s.steps[0])}</h2><p class="sub">${esc(s.tierH)}</p><div class="opts" style="margin:14px 0 20px">${Object.keys(S.TIERS).map(k=>optB('tier',k,N(k),s.tierPts(T(k).cu,T(k).bg,T(k).sp))).join('')}</div>
+   <div class="two"><label class="f">${esc(s.name)}<input type="text" data-tx="name" value="${esc(d.name||'')}" maxlength="80"></label><label class="f">${esc(s.player)}<input type="text" data-tx="player" value="${esc(d.player||'')}" maxlength="60"></label></div>
+   <label class="f">${esc(s.who)}<input type="text" data-tx="who" value="${esc(d.who||'')}"></label><label class="f">${esc(s.want)}<input type="text" data-tx="want" value="${esc(d.want||'')}"></label><label class="f">${esc(s.stops)}<input type="text" data-tx="stops" value="${esc(d.stops||'')}"></label></div>`}
+  if(st===1){const p=S.P.find(x=>x[0]===d.path)||S.P[0];
+   h=`<div class="panel"><h2>${esc(s.pathH)}</h2><p class="sub">${esc(s.pathSub)}</p><div class="pcards">${S.P.map(x=>`<button type="button" class="pcard" data-path="${esc(x[0])}" aria-pressed="${d.path===x[0]}" aria-label="${esc(pathName(x[0]))}">${pathArt(x[0],{sizes:'(max-width:600px) 30vw, 140px'})||`<span class="tc-noart">${sym(x[0])}</span>`}<span class="nm">${esc(N(x[0]))}</span></button>`).join('')}</div></div>
+   <div class="panel" style="margin-top:16px"><div class="sc"><div class="sy">${sym(p[0])}</div><div><h3>${esc(pathName(p[0]))}</h3><div class="meta">${esc(s.prof)}: ${esc(N(p[1]))} · ${esc(s.pri)}: ${esc(N(p[2]))} · ${esc(s.sec)}: ${esc(N(p[3]))}</div><div class="meta">${esc(s.sig)}: ${esc(N(p[4]))}, ${esc(N(p[5]))}</div></div></div></div>`}
+  if(st===2){const tr=T(d.tier);
+   if(!tr.sp)h=`<div class="panel"><h2>${esc(s.seqH)}</h2><p class="notice">${esc(s.mund)}</p></div>`;
+   else{const maxB=tr.cap-tr.sp,cur=Math.min(d.buy||0,maxB);const seqOf=b=>10-(tr.sp+b);
+    let abl='';try{const pi=S.P.findIndex(x=>x[0]===d.path);const cp=pi>=0?await caminho(pi):null;const sq=cp&&cp.seqs.find(x=>+x.n===seqOf(cur));
+     if(sq)abl=`<div class="two" style="margin:10px 0"><div><span class="kick">${esc(s.integ)}</span> <b>${esc(sq.int)}</b></div><div><span class="kick">${esc(s.spi)}</span> <b>${esc(sq.esp)}</b></div></div><h3 style="margin-top:12px">${esc(s.ab)}</h3>`+sq.h.map(x=>`<div class="abl"><b>${esc(L==='pt'?x[1]:x[3])}</b><p>${esc(L==='pt'?x[2]:x[4])}</p></div>`).join('')}catch(e){}
+    h=`<div class="panel"><h2>${esc(s.seqH)}</h2><p class="sub">${esc(s.seqSub)}</p><div class="opts" style="margin-top:14px">${Array.from({length:maxB+1},(_,b)=>{const n=seqOf(b);return `<button type="button" class="opt" data-buy="${b}" aria-pressed="${cur===b}"><b>${esc(s.seq)} ${n} · ${esc(N(S.SEQ[d.path][n]))}</b><span>${b?`${s.extra}: ${b} (−${b*10})`:esc(N(d.tier))}</span></button>`}).join('')}</div></div>
+    <div class="panel" style="margin-top:16px"><div class="sc"><div class="sy">${sym(d.path)}</div><div><h3>${esc(N(S.SEQ[d.path][seqOf(cur)]))}</h3><div class="meta">${esc(pathName(d.path))} · ${esc(s.seq)} ${seqOf(cur)}</div></div></div>${abl}</div>`}}
+  if(st===3){const A=S.ARCHX;const tg=v=>{const a=A.find(x=>x.en===v);return a?(L==='pt'?a.pt_t:a.en_t):''};
+   const card=(k,a)=>`<button type="button" class="opt" data-k="${k}" data-v="${esc(a.en)}" aria-pressed="${d[k]===a.en}"><b>${esc(L==='pt'?a.pt:a.en)}</b><span>${esc(L==='pt'?a.pt_t:a.en_t)}</span></button>`;
+   h=`<div class="panel"><h2>${esc(s.archH)}</h2><h3 style="margin:14px 0 8px">${esc(s.arch1)}</h3><div class="opts">${A.map(a=>card('arch1',a)).join('')}</div>
+   <label class="f" style="margin-top:20px">${esc(s.arch2)}<select data-sel="arch2"><option value="">—</option>${A.filter(a=>a.en!==d.arch1).map(a=>`<option value="${esc(a.en)}" ${d.arch2===a.en?'selected':''}>${esc(L==='pt'?a.pt:a.en)}</option>`).join('')}</select></label>${d.arch2?`<p class="sub sm">${esc(s.trig)}: ${esc(tg(d.arch2))}</p>`:''}
+   <h3 style="margin:18px 0 6px">${esc(s.det)}</h3><div class="row"><span class="stepper"><button type="button" data-det="-1" aria-label="−">−</button><b>${d.det||1}</b><button type="button" data-det="1" aria-label="+">+</button></span><span class="sub sm" style="flex:1;min-width:220px">${esc(s.detH)}</span></div>
+   ${(()=>{const tr=T(d.tier),seq=tr.sp?10-(tr.sp+Math.min(d.buy||0,tr.cap-tr.sp)):null;const need=seq!==null&&seq<=7?10-seq:0;
+     return need?`<p class="notice" style="margin-top:14px">${esc(s.detNeed(seq,need))}</p>${seq>=5?`<label class="chk"><input type="checkbox" data-ck="acting" ${d.acting?'checked':''}> ${esc(s.acting)}</label>`:''}`:''})()}</div>`}
+  if(multi)sh.send({bmFocus:['multi'],wiz:true});
+  if(st>=4&&st<=6){const k=[['attr'],['abil'],['bg','adv']][st-4];sh.send({bmFocus:k,wiz:true});const hh=[[s.attrH,s.attrSub],[s.abilH,s.abilSub],[s.bgH,s.bgSub]][st-4];h=`<h2>${esc(hh[0])}</h2><p class="sub">${esc(hh[1])}</p>`}
+  if(st===7){const i=info||{};const w=i.warns||[];const A=S.ARCHX.find(x=>x.en===d.arch1);
+   h=`<div class="side"><div class="panel"><h2>${esc(s.revH)}</h2><p class="sub">${esc(s.revSub)}</p>
+    <div class="sc" style="margin:14px 0"><div class="sy">${sym(d.path)}</div><div><h3>${esc(d.name||t().sheets.unnamed)}</h3><div class="meta">${esc(pathName(d.path))}</div><div class="meta">${i.seq===null||i.seq===undefined?esc(t().sheets.noPotion):`${esc(N(i.name||''))} · ${esc(s.seq)} ${i.seq}`}</div><div class="meta">${esc(N(d.tier))}${A?' · '+esc(L==='pt'?A.pt:A.en):''}</div></div></div>
+    <dl class="stats"><div><dt>${esc(t().camp.stats.free)}</dt><dd>${i.integ??'—'}</dd></div><div><dt>${esc(t().camp.stats.spi)}</dt><dd>${i.spi??'—'}</dd></div><div><dt>${esc(t().camp.stats.det)}</dt><dd>${d.det||1}</dd></div><div class="${i.left<0?'warn':''}"><dt>${esc(s.left)}</dt><dd>${i.left??'—'}</dd></div></dl>
+    ${w.length?`<div class="notice bad" style="margin-top:16px">${w.map(x=>`<div>• <span class="trw">${esc(x)}</span></div>`).join('')}</div>`:''}${(()=>{const f=freePts(i);return f.a+f.b+f.g>0?`<p class="notice warnl" style="margin-top:16px">${esc(s.freeLeft(f.a,f.b,f.g))}</p>`:''})()}${i.left>0?`<p class="notice warnl" style="margin-top:16px">${esc(s.unspent(i.left))}</p>`:''}${!w.length&&!(i.left>0)&&!(()=>{const f=freePts(i);return f.a+f.b+f.g})()?`<p class="notice" style="margin-top:16px">${esc(s.ok)}</p>`:''}</div>
+    <div class="panel"><p>${esc(s.where(!!store.user()))}</p><button class="btn" id="fin" type="button" style="width:100%">${esc(s.finish)}</button></div></div>`}
+  body.innerHTML=h;
+  $('#wn',el).innerHTML=`<button class="btn ghost" id="pv" type="button" ${st===0?'disabled':''}>← ${esc(s.prev)}</button>${st<7?`<button class="btn" id="nx" type="button">${esc(s.next)} →</button>`:''}`;
+  const fin=$('#fin',el);if(fin)fin.onclick=async()=>{fin.disabled=true;sh.send({bmGet:1});await new Promise(r=>setTimeout(r,300));
+   const meta=metaOf(info||{},W.d);try{const id=await store.createSheet(meta,W.d);eng.ev('sheet');eng.ev('wiz');try{localStorage.removeItem(WKEY)}catch(e){}location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){console.error(e);fin.disabled=false;toast(t().sheet.err)}};
+ }
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=W.d;
+  if(b.id==='issb'){openIss=!openIss;bud();return}
+  if(b.dataset.go!==undefined){openIss=false;W.step=+b.dataset.go;saveW();draw();bud();scrollTo(0,0)}
+  else if(b.id==='nx'){W.step=Math.min(7,W.step+1);saveW();draw();bud();scrollTo(0,0)}
+  else if(b.id==='pv'){W.step=Math.max(0,W.step-1);saveW();draw();bud();scrollTo(0,0)}
+  else if(b.id==='rs'){try{localStorage.removeItem(WKEY)}catch(x){}render()}
+  else if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;const p={[k]:v};if(k==='tier'){const tr=T(v);p.buy=Math.min(d.buy||0,Math.max(0,tr.cap-tr.sp))}if(k==='arch1'&&d.arch2===v)p.arch2='';patch(p);draw()}
+  else if(b.dataset.path){patch({path:b.dataset.path});draw()}
+  else if(b.dataset.buy!==undefined){patch({buy:+b.dataset.buy});draw()}
+  else if(b.dataset.det){const n=Math.max(1,Math.min(10,(d.det||1)+(+b.dataset.det)));patch({det:n,detT:n});draw()}});
+ el.addEventListener('input',e=>{const x=e.target;if(x.dataset.tx){patch({[x.dataset.tx]:x.value})}});
+ el.addEventListener('change',e=>{const x=e.target;if(x.dataset.sel){patch({[x.dataset.sel]:x.value});draw()}if(x.dataset.ck){patch({[x.dataset.ck]:x.checked})}});
+ draw();
+}
+
+const ROUTES={'':home,entrar:login,conta:account,fichas:sheets,ficha:sheetView,criar:wizard,campanhas:viewCampaigns,campanha:viewCampaign,compendio:viewCompendium,sobre:about,privacidade:privacy,creditos:async(el)=>{eng.ev('credits');return credits(el)},perfil:async(el,a,c)=>{await eng.profile(el);const b=$('#ppub',el);if(b)soc.profilePanel(b,c)},comunidade:soc.community,u:soc.publicProfile,apoiadores:soc.supporters,teste:eng.quiz,novidades:eng.news,galeria:eng.gallery,ver:publicView};
+// ---------- partida ----------
+bindCmdk();eng.visit();
+try{move.init()}catch(e){}
+// Telas que não dependem da conta aparecem já, sem esperar o Firebase (≈500 KB) e o estado de login.
+const EARLY=['','compendio','sobre','privacidade','creditos','teste','novidades'];let early=false;
+if(EARLY.includes(route()[0]||'')){early=true;render()}
+// Quem nunca entrou e chega por uma tela pública não baixa o Firebase até ir para uma tela de conta.
+async function lazyFB(){try{if(!early||localStorage.getItem('bm-authed'))return false;if(!indexedDB.databases)return false;const d=await indexedDB.databases();return !d.some(x=>/firebase/i.test(x.name||''))}catch(e){return false}}
+let booted=false;
+async function boot(){if(booted)return;booted=true;MODE=await store.init();let first=true;store.onUser(()=>{eng.sync(store).then(()=>{if((route()[0]||'')==='perfil'&&store.user())render()});if(first){first=false;return}frame();const r=route()[0]||'';if(['entrar','conta','fichas','ficha','criar','campanhas','campanha'].includes(r))render()});if(early&&EARLY.includes(route()[0]||''))frame();else render()}
+lazyFB().then(l=>{if(!l)return boot();const go=()=>{if(!EARLY.includes(route()[0]||'')){removeEventListener('hashchange',go);boot()}};addEventListener('hashchange',go)});

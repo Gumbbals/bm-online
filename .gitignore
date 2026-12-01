@@ -1,0 +1,9 @@
+dep_*/
+build/node_modules/
+build/audit/node_modules/
+build/audit/lh/
+build/audit/lh_base/
+build/fonts_src/
+__pycache__/
+*.pyc
+build/audit/tests.json

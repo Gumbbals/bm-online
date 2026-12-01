@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Prepara uma versão do B&M Online para publicar: ./release.sh bm-v19
+# 1) reconstrói a ficha  2) gera páginas estáticas, herói e service worker  3) testa  4) empacota em partes de 2,9 MB
+# A publicação em si (enviar as partes ao Drive e rodar `firebase deploy` no Cloud Shell) segue em DEPLOY.md.
+set -euo pipefail
+V=${1:?uso: release.sh bm-vNN}
+H=$(cd "$(dirname "$0")" && pwd); S=$(cd "$H/../.." && pwd)
+bash "$S/disc/rebuild_sheet.sh"
+python3 "$H/make_static.py"
+python3 "$H/prerender_hero.py"
+python3 "$H/make_sw.py" "$V"
+if [ "${SKIP_TESTS:-0}" != 1 ]; then python3 "$H/audit/run_tests.py"; fi
+D="$S/site/dep_$V"; rm -rf "$D"; mkdir -p "$D"
+tar -cJf "$D/v.txz" -C "$S/site/www" .
+(cd "$D" && split -b 2900000 -d v.txz p_ && sha256sum v.txz p_*)

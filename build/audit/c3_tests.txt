@@ -1,0 +1,12 @@
+PASS criação guiada: cria a ficha http://127.0.0.1:8790/index.html#/ficha/Lmx4ai590mgepv6
+PASS ficha: beber a próxima poção gain 0->1
+PASS ficha: rolagem comum 6
+PASS ficha: exportar e importar sem perda campos diferentes: []
+PASS ficha: troca de caminho Visionary
+PASS ficha: Interlúdio sess 2
+PASS segurança: XSS nos campos da ficha 0 execuções
+PASS segurança: XSS na lista de fichas do site 0 execuções
+PASS offline: ficha abre sem rede 14677
+FAIL offline: site abre sem rede Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:8790/index.html#/fichas
+PASS i18n: trocar idioma não perde dados Lang
+PASS sem erros de página nos fluxos []

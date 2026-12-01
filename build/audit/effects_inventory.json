@@ -1,0 +1,107 @@
+{
+ "tot": 2085,
+ "with": 577,
+ "cnt": {
+  "attr_gain": 9,
+  "ceiling": 26,
+  "dice_bonus": 271,
+  "diff_mod": 189,
+  "spi_pool": 8,
+  "integrity": 3,
+  "immunity": 118,
+  "armor": 11,
+  "movement": 99
+ },
+ "amb": 18,
+ "perpath": {
+  "Fool": [
+   96,
+   18
+  ],
+  "Door": [
+   87,
+   20
+  ],
+  "Error": [
+   94,
+   29
+  ],
+  "Visionary": [
+   90,
+   22
+  ],
+  "Sun": [
+   87,
+   32
+  ],
+  "Tyrant": [
+   95,
+   26
+  ],
+  "Hanged Man": [
+   92,
+   12
+  ],
+  "White Tower": [
+   93,
+   28
+  ],
+  "Darkness": [
+   95,
+   28
+  ],
+  "Death": [
+   95,
+   20
+  ],
+  "Twilight Giant": [
+   91,
+   35
+  ],
+  "Red Priest": [
+   108,
+   38
+  ],
+  "Demoness": [
+   94,
+   20
+  ],
+  "Hermit": [
+   100,
+   23
+  ],
+  "Paragon": [
+   106,
+   34
+  ],
+  "Black Emperor": [
+   81,
+   21
+  ],
+  "Justiciar": [
+   85,
+   28
+  ],
+  "Mother": [
+   86,
+   20
+  ],
+  "Moon": [
+   93,
+   31
+  ],
+  "Chained": [
+   124,
+   40
+  ],
+  "Abyss": [
+   88,
+   26
+  ],
+  "Wheel of Fortune": [
+   105,
+   26
+  ]
+ },
+ "attr_gains": 15
+}

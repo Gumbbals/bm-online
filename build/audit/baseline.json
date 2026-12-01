@@ -1,0 +1,541 @@
+{
+ "data": "2026-12-01",
+ "versao_site": "bm-v14",
+ "criterios": [
+  {
+   "id": "C1",
+   "nome": "Desempenho e carregamento",
+   "nota": 54,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "LCP mobile ≤2,5 s",
+     "max": 25,
+     "pontos": 2,
+     "evidencia": "Lighthouse mobile, mediana de 3: início 5,5 s; ficha 5,9 s"
+    },
+    {
+     "indicador": "INP ≤200 ms (TBT como proxy)",
+     "max": 20,
+     "pontos": 18,
+     "evidencia": "TBT início 84 ms; ficha 0 ms (sem dados de campo)"
+    },
+    {
+     "indicador": "CLS ≤0,1",
+     "max": 15,
+     "pontos": 15,
+     "evidencia": "início 0,006; ficha 0,072"
+    },
+    {
+     "indicador": "Peso 1ª visita (início ≤500 KB; ficha ≤900 KB)",
+     "max": 20,
+     "pontos": 10,
+     "evidencia": "início 1,49 MB (caminhos.json 593 KB + fontes .woff); ficha 769 KB"
+    },
+    {
+     "indicador": "Ficha interativa ≤4 s (4× CPU, Fast 3G)",
+     "max": 20,
+     "pontos": 9.5,
+     "evidencia": "TTI ficha 5,9 s; fontes em base64 (344 KB) bloqueiam a renderização"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "nome": "Acessibilidade (WCAG 2.2 AA)",
+   "nota": 69,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Zero violações sérias/críticas do axe",
+     "max": 30,
+     "pontos": 20,
+     "evidencia": "Site: 0 em 18 rotas × 2 idiomas × 2 telas; ficha: falha nas 6 abas (select-name ×24, label ×2, contraste, alvo)"
+    },
+    {
+     "indicador": "Contraste ≥4,5:1 / ≥3:1",
+     "max": 20,
+     "pontos": 15,
+     "evidencia": "Lighthouse a11y início 100; ficha .nmlab e rodapé 3,71:1"
+    },
+    {
+     "indicador": "Teclado completo com foco visível",
+     "max": 20,
+     "pontos": 18,
+     "evidencia": "Tab ×40 em 5 telas: foco sempre visível; armadilha de foco nos diálogos não verificada"
+    },
+    {
+     "indicador": "Leitor de tela: nomes, aria-live, títulos",
+     "max": 15,
+     "pontos": 6,
+     "evidencia": "Sem aria-live no resultado das rolagens da ficha; 24 selects sem nome"
+    },
+    {
+     "indicador": "Movimento reduzido e alvos ≥24 px",
+     "max": 15,
+     "pontos": 10,
+     "evidencia": "prefers-reduced-motion presente; 54 de 215 controles da aba Jogo <24 px em 360 px"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "nome": "Responsividade e mobile",
+   "nota": 73,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Zero rolagem horizontal (320–1440)",
+     "max": 25,
+     "pontos": 20,
+     "evidencia": "Site 0 px em todas as rotas; ficha#build +13 px em 360 px (selo SVG)"
+    },
+    {
+     "indicador": "Ficha jogável com uma mão",
+     "max": 25,
+     "pontos": 15,
+     "evidencia": "Rolagem é o 4º card da aba Jogo; exige rolar a página e escolher a parada"
+    },
+    {
+     "indicador": "Tabelas e grades com overflow próprio",
+     "max": 15,
+     "pontos": 13,
+     "evidencia": "Sem estouro detectado; tabelas longas do compêndio legíveis"
+    },
+    {
+     "indicador": "Safe areas, teclado virtual, orientação",
+     "max": 15,
+     "pontos": 10,
+     "evidencia": "viewport-fit=cover presente; teclado virtual não testado em aparelho"
+    },
+    {
+     "indicador": "Impressão/PDF da ficha em A4",
+     "max": 20,
+     "pontos": 15,
+     "evidencia": "Aba Imprimir com @media print; layout A4 não validado página a página"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "nome": "Fidelidade às regras",
+   "nota": 82,
+   "faixa": "atenção",
+   "sub": [
+    {
+     "indicador": "Matriz de conformidade (≥60 regras)",
+     "max": 50,
+     "pontos": 45,
+     "evidencia": "62 regras: 56 corretas, 3 ambíguas, 2 não automatizadas, 1 divergente do livro (90%)"
+    },
+    {
+     "indicador": "Cálculos batem com os exemplos do livro",
+     "max": 20,
+     "pontos": 16,
+     "evidencia": "Tabelas Spi./Int. dos 3 perfis idênticas; exemplo Seq. 6 (4 dados, dif. 6/8) confere"
+    },
+    {
+     "indicador": "Cada mecânica cita capítulo e seção",
+     "max": 15,
+     "pontos": 9,
+     "evidencia": "Maioria dos cards cita o capítulo; várias mecânicas sem fonte visível"
+    },
+    {
+     "indicador": "Casos-limite",
+     "max": 15,
+     "pontos": 12,
+     "evidencia": "Colapso, Seq. 0, Grande Antigo, múltiplos caminhos e Corporal OK; troca do Senhor dos Mistérios corrigida hoje"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "nome": "Correção funcional e estabilidade",
+   "nota": 83,
+   "faixa": "atenção",
+   "sub": [
+    {
+     "indicador": "Zero erros de console/página",
+     "max": 30,
+     "pontos": 30,
+     "evidencia": "0 pageerror em 96 visitas (site + ficha, PT/EN, 2 telas); só bloqueio de rede do ambiente de teste"
+    },
+    {
+     "indicador": "Fluxos críticos ponta a ponta",
+     "max": 40,
+     "pontos": 33,
+     "evidencia": "9 de 11 com evidência: criação, poção, rolagem, export/import, troca, Interlúdio, XSS ×2, idioma; login e campanha sem como testar aqui"
+    },
+    {
+     "indicador": "Confirmação e desfazer nas ações destrutivas",
+     "max": 15,
+     "pontos": 10,
+     "evidencia": "Desfazer poção/troca/ascensão; apagar ficha só confirma, sem desfazer"
+    },
+    {
+     "indicador": "Estados vazios, de erro e de carregamento",
+     "max": 15,
+     "pontos": 10,
+     "evidencia": "Iframe da criação fica vazio por segundos; listas vazias explicam o que fazer"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "nome": "Criação de personagem",
+   "nota": 64,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Novato cria ficha Baixa e Alta com múltiplos caminhos",
+     "max": 30,
+     "pontos": 20,
+     "evidencia": "Criação guiada conclui (8 passos); múltiplos caminhos só na ficha, não na criação guiada"
+    },
+    {
+     "indicador": "Tempo até a 1ª ficha válida ≤10 min",
+     "max": 20,
+     "pontos": 16,
+     "evidencia": "Roteiro automatizado: 25 s; passos 5–7 esperam o iframe"
+    },
+    {
+     "indicador": "Nunca salva estado inválido sem avisar",
+     "max": 20,
+     "pontos": 8,
+     "evidencia": "Criação mostra “Tudo certo” com 0 de 15 pontos de atributo distribuídos"
+    },
+    {
+     "indicador": "Explicações em linguagem de jogador",
+     "max": 15,
+     "pontos": 12,
+     "evidencia": "Textos claros, com capítulo; termos de sistema em alguns passos"
+    },
+    {
+     "indicador": "Exemplo do livro e prontos por Caminho",
+     "max": 15,
+     "pontos": 8,
+     "evidencia": "Exemplo do livro (Elowen) carrega; sem personagens prontos por Caminho"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "nome": "Uso em mesa e campanhas",
+   "nota": 69,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Rolagens comuns em ≤2 toques",
+     "max": 25,
+     "pontos": 15,
+     "evidencia": "Rolagem exige escolher atributo e habilidade e depois Rolar (3+ toques)"
+    },
+    {
+     "indicador": "Registro copiável para o Discord",
+     "max": 20,
+     "pontos": 18,
+     "evidencia": "“Copiar última rolagem para o Discord” existe; só a última"
+    },
+    {
+     "indicador": "Campanhas: Mestre vê fichas, sessões e convites",
+     "max": 25,
+     "pontos": 12,
+     "evidencia": "Código e regras do Firestore conferidos; login indisponível no ambiente de teste"
+    },
+    {
+     "indicador": "Interlúdio em um passo",
+     "max": 15,
+     "pontos": 15,
+     "evidencia": "Fluxo testado: digestão, XP, Convergência e diário num botão"
+    },
+    {
+     "indicador": "Funciona offline na sessão",
+     "max": 15,
+     "pontos": 9,
+     "evidencia": "Ficha abre offline; site (#/fichas) não"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "nome": "Arquitetura da informação e navegação",
+   "nota": 80,
+   "faixa": "atenção",
+   "sub": [
+    {
+     "indicador": "Teste de árvore (10 tarefas, ≥80%)",
+     "max": 35,
+     "pontos": 24,
+     "evidencia": "Avaliação heurística: 7 de 10 tarefas na 1ª tentativa (troca de caminho, prontos e campanha difíceis de achar)"
+    },
+    {
+     "indicador": "Rotas com URL, voltar e compartilhar",
+     "max": 20,
+     "pontos": 18,
+     "evidencia": "Todas as rotas e abas têm hash próprio"
+    },
+    {
+     "indicador": "Nomenclatura consistente com os livros",
+     "max": 20,
+     "pontos": 16,
+     "evidencia": "Glossário PT consistente; “Distúrbios” × “desarranjo” e outros pares divergentes"
+    },
+    {
+     "indicador": "No máximo 3 cliques até qualquer função",
+     "max": 25,
+     "pontos": 22,
+     "evidencia": "Funções da ficha a 1–2 cliques; compêndio 2"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "nome": "Identidade visual",
+   "nota": 65,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Sistema de tokens único site + ficha",
+     "max": 30,
+     "pontos": 12,
+     "evidencia": "Dois sistemas: site 23 variáveis/49 cores; ficha 9 variáveis/22 cores e 164 estilos inline"
+    },
+    {
+     "indicador": "Fidelidade à identidade dos livros",
+     "max": 25,
+     "pontos": 18,
+     "evidencia": "Ficha usa papel lavanda/azul-marinho/dourado; site em tema escuro com dourado"
+    },
+    {
+     "indicador": "Escala tipográfica e medida ≤80 car.",
+     "max": 20,
+     "pontos": 15,
+     "evidencia": "Cinzel + EB Garamond; escala existe, versaletes em excesso"
+    },
+    {
+     "indicador": "Componentes consistentes",
+     "max": 15,
+     "pontos": 10,
+     "evidencia": "Botões, cards e diálogos diferem entre site e ficha"
+    },
+    {
+     "indicador": "Arte creditada, sem IA",
+     "max": 10,
+     "pontos": 10,
+     "evidencia": "Página de créditos; sem imagens geradas"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "nome": "Internacionalização PT/EN",
+   "nota": 82,
+   "faixa": "atenção",
+   "sub": [
+    {
+     "indicador": "Zero vazamento de inglês no modo PT",
+     "max": 40,
+     "pontos": 30,
+     "evidencia": "Varredura automática limpa; inspeção manual achou a janela da poção (corrigida) e a criação no idioma do navegador (aberto)"
+    },
+    {
+     "indicador": "Qualidade do PT",
+     "max": 25,
+     "pontos": 21,
+     "evidencia": "Amostra boa e com glossário do livro; artigos com nomes próprios às vezes faltam"
+    },
+    {
+     "indicador": "Trocar idioma sem perder dados",
+     "max": 15,
+     "pontos": 15,
+     "evidencia": "Teste: nome e Determinação preservados"
+    },
+    {
+     "indicador": "Datas, números e plurais",
+     "max": 20,
+     "pontos": 16,
+     "evidencia": "Plurais dado/dados tratados; moedas e datas pontuais sem formatação local"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "nome": "Integridade e portabilidade dos dados",
+   "nota": 48,
+   "faixa": "crítico",
+   "sub": [
+    {
+     "indicador": "Esquema versionado e migrações testadas",
+     "max": 30,
+     "pontos": 12,
+     "evidencia": "Sem campo de versão; mescla tolerante (Object.assign); migração do domínio antigo testada"
+    },
+    {
+     "indicador": "Exportar/importar sem perda",
+     "max": 25,
+     "pontos": 25,
+     "evidencia": "Ida e volta do código da ficha: 0 campos diferentes"
+    },
+    {
+     "indicador": "Nuvem sem conflito silencioso",
+     "max": 25,
+     "pontos": 5,
+     "evidencia": "saveSheet grava por cima (sem checar updated); última gravação vence"
+    },
+    {
+     "indicador": "Backup local e lixeira",
+     "max": 20,
+     "pontos": 6,
+     "evidencia": "Apagar é definitivo; o código exportado é o único backup"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "nome": "Segurança e privacidade",
+   "nota": 64,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Regras do Firestore testadas no emulador",
+     "max": 30,
+     "pontos": 15,
+     "evidencia": "Regras revisadas (dono, Mestre, membros, curtidas restritas); sem suíte no emulador"
+    },
+    {
+     "indicador": "Escape em toda interpolação HTML",
+     "max": 25,
+     "pontos": 22,
+     "evidencia": "Payload XSS em 15 campos da ficha e na lista do site: 0 execuções"
+    },
+    {
+     "indicador": "Cabeçalhos de segurança",
+     "max": 20,
+     "pontos": 3,
+     "evidencia": "firebase.json sem CSP, X-Content-Type-Options, Referrer-Policy e Permissions-Policy"
+    },
+    {
+     "indicador": "Sem segredos no cliente; Worker com CORS restrito",
+     "max": 15,
+     "pontos": 15,
+     "evidencia": "Só a chave pública do Firebase; Worker limitado às 2 origens"
+    },
+    {
+     "indicador": "Aviso de privacidade claro",
+     "max": 10,
+     "pontos": 9,
+     "evidencia": "#/privacidade explica local × nuvem"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "nome": "SEO e compartilhamento",
+   "nota": 50,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Lighthouse SEO ≥95",
+     "max": 25,
+     "pontos": 22,
+     "evidencia": "Início 100; ficha 91 (sem meta description)"
+    },
+    {
+     "indicador": "Páginas indexáveis com conteúdo real",
+     "max": 30,
+     "pontos": 5,
+     "evidencia": "Tudo em rotas #/ de SPA; compêndio e Caminhos sem URL indexável"
+    },
+    {
+     "indicador": "Sitemap, canonical e hreflang",
+     "max": 20,
+     "pontos": 8,
+     "evidencia": "Sitemap com 2 URLs; canonical OK; sem hreflang"
+    },
+    {
+     "indicador": "Cartões OG e Twitter",
+     "max": 15,
+     "pontos": 10,
+     "evidencia": "Início e /discord OK; ficha compartilhada sem cartão próprio"
+    },
+    {
+     "indicador": "Search Console e Bing sem erros",
+     "max": 10,
+     "pontos": 5,
+     "evidencia": "Enviados; pedido de indexação bateu na cota; cobertura não confirmada"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "nome": "PWA, offline e confiabilidade",
+   "nota": 63,
+   "faixa": "fraco",
+   "sub": [
+    {
+     "indicador": "Instalável",
+     "max": 15,
+     "pontos": 13,
+     "evidencia": "Manifest com ícones 192/512 maskable"
+    },
+    {
+     "indicador": "Offline depois da 1ª visita",
+     "max": 30,
+     "pontos": 15,
+     "evidencia": "Ficha abre offline; site não"
+    },
+    {
+     "indicador": "Cache explícito e aviso de versão nova",
+     "max": 30,
+     "pontos": 20,
+     "evidencia": "Rede primeiro, sem versão velha; sem pré-cache nem aviso"
+    },
+    {
+     "indicador": "Falhas de rede degradam com elegância",
+     "max": 25,
+     "pontos": 15,
+     "evidencia": "Firestore com cache local persistente; sem fila visível de sincronização"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "nome": "Qualidade de código, testes e manutenção",
+   "nota": 44,
+   "faixa": "crítico",
+   "sub": [
+    {
+     "indicador": "Suíte automatizada num comando",
+     "max": 30,
+     "pontos": 8,
+     "evidencia": "34 scripts avulsos, a maioria sem asserções; fluxos com asserções criados nesta auditoria"
+    },
+    {
+     "indicador": "Build reprodutível e documentado",
+     "max": 20,
+     "pontos": 12,
+     "evidencia": "rebuild_sheet.sh num comando; deploy manual (Drive + Cloud Shell)"
+    },
+    {
+     "indicador": "Modularidade",
+     "max": 20,
+     "pontos": 8,
+     "evidencia": "ficha.html monolítico com 2 MB de dados inline; JS do site modular"
+    },
+    {
+     "indicador": "Código morto e pendências",
+     "max": 15,
+     "pontos": 8,
+     "evidencia": "Backups e scripts de sondagem misturados à fonte"
+    },
+    {
+     "indicador": "CHANGELOG e NEWS a cada deploy",
+     "max": 15,
+     "pontos": 8,
+     "evidencia": "NEWS atualizado hoje; sem CHANGELOG"
+    }
+   ]
+  }
+ ],
+ "media": 66.0
+}

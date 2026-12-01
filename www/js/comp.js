@@ -1,0 +1,148 @@
+import {$,esc,L,t,core,caminhos,caminhosIdx,caminho,gerador,sym,copy,toast} from './util.js';
+import {loadTr} from './tr.js';
+import {compare,read as markRead,e as et,prof} from './eng.js';
+const bev=(k,o={})=>dispatchEvent(new CustomEvent('bm-ev',{detail:Object.assign({k},o)}));
+import {pathArt} from './x.js';
+
+const TP={9:6,8:6,7:7,6:7,5:8,4:8,3:9,2:9,1:10,0:10},TC={9:6,8:6,7:7,6:8,5:9,4:10,3:10,2:10,1:10,0:10},TS={9:5,8:6,7:6,6:7,5:7,4:8,3:8,2:8,1:8,0:8};
+const TG=n=>5+Math.floor((10-n)/5);
+const tetos=(p,n)=>[(p.perfil==='Corpóreo'?TC:TP)[n],TS[n],TG(n)];
+const pn=p=>L==='pt'?p.pt:p.en;
+const ATN={Strength:'Força',Dexterity:'Destreza',Stamina:'Vigor',Presence:'Presença',Manipulation:'Manipulação',Appearance:'Aparência',Perception:'Percepção',Intelligence:'Inteligência',Wisdom:'Sabedoria'};
+const acTxt=sq=>Object.entries(sq.ac||{}).map(([a,v])=>`${L==='pt'?ATN[a]:a} ${v}`).join(' · ');
+const hist=[];
+const X=()=>L==='pt'?{cards:'Cartas',fav:'Favoritas',favAdd:'Favoritar',favRm:'Tirar das favoritas',favNone:'Nenhuma habilidade favoritada ainda. Toque na estrela de uma habilidade para guardá-la aqui.',favLocal:'As favoritas ficam guardadas neste navegador.',
+  cardsSub:'Os 22 Caminhos. Toque numa carta para virar.',flip:'Virar carta',back:'Voltar',open:'Abrir',from:'Começa como',to:'Termina como',abil:'habilidades',vlad:'A escada',vladSub:'Do topo (Sequência 0) à base (Sequência 9). Toque num degrau para abrir as habilidades.',seen:'já lida',
+  up:'Mover para cima',down:'Mover para baixo',drag:'Arraste para reordenar os painéis. A ordem fica guardada neste navegador.',reset:'Restaurar ordem'}
+ :{cards:'Cards',fav:'Favorites',favAdd:'Add to favorites',favRm:'Remove from favorites',favNone:'No favorite abilities yet. Tap the star on an ability to keep it here.',favLocal:'Favorites are kept in this browser.',
+  cardsSub:'The 22 Pathways. Tap a card to flip it.',flip:'Flip card',back:'Back',open:'Open',from:'Starts as',to:'Ends as',abil:'abilities',vlad:'The ladder',vladSub:'From the top (Sequence 0) to the base (Sequence 9). Tap a rung to open its abilities.',seen:'already read',
+  up:'Move up',down:'Move down',drag:'Drag to reorder the panels. The order is kept in this browser.',reset:'Reset order'};
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z" fill="var(--f,none)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+export async function viewCompendium(el,[tab='caminhos',arg,arg2],c){const s=t().comp;
+ const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,cartas:X().cards},s.tabs,{comparar:et().cmpTab})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
+ el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
+ const box=$('#cb',el);
+ const f=({caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
+ try{await f(box,arg,c,arg2)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}
+}
+
+const nH=q=>q.h?q.h.length:q.nh[1];
+async function explorer(box,arg,c,a2){const s=t().comp;let D=(await caminhosIdx()).slice(),all=false,dn=0;const {S}=await core();
+ const full=async i=>{if(!all&&!D[i].seqs[0].h)D[i]=await caminho(i)};
+ let cur=Math.max(0,S.P.findIndex(p=>p[0]===arg)),seq=/^\d$/.test(a2||'')?+a2:9,filt='all';let favs=new Set(LS.get('bm-fav',[]));const x=X();const fk=(p,sq,h)=>S.P[D.indexOf(p)][0]+'|'+sq.n+'|'+h[3];
+ box.innerHTML=`<div class="row" style="margin-bottom:12px"><select id="ps" style="width:auto;max-width:100%" aria-label="${esc(s.tabs.caminhos)}"></select><div class="chips" id="sq" role="group" aria-label="${esc(s.seq)}"></div></div>
+  <div class="row" style="margin-bottom:16px"><input type="search" id="q" placeholder="${esc(s.q)}" aria-label="${esc(s.q)}" style="flex:1 1 260px;width:auto"><div class="chips"><button class="chip" data-f="all" type="button">${esc(s.all)}</button><button class="chip" data-f="new" type="button">${esc(s.nw)}</button><button class="chip" data-f="enh" type="button">${esc(s.enh)}</button><button class="chip" data-f="fav" type="button">★ ${esc(x.fav)}</button></div></div>
+  <div class="side s300"><aside class="summary" id="sum"></aside><div style="min-width:0"><h2 class="sr">${esc(s.hab)}</h2><div id="cards"></div></div></div>`;
+ const ps=$('#ps',box);ps.innerHTML=['v1','v2'].map(v=>`<optgroup label="Volume ${v==='v1'?'I':'II'}">${D.map((p,i)=>p.vol===v?`<option value="${i}">${esc(pn(p))}</option>`:'').join('')}</optgroup>`).join('');ps.value=cur;
+ const hl=(x,q)=>{const e=esc(x);if(!q)return e;return e.replace(new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')};
+ const card=(h,p,sq,q,where)=>{const enh=h[0]===1;const k=fk(p,sq,h),on=favs.has(k);return `<article class="acard ${enh?'enh':''}"><button class="fav" type="button" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${esc(on?x.favRm:x.favAdd)}" title="${esc(on?x.favRm:x.favAdd)}">${STAR}</button><div class="ty">${enh?s.tyE:s.tyN}</div><h3>${hl(L==='pt'?h[1]:h[3],q)}</h3><p>${hl(L==='pt'?h[2]:h[4],q)}</p>${where?`<div class="where">${esc(pn(p))} · ${s.seq} ${sq.n}: ${esc(L==='pt'?sq.pt:sq.en)}</div>`:''}</article>`};
+ async function draw(){const tok=++dn;const q0=$('#q',box).value.trim();
+  try{if(!all&&(filt==='fav'||q0.length>=2)){$('#cards',box).innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;D=await caminhos();all=true}await full(cur)}catch(e){if(tok===dn)$('#cards',box).innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}
+  if(tok!==dn)return;const p=D[cur],sq=p.seqs.find(x=>x.n===seq),[tp,ts,tg]=tetos(p,seq);markRead(S.P[cur][0],seq);
+  $('#sq',box).innerHTML=Array.from({length:10},(_,i)=>9-i).map(n=>`<button class="chip" type="button" data-s="${n}" aria-pressed="${n===seq}" title="${esc(s.seq)} ${n}">${n}</button>`).join('');
+  box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
+  const ne=sq.h.filter(h=>h[0]===1).length;
+  $('#sum',box).innerHTML=`${pathArt(S.P[cur][0],{cls:'pw-art',sizes:'190px',alt:''})}<div style="width:64px;height:64px;color:var(--gold);margin-bottom:8px">${sym(S.P[cur][0])}</div><div class="kick">${esc(pn(p))} · ${esc(s.seq)} ${sq.n}</div><div class="sn">${esc(L==='pt'?sq.pt:sq.en)}</div>
+   <dl><div><dt>${esc(s.esp)}</dt><dd>${sq.esp}</dd></div><div><dt>${esc(s.int)}</dt><dd>${sq.int}</dd></div><div><dt>${esc(s.prim)} · ${esc(s.teto)}</dt><dd>${esc(L==='pt'?p.prim:p.prim_en)} ${tp}</dd></div><div><dt>${esc(s.sec)} · ${esc(s.teto)}</dt><dd>${esc(L==='pt'?p.sec:p.sec_en)} ${ts}</dd></div>
+   <div><dt>${esc(s.oth)}</dt><dd>${esc(s.teto)} ${tg}</dd></div><div><dt>${esc(s.perfil)}</dt><dd>${esc(L==='pt'?p.perfil:p.perfil_en)}</dd></div>${acTxt(sq)?`<div class="full"><dt>${esc(s.acl)}</dt><dd>${esc(acTxt(sq))}</dd></div>`:''}<div class="full"><dt>${esc(s.hab)}</dt><dd>${ne} ${esc(s.enh.toLowerCase())} · ${sq.h.length-ne} ${esc(s.nw.toLowerCase())}</dd></div></dl><p class="sub sm" style="margin-top:10px">${esc(s.note)}</p>`;
+  const q=$('#q',box).value.trim();let h='';
+  if(filt==='fav'){const out=[];D.forEach(pp=>pp.seqs.forEach(ss=>ss.h.forEach(h2=>{if(favs.has(fk(pp,ss,h2)))out.push(card(h2,pp,ss,'',true))})));h=out.length?`<p class="sub">${esc(x.favLocal)}</p>`+out.join(''):`<p class="empty">${esc(x.favNone)}</p>`}
+  else if(q.length>=2){const ql=q.toLowerCase();let n=0;const out=[];D.forEach(pp=>pp.seqs.forEach(ss=>ss.h.forEach(x=>{if(filt==='new'&&x[0]!==0||filt==='enh'&&x[0]!==1)return;if(((L==='pt'?x[1]+' '+x[2]:x[3]+' '+x[4])).toLowerCase().includes(ql)){n++;if(out.length<80)out.push(card(x,pp,ss,q,true))}})));
+   h=`<p class="sub">${esc(s.results(n))}${n>80?' · 80':''}</p>`+(out.join('')||`<p class="empty">${esc(s.none)}</p>`)}
+  else h=sq.h.filter(x=>filt==='all'||(filt==='new'?x[0]===0:x[0]===1)).map(x=>card(x,p,sq,'',false)).join('');
+  $('#cards',box).innerHTML=h}
+ ps.onchange=()=>{cur=+ps.value;seq=9;$('#q',box).value='';history.replaceState(null,'','#/compendio/caminhos/'+encodeURIComponent(S.P[cur][0]));draw()};
+ $('#q',box).oninput=draw;
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fav){const k=b.dataset.fav;if(favs.has(k))favs.delete(k);else{favs.add(k);bev('fav')}LS.set('bm-fav',[...favs]);if(filt==='fav')draw();else{const on=favs.has(k);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?x.favRm:x.favAdd);b.title=on?x.favRm:x.favAdd}return}if(b.dataset.s!==undefined){seq=+b.dataset.s;if(filt==='fav')filt='all';$('#q',box).value='';draw()}if(b.dataset.f){filt=b.dataset.f;draw()}});
+ await draw();
+}
+
+async function ladder(box){bev('ladder');const s=t().comp;const D=await caminhosIdx();const {S}=await core();let cur=0;
+ const x=X();box.innerHTML=`<p class="sub">${esc(s.escSub)}</p><select id="ps" style="width:auto;max-width:100%;margin-bottom:12px" aria-label="${esc(s.tabs.caminhos)}"></select><div class="side s340 vlwrap"><section aria-labelledby="vlh"><h2 id="vlh" class="vlh">${esc(x.vlad)}</h2><p class="sub sm">${esc(x.vladSub)}</p><ol class="vlad" id="vl"></ol></section><div style="min-width:0"><div class="chart" id="ch"></div><div class="legend" id="lg"></div><div class="tw"><table class="t" id="tb"></table></div></div></div>`;
+ const ps=$('#ps',box);ps.innerHTML=D.map((p,i)=>`<option value="${i}">${esc(pn(p))}</option>`).join('');
+ function draw(){const p=D[cur];const W=640,H=270,l=40,r=16,top=14,b=48;const xs=n=>l+(9-n)*(W-l-r)/9,ys=v=>top+(10-v)*(H-top-b)/10;
+  const C={gold:'#cfa95e',blue:'#9aa3dc',soft:'#b3acc2',ok:'#9fd1ae',bad:'#e8776d',line:'rgba(235,229,214,.12)',faint:'#8d88a4'};
+  const lines=[[n=>tetos(p,n)[0],C.gold],[n=>tetos(p,n)[1],C.blue],[n=>tetos(p,n)[2],C.soft],[n=>p.seqs.find(x=>x.n===n).esp/2,C.ok,'4 3'],[n=>p.seqs.find(x=>x.n===n).int/2,C.bad,'4 3']];
+  let g='';for(let v=0;v<=10;v+=2)g+=`<line x1="${l}" x2="${W-r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${C.line}"/><text x="${l-8}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="${C.faint}">${v}</text>`;
+  for(let n=9;n>=0;n--)g+=`<text x="${xs(n)}" y="${H-30}" text-anchor="middle" font-size="11" fill="${C.faint}">${n}</text>`;
+  g+=`<text x="${(W+l)/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="${C.faint}">${esc(s.seq)} 9 → 0</text>`;
+  for(const [f,col,d] of lines){const pts=[];for(let n=9;n>=0;n--)pts.push(xs(n)+','+ys(f(n)));g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.4" ${d?`stroke-dasharray="${d}"`:''} stroke-linejoin="round"/><circle cx="${xs(0)}" cy="${ys(f(0))}" r="3.5" fill="${col}"/>`}
+  $('#ch',box).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.tabs.escada)}: ${esc(pn(p))}">${g}</svg>`;
+  $('#lg',box).innerHTML=[[s.prim+' ('+(L==='pt'?p.prim:p.prim_en)+')',C.gold],[s.sec+' ('+(L==='pt'?p.sec:p.sec_en)+')',C.blue],[s.lgO,C.soft],[s.lgE,C.ok],[s.lgI,C.bad]].map(([a,col])=>`<span><i style="background:${col}"></i>${esc(a)}</span>`).join('');
+  let rows=`<tr><th>${esc(s.seq)}</th><th>${esc(s.prim)}</th><th>${esc(s.sec)}</th><th>${esc(s.lgO)}</th><th>${esc(s.esp)}</th><th>${esc(s.int)}</th></tr>`;
+  for(let n=9;n>=0;n--){const q=p.seqs.find(x=>x.n===n);const [a,b2,c2]=tetos(p,n);rows+=`<tr><td>${n} · ${esc(L==='pt'?q.pt:q.en)}</td><td>${a}</td><td>${b2}</td><td>${c2}</td><td>${q.esp}</td><td>${q.int}</td></tr>`}
+  $('#tb',box).innerHTML=rows;
+  const key=S.P[cur][0],rd=prof().read||{};let v='';
+  for(let n=0;n<=9;n++){const q=p.seqs.find(z=>z.n===n);const seen=!!rd[key+'|'+n];v+=`<li><a class="rung${seen?' seen':''}" href="#/compendio/caminhos/${encodeURIComponent(key)}/${n}"><b>${n}</b><span class="rn">${esc(L==='pt'?q.pt:q.en)}${seen?`<i class="rs" title="${esc(x.seen)}" aria-label="${esc(x.seen)}">✓</i>`:''}</span><small>${esc(s.esp)} ${q.esp} · ${esc(s.int)} ${q.int} · ${nH(q)} ${esc(x.abil)}</small></a></li>`}
+  $('#vl',box).innerHTML=v}
+ ps.onchange=()=>{cur=+ps.value;draw()};draw();
+}
+
+async function archetypes(box){bev('arch');const s=t().comp;const {S}=await core();const A=[...S.ARCHX].sort((a,b)=>(L==='pt'?a.pt:a.en).localeCompare(L==='pt'?b.pt:b.en,L));
+ box.innerHTML=`<p class="sub">${esc(s.archSub)}</p><div class="tw"><table class="t"><tr>${s.archT.map(x=>`<th style="text-align:left">${esc(x)}</th>`).join('')}</tr>${A.map(a=>`<tr><td style="text-align:left;font-family:var(--disp);color:var(--gold2);white-space:nowrap">${esc(L==='pt'?a.pt:a.en)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_d:a.en_d)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_t:a.en_t)}</td></tr>`).join('')}</table></div>`;
+}
+
+function roller(box){const s=t().comp;let dif=6;
+ box.innerHTML=`<p class="sub">${esc(s.rolSub)}</p><div class="side s340"><form class="panel" id="rf">
+  <label class="f">${esc(s.pool)}<input type="number" id="pool" min="1" max="30" value="5"></label><div class="f" style="font-family:var(--disp);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px">${esc(s.dif)}<div class="chips" id="difs" style="margin-top:6px"></div></div>
+  <label class="f">${esc(s.meta)}<input type="number" id="meta" min="1" max="20" value="2"></label><label class="f">${esc(s.espS)}<input type="number" id="esp" min="0" max="3" value="0"></label><label class="f">${esc(s.det)}<input type="number" id="det" min="0" max="10" value="0"></label>
+  <button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form><div><div class="panel" id="res"><p class="empty">${esc(s.empty)}</p></div><div class="panel" style="margin-top:16px"><h3>${esc(s.hist)}</h3><div class="feed" id="hi"></div></div></div></div>`;
+ const difs=()=>{$('#difs',box).innerHTML=[3,4,5,6,7,8,9,10].map(d=>`<button type="button" class="chip" data-d="${d}" aria-pressed="${d===dif}">${d}</button>`).join('')};difs();
+ const hh=()=>{$('#hi',box).innerHTML=hist.length?hist.slice(0,12).map(h=>`<div>${esc(h)}</div>`).join('')+`<button class="btn ghost sm" type="button" id="hcp" style="margin-top:10px">${esc(L==='pt'?'Copiar última rolagem para o Discord':'Copy last roll for Discord')}</button>`:`<p class="empty">—</p>`;const hb=$('#hcp',box);if(hb)hb.onclick=async()=>toast(await copy('🎲 **'+hist[0]+'**')?s.copied:t().copyFail)};hh();
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dif=+b.dataset.d;difs()}});
+ $('#rf',box).onsubmit=e=>{e.preventDefault();const n=Math.max(1,Math.min(30,+$('#pool',box).value||1)),meta=Math.max(1,+$('#meta',box).value||1),sp=Math.max(0,Math.min(3,+$('#esp',box).value||0)),det=Math.max(0,+$('#det',box).value||0);
+  const fd=Math.max(3,dif-sp);const r=Array.from({length:n},()=>1+Math.floor(Math.random()*10));let hits=0,ones=0,tens=0;for(const d of r){if(d>=fd)hits++;if(d===10&&fd<10)tens++;if(d===1)ones++}
+  const net=hits+tens-ones+det;const G=s.grades;let g,cls;
+  if(hits===0&&ones>0&&det===0){g=G.cat;cls='bad'}else if(net>meta){g=G.perf;cls='good'}else if(net===meta){g=G.com;cls='good'}else if(meta>1&&net===meta-1){g=G.par;cls=''}else if(net>=1){g=G.fal;cls='bad'}else{g=G.zero;cls='bad'}
+  $('#res',box).innerHTML=`<div class="dice">${r.map(d=>`<span class="die ${d===1?'one':d===10&&fd<10?'crit':d>=fd?'hit':''}">${d}</span>`).join('')}</div><div class="verdict ${cls}">${esc(g)}</div><p style="margin:6px 0 0">${esc(s.net)}: <b>${net}</b> / ${meta} · ${esc(s.difFinal)} ${fd}${det?` · +${det} Det.`:''}</p>${g===G.cat?`<p class="sub sm">${esc(s.catNote)}</p>`:''}`;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const res=$('#res',box);res.classList.remove('settled');const ds=[...res.querySelectorAll('.die')];
+   ds.forEach((el,i)=>{const fin=el.textContent,cls=el.className;el.className='die roll';el.style.setProperty('--k',i);let n=0;const tm=setInterval(()=>{el.textContent=1+Math.floor(Math.random()*10);if(++n>7+i%4){clearInterval(tm);el.textContent=fin;el.className=cls+' land'}},55)});
+   setTimeout(()=>{res.classList.add('settled');if(cls==='bad'&&g===G.cat)res.classList.add('shake')},55*(12+ds.length%4))}
+  hist.unshift(`${n}d10 · ${fd} → ${net}/${meta} · ${g}`);hh();bev('roll',{cata:g===G.cat,succ:net})};
+}
+
+async function generator(box){const s=t().comp;const GE=await gerador();let grau=3,last='';
+ box.innerHTML=`<p class="sub">${esc(s.gerSub)}</p><div class="row" style="margin-bottom:14px"><span class="kick">${esc(s.grau)}</span><span class="chips" id="gr"></span><label class="row sm"><input type="checkbox" id="amp"> ${esc(s.amp)}</label><button class="btn" id="gen" type="button">${esc(s.gen)}</button><button class="btn ghost" id="cp" type="button">${esc(s.copy)}</button></div><div class="panel out" id="art"></div>`;
+ const d10=()=>1+Math.floor(Math.random()*10);
+ const gb=()=>{$('#gr',box).innerHTML=[3,2,1,0].map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${g===grau}">${g}</button>`).join('')};
+ function gen(){const G=GE[L];const col=grau>=2?2:3;
+  let r=d10();let row=G.def_.rows.slice(1).find(x=>x[0]===String(r)||(r>=9&&/9/.test(x[0])));let flaw=`${row[1]}: ${row[col]}`,roll=`1d10 = ${r}`;
+  if(r>=9&&$('#amp',box).checked){const r2=d10();const a=G.amp.rows.slice(1).find(x=>x[0]===String(r2));flaw=`${a[1]}: ${a[col]}`;roll+=` → ${G.amp.t} 1d10 = ${r2}`}
+  const clRow=G.cl.rows.slice(1).find(x=>x[0]===String(grau));const ncl=parseInt(clRow[1])||4;const used=new Set(),cls=[];let guard=0;
+  while(cls.length<ncl&&guard++<50){const c=d10();if(c===10){cls.push({c:s.theme,det:'—',rc:10});continue}if(used.has(c))continue;used.add(c);const cat=G.cat.rows[c][1];const d=d10();const dr=G.det.rows.find(x=>x[0]===cat);cls.push({c:cat,det:dr?dr[Math.ceil(d/2)]:'—',rc:c,rd:d})}
+  const sg=d10();let sig='';for(const x of G.sinal.rows.slice(1)){if(x[0]===String(sg))sig=x[1];if(x[2]===String(sg))sig=x[3]}
+  $('#art',box).innerHTML=`<h4>${esc(s.grau)} ${grau}</h4><h4>${esc(s.defeito)}</h4><p>${esc(flaw)} <span class="roll">${esc(roll)}</span></p><h4>${esc(s.protocolo)} · ${esc(s.clN(cls.length))}</h4>${cls.map(c=>`<p><b>${esc(c.c)}</b>: ${esc(c.det)} <span class="roll">${c.rc}${c.rd?' / '+c.rd:''}</span></p>`).join('')}<h4>${esc(s.sinal)}</h4><p>${esc(sig)} <span class="roll">1d10 = ${sg}</span></p>`;
+  last=`${s.grau} ${grau}\n${s.defeito}: ${flaw}\n${s.protocolo}:\n`+cls.map(c=>`- ${c.c}: ${c.det}`).join('\n')+`\n${s.sinal}: ${sig}`}
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){grau=+b.dataset.g;gb();gen()}});
+ $('#gen',box).onclick=()=>{gen();bev('gen')};$('#amp',box).onchange=gen;$('#cp',box).onclick=async()=>{toast(await copy(last)?s.copied:t().copyFail)};
+ gb();gen();
+}
+
+async function screen(box){bev('shield');const s=t().escudo;const {S}=await core();let tr=x=>x;
+ if(L==='pt'){try{tr=await loadTr()}catch(e){}}
+ const x=X();let ti=0;const T=(h,rows,cols)=>{const k='p'+(ti++);return `<div class="panel scp" data-k="${k}" draggable="true"><div class="scph"><h3>${esc(h)}</h3><span class="scpb"><button type="button" class="mv" data-mv="-1" aria-label="${esc(x.up)}: ${esc(h)}" title="${esc(x.up)}">↑</button><button type="button" class="mv" data-mv="1" aria-label="${esc(x.down)}: ${esc(h)}" title="${esc(x.down)}">↓</button></span></div><div class="tw"><table class="t lt">${cols?`<tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:''}${rows.join('')}</table></div></div>`};
+ const cond=S.COND.map(([f,n,p,r])=>`<tr><td>${f===5?'5+':f}</td><td><b>${esc(tr(n))}</b></td><td>${p?'−'+p+'d':'—'}</td><td>${esc(r?tr(r):'—')}</td></tr>`);
+ const two=(arr,h)=>arr.map(([n,d],i)=>`<tr><td><b>${esc(tr(n))}</b></td><td>${esc(tr(d))}</td></tr>`);
+ const exh=S.EXH.map((d,i)=>`<tr><td><b>${i}</b></td><td>${esc(tr(d))}</td></tr>`);
+ box.innerHTML=`<p class="sub">${esc(s.sub)}</p><p class="sub sm">${esc(x.drag)} <button class="btn ghost sm" type="button" id="scr0">${esc(x.reset)}</button></p><div class="screen" id="scr">${T(s.cond,cond,s.condT)}${T(s.phys,two(S.PHYS))}${T(s.bands,two(S.BANDS))}${T(s.rungs,two(S.RUNGS))}${T(s.exh,exh,[s.lvl,''])}</div>`;
+ const sc=$('#scr',box),def=[...sc.children].map(e=>e.dataset.k);const keep=()=>LS.set('bm-scr',[...sc.children].map(e=>e.dataset.k));
+ const apply=o=>o.forEach(k=>{const e=sc.querySelector(`[data-k="${k}"]`);if(e)sc.appendChild(e)});
+ {const o=LS.get('bm-scr',null);if(Array.isArray(o)&&o.length===def.length&&o.every(k=>def.includes(k)))apply(o)}
+ $('#scr0',box).onclick=()=>{apply(def);keep()};
+ sc.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const p2=b.closest('.scp'),d=+b.dataset.mv;if(d<0&&p2.previousElementSibling)sc.insertBefore(p2,p2.previousElementSibling);else if(d>0&&p2.nextElementSibling)sc.insertBefore(p2.nextElementSibling,p2);else return;keep();b.focus()});
+ let drag=null;sc.addEventListener('dragstart',e=>{drag=e.target.closest('.scp');if(drag){drag.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag.dataset.k)}catch(_){}}});
+ sc.addEventListener('dragover',e=>{if(!drag)return;e.preventDefault();const o=e.target.closest('.scp');if(!o||o===drag)return;const r=o.getBoundingClientRect();const after=(e.clientY-r.top)>r.height/2;sc.insertBefore(drag,after?o.nextSibling:o)});
+ sc.addEventListener('dragend',()=>{if(drag){drag.classList.remove('dragging');drag=null;keep()}});
+}
+
+async function cards(box){const s=t().comp,x=X();const D=await caminhosIdx();const {S}=await core();
+ box.innerHTML=`<p class="sub">${esc(x.cardsSub)}</p><div class="flips">${D.map((p,i)=>{const k=S.P[i][0],a=p.seqs.find(z=>z.n===9),z=p.seqs.find(q=>q.n===0),n=p.seqs.reduce((t2,q)=>t2+nH(q),0);const art=pathArt(k,{cls:'fl-art',sizes:'(max-width:600px) 45vw, 240px',alt:''});
+  return `<div class="flip" data-i="${i}"><div class="fl-in"><button type="button" class="fl-f" aria-label="${esc(pn(p))}. ${esc(x.flip)}">${art||''}<span class="fl-sy">${sym(k)}</span><span class="fl-n">${esc(pn(p))}</span><span class="fl-v">Volume ${p.vol==='v1'?'I':'II'}</span></button>
+  <div class="fl-b" inert><div class="fl-sy sm">${sym(k)}</div><h3>${esc(pn(p))}</h3><dl><div><dt>${esc(s.prim)}</dt><dd>${esc(L==='pt'?p.prim:p.prim_en)}</dd></div><div><dt>${esc(s.sec)}</dt><dd>${esc(L==='pt'?p.sec:p.sec_en)}</dd></div><div><dt>${esc(s.perfil)}</dt><dd>${esc(L==='pt'?p.perfil:p.perfil_en)}</dd></div><div><dt>${esc(x.abil)}</dt><dd>${n}</dd></div>
+  <div class="full"><dt>${esc(x.from)} · ${esc(s.seq)} 9</dt><dd>${esc(L==='pt'?a.pt:a.en)}</dd></div><div class="full"><dt>${esc(x.to)} · ${esc(s.seq)} 0</dt><dd>${esc(L==='pt'?z.pt:z.en)}</dd></div></dl>
+  <div class="row"><a class="btn sm" href="#/compendio/caminhos/${encodeURIComponent(k)}" aria-label="${esc(x.open)}: ${esc(pn(p))}">${esc(x.open)}</a><button type="button" class="btn ghost sm" data-back>${esc(x.back)}</button></div></div></div></div>`}).join('')}</div>`;
+ box.addEventListener('click',e=>{const f=e.target.closest('.fl-f'),b=e.target.closest('[data-back]');if(!f&&!b)return;const c2=(f||b).closest('.flip');const on=!c2.classList.contains('on');c2.classList.toggle('on',on);
+  const fr=c2.querySelector('.fl-f'),bk=c2.querySelector('.fl-b');fr.inert=on;bk.inert=!on;if(on){bev('flip');bk.querySelector('a').focus({preventScroll:true})}else fr.focus({preventScroll:true})});
+}

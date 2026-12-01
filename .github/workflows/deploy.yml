@@ -1,0 +1,20 @@
+# Publica o B&M Online no Firebase Hosting a cada push na branch main (dois domínios: beyonders-mysteries e bm-online-cbd97).
+# A credencial fica no segredo FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97, criado pelo `firebase init hosting:github`.
+name: Publicar site
+on:
+  push:
+    branches: [main]
+    paths: ['www/**']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97 }}
+          projectId: bm-online-cbd97
+          channelId: live
+          entryPoint: www

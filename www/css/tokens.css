@@ -1,0 +1,11 @@
+/* B&M Online: tokens únicos do site, da ficha e das páginas estáticas. Mude a identidade aqui, não nos arquivos de tela. */
+:root{
+ --bm-night:#0d0e16;--bm-night2:#141522;--bm-deep:#090a10;--bm-panel:#161724;--bm-panel2:#1d1e2e;
+ --bm-ink:#ebe5d6;--bm-soft:#b3acc2;--bm-faint:#8d88a4;
+ --bm-gold:#cfa95e;--bm-gold-hi:#e6c88a;--bm-gold-lo:#8f7442;--bm-on-gold:#16130b;
+ --bm-bad:#e8776d;--bm-ok:#9fd1ae;--bm-blue:#9aa3dc;
+ --bm-gold-rgb:207,169,94;--bm-night-rgb:13,14,22;--bm-ink-rgb:235,229,214;
+ --bm-disp:"Cinzel","Trajan Pro","Times New Roman",serif;--bm-body:"EB Garamond",Garamond,Georgia,serif;
+ --bm-fs-xs:.75rem;--bm-fs-sm:.875rem;--bm-fs-md:1rem;--bm-fs-lg:1.25rem;--bm-fs-xl:1.6rem;--bm-fs-2xl:2.2rem;
+ --bm-r-sm:6px;--bm-r:10px;--bm-r-lg:14px;--bm-space:8px
+}

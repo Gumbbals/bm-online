@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entrar no Discord · B&amp;M Online</title>
+<meta name="description" content="Convite de uso único para o servidor do Discord de Beyonders & Mysteries, o RPG de Lord of the Mysteries.">
+<meta name="theme-color" content="#0d0e16">
+<meta property="og:title" content="Servidor do Discord · Beyonders & Mysteries">
+<meta property="og:description" content="Entre no servidor do RPG de Lord of the Mysteries. Cada link gera um convite novo, só para você.">
+<meta property="og:url" content="https://beyonders-mysteries.web.app/discord/">
+<meta property="og:image" content="https://beyonders-mysteries.web.app/img/og.jpg">
+<link rel="canonical" href="https://beyonders-mysteries.web.app/discord/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Cinzel';src:url(../fonts/Cinzel-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url(../fonts/EBGaramond-400.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--night:#0d0e16;--panel:#161724;--ink:#ebe5d6;--soft:#b3acc2;--faint:#8d88a4;--gold:#cfa95e;--gold2:#e6c88a;--line:rgba(207,169,94,.28);--bad:#e8776d;
+ --disp:"Cinzel","Times New Roman",serif;--body:"EB Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--night);color:var(--ink);font:19px/1.55 var(--body)}
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:24px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));
+ background:radial-gradient(ellipse at 50% -20%,rgba(64,58,104,.45),transparent 60%),var(--night)}
+main{width:100%;max-width:460px;text-align:center}
+.seal{width:96px;height:96px;margin:0 auto 18px;color:var(--gold)}
+.seal svg{width:100%;height:100%;display:block}
+.hand{transform-origin:50px 50px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done .hand{animation:none}
+h1{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:.04em;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#16130b;
+ font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.fine{font-size:15px;color:var(--faint)}
+.bad{color:var(--bad)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.hand{animation:none}}
+</style>
+</head>
+<body>
+<main aria-live="polite">
+ <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/><g class="hand"><path d="M50 50V24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><path d="M50 50l12 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg></div>
+ <section id="wait"><h1 data-t="wH">Abrindo a porta…</h1><p data-t="wP">Gerando um convite só seu para o servidor de Beyonders &amp; Mysteries.</p></section>
+ <section id="ok" hidden><h1 data-t="oH">Convite pronto</h1><p data-t="oP">Se o Discord não abriu sozinho, use o botão.</p>
+  <div class="row"><a class="btn" id="go" href="#" data-t="oB">Entrar no servidor</a></div>
+  <p class="fine" data-t="oF">O convite vale para uma pessoa e expira em 30 minutos.</p></section>
+ <section id="err" hidden><h1 data-t="eH">A névoa não abriu</h1><p class="bad" id="why" data-t="eP">Não foi possível gerar o convite agora.</p>
+  <div class="row"><button class="btn" type="button" id="again" data-t="eB">Tentar de novo</button><a class="btn ghost" href="../" data-t="eS">Voltar ao site</a></div></section>
+ <noscript><p>Ative o JavaScript para gerar o convite.</p></noscript>
+</main>
+<script src="../convite.js"></script>
+<script>
+(function(){
+ var pt=true;try{var l=localStorage.getItem('bm-lang');pt=l?l==='pt':(navigator.language||'').toLowerCase().indexOf('pt')===0}catch(e){}
+ var EN={wH:'Opening the door…',wP:'Creating an invite just for you to the Beyonders & Mysteries server.',oH:'Invite ready',oP:'If Discord did not open on its own, use the button.',oB:'Join the server',oF:'The invite works for one person and expires in 30 minutes.',
+  eH:'The fog did not part',eP:'Could not create the invite right now.',eB:'Try again',eS:'Back to the site',busy:'Too many invites in the last few minutes. Wait a little and try again.',off:'The invite generator is not set up yet.'};
+ var PT={busy:'Muitos convites nos últimos minutos. Espere um pouco e tente de novo.',off:'O gerador de convites ainda não foi configurado.'};
+ if(!pt){document.documentElement.lang='en';document.querySelectorAll('[data-t]').forEach(function(e){if(EN[e.dataset.t])e.textContent=EN[e.dataset.t]});document.title='Join the Discord · B&M Online'}
+ var T=function(k){return (pt?PT:EN)[k]};
+ var $=function(i){return document.getElementById(i)};
+ function show(id){['wait','ok','err'].forEach(function(s){$(s).hidden=s!==id});document.body.classList.toggle('done',id!=='wait')}
+ function fail(k){$('why').textContent=k?T(k):(pt?'Não foi possível gerar o convite agora.':EN.eP);show('err');$('again').focus()}
+ function run(){show('wait');var api=(window.BM_INVITE_API||'').trim();if(!api)return fail('off');
+  var c=new AbortController(),tm=setTimeout(function(){c.abort()},15000);
+  fetch(api,{signal:c.signal,cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(tm);
+   if(j&&j.ok&&/^https:\/\/discord\.gg\/[\w-]+$/.test(j.url)){$('go').href=j.url;show('ok');$('go').focus();location.replace(j.url);return}
+   fail(j&&j.erro==='limite'?'busy':j&&j.erro==='sem-token'?'off':null)}).catch(function(){clearTimeout(tm);fail(null)})}
+ $('again').addEventListener('click',run);run();
+})();
+</script>
+</body>
+</html>

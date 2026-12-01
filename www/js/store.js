@@ -1,0 +1,183 @@
+// Camada de dados: fichas locais (navegador) sempre disponíveis; nuvem (Firebase) quando há configuração e login.
+const LKEY='bm-site-sheets';
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const now=()=>Date.now();
+const lread=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){return {}}};
+const lwrite=o=>{try{localStorage.setItem(LKEY,JSON.stringify(o));return true}catch(e){return false}};
+const strip=o=>{const {data,...m}=o;return m};
+
+let FB=null,app=null,auth=null,db=null,U=null;const subs=new Set();
+export const cloud=()=>!!db;
+export const user=()=>U;
+export function onUser(f){subs.add(f);f(U)}
+const emit=()=>subs.forEach(f=>{try{f(U)}catch(e){console.error(e)}});
+
+export async function init(){
+ const cfg=window.BM_FIREBASE;
+ if(!cfg||!cfg.apiKey){emit();return 'local'}
+ try{
+  FB=await import(window.BM_FIREBASE_MODULE||'../vendor/firebase.js');
+  app=FB.initializeApp(cfg);auth=FB.getAuth(app);
+  try{db=FB.initializeFirestore(app,{localCache:FB.persistentLocalCache({tabManager:FB.persistentMultipleTabManager()})})}catch(e){db=FB.initializeFirestore(app,{})}
+  if(window.BM_EMULATOR){FB.connectAuthEmulator(auth,'http://127.0.0.1:9099');FB.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+  await new Promise(res=>{let first=true;FB.onAuthStateChanged(auth,u=>{try{u?localStorage.setItem('bm-authed','1'):localStorage.removeItem('bm-authed')}catch(e){}U=u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0]||'Beyonder',email:u.email||'',photo:u.photoURL||''}:null;emit();if(first){first=false;res()}})});
+  return 'cloud'
+ }catch(e){console.error('Firebase',e);db=null;emit();return 'local'}
+}
+
+// ---------- autenticação ----------
+const need=()=>{if(!auth)throw Object.assign(new Error('no-cloud'),{code:'no-cloud'})};
+export const signIn={
+ async google(){need();const p=new FB.GoogleAuthProvider();try{await FB.signInWithPopup(auth,p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return FB.signInWithRedirect(auth,p);throw e}},
+ async email(e,p){need();await FB.signInWithEmailAndPassword(auth,e,p)},
+ async create(e,p,name){need();const c=await FB.createUserWithEmailAndPassword(auth,e,p);if(name){await FB.updateProfile(c.user,{displayName:name});U={...U,name};emit()}},
+ async reset(e){need();await FB.sendPasswordResetEmail(auth,e)},
+ async out(){if(auth)await FB.signOut(auth)}
+};
+export async function rename(name){need();await FB.updateProfile(auth.currentUser,{displayName:name});U={...U,name};emit()}
+
+// ---------- fichas ----------
+const isLocal=id=>String(id).startsWith('L');
+// Versão do registro da ficha (campo v). Subir quando o formato mudar e acrescentar o passo em migrateRec.
+export const SV=1;
+export function migrateRec(o){if(!o||typeof o!=='object')return o;const r={...o};if(!r.v){r.v=1;if(r.rev==null)r.rev=0}return r}
+const TRASH_DAYS=30,TRASH_MS=TRASH_DAYS*864e5;
+const isTrash=o=>!!(o&&o.trashed);
+const lpurge=all=>{let ch=false;for(const [id,o] of Object.entries(all))if(isTrash(o)&&now()-o.trashed>TRASH_MS){delete all[id];ch=true}return ch};
+export const local={
+ list(){const all=lread();if(lpurge(all))lwrite(all);return Object.entries(all).filter(([,o])=>!isTrash(o)).map(([id,o])=>({id,local:true,...strip(migrateRec(o))})).sort((a,b)=>(b.updated||0)-(a.updated||0))},
+ count(){return Object.values(lread()).filter(o=>!isTrash(o)).length}
+};
+export async function listSheets(){
+ if(!U||!db)return local.list();
+ const s=await FB.getDocs(FB.query(FB.collection(db,'sheets'),FB.where('owner','==',U.uid)));
+ return s.docs.filter(d=>!isTrash(d.data())).map(d=>({id:d.id,...strip(migrateRec(d.data())),updated:tms(d.data().updated)})).sort((a,b)=>(b.updated||0)-(a.updated||0));
+}
+// Lixeira: fichas excluídas ficam 30 dias, local e na nuvem, e podem ser restauradas.
+export async function listTrash(){
+ const out=[];const all=lread();if(lpurge(all))lwrite(all);
+ for(const [id,o] of Object.entries(all))if(isTrash(o))out.push({id,local:true,...strip(o)});
+ if(U&&db){const s=await FB.getDocs(FB.query(FB.collection(db,'sheets'),FB.where('owner','==',U.uid)));
+  for(const d of s.docs){const x=d.data();if(!isTrash(x))continue;if(now()-x.trashed>TRASH_MS){try{await FB.deleteDoc(d.ref)}catch(e){}continue}out.push({id:d.id,...strip(x),updated:tms(x.updated)})}}
+ return out.sort((a,b)=>(b.trashed||0)-(a.trashed||0));
+}
+export const trashLeft=o=>Math.max(0,Math.ceil((TRASH_MS-(now()-(o.trashed||0)))/864e5));
+const tms=t=>t&&t.toMillis?t.toMillis():(t||0);
+export async function getSheet(id){
+ if(isLocal(id)){const o=lread()[id];return o?{id,local:true,...migrateRec(o)}:null}
+ need();const d=await FB.getDoc(FB.doc(db,'sheets',id));return d.exists()?{id,...migrateRec(d.data()),updated:tms(d.data().updated)}:null;
+}
+export async function createSheet(meta,data,where){
+ const toCloud=where!=='local'&&U&&db;
+ if(!toCloud){const all=lread();const id='L'+rid();all[id]={...meta,data,v:SV,rev:0,created:now(),updated:now()};if(!lwrite(all))throw new Error('quota');return id}
+ const r=await FB.addDoc(FB.collection(db,'sheets'),{...meta,data,v:SV,rev:0,owner:U.uid,ownerName:U.name,campaign:null,gm:null,created:FB.serverTimestamp(),updated:FB.serverTimestamp()});
+ return r.id;
+}
+// Gravação com controle de versão: rev é o número da revisão que o editor carregou.
+// Se outra aba ou aparelho gravou depois, lança {code:'conflict', theirs} em vez de apagar a outra gravação.
+// opt.force grava por cima de propósito. Devolve a nova revisão.
+const same=(a,b)=>{try{return JSON.stringify(a)===JSON.stringify(b)}catch(e){return false}};
+const conflict=theirs=>Object.assign(new Error('conflict'),{code:'conflict',theirs});
+export async function saveSheet(id,meta,data,opt={}){
+ if(isLocal(id)){const all=lread();const cur=all[id];if(!cur)return;const r=cur.rev||0;
+  if(opt.rev!=null&&r!==opt.rev&&!opt.force){if(same(cur.data,data))return r;throw conflict({id,local:true,...cur})}
+  all[id]={...cur,...meta,data,v:SV,rev:r+1,updated:now()};if(!lwrite(all))throw new Error('quota');return r+1}
+ need();const ref=FB.doc(db,'sheets',id);
+ if(FB.runTransaction){return FB.runTransaction(db,async tx=>{const snap=await tx.get(ref);const x=snap.exists()?snap.data():{};const r=x.rev||0;
+  if(opt.rev!=null&&r!==opt.rev&&!opt.force){if(same(x.data,data))return r;throw conflict({id,...x,updated:tms(x.updated)})}
+  tx.update(ref,{...meta,data,v:SV,rev:r+1,ownerName:U.name,updated:FB.serverTimestamp()});return r+1})}
+ await FB.updateDoc(ref,{...meta,data,v:SV,ownerName:U.name,updated:FB.serverTimestamp()});return opt.rev!=null?opt.rev+1:null;
+}
+export async function deleteSheet(id){
+ if(isLocal(id)){const all=lread();if(all[id]){all[id]={...all[id],trashed:now()};lwrite(all)}return}
+ need();try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}
+ await FB.updateDoc(FB.doc(db,'sheets',id),{trashed:now(),pub:false,show:false});
+}
+export async function restoreSheet(id){
+ if(isLocal(id)){const all=lread();if(all[id]){const {trashed,...o}=all[id];all[id]=o;lwrite(all)}return}
+ need();await FB.updateDoc(FB.doc(db,'sheets',id),{trashed:FB.deleteField()});
+}
+export async function purgeSheet(id){
+ if(isLocal(id)){const all=lread();delete all[id];lwrite(all);return}
+ need();try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}await FB.deleteDoc(FB.doc(db,'sheets',id));
+}
+export function watchSheet(id,cb){if(isLocal(id)||!db)return ()=>{};return FB.onSnapshot(FB.doc(db,'sheets',id),d=>cb(d.exists()?{id,...d.data()}:null),e=>console.warn(e))}
+export async function importLocal(ids){
+ const all=lread();let n=0;
+ for(const id of ids){const o=all[id];if(!o||isTrash(o))continue;const {data,created,updated,v,rev,...meta}=o;await createSheet(meta,data,'cloud');delete all[id];n++}
+ lwrite(all);return n;
+}
+
+// ---------- campanhas (somente nuvem) ----------
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const mkCode=()=>Array.from({length:6},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
+export async function myCampaigns(){
+ need();if(!U)return [];
+ const idx=await FB.getDocs(FB.collection(db,'users',U.uid,'camps'));
+ const out=[];
+ for(const d of idx.docs){try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists())out.push({id:d.id,...c.data(),role:c.data().gm===U.uid?'gm':'player'});else await FB.deleteDoc(d.ref)}catch(e){/* sem acesso: foi removido */try{await FB.deleteDoc(d.ref)}catch(_){}}}
+ return out.sort((a,b)=>tms(b.created)-tms(a.created));
+}
+export async function createCampaign(name,desc){
+ need();let code='',tries=0;
+ while(tries++<8){code=mkCode();const c=await FB.getDoc(FB.doc(db,'codes',code));if(!c.exists())break}
+ const ref=FB.doc(FB.collection(db,'campaigns'));
+ const b=FB.writeBatch(db);
+ b.set(ref,{name,desc:desc||'',gm:U.uid,gmName:U.name,code,members:{},created:FB.serverTimestamp()});
+ b.set(FB.doc(db,'codes',code),{c:ref.id,gm:U.uid});
+ b.set(FB.doc(db,'users',U.uid,'camps',ref.id),{role:'gm',at:FB.serverTimestamp()});
+ await b.commit();return ref.id;
+}
+export async function joinCampaign(code){
+ need();code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ const c=await FB.getDoc(FB.doc(db,'codes',code));if(!c.exists())throw Object.assign(new Error('code'),{code:'bad-code'});
+ const id=c.data().c;
+ if(c.data().gm===U.uid)return id;
+ await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+U.uid]:{name:U.name,at:now()}});
+ await FB.setDoc(FB.doc(db,'users',U.uid,'camps',id),{role:'player',at:FB.serverTimestamp()});
+ return id;
+}
+export function watchCampaign(id,cb,err){need();return FB.onSnapshot(FB.doc(db,'campaigns',id),d=>cb(d.exists()?{id,...d.data()}:null),e=>err&&err(e))}
+export function watchCampaignSheets(id,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'sheets'),FB.where('campaign','==',id),FB.where('gm','==',U.uid)),s=>cb(s.docs.filter(d=>!isTrash(d.data())).map(d=>({id:d.id,...d.data()}))),e=>console.warn(e))}
+export async function attachSheet(sheetId,camp){
+ need();await FB.updateDoc(FB.doc(db,'sheets',sheetId),{campaign:camp?camp.id:null,gm:camp?camp.gm:null});
+}
+export async function leaveCampaign(id){
+ need();const mine=await FB.getDocs(FB.query(FB.collection(db,'sheets'),FB.where('owner','==',U.uid),FB.where('campaign','==',id)));
+ for(const d of mine.docs)await FB.updateDoc(d.ref,{campaign:null,gm:null});
+ await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+U.uid]:FB.deleteField()});
+ await FB.deleteDoc(FB.doc(db,'users',U.uid,'camps',id));
+}
+export async function kick(id,uid){need();await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+uid]:FB.deleteField()})}
+export async function updateCampaign(id,patch){need();await FB.updateDoc(FB.doc(db,'campaigns',id),patch)}
+export async function deleteCampaign(c){
+ need();const b=FB.writeBatch(db);b.delete(FB.doc(db,'codes',c.code));b.delete(FB.doc(db,'campaigns',c.id));b.delete(FB.doc(db,'users',U.uid,'camps',c.id));await b.commit();
+}
+export async function addRoll(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:char||'',text:String(text).slice(0,600),at:FB.serverTimestamp()})}
+export function watchRolls(campId,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'rolls'),FB.orderBy('at','desc'),FB.limit(60)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
+export async function getNotes(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','notes'));return d.exists()?d.data().text||'':''}
+export async function setNotes(campId,text){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','notes'),{text})}
+export async function getPlayerSheet(id){return getSheet(id)}
+export async function getThreats(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','threats'));return d.exists()?(d.data()):{list:[],turn:0,round:1}}
+export async function setThreats(campId,v){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','threats'),v)}
+
+// ---------- perfil do site e link público ----------
+export async function getMeta(){if(!U||!db)return null;const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta','profile'));return d.exists()?d.data():null}
+export async function setMeta(o){if(!U||!db)return;await FB.setDoc(FB.doc(db,'users',U.uid,'meta','profile'),o)}
+export async function setPublic(id,on){need();if(!on){try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}}await FB.updateDoc(FB.doc(db,'sheets',id),on?{pub:true}:{pub:false,show:false})}
+export async function getPublicSheet(id){if(!db)return null;const d=await FB.getDoc(FB.doc(db,'sheets',id));return d.exists()&&d.data().pub===true?{id,...d.data()}:null}
+
+// ---------- comunidade: vitrine, curtidas, perfil público, reações ----------
+const showMeta=m=>({name:String(m.name||'').slice(0,80),path:m.path||'Fool',seq:m.seq??null,seqName:m.seqName||'',ico:m.ico||''});
+export async function setShow(id,meta){need();const r=FB.doc(db,'showcase',id);
+ if(!meta){try{await FB.deleteDoc(r)}catch(e){}await FB.updateDoc(FB.doc(db,'sheets',id),{show:false});return}
+ await FB.updateDoc(FB.doc(db,'sheets',id),{show:true});
+ await FB.setDoc(r,{...showMeta(meta),owner:U.uid,ownerName:U.name,likes:{},at:FB.serverTimestamp()})}
+export async function refreshShow(id,meta){if(!U||!db)return;await FB.updateDoc(FB.doc(db,'showcase',id),{...showMeta(meta),ownerName:U.name})}
+export async function listShow(uid){if(!db)return [];const c=FB.collection(db,'showcase');
+ const s=await FB.getDocs(uid?FB.query(c,FB.where('owner','==',uid)):FB.query(c,FB.orderBy('at','desc'),FB.limit(60)));
+ return s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)})).sort((a,b)=>(b.at||0)-(a.at||0))}
+export async function likeShow(id,on){need();await FB.updateDoc(FB.doc(db,'showcase',id),{['likes.'+U.uid]:on?true:FB.deleteField()})}
+export async function setProfilePub(o){need();const r=FB.doc(db,'profiles',U.uid);if(!o){await FB.deleteDoc(r);return}await FB.setDoc(r,{...o,uid:U.uid,name:String(U.name||'Beyonder').slice(0,80),at:FB.serverTimestamp()})}
+export async function getProfilePub(uid){if(!db)return null;const d=await FB.getDoc(FB.doc(db,'profiles',uid));return d.exists()?{...d.data(),uid}:null}
+export async function reactRoll(campId,rollId,k){need();await FB.updateDoc(FB.doc(db,'campaigns',campId,'rolls',rollId),{['rx.'+U.uid]:k||FB.deleteField()})}

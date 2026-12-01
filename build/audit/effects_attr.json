@@ -1,0 +1,237 @@
+{
+"attr_rows": [
+[
+"Fool",
+"9",
+"Seer Attributes",
+"+1 level in Perception",
+"extra"
+],
+[
+"Fool",
+"8",
+"Clown Attributes",
+"+1 in Dexterity",
+"extra"
+],
+[
+"Fool",
+"6",
+"Faceless Attributes",
+"+1 in Appearance and +1 in Manipulation",
+"extra"
+],
+[
+"Door",
+"9",
+"Apprentice Attributes",
+"+1 level in Dexterity",
+"extra"
+],
+[
+"Error",
+"9",
+"Marauder Attributes",
+"+1 level in Dexterity",
+"extra"
+],
+[
+"Error",
+"9",
+"Marauder Attributes",
+"+1 level in Strength",
+"extra"
+],
+[
+"Error",
+"9",
+"Marauder Attributes",
+"+1 level in Perception",
+"extra"
+],
+[
+"Error",
+"8",
+"Physical Enhancement",
+"+1 level in Manipulation",
+"extra"
+],
+[
+"Error",
+"7",
+"Mental Attributes",
+"+1 level in Intelligence",
+"extra"
+],
+[
+"Error",
+"7",
+"Mental Attributes",
+"+1 level in Perception",
+"extra"
+],
+[
+"Visionary",
+"9",
+"Expanded Mental Attributes",
+"+1 in Manipulation",
+"extra"
+],
+[
+"Visionary",
+"8",
+"Telepathist's Attributes",
+"+1 in Intelligence",
+"AVI (já automático)"
+],
+[
+"Visionary",
+"7",
+"Psychiatrist's Attributes",
+"+1 in Manipulation",
+"AVI (já automático)"
+],
+[
+"Visionary",
+"6",
+"Hypnotist's Attributes",
+"+1 in Intelligence",
+"AVI (já automático)"
+],
+[
+"Visionary",
+"4",
+"Enhanced Mental Attributes",
+"+1 in Perception",
+"extra"
+],
+[
+"Sun",
+"9",
+"Bard's Attributes",
+"+1 in Presence",
+"extra"
+],
+[
+"Sun",
+"8",
+"Suppliant's Attributes",
+"+1 in Stamina",
+"AVI (já automático)"
+],
+[
+"Hanged Man",
+"9",
+"Suppliant's Attributes",
+"+1 in Wisdom",
+"extra"
+],
+[
+"Hermit",
+"2",
+"Information Control",
+"+2 in Strength",
+"extra"
+],
+[
+"Paragon",
+"5",
+"Mental Enhancement",
+"+2 in Intelligence",
+"extra"
+],
+[
+"Black Emperor",
+"8",
+"Barbarian Physical Enhancement",
+"+1 level in Strength",
+"extra"
+],
+[
+"Black Emperor",
+"8",
+"Barbarian Physical Enhancement",
+"+1 level in Stamina",
+"extra"
+],
+[
+"Black Emperor",
+"7",
+"Physical Enhancement",
+"+1 level in Manipulation",
+"extra"
+],
+[
+"Black Emperor",
+"7",
+"Physical Enhancement",
+"+1 level in Appearance",
+"extra"
+],
+[
+"Black Emperor",
+"6",
+"Physical Enhancement",
+"+2 levels in Strength",
+"extra"
+],
+[
+"Black Emperor",
+"6",
+"Physical Enhancement",
+"+1 level in Stamina",
+"extra"
+],
+[
+"Justiciar",
+"9",
+"Arbiter Attributes",
+"+1 in Stamina",
+"extra"
+],
+[
+"Justiciar",
+"8",
+"Sheriff Attributes",
+"+1 in Presence",
+"extra"
+],
+[
+"Justiciar",
+"7",
+"Mental Attributes",
+"+1 in Intelligence and +1 in Wisdom",
+"extra"
+],
+[
+"Justiciar",
+"7",
+"Physical Enhancement",
+"+1 in Strength and +1 in Stamina",
+"extra"
+],
+[
+"Justiciar",
+"5",
+"Physical Enhancement",
+"+2 levels in Strength",
+"extra"
+],
+[
+"Justiciar",
+"5",
+"Physical Enhancement",
+"+1 in Dexterity and +2 in Stamina",
+"extra"
+],
+[
+"Chained",
+"6",
+"Zombie Transformation",
+"+3 in Strength and +1 in Dexterity",
+"extra"
+]
+],
+"dice_total": 243,
+"dice_auto": 8
+}

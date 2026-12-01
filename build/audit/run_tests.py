@@ -1,0 +1,31 @@
+"""Todos os testes com asserções do B&M Online num comando: python3 site/build/audit/run_tests.py
+Sobe o servidor local (se não houver um na porta 8790), roda cada suíte, junta os PASS/FAIL e sai com código 1 se algo falhar.
+Suítes: nuvem (Firebase falso), fluxos ponta a ponta, ganhos de atributo, desempenho/carregamento, acessibilidade/rolagens rápidas,
+Firebase sob demanda, troca de caminho. As regras do Firestore têm suíte própria (build/rules_test, roda no emulador)."""
+import subprocess,os,sys,socket,time,re,json
+H=os.path.dirname(os.path.abspath(__file__));B=os.path.dirname(H);W=os.path.join(B,'..','www')
+SUITES=[('nuvem',H,'cloud.py'),('fluxos',H,'flows.py'),('ganhos de atributo',H,'efx.py'),('carregamento',B,'t_c3.py'),
+        ('acessibilidade',B,'t_c4.py'),('Firebase sob demanda',B,'t_lazyfb.py'),('offline e atualização',B,'t_c8.py'),('estático e SEO',B,'t_seo.py'),('distribuição sugerida',B,'t_c6.py'),('criação com vários caminhos',B,'t_c6b.py'),('campanha',B,'t_c7.py'),('busca de tarefas',B,'t_c8b.py')]
+def up():
+  s=socket.socket();s.settimeout(.5)
+  try:s.connect(('127.0.0.1',8790));return True
+  except Exception:return False
+  finally:s.close()
+srv=None
+if not up():srv=subprocess.Popen(['node',os.path.join(H,'serve.js'),W,'8790'],stdout=subprocess.DEVNULL);time.sleep(1.5)
+tot={'pass':0,'fail':0};fails=[];rep=[]
+try:
+  for name,cwd,f in SUITES:
+    if not os.path.exists(os.path.join(cwd,f)):continue
+    t0=time.time();r=subprocess.run([sys.executable,f],cwd=cwd,capture_output=True,text=True,timeout=900)
+    ps=[l for l in r.stdout.splitlines() if l.startswith('PASS')];fs=[l for l in r.stdout.splitlines() if l.startswith('FAIL')]
+    if r.returncode and not fs:fs=['FAIL '+f+' terminou com erro: '+(r.stderr.strip().splitlines() or ['?'])[-1][:200]]
+    tot['pass']+=len(ps);tot['fail']+=len(fs);fails+=[f'[{name}] {x}' for x in fs]
+    rep.append({'suite':name,'pass':len(ps),'fail':len(fs),'s':round(time.time()-t0)})
+    print(f'{name:24} {len(ps):3} ok  {len(fs):2} falhas  ({round(time.time()-t0)} s)',flush=True)
+finally:
+  if srv:srv.terminate()
+json.dump({'total':tot,'suites':rep,'falhas':fails},open(os.path.join(H,'tests.json'),'w'),ensure_ascii=False,indent=1)
+print(f"\nTOTAL {tot['pass']} ok, {tot['fail']} falhas")
+for x in fails:print(x)
+sys.exit(1 if tot['fail'] else 0)

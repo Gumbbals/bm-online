@@ -1,0 +1,620 @@
+[
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#build",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 13,
+   "culprits": [
+    "svg.[object SVGAnimatedString] 470",
+    "g.[object SVGAnimatedString] 461",
+    "line.[object SVGAnimatedString] 363",
+    "line.[object SVGAnimatedString] 374",
+    "line.[object SVGAnimatedString] 385"
+   ]
+  },
+  "tap": {
+   "small": 15,
+   "tot": 328,
+   "ex": [
+    "A B&M Online 106x23",
+    "LABEL Jogador 298x14",
+    "LABEL Quem é 298x14",
+    "LABEL O que quer 298x14",
+    "LABEL O que a impede 298x14",
+    "LABEL Arquétipo 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 7113
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#play",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 52,
+   "tot": 221,
+   "ex": [
+    "A B&M Online 106x23",
+    "LABEL Rolar 298x14",
+    "LABEL Sequência de quem conjura 298x14",
+    "LABEL Sucessos líquidos de quem conj 298x14",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 18027
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#gear",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 106x23",
+    "LABEL Quantia 298x14",
+    "LABEL Moeda 298x14",
+    "LABEL Traje usado 298x14",
+    "LABEL Escudo 298x14",
+    "LABEL Outras notas de equipamento 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2495
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#mystic",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 106x23",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2714
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#journal",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 106x23"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 507
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#print",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 106x23"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 1099
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#build",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 17,
+   "tot": 330,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Power tier (the GM chooses) 298x14",
+    "LABEL Player 298x14",
+    "LABEL Who they are 298x14",
+    "LABEL What they want 298x14",
+    "LABEL What stops them 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 6675
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#play",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 52,
+   "tot": 221,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Roll 298x14",
+    "LABEL Caster's Sequence 298x14",
+    "LABEL Caster's net successes 298x14",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 17307
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#gear",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Amount 298x14",
+    "LABEL Coin 298x14",
+    "LABEL Worn attire 298x14",
+    "LABEL Shield 298x14",
+    "LABEL Other gear notes 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2275
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#mystic",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 109x12",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2584
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#journal",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 481
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#print",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 1039
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#build",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 16,
+   "tot": 328,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Jogador 156x14",
+    "LABEL Quem é 324x14",
+    "LABEL O que quer 324x14",
+    "LABEL O que a impede 324x14",
+    "LABEL Arquétipo 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 7168
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#play",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 49,
+   "tot": 221,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Rolar 156x14",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT Digestão 140x16",
+    "LABEL Atributo 156x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 18082
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#gear",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Quantia 156x14",
+    "LABEL Moeda 156x14",
+    "LABEL Traje usado 156x14",
+    "LABEL Escudo 156x14",
+    "LABEL Outras notas de equipamento 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2550
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#mystic",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 109x12",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2769
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#journal",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 562
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#print",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 1154
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#build",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 17,
+   "tot": 330,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Player 156x14",
+    "LABEL Who they are 324x14",
+    "LABEL What they want 324x14",
+    "LABEL What stops them 324x14",
+    "LABEL Archetype 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 6715
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#play",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 51,
+   "tot": 221,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Roll 156x14",
+    "LABEL Caster's Sequence 156x14",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT Digestion 140x16"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 17347
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#gear",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Amount 156x14",
+    "LABEL Coin 156x14",
+    "LABEL Worn attire 156x14",
+    "LABEL Shield 156x14",
+    "LABEL Other gear notes 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2315
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#mystic",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 109x12",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2624
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#journal",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 521
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#print",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 1079
+ }
+]

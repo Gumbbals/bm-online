@@ -1,0 +1,2 @@
+{"name":"B&M Online","short_name":"B&M","description":"Fichas, criação guiada, campanhas e compêndio de Beyonders & Mysteries.","start_url":"./#/","scope":"./","display":"standalone","background_color":"#0d0e16","theme_color":"#0d0e16","lang":"pt-BR",
+"icons":[{"src":"img/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"img/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

@@ -1,0 +1,2084 @@
+[
+ {
+  "kind": "site",
+  "url": "/index.html#/",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 67,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "B&M Online",
+  "textlen": 3326
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/criar",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 43,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Criação guiada · B&M Online",
+  "textlen": 1278
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/fichas",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 27,
+   "ex": [
+    "A Entrar para salvar na nuvem 169x21"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Minhas fichas · B&M Online",
+  "textlen": 811
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/campanhas",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 23,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Campanhas · B&M Online",
+  "textlen": 607
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 52,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5944
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 52,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5917
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos/fool",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 52,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5917
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/cartas",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 96,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5185
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/comparar",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 630
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/gerador",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 641
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/rolador",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 43,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 992
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/sobre",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 22,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sobre o B&M Online · B&M Online",
+  "textlen": 1020
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/privacidade",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 22,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Privacidade · B&M Online",
+  "textlen": 1500
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/creditos",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 22,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Créditos das imagens · B&M Online",
+  "textlen": 1559
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/perfil",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 49,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Perfil · B&M Online",
+  "textlen": 4825
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/conta",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 28,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Entrar · B&M Online",
+  "textlen": 610
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/entrar",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 28,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Entrar · B&M Online",
+  "textlen": 610
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#build",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 13,
+   "culprits": [
+    "svg.[object SVGAnimatedString] 470",
+    "g.[object SVGAnimatedString] 461",
+    "line.[object SVGAnimatedString] 363",
+    "line.[object SVGAnimatedString] 374",
+    "line.[object SVGAnimatedString] 385"
+   ]
+  },
+  "tap": {
+   "small": 12,
+   "tot": 326,
+   "ex": [
+    "A B&M Online 106x23",
+    "LABEL Jogador 298x14",
+    "LABEL Quem é 298x14",
+    "LABEL O que quer 298x14",
+    "LABEL O que a impede 298x14",
+    "LABEL Arquétipo 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 6316
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#play",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 51,
+   "tot": 181,
+   "ex": [
+    "A B&M Online 106x23",
+    "LABEL Rolar 298x14",
+    "LABEL Sequência de quem conjura 298x14",
+    "LABEL Sucessos líquidos de quem conj 298x14",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 15246
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#gear",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 106x23",
+    "LABEL Quantia 298x14",
+    "LABEL Moeda 298x14",
+    "LABEL Traje usado 298x14",
+    "LABEL Escudo 298x14",
+    "LABEL Outras notas de equipamento 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2489
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#mystic",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 106x23",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2708
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#journal",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 106x23"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 501
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#print",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 106x23"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 886
+ },
+ {
+  "kind": "discord",
+  "url": "/discord/",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 2,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "Entrar no Discord · B&M Online",
+  "textlen": 89
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 67,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "B&M Online",
+  "textlen": 3230
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/criar",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 43,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Guided creation · B&M Online",
+  "textlen": 1241
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/fichas",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 27,
+   "ex": [
+    "A Sign in to save to the cloud 163x21"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "My sheets · B&M Online",
+  "textlen": 763
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/campanhas",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 23,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Campaigns · B&M Online",
+  "textlen": 563
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 52,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 5789
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 52,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 5789
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos/fool",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 52,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 5789
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/cartas",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 96,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 4617
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/comparar",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 592
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/gerador",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 603
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/rolador",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 43,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 932
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/sobre",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 22,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "About B&M Online · B&M Online",
+  "textlen": 990
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/privacidade",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 22,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Privacy · B&M Online",
+  "textlen": 1398
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/creditos",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 22,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Image credits · B&M Online",
+  "textlen": 1423
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/perfil",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 49,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Profile · B&M Online",
+  "textlen": 4643
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/conta",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 28,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sign in · B&M Online",
+  "textlen": 577
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/entrar",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 28,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sign in · B&M Online",
+  "textlen": 577
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#build",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 14,
+   "tot": 328,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Power tier (the GM chooses) 298x14",
+    "LABEL Player 298x14",
+    "LABEL Who they are 298x14",
+    "LABEL What they want 298x14",
+    "LABEL What stops them 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 5956
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#play",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 51,
+   "tot": 181,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Roll 298x14",
+    "LABEL Caster's Sequence 298x14",
+    "LABEL Caster's net successes 298x14",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 14658
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#gear",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Amount 298x14",
+    "LABEL Coin 298x14",
+    "LABEL Worn attire 298x14",
+    "LABEL Shield 298x14",
+    "LABEL Other gear notes 298x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2268
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#mystic",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 109x12",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2577
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#journal",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 474
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#print",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 827
+ },
+ {
+  "kind": "discord",
+  "url": "/discord/",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 2,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "Join the Discord · B&M Online",
+  "textlen": 88
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 74,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "B&M Online",
+  "textlen": 3394
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/criar",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 50,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Criação guiada · B&M Online",
+  "textlen": 1340
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/fichas",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 34,
+   "ex": [
+    "A Entrar para salvar na nuvem 169x21"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Minhas fichas · B&M Online",
+  "textlen": 873
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/campanhas",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Campanhas · B&M Online",
+  "textlen": 669
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 59,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 6007
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 59,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5980
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos/fool",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 59,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5980
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/cartas",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 103,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 5247
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/comparar",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 693
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/gerador",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 704
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/rolador",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 50,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 1055
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/sobre",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sobre o B&M Online · B&M Online",
+  "textlen": 1083
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/privacidade",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Privacidade · B&M Online",
+  "textlen": 1563
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/creditos",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Créditos das imagens · B&M Online",
+  "textlen": 1622
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/perfil",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 56,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Perfil · B&M Online",
+  "textlen": 4888
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/conta",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Entrar · B&M Online",
+  "textlen": 672
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/entrar",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Entrar · B&M Online",
+  "textlen": 672
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#build",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 13,
+   "tot": 326,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Jogador 156x14",
+    "LABEL Quem é 324x14",
+    "LABEL O que quer 324x14",
+    "LABEL O que a impede 324x14",
+    "LABEL Arquétipo 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 6371
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#play",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 48,
+   "tot": 181,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Rolar 156x14",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT Digestão 140x16",
+    "LABEL Atributo 156x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 15301
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#gear",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Quantia 156x14",
+    "LABEL Moeda 156x14",
+    "LABEL Traje usado 156x14",
+    "LABEL Escudo 156x14",
+    "LABEL Outras notas de equipamento 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2544
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#mystic",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 109x12",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2763
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#journal",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 556
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?pt#print",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 941
+ },
+ {
+  "kind": "discord",
+  "url": "/discord/",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 2,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "Entrar no Discord · B&M Online",
+  "textlen": 89
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 74,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "B&M Online",
+  "textlen": 3313
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/criar",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 50,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Guided creation · B&M Online",
+  "textlen": 1303
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/fichas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 34,
+   "ex": [
+    "A Sign in to save to the cloud 163x21"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "My sheets · B&M Online",
+  "textlen": 825
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/campanhas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Campaigns · B&M Online",
+  "textlen": 625
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 59,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 5852
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 59,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 5852
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos/fool",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 59,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 5852
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/cartas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 103,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 4679
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/comparar",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 655
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/gerador",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 666
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/rolador",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 50,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 995
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/sobre",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "About B&M Online · B&M Online",
+  "textlen": 1053
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/privacidade",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Privacy · B&M Online",
+  "textlen": 1461
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/creditos",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Image credits · B&M Online",
+  "textlen": 1486
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/perfil",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 56,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Profile · B&M Online",
+  "textlen": 4706
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/conta",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sign in · B&M Online",
+  "textlen": 639
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/entrar",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sign in · B&M Online",
+  "textlen": 639
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#build",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 14,
+   "tot": 328,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Player 156x14",
+    "LABEL Who they are 324x14",
+    "LABEL What they want 324x14",
+    "LABEL What stops them 324x14",
+    "LABEL Archetype 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 5996
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#play",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 50,
+   "tot": 181,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Roll 156x14",
+    "LABEL Caster's Sequence 156x14",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT Digestion 140x16"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 14698
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#gear",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 6,
+   "tot": 31,
+   "ex": [
+    "A B&M Online 109x12",
+    "LABEL Amount 156x14",
+    "LABEL Coin 156x14",
+    "LABEL Worn attire 156x14",
+    "LABEL Shield 156x14",
+    "LABEL Other gear notes 324x14"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2308
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#mystic",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 5,
+   "tot": 32,
+   "ex": [
+    "A B&M Online 109x12",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18",
+    "INPUT  18x18"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 2617
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#journal",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 15,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "nav: Page.wait_for_function: Timeout 15000ms exceeded."
+  ],
+  "title": "Beyonder Character Sheet",
+  "textlen": 514
+ },
+ {
+  "kind": "ficha",
+  "url": "/ficha.html?en#print",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 12,
+   "ex": [
+    "A B&M Online 109x12"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Beyonder Character Sheet",
+  "textlen": 867
+ },
+ {
+  "kind": "discord",
+  "url": "/discord/",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 2,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "title": "Join the Discord · B&M Online",
+  "textlen": 88
+ }
+]

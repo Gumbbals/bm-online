@@ -1,0 +1,90 @@
+rules_version = '2';
+// Regras do B&M Online. Cole no Firebase: Firestore Database > Regras > Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function camp(c) { return get(/databases/$(database)/documents/campaigns/$(c)).data; }
+    function inCamp(c) { let d = camp(c); return d.gm == me() || me() in d.members; }
+
+    // Fichas: o dono lê e escreve; o Mestre da campanha a que a ficha está ligada só lê.
+    match /sheets/{id} {
+      allow read: if signed() && (resource.data.owner == me() || resource.data.gm == me());
+      // Ficha com link público: quem tem o endereço lê (sem listar); só o dono escreve.
+      allow get: if resource.data.pub == true;
+      allow create: if signed() && request.resource.data.owner == me();
+      allow update: if signed() && resource.data.owner == me() && request.resource.data.owner == me();
+      allow delete: if signed() && resource.data.owner == me();
+    }
+
+    // Campanhas: o Mestre administra; o jogador só pode entrar ou sair (mexer na própria chave de members).
+    match /campaigns/{c} {
+      allow read: if signed() && (resource.data.gm == me() || me() in resource.data.members);
+      allow create: if signed() && request.resource.data.gm == me() && request.resource.data.members.size() == 0;
+      allow update: if signed() && (
+        (resource.data.gm == me() && request.resource.data.gm == me() && request.resource.data.code == resource.data.code)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+            && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([me()]))
+      );
+      allow delete: if signed() && resource.data.gm == me();
+
+      match /rolls/{r} {
+        allow read: if signed() && inCamp(c);
+        allow create: if signed() && inCamp(c) && request.resource.data.uid == me()
+                      && request.resource.data.text is string && request.resource.data.text.size() <= 600;
+        allow delete: if signed() && camp(c).gm == me();
+        // Reações: cada membro só mexe na própria chave de rx, com um dos cinco valores.
+        allow update: if signed() && inCamp(c)
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rx'])
+                      && request.resource.data.rx.diff(resource.data.get('rx', {})).affectedKeys().hasOnly([me()])
+                      && (!(me() in request.resource.data.rx) || request.resource.data.rx[me()] in ['clap', 'gasp', 'dice', 'skull', 'fire']);
+      }
+      match /gm/{doc} {
+        allow read, write: if signed() && camp(c).gm == me();
+      }
+    }
+
+    // Código de convite → campanha.
+    match /codes/{code} {
+      allow get: if signed();
+      allow create: if signed() && request.resource.data.gm == me();
+      allow delete: if signed() && resource.data.gm == me();
+    }
+
+    // Perfil do site (conquistas, coleção, dias de visita): só o próprio usuário.
+    match /users/{uid}/meta/{d} {
+      allow read, write: if signed() && uid == me();
+    }
+
+    // Perfil público: só existe se o dono ligar; qualquer pessoa lê; só o dono escreve ou apaga.
+    match /profiles/{uid} {
+      allow read: if true;
+      allow create, update: if signed() && uid == me() && request.resource.data.uid == me()
+                            && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow delete: if signed() && uid == me();
+    }
+
+    // Vitrine da comunidade: resumo de uma ficha pública que o dono escolheu mostrar.
+    // Qualquer pessoa lê; o dono cria, atualiza e apaga; quem está logado só mexe na própria curtida.
+    match /showcase/{id} {
+      allow read: if true;
+      allow create: if signed() && request.resource.data.owner == me()
+                    && request.resource.data.likes.size() == 0
+                    && get(/databases/$(database)/documents/sheets/$(id)).data.owner == me()
+                    && get(/databases/$(database)/documents/sheets/$(id)).data.pub == true;
+      allow update: if signed() && (
+        (resource.data.owner == me() && request.resource.data.owner == me()
+          && request.resource.data.likes == resource.data.likes)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+            && request.resource.data.likes.diff(resource.data.likes).affectedKeys().hasOnly([me()])
+            && (!(me() in request.resource.data.likes) || request.resource.data.likes[me()] == true))
+      );
+      allow delete: if signed() && resource.data.owner == me();
+    }
+
+    // Índice pessoal das campanhas de cada usuário.
+    match /users/{uid}/camps/{c} {
+      allow read, write: if signed() && uid == me();
+    }
+  }
+}

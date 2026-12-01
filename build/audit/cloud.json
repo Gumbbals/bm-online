@@ -1,0 +1,77 @@
+[
+ {
+  "flow": "migração: 10 fichas antigas aparecem",
+  "pass": true,
+  "info": "10"
+ },
+ {
+  "flow": "migração: ficha antiga salva ganha v e rev, sem perder campos",
+  "pass": true,
+  "info": "{'v': 1, 'rev': 2, 'name': 'Antiga 3 editada', 'dname': 'Antiga 3 editada', 'notes': 'nnn'}"
+ },
+ {
+  "flow": "lixeira local: excluir move para a lixeira",
+  "pass": true,
+  "info": "(9, 1)"
+ },
+ {
+  "flow": "lixeira local: restaurar",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "lixeira local: excluir de vez",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "lixeira local: some sozinha depois de 30 dias",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "conflito local: a 2ª aba avisa em vez de apagar a 1ª",
+  "pass": true,
+  "info": "(1, 'Versão A')"
+ },
+ {
+  "flow": "conflito local: guardar como cópia mantém as duas versões",
+  "pass": true,
+  "info": "['Versão A', 'Versão B (cópia)']"
+ },
+ {
+  "flow": "nuvem: entrar com Google (falso)",
+  "pass": true,
+  "info": "http://127.0.0.1:8790/index.html#/fichas"
+ },
+ {
+  "flow": "nuvem: criar ficha na nuvem",
+  "pass": true,
+  "info": "mx541cg90v6nc4z"
+ },
+ {
+  "flow": "conflito na nuvem: avisa e não apaga",
+  "pass": true,
+  "info": "(1, 'Nuvem A')"
+ },
+ {
+  "flow": "conflito na nuvem: gravar por cima de propósito",
+  "pass": true,
+  "info": "(2, 'Nuvem B')"
+ },
+ {
+  "flow": "lixeira na nuvem: excluir marca trashed e tira o link público",
+  "pass": true,
+  "info": "1796154579430"
+ },
+ {
+  "flow": "lixeira na nuvem: restaurar",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "flow": "sem erros de página",
+  "pass": true,
+  "info": "[]"
+ }
+]

@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+B='http://127.0.0.1:8790/'
+ok=lambda c,m,x='':print('PASS' if c else 'FAIL',m,x)
+with sync_playwright() as p:
+  b=p.chromium.launch();c=b.new_context();c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';try{localStorage.setItem('bm-tour-done','1')}catch(e){}")
+  pg=c.new_page();reqs=[];pg.on('request',lambda r:reqs.append(r.url));errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'index.html#/');pg.wait_for_timeout(2500)
+  ok(not any('fakefb' in u or 'firebase.js' in u for u in reqs),'1ª visita no início: Firebase não baixa')
+  ok('Entrar' in pg.text_content('#acct') or 'Sign in' in pg.text_content('#acct'),'cabeçalho mostra Entrar',pg.text_content('#acct'))
+  pg.click('#acct');pg.wait_for_timeout(1500)
+  ok(any('fakefb' in u for u in reqs),'ir para Entrar carrega o Firebase')
+  pg.click('#g');pg.wait_for_timeout(1500)
+  ok(pg.evaluate("localStorage.getItem('bm-authed')")=='1','login marca bm-authed',pg.url)
+  ok('Tester' in pg.text_content('#acct'),'cabeçalho mostra o usuário',pg.text_content('#acct'))
+  pg.goto(B+'robots.txt');reqs.clear();pg.goto(B+'index.html#/');pg.wait_for_timeout(2500)
+  ok(any('fakefb' in u for u in reqs) and 'Tester' in pg.text_content('#acct'),'voltar ao início logado: carrega na hora e mostra o usuário',pg.text_content('#acct'))
+  pg.goto(B+'index.html#/compendio/caminhos/Fool');pg.wait_for_timeout(1500);pg.goto(B+'index.html#/fichas');pg.wait_for_timeout(2000)
+  ok('Tester' in pg.text_content('#acct'),'fichas logado')
+  ok(not errs,'sem erros',errs[:3])
+  b.close()

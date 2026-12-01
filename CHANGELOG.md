@@ -1,0 +1,88 @@
+# B&M Online: histórico de versões
+
+Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
+
+## bm-v21 (2026-12-01)
+
+**Manutenção**
+- Publicação automática pelo GitHub Actions (`.github/workflows/deploy.yml`): todo push na `main` que mexe em `www/` publica nos dois domínios.
+- A ficha é montada a partir de fontes separadas (`ficha/assemble.py`), com saída idêntica à anterior.
+- 49 scripts de sondagem movidos para `arquivo/`.
+
+## bm-v20 (2026-12-01)
+
+**Identidade visual (ciclo 7)**
+- `css/tokens.css` é a fonte única de cores, fontes, escala tipográfica e raios.
+  - O site, a ficha (embutido no build) e as páginas estáticas usam os mesmos tokens.
+  - As cores literais do tema da ficha caíram de 58 para 15.
+- Estilos inline repetidos na ficha viraram classes utilitárias: 172 → 88. O visual foi conferido por comparação de capturas.
+- Correção: "Teste de Sequência (1 dado)" no singular.
+
+## bm-v19 (2026-12-01)
+- Distribuição sugerida por Caminho.
+- Múltiplos caminhos na criação guiada de Alta Sequência.
+- Mais de 30 textos da ficha em PT que vazavam em inglês.
+- Meta description e canonical na ficha.
+
+## bm-v18 (2026-12-01)
+
+**Acessibilidade (ciclo 4)**
+- Todo campo da ficha tem nome acessível: rótulos soltos e títulos de card ligados por `aria-labelledby`, montado automaticamente em `v2/deco.js`.
+- Resultados das rolagens anunciados por `aria-live`.
+- Diálogos da ficha prendem o foco, fecham com Esc e devolvem o foco.
+- Contraste de `--faint` subiu de 3,71:1 para 5,67:1.
+- `summary` com 24 px de altura.
+
+**Uso em mesa e mobile**
+- Rolagens rápidas no topo da aba Jogo: as últimas 4 paradas e o teste de Sequência, em 1 toque.
+- O relógio decorativo do cabeçalho não alarga a página.
+
+**Impressão**
+- A aba Imprimir sai em tinta escura sobre papel branco, em A4, numa página.
+
+**SEO (ciclo 8)**
+- 46 páginas estáticas do compêndio (`/caminhos/<caminho>/` e `/en/pathways/<path>/`), com canonical, hreflang, OG e breadcrumb.
+- `sitemap.xml` com alternativas por idioma.
+- Link no rodapé do site.
+
+**PWA**
+- Service worker gerado por `build/make_sw.py`, com pré-cache de 33 arquivos. Site e ficha abrem offline depois da 1ª visita.
+- Aviso de versão nova com botão de recarregar.
+
+**Manutenção**
+- `build/audit/run_tests.py` roda 8 suítes (95 asserções) num comando.
+- `build/release.sh` prepara uma versão.
+- Backups antigos movidos para `arquivo/`.
+
+## bm-v17 (2026-12-01): desempenho (ciclo 3)
+- Herói da página inicial pré-renderizado no HTML (`build/prerender_hero.py`).
+- Telas públicas não esperam o Firebase.
+- Firebase só é carregado na 1ª visita quando a pessoa vai a uma tela de conta.
+- `caminhos.json` (2,5 MB) dividido em índice + um arquivo por Caminho (`build/split_caminhos.py`).
+- Fontes woff2 com subconjunto latino: 413 → 126 KB.
+- Ficha: fontes compartilhadas com o site, habilidades baixadas por Caminho (`data/abl/`) e desenhos assíncronos.
+- Correção do bug 24: a ficha embutida fica travada até os dados chegarem.
+
+**Resultado (Lighthouse mobile)**
+
+| | LCP | Nota |
+|---|---|---|
+| Início | 5,5 → 1,7 s | 98 |
+| Ficha | 5,9 → 1,7 s | 99 |
+
+A primeira visita caiu de 1,49 MB para ~450 KB.
+
+## bm-v16 (2026-12-01): dados e segurança (ciclos 1–2)
+- Esquema versionado (`v`, `rev`), com migração de fichas antigas.
+- Gravação com detecção de conflito entre abas, local e na nuvem (transação).
+- Lixeira de 30 dias.
+- Cabeçalhos de segurança: CSP, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options e COOP.
+- 41 testes das regras do Firestore no emulador.
+- Ganhos de atributo das habilidades aplicados automaticamente na ficha, com origem, opção de desligar e migração.
+- Criação guiada no idioma do site, com aviso de pontos livres.
+
+## bm-v12 a bm-v15 (2026-11)
+- Troca de caminho a partir da Seq. 4 (grupo Senhor dos Mistérios: Seq. 3).
+- Várias trocas na Seq. 0 e Grande Antigo.
+- Beyonders de 2–3 caminhos na criação de Alta Sequência.
+- Troca ao beber a poção de um caminho vizinho.

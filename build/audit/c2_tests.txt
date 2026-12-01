@@ -1,0 +1,43 @@
+PASS migração: 10 fichas antigas aparecem 10
+PASS migração: ficha antiga salva ganha v e rev, sem perder campos {'v': 1, 'rev': 2, 'name': 'Antiga 3 editada', 'dname': 'Antiga 3 editada', 'notes': 'nnn'}
+PASS lixeira local: excluir move para a lixeira (9, 1)
+PASS lixeira local: restaurar 
+PASS lixeira local: excluir de vez 
+PASS lixeira local: some sozinha depois de 30 dias 
+PASS conflito local: a 2ª aba avisa em vez de apagar a 1ª (1, 'Versão A')
+PASS conflito local: guardar como cópia mantém as duas versões ['Versão A', 'Versão B (cópia)']
+PASS nuvem: entrar com Google (falso) http://127.0.0.1:8790/index.html#/fichas
+PASS nuvem: criar ficha na nuvem mx49szuy0kgkz0n
+PASS conflito na nuvem: avisa e não apaga (1, 'Nuvem A')
+PASS conflito na nuvem: gravar por cima de propósito (2, 'Nuvem B')
+PASS lixeira na nuvem: excluir marca trashed e tira o link público 1796103803319
+PASS lixeira na nuvem: restaurar 
+PASS sem erros de página []
+PASS criação guiada: cria a ficha http://127.0.0.1:8790/index.html#/ficha/Lmx49ufm8p2zjwn
+PASS ficha: beber a próxima poção gain 0->1
+PASS ficha: rolagem comum 6
+PASS ficha: exportar e importar sem perda campos diferentes: []
+PASS ficha: troca de caminho Visionary
+PASS ficha: Interlúdio sess 2
+PASS segurança: XSS nos campos da ficha 0 execuções
+PASS segurança: XSS na lista de fichas do site 0 execuções
+PASS offline: ficha abre sem rede 14677
+FAIL offline: site abre sem rede Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:8790/index.html#/fichas
+PASS i18n: trocar idioma não perde dados Lang
+PASS sem erros de página nos fluxos []
+PASS Vidente: Percepção 1 + habilidade 1 = 2 2
+PASS Sem Face, Seq. 6: Percepção 4, Destreza 2, Aparência 2, Manipulação 4 {'Perception': '4', 'Dexterity': '2', 'Appearance': '2', 'Manipulation': '4'}
+PASS card lista os 4 ganhos Attribute gains from abilities |  | The attribute gains written in your Sequences' abilities are added to the sheet automatically, on top of the Attribute Value Increase. Untick one only if the Narrat
+PASS desligar um ganho tira o ponto 
+PASS ficha antiga: sem contagem dupla enquanto não decide 2
+PASS ficha antiga: pergunta antes de mexer 
+PASS converter: extra vira automático, valor igual ('2', {'Perception': 0}, 2)
+PASS manter: extra fica e o automático desliga {'Fool-9-Perception': True}
+PASS vários caminhos: só os ganhos das Sequências bebidas ['Fool-6-Appearance', 'Fool-6-Manipulation', 'Fool-8-Dexterity', 'Fool-9-Perception']
+PASS Visionário: ganhos que repetem o aumento automático ficam em “Não somados” 
+PASS PT sem inglês no card []
+PASS sem erros de página []
+Call log:
+  - navigating to "http://127.0.0.1:8766/www/robots.txt", waiting until "load"
+
+done
