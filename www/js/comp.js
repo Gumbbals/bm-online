@@ -28,14 +28,14 @@ async function tables(box,arg){const x=TB();bev('tables');
  const D=TBC[L]||(TBC[L]=await (await fetch('data/tables-'+(L==='pt'?'pt':'en')+'.json')).json());
  const chs=[...new Map(D.map(d=>[d.c,d.cn])).entries()];
  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
- const IDX=D.map(d=>norm([d.cn,d.s,d.t,...d.r.flat()].join(' ')));
+ const IDX=D.map(d=>norm([d.cn,d.s,d.t,d.n||'',...d.r.flat()].join(' ')));
  box.innerHTML=`<p class="sub">${esc(x.sub)}</p><div class="row tbf"><input type="search" id="tq" class="sp" placeholder="${esc(x.q)}" aria-label="${esc(x.q)}"><select id="tc" aria-label="${esc(x.all)}"><option value="">${esc(x.all)}</option>${chs.map(([n,cn])=>`<option value="${n}">${esc(x.ch)} ${n} · ${esc(cn)}</option>`).join('')}</select><button class="btn ghost sm" type="button" id="topen">${esc(x.open)}</button></div><p class="muted sm" id="tn" aria-live="polite"></p><div id="tl"></div>`;
  const tl=$('#tl',box),tn=$('#tn',box),q=$('#tq',box),cs=$('#tc',box);
  const tbl=r=>`<div class="tw"><table class="t lt"><tr>${r[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${r.slice(1).map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`;
  const draw=()=>{const k=norm(q.value.trim()),cf=cs.value;let last=0,h='',n=0;
   D.forEach((d,i)=>{if(cf&&String(d.c)!==cf)return;if(k&&!k.split(/\s+/).every(w=>IDX[i].includes(w)))return;n++;
    if(d.c!==last){if(last)h+='</section>';h+=`<section class="tbch"><h3>${esc(x.ch)} ${d.c} · ${esc(d.cn)}</h3>`;last=d.c}
-   h+=`<details class="panel tbx" data-i="${i}" ${k?'open':''}><summary><b>${esc(d.t||d.s)}</b> <span class="muted sm">· ${esc(d.s)}</span></summary><p class="cite">${esc(x.book)}, ${esc(x.ch.toLowerCase())} ${d.c} · ${esc(d.s)}</p>${k?tbl(d.r):''}</details>`});
+   h+=`<details class="panel tbx" data-i="${i}" ${k?'open':''}><summary><b>${esc(d.t||d.s)}</b> <span class="muted sm">· ${esc(d.s)}</span></summary><p class="cite">${esc(x.book)}, ${esc(x.ch.toLowerCase())} ${d.c} · ${esc(d.s)}</p>${d.n?`<p class="sub sm">${esc(d.n)}</p>`:''}${k?tbl(d.r):''}</details>`});
   if(last)h+='</section>';tl.innerHTML=n?h:`<p class="empty">${esc(x.none)}</p>`;tn.textContent=x.n(n,D.length)};
  tl.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open&&!d.querySelector('table'))d.insertAdjacentHTML('beforeend',tbl(D[+d.dataset.i].r))},true);
  let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};cs.onchange=draw;
