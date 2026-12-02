@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
-        with: {node-version: '20'}
+      - uses: actions/setup-node@v5
+        with: {node-version: '22'}
       - name: Dependências
         run: |
           pip install "playwright==1.63.0"
@@ -25,7 +25,7 @@ jobs:
           cd build/audit && npm ci --no-audit --no-fund
       - name: Suíte de testes
         run: python build/audit/run_tests.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with: {name: resultados-dos-testes, path: build/audit/tests.json}
   deploy:
@@ -33,7 +33,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
