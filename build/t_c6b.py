@@ -13,9 +13,14 @@ with sync_playwright() as p:
   sun=pg.locator('main button.pcard[data-path="Sun"]');(sun.first.click() if sun.count() else None);pg.wait_for_timeout(300)
   pg.locator('main button:has-text("Next")').last.click();pg.wait_for_timeout(1500)
   seq4=pg.locator('main button.opt:has-text("Sequence 4")')
+  try:seq4.first.wait_for(timeout=20000)
+  except Exception:pass
   ok(seq4.count()>0,'Sequência 4 disponível')
   if seq4.count():seq4.first.click();pg.wait_for_timeout(2500)
   fr=next((f for f in pg.frames if 'ficha.html' in f.url),None)
+  for _ in range(40):
+    if fr and fr.evaluate("[...document.querySelectorAll('#vbuild > .card')].some(c=>c.offsetParent!==null&&/Multiple pathways/.test((c.querySelector('h2')||{}).textContent||''))"):break
+    pg.wait_for_timeout(500)
   vis=fr.evaluate("[...document.querySelectorAll('#vbuild > .card')].filter(c=>c.offsetParent!==null).map(c=>(c.querySelector('h2')||{}).textContent||'')") if fr else []
   ok(any('Multiple pathways' in v for v in vis),'card de múltiplos caminhos visível na etapa da Sequência',vis)
   ok(pg.evaluate("!document.getElementById('fb').hidden"),'quadro da ficha aparece nessa etapa')
