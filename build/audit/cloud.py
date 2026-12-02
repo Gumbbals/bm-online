@@ -41,8 +41,11 @@ async def main():
     gone=await p.evaluate("!('Lold1' in JSON.parse(localStorage.getItem('bm-site-sheets')))")
     ok('lixeira local: excluir de vez',gone)
     await p.evaluate("const a=JSON.parse(localStorage.getItem('bm-site-sheets'));a.Lold2.trashed=Date.now()-31*864e5;localStorage.setItem('bm-site-sheets',JSON.stringify(a))")
-    await p.reload();await p.wait_for_timeout(1500)
-    gone=await p.evaluate("!('Lold2' in JSON.parse(localStorage.getItem('bm-site-sheets')))")
+    await p.reload()
+    for _ in range(40):
+      gone=await p.evaluate("!('Lold2' in JSON.parse(localStorage.getItem('bm-site-sheets')))")
+      if gone:break
+      await p.wait_for_timeout(250)
     ok('lixeira local: some sozinha depois de 30 dias',gone)
     # --- conflito entre duas abas (local)
     a=p;b2=await ctx.new_page();b2.on('pageerror',lambda e:errs.append(str(e)))

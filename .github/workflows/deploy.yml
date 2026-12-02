@@ -8,6 +8,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+# Uma publicação por vez: um push novo espera o anterior terminar, sem dois deploys ao mesmo tempo.
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest

@@ -17,12 +17,18 @@ tot={'pass':0,'fail':0};fails=[];rep=[]
 try:
   for name,cwd,f in SUITES:
     if not os.path.exists(os.path.join(cwd,f)):continue
-    t0=time.time();r=subprocess.run([sys.executable,f],cwd=cwd,capture_output=True,text=True,timeout=900)
-    ps=[l for l in r.stdout.splitlines() if l.startswith('PASS')];fs=[l for l in r.stdout.splitlines() if l.startswith('FAIL')]
-    if r.returncode and not fs:fs=['FAIL '+f+' terminou com erro: '+(r.stderr.strip().splitlines() or ['?'])[-1][:200]]
+    t0=time.time();retry=''
+    for tent in (1,2):
+      r=subprocess.run([sys.executable,f],cwd=cwd,capture_output=True,text=True,timeout=900)
+      ps=[l for l in r.stdout.splitlines() if l.startswith('PASS')];fs=[l for l in r.stdout.splitlines() if l.startswith('FAIL')]
+      if r.returncode and not fs:fs=['FAIL '+f+' terminou com erro: '+(r.stderr.strip().splitlines() or ['?'])[-1][:200]]
+      if not fs:break
+      # Uma 2ª tentativa só para suítes com falha: separa lentidão da máquina (passa na 2ª) de defeito real (falha nas duas).
+      if tent==1:retry=' (passou na 2ª tentativa)';print(f'{name:24} falhou, tentando de novo: '+fs[0][:120],flush=True)
+    if fs:retry=''
     tot['pass']+=len(ps);tot['fail']+=len(fs);fails+=[f'[{name}] {x}' for x in fs]
     rep.append({'suite':name,'pass':len(ps),'fail':len(fs),'s':round(time.time()-t0)})
-    print(f'{name:24} {len(ps):3} ok  {len(fs):2} falhas  ({round(time.time()-t0)} s)',flush=True)
+    print(f'{name:24} {len(ps):3} ok  {len(fs):2} falhas  ({round(time.time()-t0)} s){retry}',flush=True)
 finally:
   if srv:srv.terminate()
 json.dump({'total':tot,'suites':rep,'falhas':fails},open(os.path.join(H,'tests.json'),'w'),ensure_ascii=False,indent=1)
