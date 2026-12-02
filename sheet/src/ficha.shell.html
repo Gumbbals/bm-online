@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyonder Character Sheet</title>
+<!--@include fonts.html -->
+<style>
+/* VOICE: a Beyonder's registration dossier, calm and precise, the books' own look.
+   IDEA: the case file a Nighthawks clerk keeps: ruled fields, stamped Sequence, a wound card.
+   PICTURE: the Sequence clock seal in the header; in Play, the Integrity box row itself.
+   COLOUR and TYPE: the books' lavender paper, navy ink, one gold accent; Cinzel + EB Garamond.
+   LAYOUT: sticky budget strip; Build = form columns; Play = wound card, pools, dice. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceaf3,#13152a);--card:light-dark(#f8f7fc,#1b1e38);--ink:light-dark(#1d2150,#e7e6f4);
+--soft:light-dark(#5b5f86,#a9abcc);--line:light-dark(#cfcce0,#33375c);--gold:light-dark(#9a7426,#d7b467);
+--navy:light-dark(#1d2150,#c9c8ee);--bad:light-dark(#a3262a,#ff8a85);--ok:light-dark(#2f6b45,#8fd3a6);
+--B:light-dark(#7d84b8,#8d93cc);--L:light-dark(#1d2150,#c9c8ee);--A:light-dark(#a3262a,#ff7b74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.cz{font-family:Cinzel,"Times New Roman",serif;font-weight:700;letter-spacing:.02em}
+h2{font-size:var(--bm-fs-base);margin:0 0 10px;color:var(--navy)}h3{font-size:var(--bm-fs-sm);margin:0 0 6px;color:var(--soft)}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:var(--bm-fs-md);min-height:44px}
+textarea{min-height:76px;resize:vertical}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:6px;min-height:40px;padding:6px 12px}
+button:hover{border-color:var(--gold)}button.pri{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:22px 0 10px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.kick{font-size:var(--bm-fs-sm);color:var(--soft);font-family:Cinzel,serif}
+#nm{font:700 clamp(26px,4vw,40px)/1.1 Cinzel,serif;border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;min-height:0;border-radius:0}
+.seal{display:flex;gap:14px;align-items:center}
+.seal .t{font-size:var(--bm-fs-sm);color:var(--soft);text-align:right}.seal b{display:block;font:700 18px Cinzel,serif;color:var(--ink)}
+.strip{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:4px;margin-right:auto}.tabs a{font:700 14px Cinzel,serif;color:var(--soft);text-decoration:none;padding:9px 14px;border-radius:6px;border:1px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--line);background:var(--card)}
+.chip{font-size:var(--bm-fs-sm);padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.chip b{font-variant-numeric:tabular-nums}.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.ok{border-color:var(--ok)}
+main{padding:18px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.span{grid-column:1/-1}
+.row{display:flex;align-items:center;gap:8px;min-height:36px;border-bottom:1px dotted var(--line)}
+.row:last-child{border-bottom:0}.row .n{flex:1}.row .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sm{font-size:var(--bm-fs-sm);color:var(--soft)}.warn{color:var(--bad);font-size:var(--bm-fs-sm)}
+.dots{display:flex;gap:2px}.dots button{width:26px;height:30px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center}
+.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--navy);display:block}
+.dots i.f{background:var(--navy)}.dots i.x{border-style:dashed;opacity:.45}
+.tag{font-size:var(--bm-fs-xs);padding:1px 6px;border-radius:4px;border:1px solid var(--gold);color:var(--gold);white-space:nowrap}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:var(--bm-fs-sm);color:var(--soft);margin:8px 0 3px}
+.step{display:inline-flex;align-items:center;gap:6px}.step button{width:36px;min-height:36px;padding:0}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.stat div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.stat small{display:block;font-size:var(--bm-fs-sm);color:var(--soft)}
+.stat b{font:700 20px Cinzel,serif}
+/* Play */
+.wound{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.box{width:clamp(38px,6vw,52px);aspect-ratio:1;border:2px solid var(--navy);border-radius:4px;display:grid;place-items:center;font:700 18px Cinzel,serif;background:var(--card);padding:0}
+.box.B{background:var(--B);color:#fff;border-color:var(--B)}.box.L{background:var(--L);color:var(--bg)}.box.A{background:var(--A);color:#fff;border-color:var(--A)}
+.cond{font:700 22px Cinzel,serif}.pips{display:flex;flex-wrap:wrap;gap:4px}
+.pip{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);padding:0;min-height:0}.pip.f{background:var(--gold)}
+.dice{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.d{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;border:1.5px solid var(--line);font:700 17px Cinzel,serif}
+.d.s{border-color:var(--navy);background:var(--navy);color:var(--bg)}.d.c{background:var(--gold);border-color:var(--gold);color:#fff}.d.o{border-color:var(--bad);color:var(--bad)}
+.res{font:700 24px Cinzel,serif}.log{font-size:var(--bm-fs-sm);max-height:220px;overflow:auto}
+.log div{border-bottom:1px dotted var(--line);padding:4px 0}
+#ov{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;z-index:9;padding:16px}
+#ov.on{display:grid}#ov .card{max-width:640px;width:100%}
+@media print{.strip,header .seal,.noprint,#ov{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.pv .sm{color:#000}main{padding:0}.box{border-color:#000}}
+@media(max-width:600px){.top{grid-template-columns:1fr}.seal{justify-content:flex-start}.seal .t{text-align:left}.f2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.d{animation:pop .25s ease}@keyframes pop{from{transform:rotate(-25deg) scale(.6);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div><div class="kick"><a href="index.html" target="_top" id="tomesa" style="color:inherit">Mesa B&amp;M</a> · Beyonders &amp; Mysteries · Character Sheet</div>
+      <input type="text" id="nm" placeholder="Character name" aria-label="Character name"></div>
+    <div class="seal" id="seal"></div>
+  </div>
+</header>
+<div class="strip"><div class="wrap">
+  <nav class="tabs"><a href="#build" id="tb">Build</a><a href="#play" id="tp">Play</a><a href="#gear" id="tg">Gear</a><a href="#mystic" id="tm">Mysticism</a><a href="#journal" id="tj">Journal</a><a href="#print" id="tq">Print</a></nav>
+  <span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
+</div></div>
+<main class="wrap">
+  <section id="vbuild" class="grid"></section>
+  <section id="vplay" class="grid" hidden></section>
+  <section id="vgear" class="grid" hidden></section>
+  <section id="vjournal" class="grid" hidden></section>
+  <section id="vmystic" class="grid" hidden></section>
+  <section id="vprint" class="grid" hidden></section>
+</main>
+<div id="ov" role="dialog" aria-modal="true"><div class="card" id="ovc"></div></div>
+<script>
+{
+const ATTR={Physical:['Strength','Dexterity','Stamina'],Social:['Presence','Manipulation','Appearance'],Mental:['Perception','Intelligence','Wisdom']};
+const ABIL={Talents:['Initiative','Athletics','Brawl','Dodge','Empathy','Expression','Intimidation','Leadership','Sleight of Hand','Subterfuge'],
+ Skills:['Crafts','Drive','Etiquette','Firearms','Meditation','Melee','Performance','Stealth','Survival','Machinery'],
+ Knowledges:['Academics','Engineering','Cosmology','Enigmas','Investigation','Law','Linguistics','Medicine','Mysticism','Occult']};
+const DANGER=['Mysticism','Occult','Cosmology'];
+function dLim(seq,a){if(seq!==null&&seq<=4)return 5;const men=S.bg.Mentor>0||S.adv.some(x=>/spiritual mentor/i.test(x.n||''));if(seq!==null&&seq<=5&&men){const other=DANGER.find(k=>k!==a&&S.abil[k]>3);return other?3:4}return 3}
+const BG=['Allies','Contacts','Spirituality','Inheritance','Beyonder Organization','Influence','Mentor','Resources'];
+const MONEY=['Nothing / nothing','40 Soli / 15 Soli','15 Pounds / 60 Soli','150 Pounds / 12 Pounds','1,000 Pounds / 60 Pounds','10,000 Pounds / 500 Pounds'];
+const TIERS={Mundane:{sp:0,cap:0,cu:10,bg:7},'Low Sequence':{sp:1,cap:2,cu:15,bg:7},'Mid Sequence':{sp:3,cap:5,cu:20,bg:7},'High Sequence':{sp:6,cap:8,cu:25,bg:7},'Beyond the Sequences':{sp:10,cap:10,cu:30,bg:10}};
+//@include data/P.js
+//@include data/SEQ.js
+//@include data/FD.js
+const SPI={Mystic:[2,4,6,8,10,12,14,16,18,20],Mixed:[1,3,5,7,9,11,13,15,17,20],Corporeal:[1,2,3,5,7,9,12,15,18,20]};
+const INT={Mystic:[8,8,10,10,10,15,15,15,15,20],Mixed:[8,9,10,11,12,15,16,17,18,20],Corporeal:[8,10,12,13,14,16,17,18,19,20]};
+//@include data/ACEIL.js
+// Ganhos de atributo permanentes das habilidades (Volumes I/II), que somam ao Aumento de Valor de Atributo. Gerado do texto das habilidades.
+// EFXR: ganhos que coincidem com o aumento automático do primário/secundário e podem ser o mesmo ponto: não são somados (revisar).
+//@include data/EFX.js
+//@include data/EFXR.js
+//@include data/ABL.js
+//@include data/ARCH.js
+//@include data/ADV.js
+const COND=[[5,'Unharmed',0,''],[4,'Bruised',1,''],[3,'Wounded',2,''],[2,'Badly Wounded',3,'No running or jumping.'],[1,'Crippled',5,'A single action per turn.'],[0,'Incapacitated',0,'']];
+const KEY='bm-sheet-v1';const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const blank=()=>{const a={},b={},g={};Object.values(ATTR).flat().forEach(x=>a[x]=1);Object.values(ABIL).flat().forEach(x=>b[x]=0);BG.forEach(x=>g[x]=0);
+ return {sv:2,efxOff:{},efxAsk:[],name:'',player:'',who:'',want:'',stops:'',tier:'Low Sequence',path:'Fool',buy:0,arch1:'',arch2:'',det:1,detT:1,attr:a,ex:{},abil:b,bg:g,adv:[],dis:[],gift:false,giftA:'',pic:'',ico:'',icp:null,acting:false,dmg:[],spi:null,trans:0,dig:0,gear:'',bonds:'',notes:'',log:[],san:0,rung:0,der:'',anch:0,cnd:{},exh:0,tsess:0,marks:0,xp:0,loose:0,cvr:0,uniq:false,sefi:false,cash:0,inv:[],art:[],jr:[],npc:[],clues:'',emb:'',sess:1,gain:0,wear:0,shd:0,ritd:{},xpb:{attr:{},abil:{},bg:{},det:0},xps:0,xph:[],sus:0,mcf:false,mbox:0,upk:0,auu:0,ef:{},prev:null,_id:'',cst:0,scnd:{},pst:{},curse:'',dv:{},perm:[],goo:false,gooR:0,gooS:0,goog:{},gooF:false,myp:'',rt:{},openrit:false}};
+// Carrega uma ficha salva (de qualquer versão) sem perder campos. Fichas anteriores à v2 somavam à mão,
+// em "extra", os ganhos de atributo das habilidades que agora são automáticos: perguntamos antes de mexer.
+function fromRaw(o){const old=!o||!o.sv||o.sv<2;const s=Object.assign(blank(),o||{});if(old){s.sv=2;s.efxMig=true}return s}
+let S=blank();
+try{const j=localStorage.getItem(KEY);if(j)S=fromRaw(JSON.parse(j))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof putSlot==='function')putSlot()};
+// ---------- pathway switching (Permutability) ----------
+const GRP=[['Sefirah Castle','Lord of Mysteries',['Fool','Door','Error']],['Chaos Sea','God Almighty',['Visionary','Sun','Tyrant','White Tower','Hanged Man']],['River of Eternal Darkness','Eternal Darkness',['Darkness','Death','Twilight Giant']],['City of Calamity','Calamity of Destruction',['Demoness','Red Priest']],['Knowledge Moor','Demon of Knowledge',['Hermit','Paragon']],['Key of Light','Key of Light',['Wheel of Fortune']],['Brood Hive','Goddess of Origins',['Mother','Moon']],['Tenebrous World','Father of Devils',['Abyss','Chained']],['Nation of Disorder','The Anarchy',['Black Emperor','Justiciar']]];
+const grpOf=p=>GRP.find(g=>g[2].includes(p))||GRP[0];
+const origin=()=>(S.perm&&S.perm.length)?S.perm[0].from:S.path;
+const owned=()=>{const o=[];(S.perm||[]).forEach(x=>{if(!o.includes(x.from))o.push(x.from)});if(!o.includes(S.path))o.push(S.path);return o};
+function segs(seq){const L=[];let top=9;(S.perm||[]).forEach(x=>{L.push({p:x.from,top,bot:x.dr?x.at+1:x.at});top=x.at});L.push({p:S.path,top,bot:seq});return L}
+const route=()=>[...(S.perm||[]).map(x=>x.from),S.path].map(esc).join(' → ');
+// Permutabilidade: da Sequência 4 em diante; o grupo do Senhor dos Mistérios (Tolo, Porta, Erro) só a partir da Sequência 3.
+const pmStart=p=>grpOf(p||origin())[1]==='Lord of Mysteries'?3:4;
+const pmMax=seq=>{const st=pmStart();return seq===null||seq>st?1:seq===st?2:seq>0?3:grpOf(origin())[2].length};
+function fixChain(){const P2=S.perm||[];let cur=origin();P2.forEach(x=>{x.from=cur;cur=x.to});if(P2.length)S.path=cur}
+function multiCard(d){const ST=pmStart();if(d.seq===null||d.seq>ST)return (S.perm||[]).length?`<div class="card span"><h2>Multiple pathways</h2><p class="warn">Pathway switches need Sequence ${ST} or lower. Buy Sequence Points or remove the pathways.</p><button data-act="permundo">Remove the last pathway</button></div>`:'';const g=grpOf(origin()),P2=S.perm||[],max=Math.min(pmMax(d.seq),g[2].length);
+ let h=`<div class="card span"><h2>Multiple pathways</h2>
+ <p class="sm">From Sequence ${ST} onward a Beyonder can switch to a compatible neighboring pathway of the group, ${esc(g[1])}, keeping every power already gained (Permutability, Rulebook, Ch. 6). Record here the switches the character made before the campaign: up to 2 pathways at Sequence ${ST}, up to 3 from Sequence ${ST-1} onward, and at Sequence 0 as many as the group has. Switches made at creation need no roll.</p>`;
+ if(g[2].length<2)return h+'<p class="sm">This group has a single pathway: no switch is possible.</p></div>';
+ h+=`<p><b>1.</b> ${esc(origin())} Pathway · <span class="sm">origin, from Sequence 9</span></p>`;
+ P2.forEach((x,i)=>{const used=[origin(),...P2.slice(0,i).map(y=>y.to)],opts=g[2].filter(p=>p!==x.from&&!used.includes(p));
+  const prevAt=i?P2[i-1].at:ST,top=i?(prevAt===0?0:prevAt-1):ST,ats=[];for(let q=top;q>=d.seq;q--)ats.push(q);
+  h+=`<div class="f2" style="align-items:end;margin:6px 0"><div><label for="pm${i}t">${i+2}. Pathway</label><select id="pm${i}t" data-pm="${i}:to">${opts.map(p=>`<option value="${esc(p)}" ${p===x.to?'selected':''}>${esc(p)} Pathway</option>`).join('')}</select></div>
+  <div><label for="pm${i}a">Switched at</label><select id="pm${i}a" data-pm="${i}:at">${ats.map(q=>`<option value="${q}" ${q===x.at?'selected':''}>Sequence ${q}</option>`).join('')}</select></div></div>${x.c?'':`<div class="sm">Switched in play (${x.ok?'roll passed':'roll failed'}).</div>`}`});
+ const n=P2.length+1,last=P2.length?P2[P2.length-1].at:5,nextAt=P2.length?(last===0?0:last-1):ST,free=g[2].filter(p=>!owned().includes(p));
+ const canAdd=n<max&&nextAt>=d.seq&&free.length;
+ h+=`<div class="u-row u-mt8">${canAdd?'<button class="pri" data-act="pmadd">+ Add a pathway</button>':''}${P2.length?'<button data-act="permundo">Remove the last pathway</button>':''}</div>
+ <p class="sm">${n} of ${max} pathways at Sequence ${d.seq}.${n>=max?' To add more, buy more Sequence Points.':''} Profile, attribute increases, Integrity and Spirituality follow the origin pathway; the abilities of each pathway are on the Play tab.</p>`;
+ return h+'</div>'}
+// Caminho da próxima poção: beber a poção de um caminho vizinho é a troca (Permutabilidade).
+function nxOpts(d){const cur=d.seq,nx=cur===null?9:cur-1;if(cur===null||nx<0||nx>pmStart()||S.goo)return [];const P2=S.perm||[];if(P2.some(x=>x.at===nx)&&nx>0)return [];return grpOf(S.path)[2].filter(p=>p!==S.path)}
+const nextPath=d=>{const o=nxOpts(d);return o.includes(S._nxp)?S._nxp:S.path};
+function efxCard(d){const A=d.efxAll,ask=(S.efxAsk||[]),rv=d.seq===null?[]:segs(d.seq).flatMap(g=>Object.entries(EFXR[g.p]||{}).filter(([q])=>+q<=g.top&&+q>=g.bot).flatMap(([q,L])=>L.map(([a,n,src])=>({a,n,src,q:+q}))));
+ if(!A.length&&!rv.length)return '';const off=S.efxOff||{};const ask1=A.filter(e=>ask.includes(e.key));
+ return `<div class="card span"><h2>Attribute gains from abilities</h2>
+ <p class="sm">The attribute gains written in your Sequences' abilities are added to the sheet automatically, on top of the Attribute Value Increase. Untick one only if the Narrator ruled it out at your table.</p>
+ ${ask1.length?`<div class="warn u-box"><p class="u-m0 u-mb6">This sheet was made before the gains were automatic, and these look already added by hand in “extra”:</p>${ask1.map(e=>`<div class="sm">• <span>${esc(e.a)} +${e.n}</span> · <span>${esc(e.src)}</span> · <span>Sequence ${e.q}</span></div>`).join('')}<div class="u-row u-mt8"><button class="pri" data-act="efxconv">Move them from “extra” to automatic</button><button data-act="efxkeep">Keep my “extra” as it is</button></div></div>`:''}
+ ${A.map(e=>`<label style="display:flex;gap:8px;align-items:center;margin:3px 0"><input type="checkbox" data-efx="${esc(e.key)}" ${!off[e.key]&&!ask.includes(e.key)?'checked':''} ${ask.includes(e.key)?'disabled':''}> <span><span>${esc(e.a)} +${e.n}</span> <span class="sm">· <span>${esc(e.src)}</span> · <span>${esc(e.p)} Pathway</span> · <span>Sequence ${e.q}</span></span></span></label>`).join('')}
+ ${rv.length?`<details class="u-mt8"><summary class="sm u-ptr">Not added automatically (${rv.length})</summary><p class="sm">These gains match the automatic Attribute Value Increase of their Sequence and may be the same point. Add one in “extra” only if the Narrator says it comes on top.</p>${rv.map(e=>`<div class="sm">• <span>${esc(e.a)} +${e.n}</span> · <span>${esc(e.src)}</span> · <span>Sequence ${e.q}</span></div>`).join('')}</details>`:''}</div>`}
+const mythP=()=>S.myp&&owned().includes(S.myp)?S.myp:S.path;
+// ---------- derived ----------
+function D(){
+ const T=TIERS[S.tier],pts=Math.min(10,T.sp+(T.sp?S.buy:0)+(S.gain||0)),seq=pts?10-pts:null;
+ const pw=P.find(p=>p[0]===origin())||P[0],[,prof,pri,sec,s1,s2]=pw;
+ const cnt=arr=>seq===null?0:arr.filter(n=>n>=seq).length;
+ const priInc=Math.min(5,cnt(prof==='Corporeal'?[9,7,6,5,4]:[9,7,5,3,1])),secInc=cnt([8,6,4]);
+ const gb=a=>S.giftA&&S.giftA===a?1:0;
+ const acl=a=>seq===null?0:Math.max(0,...segs(seq).map(g=>(((ACEIL[g.p]||{})[g.bot]||{})[a]||0)));
+ const ceil=a=>Math.min(10,Math.max((a===pri?5+priInc:a===sec?Math.min(8,5+secInc):5+Math.floor(pts/5))+gb(a),acl(a)));
+ const inc=a=>a===pri?priInc:a===sec?secInc:0;
+ const efxAll=seq===null?[]:segs(seq).flatMap(g=>Object.entries(EFX[g.p]||{}).filter(([q])=>+q<=g.top&&+q>=g.bot).flatMap(([q,L])=>L.map(([a,n,src])=>({a,n,src,p:g.p,q:+q,key:g.p+'-'+q+'-'+a}))));
+ if(S.efxMig){S.efxAsk=efxAll.filter(e=>(+S.ex[e.a]||0)>=e.n).map(e=>e.key);S.efxMig=false}
+ const efxOn=efxAll.filter(e=>!(S.efxOff||{})[e.key]&&!(S.efxAsk||[]).includes(e.key));
+ const efx=a=>efxOn.filter(e=>e.a===a).reduce((t,e)=>t+e.n,0);
+ const fin=a=>S.attr[a]+inc(a)+efx(a)+(+S.ex[a]||0);
+ const integ=seq===null?6:INT[prof][9-seq],spiM=seq===null?0:SPI[prof][9-seq];
+ const sigRed=pts>=9?3:pts>=6?2:pts>=3?1:0;
+ // allocations
+ const rankCost=(groups,allot,val,base)=>{const used=Object.entries(groups).map(([k,v])=>[k,v.reduce((s,x)=>s+val[x]-base,0)]).sort((a,b)=>b[1]-a[1]);
+   const r={};used.forEach(([k,u],i)=>r[k]={used:u,allot:allot[i],over:Math.max(0,u-allot[i])});return r};
+ const XB=S.xpb||{attr:{},abil:{},bg:{},det:0},sub=(o,x)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v-((x||{})[k]||0)]));
+ const ag=rankCost(ATTR,[7,5,3],sub(S.attr,XB.attr),1),bg=rankCost(ABIL,[13,8,5],sub(S.abil,XB.abil),0);
+ const aOver=Object.values(ag).reduce((s,x)=>s+x.over,0),bOver=Object.values(bg).reduce((s,x)=>s+x.over,0);
+ const bgTot=BG.reduce((s,x)=>s+S.bg[x]-((XB.bg||{})[x]||0),0),bgEx=Math.max(0,bgTot-T.bg),bgCost=Math.min(bgEx,Math.max(0,13-T.bg))+Math.max(0,bgTot-Math.max(13,T.bg))*2;
+ const advC=S.adv.reduce((s,x)=>s+(+x.c||0),0),disR=Math.min(7,S.dis.reduce((s,x)=>s+(+x.c||0),0));
+ const spent={Determination:S.det-1-(XB.det||0),Backgrounds:bgCost,Attributes:aOver*5,Abilities:bOver*2,Sequence:(T.sp?S.buy:0)*10,Advantages:advC};
+ const left=T.cu+disR-Object.values(spent).reduce((s,x)=>s+x,0);
+ const free=integ-S.dmg.filter(Boolean).length,cond=COND.find(c=>Math.min(free,5)>=c[0]&&(c[0]<5?free===c[0]:true))||COND[5];
+ const warns=[];
+ if(left<0)warns.push(`Customization overspent by ${-left}.`);
+ if(seq!==null&&seq<=7&&S.det<pts&&!(S.acting&&seq>=5))warns.push(`Sequence ${seq} needs maximum Determination ${pts} or more${seq>=5?' (or the Acting Method)':''}.`);
+ Object.values(ATTR).flat().forEach(a=>{if(fin(a)>ceil(a))warns.push(`${a} ${fin(a)} is above its ceiling ${ceil(a)}.`)});
+ DANGER.forEach(k=>{const lim=dLim(seq,k);if(S.abil[k]>lim)warns.push(`${k} can't go above ${lim} yet.`)});
+ if(T.sp&&S.buy>T.cap-T.sp)warns.push('More Sequence Points than this tier allows.');
+ if((S.perm||[]).length){const ST=pmStart();if(seq===null||seq>ST)warns.push(`Pathway switches need Sequence ${ST} or lower: remove them or buy Sequence Points.`);
+  else{const ea=S.perm.find(x=>x.at>ST);if(ea)warns.push(`A pathway switch is set at Sequence ${ea.at}, but this group can only switch from Sequence ${ST}.`);if(S.perm.some(x=>x.at<seq))warns.push(`A pathway switch is set at a Sequence above the current one (Sequence ${seq}).`);if(S.perm.length+1>pmMax(seq))warns.push(`Too many pathways for Sequence ${seq}: up to ${pmMax(seq)}.`)}}
+ if(S.gift&&!S.giftA)warns.push('Choose the attribute for Supernatural Gift.');
+ ['adv','dis'].forEach(k=>S[k].forEach(x=>{const it=x.id&&ADV.find(a=>a.en===x.id);if(it&&(+x.c<it.min||+x.c>it.max||isNaN(+x.c)))warns.push(`Out of range · ${it.en} · ${it.min===it.max?it.min+(it.min===1?' point':' points'):it.min+'–'+it.max+' points'}`)}));
+ return {T,pts,seq,pw,prof,pri,sec,sig:[s1,s2],sigRed,ceil,inc,efx,efxAll,efxOn,fin,integ,spiM,ag,bg,bgTot,bgCost,spent,disR,left,free,cond,warns,
+   name:seq===null?'Ordinary human':S.goo&&seq===0?'Great Old One':SEQ[S.path][seq]};
+}
+// ---------- widgets ----------
+const dots=(k,v,max,min=0,lim=99)=>`<span class="dots">${Array.from({length:max},(_,i)=>`<button data-dot="${k}" data-v="${i+1}" data-min="${min}" aria-label="${k.split(':')[1]} ${i+1}"><i class="${i<v?'f':''} ${i>=lim?'x':''}"></i></button>`).join('')}</span>`;
+const step=(k,v)=>`<span class="step"><button data-st="${k}" data-d="-1" aria-label="less">−</button><b>${v}</b><button data-st="${k}" data-d="1" aria-label="more">+</button></span>`;
+const roman=n=>['0','I','II','III','IV','V','VI','VII','VIII','IX'][n];
+function seal(d){const t=d.seq===null?'—':roman(d.seq);
+ return `<div class="t">${S.goo&&d.seq===0?esc(grpOf(S.path)[1]):(S.perm||[]).length?route():esc(S.path)+' Pathway'}<b>${esc(d.name)}</b>${S.goo&&d.seq===0?'Above the Sequences':d.seq===null?'No potion':'Sequence '+d.seq}</div>
+ ${S.emb?`<img src="${S.emb}" alt="${esc(S.path)} emblem" width="78" height="78" style="border-radius:50%;object-fit:cover;border:1.6px solid currentColor">`:`<svg width="78" height="78" viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="36" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="39" cy="39" r="32" fill="none" stroke="currentColor" stroke-width=".8"/>
+ ${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${39+32*Math.cos(a)}" y1="${39+32*Math.sin(a)}" x2="${39+27*Math.cos(a)}" y2="${39+27*Math.sin(a)}" stroke="currentColor" stroke-width=".8"/>`}).join('')}
+ <text x="39" y="46" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${t.length>2?17:22}" fill="currentColor">${t}</text></svg>`}`}
+// ---------- build view ----------
+function build(d){
+ const tierOpts=Object.keys(TIERS).map(t=>`<option ${t===S.tier?'selected':''}>${t}</option>`).join('');
+ const pathOpts=P.map(p=>`<option ${p[0]===S.path?'selected':''}>${p[0]}</option>`).join('');
+ const archOpts=v=>'<option value="">—</option>'+ARCH.map(a=>`<option ${a[0]===v?'selected':''}>${a[0]}</option>`).join('');
+ const trig=v=>{const a=ARCH.find(x=>x[0]===v);return a?`<div class="sm">Trigger: ${esc(a[1])}</div>`:''};
+ const capA=a=>S.giftA===a?6:5;
+ const attrCard=Object.entries(ATTR).map(([g,list])=>{const r=d.ag[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
+  ${list.map(a=>{const role=a===d.pri?'<span class="tag">Primary</span>':a===d.sec?'<span class="tag">Secondary</span>':'';
+   return `<div class="row"><span class="n">${a} ${role}</span>${dots('attr:'+a,S.attr[a],capA(a),1)}</div>
+   <div class="row sm"><span class="n">Sequence +${d.inc(a)}${d.efx(a)?` · <span title="${esc(d.efxOn.filter(e=>e.a===a).map(e=>e.src+' (Seq. '+e.q+')').join(', '))}">abilities +${d.efx(a)}</span>`:''} · extra ${step('ex:'+a,+S.ex[a]||0)}</span><span class="v">= <b style="color:var(--ink);font-size:var(--bm-fs-base)">${d.fin(a)}</b> / ${d.ceil(a)}</span></div>`}).join('')}</div>`}).join('');
+ const abilCard=Object.entries(ABIL).map(([g,list])=>{const r=d.bg[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
+  ${list.map(a=>{const sig=d.sig.includes(a)?` <span class="tag" title="Signature ability">${d.sigRed?'−'+d.sigRed+' diff':'Signature'}</span>`:'';
+   const lim=DANGER.includes(a)?dLim(d.seq,a):5;
+   return `<div class="row"><span class="n">${a}${sig}</span>${dots('abil:'+a,S.abil[a],5,0,lim)}</div>`}).join('')}</div>`}).join('');
+ const CATN={phys:'Physical',soc:'Social',ment:'Mental',sup:'Supernatural'};
+ const rng=it=>it.min===it.max?String(it.min):it.min+'–'+it.max;
+ const advRow=(k,x,i)=>{const it=x.id?ADV.find(a=>a.en===x.id):null;const bad=it&&(isNaN(+x.c)||+x.c<it.min||+x.c>it.max);const gi=Math.max(0,+x.g||0);
+  return `<div class="advrow"><div class="row">${it?`<span class="n an"><b>${esc(it.en)}</b></span>`:`<input type="text" data-li="${k}:${i}:n" value="${esc(x.n)}" placeholder="Custom name" aria-label="Name">`}${it&&it.gr?`<select data-gr="${k}:${i}" style="max-width:190px">${it.gr.map((g,j)=>`<option value="${j}" ${gi===j?'selected':''}>${esc(g.en||rng(g))}</option>`).join('')}</select>`:''}<input type="text" inputmode="numeric" data-li="${k}:${i}:c" value="${esc(x.c)}" style="width:56px${bad?';border-color:var(--bad)':''}" aria-label="Points"><button data-del="${k}:${i}" aria-label="Remove">×</button></div>
+   ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
+ const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c).map(a=>`<option value="${esc(a.en)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
+ return `
+ <div class="card"><h2>Table and concept</h2>
+  <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
+  <div><label for="pl">Player</label><input type="text" id="pl" data-tx="player" value="${esc(S.player)}"></div></div>
+  <div class="sm">${d.T.cu} customization points · ${d.T.bg} background points · ${d.T.sp} Sequence Point${d.T.sp===1?'':'s'} granted.</div>
+  <label for="c1">Who they are</label><input type="text" id="c1" data-tx="who" value="${esc(S.who)}">
+  <label for="c2">What they want</label><input type="text" id="c2" data-tx="want" value="${esc(S.want)}">
+  <label for="c3">What stops them</label><input type="text" id="c3" data-tx="stops" value="${esc(S.stops)}">
+ </div>
+ <div class="card"><h2>Archetype and Determination</h2>
+  <label for="a1">Archetype</label><select id="a1" data-sel="arch1">${archOpts(S.arch1)}</select>${trig(S.arch1)}
+  <label for="a2">Second archetype (optional, each trigger then gives half)</label><select id="a2" data-sel="arch2">${archOpts(S.arch2)}</select>${trig(S.arch2)}
+  <div class="row u-mt10"><span class="n">Maximum Determination <span class="sm">(1 point each above 1)</span></span>${step('det',S.det)}</div>
+  <div class="sm">Spend 1 for an automatic success. It comes back through your archetype's trigger and long rest.</div>
+ </div>
+ <div class="card"><h2>Pathway and Sequence</h2>
+  <div class="f2"><div><label for="pw">Pathway</label><select id="pw" data-sel="path" ${(S.perm||[]).length?'disabled':''}>${pathOpts}</select>${(S.perm||[]).length?`<div class="sm">Locked: this character switched pathways (${route()}). Profile and attribute increases follow the original pathway. Remove the pathways in “Multiple pathways” below to change it.</div>`:''}</div>
+  <div><label>Extra Sequence Points (10 each)</label>${d.T.sp?step('buy',S.buy)+` <span class="sm">max ${d.T.cap-d.T.sp}</span>`:'<div class="sm">Mundane tier: no potion.</div>'}</div></div>
+  <div class="stat"><div><small>Sequence</small><b>${d.seq===null?'—':d.seq}</b></div><div><small>Seq. Points</small><b>${d.pts}</b></div><div><small>Integrity</small><b>${d.integ}</b></div><div><small>Spirituality</small><b>${d.spiM}</b></div></div>
+  <p class="sm">${d.prof} profile · primary ${d.pri} · secondary ${d.sec} · signature abilities ${d.sig.join(' and ')}. Its abilities are listed on the Play tab; the attribute gains they grant are added on their own (see Attribute gains from abilities).</p>
+  <label for="emb">Pathway emblem (your own image)</label><div style="display:flex;gap:8px;align-items:center"><input class="u-fs-sm" type="file" id="emb" accept="image/*">${S.emb?'<button data-act="noemb">Remove</button>':''}</div>
+  <label><input type="checkbox" data-ck="acting" ${S.acting?'checked':''}> Knows the Acting Method</label>
+ </div>
+ ${multiCard(d)}
+ ${efxCard(d)}
+ <div class="card span"><h2>Attributes <span class="sm u-ffi">· 7 / 5 / 3 points, ranked automatically; extra points cost 5 each · max 5 at creation, 6 for the Supernatural Gift attribute</span></h2>
+   <div class="abrow" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px"><button type="button" data-act="autobuild">Suggested build for this Pathway</button><span class="sm">Fills attributes, abilities and backgrounds following the Pathway’s profile. You can adjust everything after.</span></div>
+  <div class="cols3">${attrCard}</div>
+  <label for="gfa">Supernatural Gift (3 points): attribute with ceiling +1</label><select id="gfa" data-sel="giftA" style="max-width:320px"><option value="">— none —</option>${Object.values(ATTR).flat().map(a=>`<option value="${a}" ${S.giftA===a?'selected':''}>${a}</option>`).join('')}</select></div>
+ <div class="card span"><h2>Abilities <span class="sm u-ffi">· 13 / 8 / 5 points, ranked automatically; extra points cost 2 each · faded dots are locked</span></h2>
+  <div class="cols3">${abilCard}</div></div>
+ <div class="card"><h2>Backgrounds · ${d.bgTot}/${d.T.bg}${d.bgCost?` <span class="warn">+${d.bgCost} pts</span>`:''}</h2>
+  ${BG.map(b=>`<div class="row"><span class="n">${b}${b==='Resources'?`<div class="sm">${MONEY[S.bg[b]]} (start / week)</div>`:''}</span>${dots('bg:'+b,S.bg[b],5)}</div>`).join('')}
+  <div class="sm">Drinking a potion grants Spirituality 1 for free.</div></div>
+ <div class="card"><h2>Advantages and Disadvantages</h2>${list('adv','Advantages (cost)')}<div style="height:10px"></div>${list('dis','Disadvantages (points back, max 7)')}</div>
+ <div class="card"><h2>Bonds and notes</h2>
+  <label for="bd">Bonds and first-scene goal</label><textarea id="bd" data-tx="bonds">${esc(S.bonds)}</textarea>
+  <p class="sm">Money, items and Sealed Artifacts are on the Gear tab.</p>
+  <label for="nt">Notes</label><textarea class="u-mh120" id="nt" data-tx="notes">${esc(S.notes)}</textarea></div>
+ ${slotCard()}
+ <div class="card nosite"><h2>Save and share</h2>
+  <p class="sm">The sheet saves in this browser by itself. To keep it safe or move it, copy the code and paste it into a file or a chat.</p>
+  <div class="u-row"><button data-act="export">Copy sheet code</button><button data-act="import">Load sheet code</button><button data-act="example">Load the book's example</button><button data-act="reset">New character</button></div></div>`;
+}
+// ---------- play view ----------
+function woundPen(d){const fl=S.dmg.filter(Boolean),base=Math.max(0,d.cond[2]-(fl.length&&fl.every(x=>x==='B')&&d.cond[2]?1:0)),nA=fl.filter(x=>x==='A').length;return Math.max(Math.min(base,nA),base-(S.supp||0))}
+function painDiff(d){return d.free<=0||d.cond[0]<=1?8:d.cond[0]===2?7:6}
+// ---------- suggested build: fills the creation points (7/5/3, 13/8/5, backgrounds) following the Pathway ----------
+const AB_PREF={Mystic:{cat:['Mental','Social','Physical'],ab:['Knowledges','Talents','Skills'],T:['Empathy','Subterfuge','Dodge','Initiative','Expression','Athletics'],S:['Meditation','Stealth','Etiquette','Performance','Survival'],K:['Occult','Mysticism','Investigation','Academics','Enigmas','Linguistics'],bg:{Spirituality:2,Contacts:2,Resources:2,Mentor:1}},
+ Corporeal:{cat:['Physical','Mental','Social'],ab:['Talents','Skills','Knowledges'],T:['Athletics','Brawl','Dodge','Initiative','Intimidation','Empathy'],S:['Melee','Firearms','Stealth','Survival','Drive'],K:['Investigation','Medicine','Occult','Academics','Enigmas'],bg:{Resources:2,Allies:2,Contacts:2,Influence:1}},
+ Mixed:{cat:['Social','Physical','Mental'],ab:['Talents','Knowledges','Skills'],T:['Expression','Leadership','Empathy','Dodge','Initiative','Athletics'],S:['Etiquette','Performance','Melee','Meditation','Stealth'],K:['Occult','Academics','Investigation','Mysticism','Linguistics'],bg:{Contacts:2,Resources:2,Influence:2,Allies:1}}};
+function autoBuild(){const pw=P.find(p=>p[0]===origin())||P[0],[,prof,pri,sec,s1,s2]=pw,pf=AB_PREF[prof]||AB_PREF.Mixed;
+ const XB=S.xpb||{attr:{},abil:{},bg:{},det:0},catOf=a=>Object.keys(ATTR).find(k=>ATTR[k].includes(a)),acat=a=>Object.keys(ABIL).find(k=>ABIL[k].includes(a));
+ const order=[...new Set([catOf(pri),catOf(sec),...pf.cat])],give=[7,5,3],A={};Object.values(ATTR).flat().forEach(a=>A[a]=0);
+ order.forEach((c,i)=>{let n=give[i];const pr=[...new Set([pri,sec,...ATTR[c]].filter(a=>ATTR[c].includes(a)))];
+  for(let cap=1;n>0&&cap<=4;cap++)for(const a of pr){const lim=a===pri?Math.min(4,cap+2):a===sec?Math.min(4,cap+1):cap;while(n>0&&A[a]<lim){A[a]++;n--}}});
+ const aord=[...new Set([acat(s1),acat(s2),...pf.ab])],bgive=[13,8,5],Bv={};Object.values(ABIL).flat().forEach(a=>Bv[a]=0);
+ const lists={Talents:pf.T,Skills:pf.S,Knowledges:pf.K};
+ aord.forEach((c,i)=>{let n=bgive[i];const pr=[...new Set([s1,s2,...lists[c],...ABIL[c]].filter(a=>ABIL[c].includes(a)))];
+  for(const a of pr){const m=Math.min(3,n);Bv[a]=m;n-=m;if(!n)break}});
+ Object.keys(A).forEach(a=>S.attr[a]=1+A[a]+((XB.attr||{})[a]||0));
+ Object.keys(Bv).forEach(a=>S.abil[a]=Bv[a]+((XB.abil||{})[a]||0));
+ BG.forEach(b=>S.bg[b]=((pf.bg[b])||0)+((XB.bg||{})[b]||0));
+ fitDmg();save();render()}
+const spentAny=()=>Object.values(S.attr).some(v=>v>1)||Object.values(S.abil).some(v=>v>0)||Object.values(S.bg).some(v=>v>0);
+
+// ---------- quick rolls: one tap rolls a recent pool (Play tab, top) ----------
+const QR0=[{a:'Perception',b:'Investigation',d:6,t:1},{a:'Dexterity',b:'Athletics',d:6,t:1},{a:'Wisdom',b:'Occult',d:6,t:1}];
+const qrList=()=>S._qr&&S._qr.length?S._qr:QR0;
+function qrCard(d){const q=qrList();
+ return `<div class="card span qr"><h2>Quick rolls</h2><div class="qrrow">${q.map((x,i)=>`<button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
+  <p class="sm">One tap rolls the pool with your current conditions and penalties. Your last rolls replace these.</p><div id="qout" data-nolive></div></div>`}
+
+function play(d){
+ const m=M(d),md=mods(d,m,null,'seq');
+ const boxes=[...S.dmg].sort((a,b)=>'ALB '.indexOf(a||' ')-'ALB '.indexOf(b||' '));
+ const attrs=Object.values(ATTR).flat(),abils=Object.values(ABIL).flat();
+ const filled=S.dmg.filter(Boolean),allB=filled.length&&filled.every(x=>x==='B'),nB=filled.filter(x=>x==='B').length,nL=filled.filter(x=>x==='L').length,anyA=filled.includes('A');
+ const pen0=Math.max(0,d.cond[2]-(allB&&d.cond[2]?1:0)),pen=woundPen(d),spiCur=S.spi??d.spiM;
+ const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
+ return `${qrCard(d)}
+ <div class="card span"><h2>Integrity · ${d.free} of ${d.integ} free</h2>
+  <div class="wound">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1} ${b||'empty'}">${b||''}</button>`).join('')}</div>
+  <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
+  ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><span>Take</span>${step('hit',S._hit||1)}
+   <button data-hit="B">Bashing</button><button data-hit="L">Lethal</button><button data-hit="A">Aggravated</button>
+   <span class="u-f1"></span><button data-heal="B">Heal 1 B</button><button data-heal="L">Heal 1 L</button><button data-heal="A">Heal 1 A</button></div>
+  <p class="sm">Overflow: extra Bashing turns a box to Lethal, extra Lethal to Aggravated. Aggravated past full Integrity kills.</p>
+  <div class="u-row"><button data-act="srest">Short rest</button><button data-act="lrest">Long rest</button></div></div>
+ <div class="card"><h2>Spirituality · ${spiCur}/${d.spiM}</h2>
+  <div class="pips">${Array.from({length:d.spiM},(_,i)=>`<button class="pip ${i<spiCur?'f':''}" data-pip="spi:${i+1}" aria-label="Spirituality ${i+1}"></button>`).join('')||'<span class="sm">No Spirituality before the potion.</span>'}</div>
+  <p class="sm">Spend up to ${Math.floor(d.spiM/2)} on one casting. Refills with rest (Spirituality background ${S.bg.Spirituality}).</p><button data-act="rest">Refill</button></div>
+ <div class="card"><h2>Determination · ${S.detT}/${m.eff}</h2>
+  <div class="pips">${Array.from({length:m.eff},(_,i)=>`<button class="pip ${i<S.detT?'f':''}" data-pip="detT:${i+1}" aria-label="Determination ${i+1}"></button>`).join('')}</div>
+  <p class="sm">${esc([S.arch1,S.arch2].filter(Boolean).join(' + ')||'No archetype')}. Against a Beyonder effect, roll ${m.eff} ${m.eff===1?'die':'dice'} (effective maximum Determination${m.san?`: ${S.det} − ${m.san} Sanity Penalty`:''}).</p>
+  <div class="f2 u-mt8"><div><label for="rdm">Roll</label><select id="rdm" data-rs2="_rdm"><option value="opp" ${S._rdm!=='fix'?'selected':''}>Against a Beyonder effect</option><option value="fix" ${S._rdm==='fix'?'selected':''}>Fixed difficulty</option></select></div>
+  ${S._rdm==='fix'?`<div><label for="rdd">Difficulty</label><select id="rdd" data-rs2="_rdd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._rdd||6)?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  <div class="f2"><div><label for="rdn">Successes needed</label><select id="rdn" data-rs2="_rdn">${[1,2,3,4,5,6,7,8].map(n=>`<option ${n===(+S._rdn||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>`
+  :`<div><label for="rcs">Caster's Sequence</label><select id="rcs" data-rs2="_rcs">${[9,8,7,6,5,4,3,2,1,0].map(n=>`<option value="${n}" ${n===+(S._rcs??7)?'selected':''}>Sequence ${n}</option>`).join('')}</select></div></div>
+  <div class="f2"><div><label for="rcn">Caster's net successes</label><select id="rcn" data-rs2="_rcn">${Array.from({length:16},(_,n)=>`<option ${n===+(S._rcn??1)?'selected':''}>${n}</option>`).join('')}</select></div><div style="align-self:end"><label><input type="checkbox" id="rme" ${S._rme?'checked':''}> Mental effect</label></div></div>`}
+  ${m.bi<5&&S.detT>0?'<label><input type="checkbox" id="rdsp"> Spend 1 temporary Determination (+1 automatic success)</label>':''}
+  <div class="u-row u-mt8"><button class="pri" data-act="resist">Resist (${m.eff} ${m.eff===1?'die':'dice'}${S._rdm==='fix'?'':`, difficulty ${Math.max(3,10-(+(S._rcs??7)))-(S.srDet?1:0)<3?3:Math.max(3,10-(+(S._rcs??7)))-(S.srDet?1:0)}`})</button></div>
+  <p class="sm">${m.bi===5?'<b>Collapse: automatic failure on Determination resistances, and temporary Determination cannot be spent.</b> ':''}<span>Roll effective maximum Determination (maximum ${S.det}${m.san?` − ${m.san} Sanity Penalty`:''}), with no Attribute or Ability. Against a Beyonder effect it is an opposed roll: difficulty equal to the caster's Sequence points (floor 3), and you need more successes than the caster. A mental effect from Sequence 4 or above turns each of the caster's net successes into 1 Sanity Penalty.</span>${S.srDet?' <span>Short rest: −1 difficulty on this Determination roll.</span>':''}${(S.cnd||{}).Frightened?' <span>Frightened: −2 dice.</span>':''}</p>
+  <div class="row"><span class="n">Digestion</span><input type="range" min="0" max="${dgT()}" step="5" value="${S.dig}" data-rg="dig" aria-label="Digestion" style="width:140px"><span class="v">${S.dig}/${dgT()}</span></div></div>
+ <div class="card"><h2>Roll dice</h2>
+  <div class="f2"><div><label for="ra">Attribute</label><select id="ra" data-rs="ra">${attrs.map(a=>`<option value="${a}" ${(S._r||{}).ra===a?'selected':''}>${a} ${d.fin(a)}</option>`).join('')}</select></div>
+  <div><label for="rb">Ability</label><select id="rb" data-rs="rb"><option value="">— none —</option>${abils.map(a=>`<option value="${a}" ${(S._r||{}).rb===a?'selected':''}>${a} ${S.abil[a]}</option>`).join('')}</select></div>
+  <div><label for="rd">Difficulty</label><select id="rd" data-rs="rd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+(S._r||{}).rd||6)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label for="rt">Successes needed</label><select id="rt" data-rs="rt">${[1,2,3,4,5,6,8,10].map(n=>`<option ${n===(+(S._r||{}).rt||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  <div class="row"><span class="n">Bonus dice</span>${step('bon',S._bon||0)}</div>
+  <label><input type="checkbox" id="rdet"> Spend 1 Determination (+1 automatic success)</label>
+  <div class="u-row u-mt10"><button class="pri" data-act="roll">Roll</button>${d.pts?`<button data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
+  ${d.pts?`<div class="row"><span class="n sm">Spirituality on the Sequence roll (−1 difficulty each, max 3)</span>${step('spend',S._spend||0)}</div>`:''}
+  <p class="sm" id="mods">${(()=>{const w=[...new Set([...mods(d,m,'Strength','attr').why,...mods(d,m,'Wisdom','attr').why,...mods(d,m,'Presence','attr').why,...md.why])];return w.length?'Applied automatically when they fit the roll: '+w.join(', ')+'.':'No condition or Stability penalties right now.'})()}</p>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button data-act="copyd">Copy last roll for Discord</button><span class="sm" id="cpd"></span></div>
+  <div id="out"></div></div>
+ ${atkCard(d)}
+ ${socCard(d)}
+ ${mind(d,m)}
+ ${conds(d,m)}
+ ${pstCard(d)}
+ ${conv(d,m)}
+ <div class="card"><h2>Interlude</h2><p class="sm">End of session: award digestion, subtract Transgression, record XP${S.xp?` (total ${S.xp})`:''}, roll Convergence and write the journal entry, in one step.</p><button class="pri" data-act="interlude">Run the Interlude</button></div>
+ ${xpCard(d)}
+ ${effCard(d)}
+ ${formCard(d)}
+ <div class="card span"><h2>Beyonder abilities</h2>${abilList(d)}</div>
+
+ <div class="card span"><h2>Advancement</h2>${adv(d)}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px">${d.seq===0?'<span class="sm">Sequence 0: there is no next potion.</span>':`<button class="pri" data-act="drink">Drink the ${d.seq===null?'first':'next'} potion</button>`}${S.prev?'<button data-act="undodrink">Undo the last potion</button>':''}</div></div>
+ ${permCard(d)}${gooCard(d)}
+ <div class="card"><h2>Roll log</h2><div class="log">${S.log.map((l,i)=>`<div class="logl"><span>${esc(l)}</span><button type="button" class="logcp" data-logcp="${i}" aria-label="Copy for Discord" title="Copy for Discord">⧉</button></div>`).join('')||'<span class="sm">No rolls yet.</span>'}</div></div>`;
+}
+
+const dgT=()=>100;
+function adv(d){
+ const NP=nextPath(d),P=FD.F[NP]||{},RR=FD.R[NP]||{},cur=d.seq,nx=cur===null?9:cur-1,NO=nxOpts(d);
+ const curF=cur!==null?(FD.F[S.path]||{})[cur]:null;
+ let h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">';
+ h+=`<div><h3>Acting now${cur!==null?' · '+esc(d.name):''}</h3>`+(cur===null?'<p class="sm">No potion yet. Your first one is below.</p>':
+   curF?`<p>${curF.a==='—'?'<span class="sm">The canon gives no acting rule. Act out the role its name describes (Rulebook, Ch. 4).</span>':esc(curF.a)}</p>`:'<p class="sm">Beyond the formula tables (Sequence 4 and higher): use the Volume entry and the role’s name.</p>')+
+   `<h3 class="u-mt12">Digestion · ${S.dig}/${dgT()}${S.dig>=dgT()?' · ready to advance':''}</h3>
+   <div class="u-bar"><div style="height:100%;width:${Math.min(100,S.dig/dgT()*100)}%;background:var(--gold)"></div></div>
+   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${[-10,5,10,20].map(n=>`<button data-dg="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>
+   <p class="sm">The GM awards points at the end of each session for good acting, and takes 10 away for each Transgression Point. At ${dgT()} the potion is digested.</p>
+</div>`;
+ h+='<div>';
+ if(nx<0){h+='<h3>Next potion</h3><p class="sm">There is nothing above Sequence 0.</p>'}
+ else{
+  const f=P[nx],key=`${NP}-${nx}`,got=S.got||{},rev=(S.rev||{})[key];
+  if(NO.length)h+=`<label for="nxp">Pathway of the next potion</label><select id="nxp" data-rs2="_nxp"><option value="${esc(S.path)}" ${NP===S.path?'selected':''}>${esc(S.path)} Pathway</option>${NO.map(p=>`<option value="${esc(p)}" ${p===NP?'selected':''}>${esc(p)} Pathway</option>`).join('')}</select><p class="sm">${NP===S.path?`From Sequence ${pmStart()} you may drink the potion of a neighboring pathway of your group instead, switching pathways (Permutability).`:`Drinking this potion switches you to the ${esc(NP)} Pathway: a maximum Determination roll at difficulty 10. A failure doesn't stop the switch: it adds 2 Transgression Points and a new derangement.`}</p>`;
+  h+=`<h3>Next potion · Sequence ${nx}: ${esc(SEQ[NP][nx])}</h3>`;
+  if(!rev){h+=`<p class="sm">The formula, the ritual and the next role are hidden, in case you would rather discover them in play.</p><button data-rev="${key}" aria-expanded="false">Show the spoilers</button>`;return h+'</div></div>'}
+  h+=`<button class="u-mb6" data-rev="${key}" aria-expanded="true">Hide the spoilers</button><p class="sm">Formulas, rituals and acting come from the Lord of the Mysteries novels, not from the Beyonders &amp; Mysteries books. The Narrator has the final word.</p>`;
+  if(f){
+   const box=(t,i,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:2px 0;color:var(--ink);font-size:var(--bm-fs-md)"><input type="checkbox" data-got="${key}-${k}${i}" ${got[key+'-'+k+i]?'checked':''} class="u-mt4"> <span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span></label>`;
+   h+='<div class="sm">Main ingredients (or a Beyonder characteristic of this Sequence)</div>'+f.m.split('; ').map((t,i)=>box(t,i,'m')).join('');
+   h+='<div class="sm u-mt6">Supplementary ingredients</div>'+f.s.split('; ').map((t,i)=>box(t,i,'s')).join('');
+  } else h+='<p class="sm">The formula tables stop at Sequence 5. Above that, the formula is an adventure of its own: ask the Narrator.</p>';
+  if(RR[nx]) h+=`<div class="sm u-mt6">Advancement ritual</div><p>${esc(RR[nx])}</p>`;
+  else if(nx<=5) h+='<p class="sm">No canon ritual is known: the Narrator sets one.</p>';
+  if(f&&f.a&&f.a!=='—') h+=`<div class="sm u-mt6">How to act it once drunk</div><p>${esc(f.a)}</p>`;
+  h+='<p class="sm">Preparing the potion: an extended Alchemy roll (Wisdom + Occult), every ingredient pure (Rulebook, Ch. 4).</p>';
+ }
+ return h+'</div></div>';
+}
+// ---------- render ----------
+function render(){
+ const d=D();$('#seal').innerHTML=seal(d);$('#nm').value=S.name;picUI();
+ const V=['build','play','gear','mystic','journal','print'],v=V.find(x=>location.hash==='#'+x)||'build';
+ V.forEach(x=>{const t=$('#t'+{build:'b',play:'p',gear:'g',mystic:'m',journal:'j',print:'q'}[x]);t.classList.toggle('on',v===x);const sec=$('#v'+x);sec.hidden=v!==x;if(v!==x)sec.innerHTML=''});
+ $('#chips').innerHTML=`<span class="chip ${d.left<0?'bad':d.left===0?'ok':''}">Customization left <b>${d.left}</b></span>`+
+  (d.warns.length?`<span class="chip bad" title="${esc(d.warns.join(' '))}">${d.warns.length} issue${d.warns.length>1?'s':''}</span>`:`<span class="chip ok">Sheet valid</span>`);
+ if(v==='build'){$('#vbuild').innerHTML=build(d)+(d.warns.length?`<div class="card span"><h2>To fix</h2>${d.warns.map(w=>`<div class="warn">• ${esc(w)}</div>`).join('')}</div>`:'')}
+ else if(v==='play')$('#vplay').innerHTML=play(d);
+ else if(v==='gear')$('#vgear').innerHTML=gear(d);
+ else if(v==='journal')$('#vjournal').innerHTML=journal();
+ else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
+ else $('#vprint').innerHTML=printv(d);
+ save();
+}
+function fitDmg(){const d=D();S.dmg=S.dmg.filter(Boolean).slice(0,d.integ);while(S.dmg.length<d.integ)S.dmg.push('');if(S.spi!==null&&S.spi>d.spiM)S.spi=d.spiM;if(S.detT>S.det)S.detT=S.det;const ef=Math.max(0,S.det-(S.san||0));if(S.detT>ef)S.detT=ef}
+function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<n;k++){if(F&&(S.mbox||0)<F[2]){S.mbox=(S.mbox||0)+1;continue}const i=S.dmg.indexOf('');if(i>=0){S.dmg[i]=t;continue}
+  const up=t==='A'?null:(t==='B'?['B','L']:['L','A']);let j=-1;
+  if(t==='B'){j=S.dmg.indexOf('B');if(j>=0){S.dmg[j]='L';continue}j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
+  if(t==='L'){j=S.dmg.indexOf('B');if(j<0)j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
+  S.log.unshift('☠ Aggravated damage past full Integrity: the character dies.');break}}
+function roll(pool,diff,target,auto,label){
+ const dice=Array.from({length:Math.max(0,pool)},()=>1+Math.floor(Math.random()*10));let s=0,ones=0;
+ dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});const net=s+auto;
+ const g=net>target?'Perfect Success':net===target?'Common Success':net<=0?(ones?'Catastrophic Failure':'Failure'):target-net===1?'Partial Success':target-net===2?'Common Failure':'Severe Failure';
+ $('#out').innerHTML=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')}</div>
+  <div class="res">${net} success${net===1?'':'es'} · ${g}</div><div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}. The GM has the final word on degrees.</div>`;
+ {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
+ S.log.unshift(`${label}: ${dice.join(' ')} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);save();
+ const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');
+}
+let _ovPrev=null;
+function overlay(html){if(!$('#ov').classList.contains('on'))_ovPrev=document.activeElement;$('#ovc').innerHTML=html;$('#ov').classList.add('on');
+ const h=$('#ovc').querySelector('h2');if(h){h.id='ovh';$('#ov').setAttribute('aria-labelledby','ovh')}
+ setTimeout(()=>{const f=$('#ovc').querySelector('textarea,input,select,button,[href]');if(!$('#ovc').hasAttribute('tabindex'))$('#ovc').setAttribute('tabindex','-1');(f||$('#ovc')).focus()},0)}
+const close=()=>{$('#ov').classList.remove('on');const p=_ovPrev;_ovPrev=null;try{if(p&&p.isConnected)p.focus()}catch(e){}};
+const EX={name:'Elowen Harcourt',who:'An apothecary in a poor district of Backlund.',want:'To find out who poisoned the well on the street where she grew up.',stops:'The answer lies above her, in a surname no one dares accuse.',
+ tier:'Low Sequence',path:'Moon',arch1:'Dreamer',det:5,detT:5,attr:{Strength:1,Dexterity:3,Stamina:2,Presence:3,Manipulation:3,Appearance:2,Perception:3,Intelligence:5,Wisdom:3},
+ abil:{Medicine:5,Occult:3,Academics:3,Investigation:2,Enigmas:1,Meditation:3,Etiquette:2,Stealth:2,Drive:1,Empathy:2,Subterfuge:2,Initiative:1},
+ bg:{Mentor:1,Resources:3,Contacts:3,Spirituality:2},adv:[{n:'Anti-Toxic',c:2}],bonds:'Owes her life to another character’s brother and hides it. First session: get into the parish archive unseen.',gear:'150 Pounds to start, 12 Pounds a week.'};
+// ---------- mind, conditions, convergence, interlude, gear, journal ----------
+const BANDS=[['Lucid','No effect.'],['Tense','+1 difficulty on further Stability rolls this session.'],['Shaken','−1d on Perception and Wisdom rolls. One active derangement.'],['Fragmented','−2d on mental and social rolls. Two active derangements. A long rest no longer restores temporary Determination.'],['Dissociated','−3d on mental and social rolls, −1d on Sequence rolls. Archetype suspended. +2 difficulty against Loss of Control.'],['Collapse','No temporary Determination, no bought successes, Determination resistances fail. You drop one Loss of Control rung every scene, with no roll.']];
+const RUNGS=[['Stable','The characteristic is under control.'],['1 · Instability','Insomnia, tics, lapses between role and self. −1d on social and mental rolls, +1 difficulty on Sequence rolls. +1 Transgression Point each session it lasts.'],['2 · Destabilization','Minor, reversible mutations. −2d on mental and social rolls. In each tense scene a pathway effect fires on its own, aimed by the GM.'],['3 · Mental Pollution','The role replaces the archetype: no temporary Determination. Mutations become permanent (−1 Appearance each). The GM vetoes actions that go against the role.'],['4 · Absolute Loss of Control','The character becomes a monster of the pathway and leaves the player’s hands. There is no way back.']];
+const TRIG=[['Violent death of a stranger',4,'det',1,''],['Violent death of an ally, family member or anchor',6,'san',1,''],['Mutilation, or reaching Crippled',6,'san',1,''],['A Beyonder creature, monster or undead in action',6,'san',1,''],['Forbidden knowledge read unfiltered',8,'san',1,'A derangement on a Catastrophic Failure.'],['Whispers of the Original Creator or a Great Old One, or an honorific name spoken',8,'san',2,'Plus a derangement.'],['Looking at a Demigod in Mythical Creature Form',8,'san',2,''],['An Angel or a largely conceptual body manifesting',10,'san',3,''],['Projecting into the Cosmos, or an Outer Deity, unprotected',10,'san',3,'Also lose 1 point of maximum Determination for good.'],['Other (set the difficulty and loss)',0,'san',1,'']];
+const PHYS=[['Prone','−2d on attacks. Adjacent attackers get −1 difficulty against you.'],['Grappled','No movement. −2d on everything that needs the arms.'],['Immobilized','No movement. −2d on Dodge.'],['Stunned','Lose your next main action. No reactions until you act.'],['Slowed','Half movement. No running or jumping.'],['Blinded','Sight-based rolls fail. +3 to attack and Dodge difficulty.'],['Deafened','Hearing-based rolls fail.'],['Silenced','No speech, chants or voiced casting.'],['Paralyzed','No actions at all. Attacks against you get −2 difficulty.'],['Off-Guard','No Dodge or cover against one attack.'],['Flanked','Melee attacks against you get −1 difficulty.']];
+const MENT=[['Frightened','Can’t approach the source. −2d on every roll while you can see it (applied to rolls).'],['Confused','The GM picks your target. No Beyonder Effects.'],['Apathetic','You only react to what affects you directly.'],['Asleep','Unconscious and Off-Guard. Open to dream effects.'],['Charmed','You won’t act against the source.'],['Dominated','You obey the source’s direct orders.'],['Possessed','The GM runs the character.'],['Maddened','You act on the planted compulsion. Stability roll at the end of the scene.']];
+const EXH=['None','−2d physical, −1 usable Spirituality','−3d physical, −1d other rolls, −2 usable Spirituality','−4d physical, −2d other rolls, −3 usable Spirituality. No running or complex actions.','Incapacitated until you rest.'];
+const CVT=[[0,'No roll.'],[2,'An inconvenient coincidence: the wrong person recognizes you, or what you hide turns up in an official record.'],[4,'A Beyonder of the same or a compatible pathway crosses your path, with their own goal and a Sequence close to yours.'],[5,'A hunt: someone of a higher Sequence learned of the characteristic and comes for it. The scene can only be survived.'],[99,'The attention of a Sefirah, a Great Old One or an Outer Deity.']];
+const CONT=[['Pouch or tactical belt',1,1,'none'],['Leather bag or bandolier',2,2,'−1d on Dexterity rolls'],['Urban travel backpack',4,3,'−2d on Dexterity, −3 m movement'],['Military backpack or giant sack',6,4,'−3d on physical actions, +1 Dodge difficulty'],['Chest or expedition frame',16,5,'no Dodge, half movement, +1 Stamina difficulty']];
+const START=[0,480,3600,36000,240000,2400000],WEEK=[0,180,720,2880,14400,120000];
+const lsd=p=>{p=Math.round(p);const neg=p<0;p=Math.abs(p);const L=Math.floor(p/240),s=Math.floor(p%240/12),d=p%12;return (neg?'−':'')+[L?L+' Pounds':'',s?s+' Soli':'',d?d+' Pence':''].filter(Boolean).join(' ')||'0'};
+const tierOf=q=>q===null?-1:q>=7?0:q>=5?1:q>=2?2:3;
+function M(d){ // mind & modifiers
+ const san=S.san||0,eff=Math.max(0,S.det-san);
+ const bi=eff===0||san>=7?5:san>=5?4:san>=3?3:san>=2?2:san>=1?1:0;
+ const cvBase=d.seq===null?0:d.seq>=8?0:d.seq>=5?1:d.seq>=2?2:d.seq===1?3:4;
+ const arts=(S.art||[]).filter(a=>+a.g<=2).length;
+ const cv=S.sefi?6:cvBase+(S.loose||0)+Math.max(0,arts-1)+(S.cvr||0)+(S.uniq?2:0);
+ const inv=(S.inv||[]),load=d.fin('Strength')+d.fin('Stamina')+inv.reduce((s,x)=>s+(+x.cs||0),0),used=inv.reduce((s,x)=>s+(+x.s||0)*(+x.q||1),0)+SHD[+S.shd||0][1],over=used-load;
+ const ov=over>=7?3:over>=4?2:over>=1?1:0;
+ let lod=6+(d.seq!==null&&d.seq<=7?Math.max(0,d.pts-eff):0);
+ if(S.acting&&d.seq!==null&&d.seq<=7)lod-=Math.min(2,Math.max(0,d.pts-eff));
+ lod+=(S.upk||0)+((S.pst||{}).co?1:0)-(S.anch||0)+(bi===4?2:0)+((S.trans>=3&&S.trans<=4)?1:0);lod=Math.min(10,Math.max(3,lod));
+ const autoFail=d.seq!==null&&d.seq<=4&&eff<d.pts;
+ return {san,eff,bi,cv,cvBase,arts,load,used,over,ov,lod,autoFail};
+}
+function mods(d,m,a,kind,ab){ // kind: 'attr' or 'seq'
+ let dice=0,diff=0;const why=[];const phys=a&&ATTR.Physical.includes(a),ms=a&&(ATTR.Mental.includes(a)||ATTR.Social.includes(a));
+ const ex=S.exh||0;if(ex){const p=phys?[0,2,3,4,4][ex]:[0,0,1,2,2][ex];if(p){dice-=p;why.push(`Exhaustion ${ex} −${p}d`)}}
+ if(m.bi===2&&(a==='Perception'||a==='Wisdom')){dice--;why.push('Shaken −1d')}
+ if(m.bi===3&&ms){dice-=2;why.push('Fragmented −2d')}
+ if(m.bi===4&&ms){dice-=3;why.push('Dissociated −3d')}
+ if(m.bi>=4&&kind==='seq'){dice--;why.push('Dissociated −1d')}
+ if(S.rung===1&&ms){dice--;why.push('Instability −1d')}
+ if(S.rung===1&&kind==='seq'){diff++;why.push('Instability +1 diff')}
+ if(S.rung>=2&&S.rung<4&&ms){dice-=2;why.push('Destabilization −2d')}
+ if((S.cnd||{}).Frightened){dice-=2;why.push('Frightened −2d')}
+ if(m.ov&&phys){diff+=m.ov===1?1:2;why.push(`Overload +${m.ov===1?1:2} diff`)}
+ {const sp=socPen(d);if(sp.c.i>=2){const n=ATTR.Social.includes(a)?sp.s:ATTR.Mental.includes(a)?sp.m:0;if(n){dice-=n;why.push(`${CBANDS[sp.c.i]} −${n}d`)}}}
+ const P2=S.pst||{};if(phys&&P2.si){dice-=2;why.push('Sick −2d')}if(phys&&P2.po){dice--;why.push('Poisoned −1d')}
+ const ap=ab&&attire()[1][ab];if(ap){dice-=ap;why.push(`${attire()[0]} −${ap}d`)}
+ if(S.rev1&&phys){const n=S.rev1===2?2:1;dice-=n;why.push(`After reverting −${n}d`)}
+ const F=myth(d);if(F){const md=mythDice(d);if(a&&md[a]){dice+=md[a];why.push(`Mythic +${md[a]}d`)}if(kind==='seq'){dice+=F[5];why.push(`Form +${F[5]}d`)}}
+ if(kind==='seq'&&S.sus){diff+=S.sus;why.push(`Sustaining +${S.sus} diff`)}
+ return {dice,diff,why};
+}
+function addTrans(n){S.trans=(S.trans||0)+n;S.tsess=(S.tsess||0)+n;
+ if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1;S.log.unshift('10 Transgression Points: back to 0, one rung down the Loss of Control Ladder, and a permanent Mark.')}}
+function rollQ(pool,diff,label){const dice=Array.from({length:Math.max(0,pool)},()=>1+Math.floor(Math.random()*10));let s=0,ones=0;
+ dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});
+ const html=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')||'<span class="sm">No dice.</span>'}</div>`;
+ S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${s}`);S.log=S.log.slice(0,40);return {s,ones,dice,html}}
+function mind(d,m){
+ const b=BANDS[m.bi],r=RUNGS[S.rung||0],ti=+(S._tg??0),tg=TRIG[ti];
+ return `<div class="card"><h2>Mind · ${b[0]}</h2>
+  <div class="row"><span class="n">Sanity Penalty</span>${step('san',m.san)}</div>
+  <div class="row"><span class="n">Effective maximum Determination</span><span class="v"><b>${m.eff}</b> of ${S.det}</span></div>
+  <p class="sm">${b[1]}</p>
+  <div class="row"><span class="n">Active anchors</span>${step('anch',S.anch||0)}</div>
+  <label for="der">Derangements</label><textarea class="u-mh56" id="der" data-tx="der">${esc(S.der||'')}</textarea>
+  <h3 class="u-mt12">Stability roll</h3>
+  <select data-rs2="_tg" aria-label="Trigger">${TRIG.map((t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${esc(t[0])}${t[1]?` · ${t[1]}`:''}</option>`).join('')}</select>
+  ${tg[1]===0?`<div class="f2"><div><label>Difficulty</label><select data-rs2="_tgd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._tgd||6)?'selected':''}>${n}</option>`).join('')}</select></div><div><label>Sanity Penalty on a failure</label><select data-rs2="_tgl">${[1,2,3].map(n=>`<option ${n===(+S._tgl||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>`:`<div class="sm">On a failure: ${tg[2]==='det'?'1 temporary Determination':tg[3]+' Sanity Penalty'}. ${esc(tg[4])}</div>`}
+  <label><input type="checkbox" id="sdet"> Spend 1 temporary Determination (+1 automatic success)</label>
+  <label><input type="checkbox" id="sanc"> An anchor is present (+${S.anch||0} dice, once per session)</label>
+  <div class="u-row u-mt8"><button class="pri" data-act="stab">Roll Stability (${m.eff} dice)</button></div>
+  <div id="sout"></div></div>
+ <div class="card"><h2>Loss of Control</h2>
+  <select data-rs2="rung" aria-label="Rung">${RUNGS.map((x,i)=>`<option value="${i}" ${i===(S.rung||0)?'selected':''}>${x[0]}</option>`).join('')}</select>
+  <p class="sm">${r[1]}</p>
+  <div class="row"><span class="n">Transgression Points <span class="sm">(${S.tsess||0} this session${S.marks?`, ${S.marks} Mark${S.marks>1?'s':''}`:''})</span></span>${step('trans',S.trans)}</div>
+  <div class="row"><span class="n">Difficulty against Loss of Control</span><span class="v"><b>${m.autoFail?'auto fail':m.lod}</b></span></div>
+  <p class="sm">Roll when a structural trigger hits: losing a mental contest by 5+, skipping a ritual, drinking too early. ${m.autoFail?'A Demigod whose effective Determination is below their Sequence Points fails with no roll.':''}${m.bi===5?' <b>Collapse:</b> drop one rung each scene.':''}</p>
+  <div class="u-row"><button class="pri" data-act="loc">Roll against Loss of Control</button>${S.rung>0&&S.rung<4?'<button data-act="climb">Try to climb back</button>':''}${m.bi===5&&S.rung<4?'<button data-act="collapse">Collapse: drop a rung</button>':''}</div>
+  <div id="lout"></div></div>`;
+}
+function conds(d,m){const c=S.cnd||{};const on=[...PHYS,...MENT].filter(x=>c[x[0]]);
+ const box=x=>`<label class="u-chk"><input type="checkbox" data-cnd="${x[0]}" ${c[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`;
+ return `<div class="card"><h2>Conditions${on.length?' · '+on.length+' active':''}</h2>
+  <div class="row"><span class="n">Exhaustion level</span>${step('exh',S.exh||0)}</div><p class="sm">${EXH[S.exh||0]}. A short rest removes 1 level, a long rest all.</p>
+  <details ${on.some(x=>PHYS.includes(x))?'open':''}><summary class="cz u-fs-sm u-ptr">Physical</summary>${PHYS.map(box).join('')}</details>
+  <details ${on.some(x=>MENT.includes(x))?'open':''}><summary class="cz u-fs-sm u-ptr">Mental</summary>${MENT.map(box).join('')}</details>
+  ${on.length?`<button data-act="clrc" class="u-mt8">Clear all conditions</button>`:''}</div>`}
+function conv(d,m){const e=CVT.find(x=>m.cv<=x[0]);
+ return `<div class="card"><h2>Convergence · Level ${m.cv}</h2>
+  <div class="row"><span class="n">From your Sequence</span><span class="v">${m.cvBase}</span></div>
+  <div class="row"><span class="n">Loose characteristics carried</span>${step('loose',S.loose||0)}</div>
+  <div class="row"><span class="n">Grade 2 or better artifacts beyond the first</span><span class="v">${Math.max(0,m.arts-1)} <span class="sm">(Gear tab)</span></span></div>
+  <div class="row"><span class="n">Big-gap rituals this week</span>${step('cvr',S.cvr||0)}</div>
+  <label><input type="checkbox" data-ck="uniq" ${S.uniq?'checked':''}> Bearing a Uniqueness (+2)</label>
+  <label><input type="checkbox" data-ck="sefi" ${S.sefi?'checked':''}> Bearing a Sefirah (Level 6)</label>
+  <p class="sm">On a failed roll: ${e[1]}</p>
+  <p class="sm">Once per Interlude: Wisdom + Occult at difficulty ${Math.min(10,6+m.cv)}. Lower it by giving the characteristic away, sealing it with a church, a month without Beyonder Effects, or an organization’s protection.</p>
+  ${m.cv?`<button data-act="cvroll">Roll Convergence</button>`:''}<div id="cout"></div></div>`}
+function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Beyonder abilities.</p>';
+ const tag={N:'New',E:'Enhanced'},multi=(S.perm||[]).length>0;let h='';
+ segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||{});if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
+ for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
+  h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
+  ${L.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15">${esc(a[3])}</div></div>`).join('')}</details>`}});
+ return h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}
+// ---------- gear view ----------
+function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
+ const ovl=['Fine','Light overload: +1 difficulty on physical rolls, no running.','Heavy overload: +2 difficulty on physical rolls, −1 die on Dodge, 1 Exhaustion after each fight or long march.','Extreme overload: Immobilized, or drag yourself 1.5 m a round; Dexterity rolls fail.'][m.ov];
+ const str=d.fin('Strength');
+ return `
+ <div class="card"><h2>Money · ${lsd(S.cash||0)}</h2>
+  <p class="sm">1 Pound = 20 Soli = 240 Pence. Resources ${S.bg.Resources}: ${MONEY[S.bg.Resources]} (start / week).</p>
+  <div class="f2"><div><label for="amt">Amount</label><input type="text" inputmode="decimal" id="amt" placeholder="0"></div>
+  <div><label for="unit">Coin</label><select id="unit"><option value="240">Pounds</option><option value="12">Soli</option><option value="1">Pence</option></select></div></div>
+  <div class="u-row u-mt10"><button class="pri" data-act="gain">Gain</button><button data-act="spend">Spend</button><button data-act="week">+ Weekly income</button><button data-act="startm">Set starting money</button></div></div>
+ <div class="card"><h2>Load · ${m.used} of ${m.load} slots</h2>
+  <p class="sm">Base load is Strength + Stamina (${d.fin('Strength')+d.fin('Stamina')}). Containers add slots. Coins, rings and keys take 0 slots; pistols, daggers and potion vials 1; longswords and rifles 2.</p>
+  <p class="${m.ov?'warn':'sm'}">${ovl}</p>
+  ${inv.map((x,i)=>{const lack=x.cs&&str<+x.ms;return `<div class="row" style="flex-wrap:wrap"><input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
+   <label class="sm u-m0">×<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" aria-label="How many"></label>
+   <label class="sm u-m0">slots<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" aria-label="Slots"></label>
+   ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<button data-del="inv:${i}" aria-label="Remove">×</button>
+   ${lack?`<div class="warn" style="flex-basis:100%">Needs Strength ${x.ms}: ${CONT.find(c=>c[0]===x.n)?.[3]||'penalty'} while you carry it.</div>`:''}</div>`}).join('')}
+  <div class="u-row u-mt8"><button data-act="additem">+ Item</button><select class="u-wauto u-f1" id="cont" aria-label="Container">${CONT.map((c,i)=>`<option value="${i}">${c[0]} (+${c[1]}, Str ${c[2]})</option>`).join('')}</select><button data-act="addcont">+ Container</button></div>
+  <div class="u-row u-mt8"><select class="u-wauto u-f1" id="wadd" aria-label="Weapon">${WPN.map((w,i)=>`<option value="${i}">${w[0]} (${w[2]} slot${w[2]===1?'':'s'}, ${w[4]?'+'+w[4]:'+0'} ${TN[w[5]]})</option>`).join('')}</select><button data-act="addw">+ Weapon</button></div>
+  <div class="f2"><div><label for="wear">Worn attire</label><select id="wear" data-rs2="wear">${ATT.map((a,i)=>`<option value="${i}" ${i===(+S.wear||0)?'selected':''}>${a[0]}</option>`).join('')}</select></div>
+  <div><label for="shd">Shield</label><select id="shd" data-rs2="shd">${SHD.map((a,i)=>`<option value="${i}" ${i===(+S.shd||0)?'selected':''}>${a[0]}${i?` (+${a[2]} defense, Str ${a[3]})`:''}</option>`).join('')}</select></div></div>
+  <p class="sm">${(()=>{const a=attire(),ar=a[2],p=a[1];return `Armor: ${Object.keys(ar).length?Object.entries(ar).map(([t,n])=>n+' '+TN[t]).join(', '):'none'}${Object.keys(p).length?' · '+Object.entries(p).map(([k,n])=>'−'+n+'d '+k).join(', '):''}${a[3]?' · '+a[3]:''}. Worn clothes take no slots.${+S.shd&&d.fin('Strength')<SHD[+S.shd][3]?' Your Strength is too low for this shield.':''}`})()}</p>
+  <label for="g">Other gear notes</label><textarea id="g" data-tx="gear">${esc(S.gear)}</textarea></div>
+ <div class="card span"><h2>Sealed Artifacts</h2>
+  <p class="sm">Your tier: ${bt<0?'none (no potion)':['Sequences 9–7','Sequences 6–5','Sequences 4–2','Sequences 1–0'][bt]}. An artifact’s tier follows the Sequence of its effects. Using one above your tier costs a contamination roll, a Stability roll at difficulty 8 (2 Sanity Penalty on a failure) and 2 Transgression Points, every time.</p>
+  <div class="cols3">${art.map((x,i)=>{const at=tierOf(+x.q),above=at>bt;return `<div style="border:1px solid var(--line);border-radius:8px;padding:10px">
+   <input type="text" data-iv="art:${i}:n" value="${esc(x.n)}" placeholder="Artifact name" aria-label="Artifact name">
+   <div class="f2"><div><label>Grade</label><select data-iv="art:${i}:g">${[3,2,1,0].map(g=>`<option ${+x.g===g?'selected':''}>${g}</option>`).join('')}</select></div>
+   <div><label>Effects' Sequence</label><select data-iv="art:${i}:q">${[9,8,7,6,5,4,3,2,1,0].map(g=>`<option ${+x.q===g?'selected':''}>${g}</option>`).join('')}</select></div></div>
+   <label>Effect</label><textarea class="u-mh50" data-iv="art:${i}:e">${esc(x.e||'')}</textarea>
+   <label>Flaw</label><textarea data-iv="art:${i}:f" class="u-h44">${esc(x.f||'')}</textarea>
+   <label>Sealing Protocol</label><textarea data-iv="art:${i}:p" class="u-h44">${esc(x.p||'')}</textarea>
+   <p class="${above?'warn':'sm'}">${above?'Above your tier.':'At or below your tier: no roll, only the Protocol.'}${+x.x?` Failed contamination ${x.x}×${+x.x>=3?': the characteristic inside has a voice.':'.'}`:''}</p>
+   <div class="u-flex">${above?`<button class="pri" data-art="${i}">Use it</button>`:''}<button data-del="art:${i}">Remove</button></div><div id="aout${i}"></div></div>`}).join('')}</div>
+  <button data-act="addart" class="u-mt10">+ Sealed Artifact</button></div>`}
+// ---------- journal view ----------
+function journal(){const jr=S.jr||[],npc=S.npc||[];
+ return `
+ <div class="card span"><h2>Sessions</h2>
+  <button data-act="addjr">+ New entry</button>
+  ${jr.map((x,i)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input class="u-fw6" type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title"><button data-del="jr:${i}" aria-label="Remove">×</button></div>
+   <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}</div>
+ <div class="card"><h2>People</h2>
+  ${npc.map((x,i)=>`<div class="u-mb8"><div class="row"><input type="text" data-iv="npc:${i}:n" value="${esc(x.n)}" placeholder="Name" aria-label="Name"><button data-del="npc:${i}" aria-label="Remove">×</button></div>
+   <input type="text" data-iv="npc:${i}:x" value="${esc(x.x)}" placeholder="Who they are, what they want" aria-label="Notes"></div>`).join('')}
+  <button data-act="addnpc">+ Person</button></div>
+ <div class="card"><h2>Clues and open questions</h2><textarea class="u-mh200" data-tx="clues">${esc(S.clues||'')}</textarea></div>
+ <div class="card"><h2>Bonds</h2><textarea data-tx="bonds">${esc(S.bonds)}</textarea></div>`}
+// ---------- print view ----------
+function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.values(ABIL).flat().filter(a=>S.abil[a]>0);
+ const A=(ABL[S.path]||{})[d.seq]||[];
+ return `<div class="card span pv">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${S.pic?`<img class="pvpic" src="${S.pic}" alt="">`:''}<div class="u-f1 u-mw0"><h2 class="u-fs-xl u-m0">${esc(S.name||'Unnamed')}</h2><div class="sm">${esc(S.who)}</div></div>
+  <div class="u-tr"><b class="cz">${esc(S.path)} · ${esc(d.name)}</b><div class="sm">${d.seq===null?'No potion':'Sequence '+d.seq} · ${esc(S.tier)}${S.player?' · Player '+esc(S.player):''}</div></div></div>
+  <div class="stat"><div><small>Integrity</small><b>${d.integ}</b></div><div><small>Spirituality</small><b>${d.spiM}</b></div><div><small>Determination</small><b>${m.eff}/${S.det}</b></div><div><small>Digestion</small><b>${S.dig}/${dgT()}</b></div><div><small>Transgression</small><b>${S.trans}</b></div><div><small>Convergence</small><b>${m.cv}</b></div></div>
+  <div class="cols3 u-mt10">${Object.entries(ATTR).map(([g,l])=>`<div><h3>${g}</h3>${l.map(a=>`<div class="row"><span class="n">${a}</span><b>${d.fin(a)}</b></div>`).join('')}</div>`).join('')}</div>
+  <h3 class="u-mt10">Abilities</h3><div class="sm u-ink">${ab.map(a=>`${a} ${S.abil[a]}`).join(' · ')||'—'}</div>
+  <h3 class="u-mt8">Backgrounds</h3><div class="sm u-ink">${BG.filter(b=>S.bg[b]).map(b=>`${b} ${S.bg[b]}`).join(' · ')||'—'}</div>
+  <h3 class="u-mt8">Archetype</h3><div class="sm u-ink">${esc([S.arch1,S.arch2].filter(Boolean).join(' + ')||'—')}${S.der?' · Derangements: '+esc(S.der):''}</div>
+  ${S.adv.length||S.dis.length?`<h3 class="u-mt8">Advantages and disadvantages</h3><div class="sm u-ink">${[...S.adv,...S.dis].map(x=>esc(x.n)).filter(Boolean).join(' · ')}</div>`:''}
+  <h3 class="u-mt8">Integrity</h3><div class="wound">${Array.from({length:d.integ},(_,i)=>`<span class="box" style="width:30px;height:30px"></span>`).join('')}</div>
+  ${A.length?`<h3 class="u-mt8">Sequence ${d.seq} abilities</h3><div class="sm u-ink">${A.map(a=>esc(a[1])+(a[2]?` (${esc(a[2])})`:'')).join(' · ')}</div>`:''}
+  <h3 class="u-mt8">Gear</h3><div class="sm u-ink">${lsd(S.cash||0)}${(S.inv||[]).length?' · '+S.inv.map(x=>esc(x.n)+((+x.q||1)>1?' ×'+x.q:'')).join(', '):''}${S.gear?' · '+esc(S.gear):''}</div>
+  ${(S.art||[]).length?`<h3 class="u-mt8">Sealed Artifacts</h3><div class="sm u-ink">${S.art.map(x=>`${esc(x.n)} (Grade ${x.g}, Seq. ${x.q}) · Protocol: ${esc(x.p||'—')}`).join('<br>')}</div>`:''}
+  ${S.bonds?`<h3 class="u-mt8">Bonds</h3><div class="sm u-ink">${esc(S.bonds)}</div>`:''}
+  <div class="noprint u-mt14 u-flex"><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
+function interludeDlg(d){const m=M(d);
+ overlay(`<h2>Interlude · session ${S.sess||1}</h2>
+  <label for="i_dg">Digestion points for acting this session</label><input type="text" inputmode="numeric" id="i_dg" value="0">
+  <p class="sm">Transgression Points gained this session: <b>${S.tsess||0}</b> → −${10*(S.tsess||0)} digestion.${S.rung===1?' Instability lasted: +1 Transgression Point.':''}</p>
+  <label for="i_xp">XP earned</label><input type="text" inputmode="numeric" id="i_xp" value="0">
+  ${m.cv?`<label><input type="checkbox" id="i_cv" checked> Roll Convergence (Level ${m.cv}, difficulty ${Math.min(10,6+m.cv)})</label>`:'<p class="sm">Convergence Level 0: no roll.</p>'}
+  <label for="i_nt">Journal note</label><textarea id="i_nt" placeholder="What happened this session"></textarea>
+  <div class="u-flex u-mt10"><button class="pri" data-act="doint">Run the Interlude</button><button data-act="close">Cancel</button></div><div id="i_out"></div>`)}
+function runInterlude(d){const m0=M(d),out=[];
+ if(S.rung===1){addTrans(1);out.push('Instability lasted: +1 Transgression Point.')}
+ const aw=Math.max(0,parseInt($('#i_dg').value)||0),sub=10*(S.tsess||0);let net=S.dig+aw-sub;
+ if(net<0){const ex=-net,sp=Math.floor(ex/20);S.dig=0;S.san=(S.san||0)+sp;out.push(`Digestion fell to 0${sp?`; ${sp} Sanity Penalty from the excess`:''}.`)}else S.dig=Math.min(dgT(),net);
+ out.push(`Digestion +${aw}${sub?` −${sub}`:''} → ${S.dig}/${dgT()}.`);S.tsess=0;
+ const xp=parseInt($('#i_xp').value)||0;if(xp){S.xp=(S.xp||0)+xp;out.push(`XP +${xp} (total ${S.xp}).`)}
+ let cvh='';const m=M(d);if(m.cv&&$('#i_cv')?.checked){const r=rollQ(d.fin('Wisdom')+S.abil.Occult,Math.min(10,6+m.cv),'Convergence');cvh=r.html;
+  out.push(r.s>0?'Convergence: nothing converges this time.':`Convergence failed: ${CVT.find(x=>m.cv<=x[0])[1]}`)}
+ S.cvr=0;S.upk=0;S.auu=0;S.rev1=false;const nt=$('#i_nt').value.trim();S.jr=S.jr||[];S.jr.unshift({t:`Session ${S.sess||1}`,x:[nt,...out].filter(Boolean).join('\n')});S.sess=(S.sess||1)+1;
+ S.log.unshift('Interlude: '+out.join(' '));
+ $('#ovc').innerHTML=`<h2>Interlude done</h2>${cvh}${out.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">Saved to the Journal. Big-gap rituals reset for the new week.</p><button class="pri" data-act="close">Close</button>`;render()}
+function rest(d,long){const sta=d.fin('Stamina');let n;S.supp=0;S.suppUsed=false;
+ if(long){S.dmg=S.dmg.map(x=>x==='B'?'':x);const hasL=S.dmg.includes('L');n=hasL?sta:Math.ceil(sta/2);const t=hasL?'L':'A';
+  for(let k=0;k<n;k++){const i=S.dmg.indexOf(t);if(i<0)break;S.dmg[i]=''}
+  const m=M(d);S.san=Math.max(0,(S.san||0)-1);if(m.bi<3)S.detT=Math.min(Math.max(0,S.det-S.san),S.detT+1);S.exh=0;S.spi=d.spiM;S.openrit=false;
+  S.log.unshift('Long rest: Bashing healed, Lethal/Aggravated healed, −1 Sanity Penalty, Exhaustion cleared, Spirituality refilled.')}
+ else{n=Math.ceil(sta/2);for(let k=0;k<n;k++){let i=S.dmg.indexOf('L');if(i<0)i=S.dmg.indexOf('A');if(i<0)break;S.dmg[i]=''}
+  S.srDet=true;S.exh=Math.max(0,(S.exh||0)-1);S.log.unshift(`Short rest: healed up to ${n} Lethal (leftover to Aggravated), −1 Exhaustion, −1 difficulty on the next Determination roll.`)}
+ fitDmg();render()}
+
+// ---------- weapons, attire, form, authority, xp, slots, rules ----------
+const WPN=[['Unarmed or pistol-whip','m',0,'Strength',0,'B','Fast'],['Dagger or knife','m',1,'Dexterity',1,'L','Concealable, Throwable'],['Club or baton','m',1,'Strength',1,'B','Nonlethal'],['Short sword or saber','m',1,'Strength',2,'L','Fast'],['Hand axe','m',1,'Strength',2,'L','Throwable'],['Spear or bayonet','m',2,'Strength',2,'L','Reach 3 m'],['Longsword or claymore','m',2,'Strength',3,'L','Two-handed'],['War axe','m',3,'Strength',3,'L','Two-handed, Piercing'],['War hammer','m',2,'Strength',3,'B','Two-handed, Piercing'],['Whip or chains','m',1,'Dexterity',1,'B','Reach 3 m, Entangling'],
+ ['Revolver','r',1,'Dexterity',2,'L','Short, 3–15 m · 6 shots'],['Automatic pistol','r',1,'Dexterity',2,'L','Short, 3–20 m · 8–12 shots'],['Double-barreled shotgun','r',2,'Dexterity',3,'L','Medium, 1.5–30 m · 2 shots'],['Repeating rifle','r',2,'Dexterity',3,'L','Long, 9–80 m · 5–8 shots'],['Precision rifle','r',3,'Dexterity',4,'L','Extreme, 18–150 m · 1–5 shots'],['Light machine gun','r',4,'Dexterity',3,'L','Medium, 6–30 m · belt'],['Crossbow or composite bow','r',2,'Dexterity',2,'L','Medium, 6–30 m · 1 shot'],['Grenade or improvised explosive','t',1,'Dexterity',4,'L','Thrown, area · single use']];
+const SHD=[['No shield',0,0,0],['Buckler or hand shield',1,1,1],['Medium shield',2,2,2],['Large shield',3,3,3]];
+const ATT=[['Ordinary clothes',{},{},''],['Industrial work outfit',{},{B:1},'Suits factories, ports and building sites'],['Aristocratic attire',{Athletics:1},{},'+2 dice on Etiquette in noble settings'],['Official church or police uniform',{},{B:1},'+1 die where the institution rules, −2 where it is hated'],['Overcoat or light cloak',{},{},'+1 die on Stealth at night'],['Reinforced leather vest',{},{B:1,L:1},''],['Partial plate armor',{Dodge:2,Stealth:2,Athletics:2},{L:2},'−2 dice in discreet social situations'],['Full armor',{Dodge:3,Stealth:3,Athletics:3},{L:3,A:1},'No running. −3 dice or more in civilian society'],['Layered disguise',{},{},'+2 dice on social Stealth in a poor neighborhood'],['Ritual vestments',{},{},'Required by certain rituals']];
+const TN={B:'Bashing',L:'Lethal',A:'Aggravated'};
+//@include data/MYTH.js
+const STAGE={4:['Incomplete Form',2,2,'None','Large',1,'Ordinary weapons deal Bashing instead of Lethal.','Immune to disease, ordinary poison and brief asphyxiation. Movement +50% and a pathway movement mode.','3 rounds, +1 per extra success, up to a scene'],
+ 3:['Stable Incomplete Form',3,3,'In 1 attribute of the profile','Large or Huge',2,'Ordinary weapons deal no damage; needs a mystical weapon or a Sequence 5+ source.','Immune to cold, heat, drowning and hunger for half a month. Double movement plus flight, deep swimming or burrowing.','An entire scene'],
+ 2:['Complete Form',5,5,'In all attributes of the profile','Huge',3,'Only Aggravated damage from Sequence 4+ or an Authority.','Immune to mental damage from Sequence 5 or lower; no food, water or sleep. A 100 m conceptual step per round.','One scene per Spirituality invested'],
+ 1:['Complete Angelic Form',5,5,'Full, plus 1 automatic success on pools tied to the concept','Huge or Colossal',4,'Only wounded by an Authority, a Uniqueness or a Grade 1–0 artifact. Mythic Boxes regenerate 1 per round.','Cannot die from damage while the characteristic stays. Free passage to the Spirit World.','As long as you wish'],
+ 0:['Divine Form',5,5,'Full, automatic maximum successes in your own Authorities','Colossal',5,'Only wounded by an equal or greater Authority, or a Sefirah.','Immortality anchored in believers.','Permanent']};
+//@include data/AUTH.js
+const SCOPE={3:['500 m','5 targets or a small building','1 day',2,3],2:['5 km','20 targets or a neighborhood','1 session',3,2],1:['50 km','50+ targets or a city','6 months to 1 year',5,2],0:['Wherever your honorific name is spoken','Region, kingdom or continent','Permanent',99,0]};
+const DMG=[[0,'None'],[1,'Bashing/Lethal 2 · Aggravated 1 · Healing 1'],[2,'Bashing/Lethal 4 · Aggravated 2 · Healing 2'],[3,'Bashing/Lethal 6 · Aggravated 3 · Healing 3'],[4,'Bashing/Lethal 8 · Aggravated 4 · Healing 4'],[5,'Bashing/Lethal 10 · Aggravated 5 · Healing 5']];
+const DUR=['Instantaneous','1 turn','1 scene, or the whole combat','1 full day','1 game session','6 months to 1 year','Permanent (heavy Spirituality cost)'];
+const TGT=['Only the base target','1 target or small object · touch','2 targets · a large room','5 targets · a house','10 targets · a city block','20 targets · a neighborhood','50+ targets · a city or region'];
+const CBAND=['None','Light: Prone, Slowed, Stunned, Deafened, Off-Guard','Moderate: Blinded, Silenced, Immobilized, Frightened, Confused, Burning, Poisoned, Bleeding','Serious: Asleep, Charmed, Sick, Exhausted, Apathetic','Severe: Paralyzed, Dominated','Extreme: Possessed, Maddened, Petrified'];
+const EDIFF=[[4,'A Sequence you already passed'],[6,'Your own Sequence, used as intended'],[8,'One Sequence above, or a twisted use'],[10,'Two or more Sequences above']];
+const mythDice=d=>{const F=STAGE[d.seq];if(!F)return {};let r=F[1];const o={};for(const [a,n] of Object.entries(MYTH[mythP()][1])){const k=Math.min(n,r);if(k>0)o[a]=k;r-=k}return o};
+const myth=(d)=>S.mcf&&d.seq!==null&&d.seq<=4?STAGE[d.seq]:null;
+function attire(){return ATT[+S.wear||0]}
+function armor(t){return (attire()[2][t]||0)}
+// xp
+function xpCost(d,k,n){if(k==='attr')return d.fin(n)*4;if(k==='abil')return S.abil[n]?S.abil[n]*2:3;if(k==='bg')return Math.max(1,S.bg[n])*2;if(k==='det')return S.det;return 0}
+function xpOk(d,k,n){if(k==='attr')return d.fin(n)<d.ceil(n);if(k==='abil'){const lim=DANGER.includes(n)?dLim(d.seq,n):5;return S.abil[n]<lim}if(k==='bg')return S.bg[n]<5;if(k==='det')return S.det<10;return false}
+function xpApply(k,n,sign){S.xpb=S.xpb||{attr:{},abil:{},bg:{},det:0};
+ if(k==='attr'){S.attr[n]+=sign;S.xpb.attr[n]=(S.xpb.attr[n]||0)+sign}
+ else if(k==='abil'){S.abil[n]+=sign;S.xpb.abil[n]=(S.xpb.abil[n]||0)+sign}
+ else if(k==='bg'){S.bg[n]+=sign;S.xpb.bg[n]=(S.xpb.bg[n]||0)+sign}
+ else if(k==='det'){S.det+=sign;S.xpb.det=(S.xpb.det||0)+sign;if(sign>0)S.detT++}}
+function xpCard(d){const free=(S.xp||0)-(S.xps||0),sel=S._xk||'attr:Strength',[k,n]=sel.split(':');const ok=xpOk(d,k,n),c=xpCost(d,k,n);
+ const opt=[...Object.values(ATTR).flat().map(a=>['attr:'+a,`${a} ${d.fin(a)} → ${d.fin(a)+1}`]),...Object.values(ABIL).flat().map(a=>['abil:'+a,`${a} ${S.abil[a]} → ${S.abil[a]+1}`]),...BG.map(b=>['bg:'+b,`${b} ${S.bg[b]} → ${S.bg[b]+1}`]),['det:Determination',`Maximum Determination ${S.det} → ${S.det+1}`]];
+ return `<div class="card"><h2>Experience · ${free} XP to spend</h2>
+  <div class="row"><span class="n">XP earned in total</span>${step('xp',S.xp||0)}</div>
+  <label for="xpk">Improve</label><select id="xpk" data-rs2="_xk">${opt.map(o=>`<option value="${o[0]}" ${o[0]===sel?'selected':''}>${esc(o[1])}</option>`).join('')}</select>
+  <p class="sm">Cost ${c} XP${ok?'':' · already at its limit'}. New ability 3 · attribute level×4 · ability level×2 · background level×2 · Determination current level. Spend in an Interlude, with the GM’s approval.</p>
+  <div class="u-row"><button class="pri" data-act="xpbuy" ${!ok||c>free?'disabled':''}>Spend ${c} XP</button>${(S.xph||[]).length?'<button data-act="xpundo">Undo last</button>':''}${d.seq!==null&&S.dig<dgT()?`<button data-act="xpdig" ${free<2*d.pts?'disabled':''}>Digest with XP (${2*d.pts})</button>`:''}</div>
+  ${(S.xph||[]).length?`<p class="sm">Bought: ${S.xph.slice(-6).map(h=>esc(h.n)+' ('+h.c+')').join(', ')}</p>`:''}
+  ${d.seq!==null&&S.dig<dgT()?'<p class="sm">Digest with XP is an optional rule (Rulebook, Experience Progression): ask your GM.</p>':''}</div>`}
+// attack
+function weapons(){return [[-1,'Unarmed or pistol-whip',0],...(S.inv||[]).map((x,i)=>[i,x.n,x.w]).filter(x=>x[2]!==undefined&&x[2]!==null&&x[2]!=='')]}
+function atkCard(d){const ws=weapons(),wi=S._wi??-1,cur=ws.find(x=>+x[0]===+wi)||ws[0],w=WPN[cur[0]<0?0:+cur[2]];
+ const th=S._th&&/Throwable/.test(w[6]),ab=w[1]==='r'?'Firearms':(w[1]==='t'||th)?'Athletics':(cur[0]<0?'Brawl':'Melee'),at=(w[1]!=='m'||th)?'Dexterity':w[3];
+ const sh=SHD[+S.shd||0],ar=attire()[2];
+ return `<div class="card"><h2>Combat</h2>
+  <label for="wsel">Weapon</label><select id="wsel" data-rs2="_wi">${ws.map(x=>`<option value="${x[0]}" ${+x[0]===+wi?'selected':''}>${esc(x[1]||WPN[+x[2]][0])}</option>`).join('')}</select>
+  <p class="sm">${at} + ${ab} · damage ${w[1]==='m'&&!th?'Strength ':''}${w[4]?'+'+w[4]:'+0'} + net successes${/Two-handed/.test(w[6])?' +1 (two-handed)':''} · ${TN[w[5]]} · ${esc(w[6])}</p>
+  ${/Throwable/.test(w[6])?`<label><input type="checkbox" data-ck="_th" ${S._th?'checked':''}> Throw it (Dexterity + Athletics)</label>`:''}
+  <div class="f2"><div><label>Difficulty</label><select data-rs2="_ad">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._ad||6)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label>Their defense successes</label><select data-rs2="_dd">${[0,1,2,3,4,5,6].map(n=>`<option ${n===(+S._dd||0)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label>Their Armor vs ${TN[w[5]]}</label><select data-rs2="_ta">${[0,1,2,3,4,5].map(n=>`<option ${n===(+S._ta||0)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label>Sequence advantage</label><select data-rs2="_sa">${[0,1,2,3,4,5].map(n=>`<option ${n===(+S._sa||0)?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  <p class="sm">Sequence advantage: automatic successes equal to the gap in Sequence Points, while you suffer no penalty. Range outside the band: −2 dice with Bonus dice in Roll dice.</p>
+  <div class="u-row"><button class="pri" data-act="attack">Attack</button><button data-act="defend">Defend (Dex + Dodge${sh[2]?' +'+sh[2]+' shield':''})</button></div><div id="aout"></div>
+  <h3 class="u-mt12">Take a hit</h3>
+  <p class="sm">Wearing ${esc(attire()[0])}: Armor ${['B','L','A'].map(t=>`${ar[t]||0} ${TN[t]}`).join(', ')}. Armor cancels damage successes, then Stamina (difficulty 6) erases levels.</p>
+  <div class="f2"><div><label>Damage successes</label><select data-rs2="_is">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._is||1)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label>Type</label><select data-rs2="_it">${['B','L','A'].map(t=>`<option value="${t}" ${t===(S._it||'L')?'selected':''}>${TN[t]}</option>`).join('')}</select></div></div>
+  <label><input type="checkbox" data-ck="_ip" ${S._ip?'checked':''}> Piercing weapon (ignores 1 Armor)</label>
+  <button data-act="soak" class="u-mt8">Resist and mark damage</button><div id="kout"></div></div>`}
+// effect planner
+function effCard(d){if(d.seq===null)return '';const E=S.ef||{};const g=k=>+E[k]||0;
+ const base=EDIFF.find(x=>x[0]===(+E.dif||6))[0],spend=Math.min(g('sp'),3),diff=Math.min(10,Math.max(3,base-spend)+(S.sus||0));
+ const cost=1+g('dm')+g('du')+g('tg')+g('cn')+g('bd')+2*g('rd')+g('as');const M5=myth(d);
+ const sel=(k,arr,lab)=>`<label>${lab}</label><select data-ef="${k}">${arr.map((t,i)=>`<option value="${i}" ${i===g(k)?'selected':''}>${i} · ${esc(t)}</option>`).join('')}</select>`;
+ return `<div class="card span"><h2>Beyonder Effect planner</h2>
+  <p class="sm">For effects you improvise (Rulebook Ch. 5). Roll ${d.pts}${M5?'+'+M5[5]:''} dice (your Sequence Points${M5?' + form':''}). The first success makes the effect exist; the rest pay for what you pick below.</p>
+  <div class="cols3"><div><label>What you attempt</label><select data-ef="dif">${EDIFF.map(x=>`<option value="${x[0]}" ${x[0]===base?'selected':''}>${x[0]} · ${x[1]}</option>`).join('')}</select>
+   <div class="row"><span class="n">Spirituality spent (−1 difficulty each, max 3)</span>${step('ef:sp',g('sp'))}</div>
+   <div class="row"><span class="n">Effects you are sustaining (+1 difficulty each)</span>${step('sus',S.sus||0)}</div></div>
+  <div>${sel('dm',DMG.map(x=>x[1]),'Damage or healing')}${sel('du',DUR,'Duration')}${sel('tg',TGT,'Targets and area')}</div>
+  <div>${sel('cn',CBAND,'Condition (resisted; needs duration)')}
+   <div class="row"><span class="n">Extra dice on a later pool (1 each, max 5)</span>${step('ef:bd',g('bd'))}</div>
+   <div class="row"><span class="n">−1 difficulty on a later roll (2 each, max 3)</span>${step('ef:rd',g('rd'))}</div>
+   <div class="row"><span class="n">Guaranteed successes (1 each)</span>${step('ef:as',g('as'))}</div></div></div>
+  <p><b>Needs ${cost} success${cost>1?'es':''} at difficulty ${diff}.</b> <span class="sm">${g('dm')&&!spend?'Aggravated damage or healing needs at least 1 Spirituality. ':''}A success can’t buy damage and a condition at once. Targets resist a condition: each of their successes erases one.</span></p>
+  <div class="u-row"><button class="pri" data-act="effroll">Roll the effect</button>${g('du')?'<button data-act="sustain">Keep sustaining it</button>':''}<button data-act="effclr">Clear</button></div><div id="eout"></div></div>`}
+// form & authority
+function formCard(d){if(d.seq===null||d.seq>6)return '';
+ if(d.seq>4)return `<div class="card"><h2>Authority</h2><p class="sm">Sequences 6 to 4 only show glimpses of an Authority in some pathways, and they work as ordinary Beyonder Effects. Your pathway’s Authorities: ${esc(AUTH[S.path])}.</p></div>`;
+ const st=STAGE[d.seq],my=MYTH[mythP()],sc=SCOPE[d.seq],own=owned();
+ return `<div class="card span"><h2>Mythical Creature Form${S.mcf?' · active':''}</h2>
+  ${own.length>1?`<div class="f2 u-mb8"><div><label for="myp">Mythic profile</label><select id="myp" data-rs2="myp" ${S.mcf?'disabled':''}>${own.map(p=>`<option value="${esc(p)}" ${p===mythP()?'selected':''}>${esc(p)} Pathway</option>`).join('')}</select><div class="sm">Switched pathways don't add up their profiles: choose one when you assume the form and keep it until you revert.</div></div></div>`:''}<p><b>${esc(st[0])}</b> · ${esc(my[0])}. <span class="sm">Mythic dice at this stage: ${Object.entries(mythDice(d)).map(([a,n])=>`${n} in ${a}`).join(', ')} (${st[1]} of the profile’s ${Object.entries(my[1]).map(([a,n])=>`${n} ${a}`).join(', ')}) · Mythic Boxes ${st[2]} · +${st[5]}d on Sequence rolls · size ${st[4]} · overflow ${esc(st[3])}.</span></p>
+  <p class="sm">${esc(st[6])} ${esc(st[7])} Duration: ${esc(st[8])}.</p>
+  ${S.mcf?`<div class="wound">${Array.from({length:st[2]},(_,i)=>`<span class="box ${i<(S.mbox||0)?'A':''}" style="border-style:dashed">${i<(S.mbox||0)?'×':''}</span>`).join('')}</div><p class="sm">Mythic Boxes take damage first and vanish when you revert. Mythic dice are added to rolls with those attributes; Sequence dice to Sequence rolls.${S.upk?` Upkeep so far: +${S.upk} to Loss of Control rolls this session.`:''}</p>
+   <div class="u-row"><button data-act="upkeep">Upkeep a round (1 Spirituality)</button><button class="pri" data-act="revert">Revert</button><button data-act="frevert">Forced reversion</button></div>`
+  :`<button class="pri" data-act="mcfon">Assume the form (3 Spirituality, Sequence roll difficulty 6)</button>`}<div id="fout"></div>
+  ${d.seq<=3?`<h3 class="u-mt14">Authority</h3>
+  <p class="sm">Scope at Sequence ${d.seq}: radius ${esc(sc[0])} · ${esc(sc[1])} · up to ${esc(sc[2])} · ${sc[3]>9?'unlimited uses':sc[3]+' uses per scene'} · ${sc[4]?sc[4]+' Spirituality':'no cost'}${S.auu?` · used ${S.auu} this scene`:''}.</p>
+  <select data-rs2="_au" aria-label="Authority">${[...new Set(own.flatMap(p=>AUTH[p].split(', ')))].map(a=>`<option ${a===S._au?'selected':''}>${esc(a)}</option>`).join('')}</select>
+  <p class="sm">Say the Authority’s word as the subject of what you impose. Decree, Deny, Reveal or the fourth operation, per Ch. 5. Sequence roll at difficulty 8; each extra success buys effect-table rows or 1 automatic success on a later roll tied to the concept. A target that resists rolls maximum Determination; each net success cancels one of yours.</p>
+  <div class="u-row"><button class="pri" data-act="auth">${d.seq===0?'Invoke (no roll)':'Declare the Authority'}</button><button data-act="newscene">New scene</button></div><div id="uout"></div>`:''}</div>`}
+// pathway switch & Great Old One
+function permCard(d){const ST=pmStart();if(d.seq===null||d.seq>ST||S.goo)return '';const g=grpOf(S.path),m=M(d),P2=S.perm||[];
+ const opts=g[2].filter(p=>p!==S.path),used=P2.some(x=>x.at===d.seq),can=d.seq===0||!used,tg=opts.includes(S._pmt)?S._pmt:opts[0];
+ let h=`<div class="card span"><h2>Pathway switch · Permutability</h2>
+ <p class="sm">From Sequence ${ST} onward you can advance along a compatible neighboring pathway of your group, ${esc(g[1])}, keeping every power you already have. You need the characteristic of the new pathway's matching Sequence and a maximum Determination roll at difficulty 10. A failure doesn't stop the switch: it adds 2 Transgression Points and a new derangement (Rulebook, Ch. 6).</p>`;
+ if(P2.length)h+=`<p><b>Route:</b> ${route()}</p>${P2.map(x=>`<div class="sm">• Sequence ${x.at}: ${esc(x.from)} → ${esc(x.to)} · ${x.c?'at creation':x.ok?'roll passed':'roll failed'}</div>`).join('')}`;
+ if(!opts.length)h+='<p class="sm">Your group has no other pathway to switch to.</p>';
+ else if(!can)h+=`<p class="sm">You already switched at this Sequence. The next switch opens at the next Sequence; at Sequence 0, as often as you want.</p>`;
+ else h+=`<div class="f2 u-mt8"><div><label for="pmt">New pathway</label><select id="pmt" data-rs2="_pmt">${opts.map(p=>`<option value="${esc(p)}" ${p===tg?'selected':''}>${esc(p)} Pathway</option>`).join('')}</select></div></div>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="pmc" class="u-mt4"> <span>I have the characteristic of the new pathway's Sequence ${d.seq}</span></label>
+  ${d.seq===0?'<p class="sm">Sequence 0: you can switch as many times as you want, gathering the Sequence 0s of your group on the road to Great Old One.</p>':''}
+  <button class="pri" data-act="perm">Switch pathway (${m.bi===5?0:m.eff} ${m.eff===1&&m.bi!==5?'die':'dice'}, difficulty 10)</button>`;
+ if(P2.length)h+=` <button data-act="permundo">Undo the last switch</button>`;
+ return h+'<div id="pmout"></div></div>'}
+function gooCard(d){if(d.seq!==0)return '';const g=grpOf(S.path),own=owned(),gg=S.goog||{},n=g[2].length,m=M(d);
+ if(S.goo)return `<div class="card span"><h2>Great Old One · ${esc(g[1])}</h2>
+  <p>You have accommodated ${esc(g[0])}. The sheet's ceilings stay (Attribute 10, Ability 5, Integrity 20, Spirituality 20); what changes is around them.</p>
+  <div class="sm">• Inexhaustible reserve: Spirituality refills at the start of each scene, and Beyonder Effects of your own group cost no Spirituality.</div>
+  <div class="sm">• Track suppression: opponents of your group's pathways at Sequence 4 or below automatically fail to resist you; at Sequences 3 to 1 they get +3 difficulty.</div>
+  <div class="sm">• Conceptual dominion: actions tied to the Sefirah's essence use difficulty 4 and only fail through another Sefirah's interference.</div>
+  <div class="sm">• Authority at the scope of the group's Divine Kingdom, and Sefirotic immortality: ordinary damage doesn't mark Integrity.</div>
+  <p class="sm u-mt8">The price: maximum Convergence, and once per session a maximum Determination roll at difficulty 10 against the will of the Great Old One. Losing every Anchor drops you straight to Absolute Loss of Control.</p>
+  <div class="u-row"><button class="pri" data-act="goowill">Resist the Great Old One's will (${m.bi===5?0:m.eff} ${m.eff===1&&m.bi!==5?'die':'dice'}, difficulty 10)</button><button data-act="gooscene">New scene: refill Spirituality</button><button data-act="gooundo">Undo the ascension</button></div><div id="gout"></div></div>`;
+ const okU=!!S.uniq,okG=g[2].every(p=>own.includes(p)||gg[p]),okA=(S.anch||0)>=n&&!!S.gooF,all=okU&&okG&&okA,done=S.gooS===(S.sess||1);
+ const ck=b=>b?'<span style="color:var(--ok)">✓</span>':'<span class="warn">✗</span>';
+ return `<div class="card span"><h2>Toward Great Old One · ${esc(g[1])}</h2>
+  <p class="sm">A True God becomes a Great Old One by accommodating the Sefirah of their group, ${esc(g[0])}. It is not a roll: it is the climax of a campaign. The four requirements are cumulative (Rulebook, Ch. 6 · Sefirot).</p>
+  <p>${ck(okU)} <b>True God.</b> <label class="u-iflex"><input type="checkbox" data-ck="uniq" ${S.uniq?'checked':''}> The pathway's Uniqueness is integrated</label></p>
+  <p>${ck(okG)} <b>The whole group.</b> <span class="sm">The Uniqueness and the Sequence 1 characteristic of every pathway of the group.</span></p>
+  ${g[2].map(p=>`<label style="display:flex;gap:8px;align-items:center;margin:2px 0 2px 18px"><input type="checkbox" data-gg="${esc(p)}" ${own.includes(p)||gg[p]?'checked':''} ${own.includes(p)?'disabled':''}> <span>${esc(p)} Pathway</span></label>`).join('')}
+  <p>${ck(okA)} <b>Anchors en masse.</b> <span class="sm">Active anchors ${S.anch||0} of ${n} (one per pathway of the group, set them in Mind).</span> <label class="u-iflex"><input type="checkbox" data-ck="gooF" ${S.gooF?'checked':''}> Faithful in the millions</label></p>
+  <p><b>Sefirotic Accommodation Ritual · ${S.gooR||0}/50</b> <span class="sm">Extended roll of maximum Determination + Occult, difficulty 10, one roll per session. Each failure costs an Anchor; a Catastrophic Failure ends the attempt and drops you two rungs on the Loss of Control Ladder.</span></p>
+  <div class="u-bar"><div style="height:100%;width:${Math.min(100,(S.gooR||0)*2)}%;background:var(--gold)"></div></div>
+  <div class="u-row u-mt8"><button class="pri" data-act="goorit" ${all&&!done?'':'disabled'}>Ritual roll (${m.bi===5?0:m.eff+(S.abil.Occult||0)} dice)</button></div>
+  <p class="sm">${!all?'Meet the four requirements to begin the ritual.':done?'Already rolled this session: run the Interlude to move to the next one.':'Ready for this session’s roll.'}</p><div id="gout"></div></div>`}
+// slots
+const SKEY='bm-slots';
+function slots(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){return {}}}
+function putSlot(){try{if(!S.name&&!S.who&&!S.log.length)return;if(!S._id)S._id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const L=slots();L[S._id]={n:S.name||'Unnamed',p:S.path,d:S};localStorage.setItem(SKEY,JSON.stringify(L))}catch(e){}}
+function slotCard(){const L=slots();const ids=Object.keys(L);
+ return `<div class="card nosite"><h2>Characters</h2>${ids.map(id=>`<div class="row"><span class="n">${esc(L[id].n)} <span class="sm">${esc(L[id].p||'')}</span>${id===S._id?' <span class="tag">open</span>':''}</span>${id===S._id?'':`<button data-slot="${id}">Open</button><button data-sdel="${id}" aria-label="Delete ${esc(L[id].n)}">×</button>`}</div>`).join('')||'<p class="sm">Only this character so far.</p>'}
+ <p class="sm">Every character saves here on its own. “New character” keeps this one in the list.</p></div>`}
+// discord
+function discLine(l){return `**${S.name||'Unnamed'}** · ${l.replace(/: ([0-9 ]+) vs/,(m,ds)=>`: 🎲 [${ds.trim().split(' ').join(', ')}] vs`)}`}
+function lastLine(){return S.log[0]?discLine(S.log[0]):''}
+function copyText(t){const fb=()=>overlay(`<h2>Copy this</h2><textarea class="u-mh90" readonly>${esc(t)}</textarea><button data-act="close" class="u-mt8">Close</button>`);
+ try{navigator.clipboard.writeText(t).then(()=>{const n=$('#cpd');if(n)n.textContent='Copied. Paste it in Discord.'},fb)}catch(e){fb()}}
+// rules drawer
+function rulesDlg(){const sec=(t,b)=>`<details class="u-sep"><summary class="cz" style="cursor:pointer;font-size:var(--bm-fs-md)">${t}</summary><div class="u-fs15">${b}</div></details>`;
+ const tbl=rows=>`<table style="width:100%;border-collapse:collapse;font-size:var(--bm-fs-sm)">${rows.map((r,i)=>`<tr>${r.map(c=>`<${i?'td':'th'} style="text-align:left;border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top">${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
+ overlay(`<h2>Quick rules</h2><div style="max-height:70vh;overflow:auto">
+ ${sec('Rolling dice',`<p>Roll one d10 per dot of Attribute + Ability. Each die at or above the difficulty is a success; a 10 counts twice (not at difficulty 10); each 1 removes a success. Modifiers can lower difficulty by at most 3, never below 3.</p>`+tbl([['Difficulty','When'],['4','Routine, favorable'],['6','Standard effort, light pressure'],['8','Hard, needs real skill'],['10','Extreme']])+tbl([['Target','For'],['1','Direct, one-off actions'],['2–3','Elaborate actions, notable obstacles'],['4+','Great feats, formidable resistance'],['10+','Long, multi-stage feats']]))}
+ ${sec('Degrees of result',tbl([['Result','When'],['Perfect Success','More than the target'],['Common Success','Exactly the target'],['Partial Success','Just short'],['Common Failure','Well short'],['Severe Failure','Far short, but at least 1 success'],['Catastrophic Failure','No successes and at least one 1']]))}
+ ${sec('Wounds',tbl([['Free boxes','Condition','Penalty'],...COND.map(c=>[c[0]===5?'5+':c[0],c[1],c[2]?'−'+c[2]+' dice'+(c[3]?'. '+c[3]:''):c[3]||'—'])])+'<p>Overflow climbs one type: Bashing → Lethal → Aggravated. Aggravated past full Integrity kills. Short rest: heal ½ Stamina Lethal. Long rest: all Bashing and Stamina Lethal, +1 Determination, −1 Sanity Penalty.</p>')}
+ ${sec('Attacks',`<p><b>1 · Attack:</b> Attribute + weapon ability, difficulty 6, plus Sequence advantage. <b>2 · Defense:</b> Dex + Dodge (or Str + Athletics with a shield); each success erases one. <b>3 · Damage:</b> melee Str + modifier + net successes, ranged modifier + net successes, difficulty 6. Armor cancels damage successes first, then Stamina (6) erases levels.</p>`)}
+ ${sec('Beyonder Effects',tbl([['Difficulty','Attempt'],...EDIFF.map(x=>[x[0],x[1]])])+'<p>Roll your Sequence Points. 1 success to exist; the rest buy rows. Spirituality −1 difficulty each (max 3). Each sustained effect +1 to later Sequence rolls.</p>'+tbl([['Succ.','Damage','Duration','Targets'],...[1,2,3,4,5].map(i=>[i,DMG[i][1],DUR[i],TGT[i]])]))}
+ ${sec('Stability',tbl([['Penalty','Band','Effect'],...BANDS.map((b,i)=>[['0','1','2','3–4','5–6','7+'][i],b[0],b[1]])])+tbl([['Trigger','Diff.','Loss'],...TRIG.slice(0,-1).map(t=>[t[0],t[1],t[2]==='det'?'1 temp. Determination':t[3]+' Sanity'])]))}
+ ${sec('Loss of Control',tbl([['Rung','Effect'],...RUNGS.slice(1).map(r=>r)])+'<p>Difficulty 6, +1 per point your effective Determination is below your Sequence Points (from Sequence 7), −1 per active anchor, +2 Dissociated, +1 with 3–4 Transgression Points. Floor 3, ceiling 10.</p>')}
+ ${sec('Conditions',tbl([['Condition','Effect'],...PHYS,...MENT])+tbl([['Exhaustion','Penalty'],...EXH.slice(1).map((e,i)=>[i+1,e])]))}
+ ${sec('Transgressions',tbl([['Transgression','Points'],['Inverted Acting','1–3'],['Identification with the persona','1–2'],['Hasty Ingestion','4 (below 60 digestion: instant rung 4)'],['Skipped Ritual (from Seq. 5)','4'],['Broken Sealing Protocol / artifact above tier','2'],['Broken Pact','2 (Sun: 4)'],['Broken Archetype','3']])+'<p>Each point costs 10 digestion. At 10 points: back to 0, one rung down and a Mark.</p>')}
+ ${sec('Money and load',`<p>1 Pound = 20 Soli = 240 Pence. Base load = Strength + Stamina slots; overload 1–3 Light, 4–6 Heavy, 7+ Extreme.</p>`)}
+ </div><button class="pri u-mt10" data-act="close">Close</button>`)}
+
+// ---------- advancement ceremony ----------
+function ceremony(d2){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sy=window.BM_SYM&&window.BM_SYM[S.path];if(!sy)return;
+ const old=document.getElementById('cer');if(old)old.remove();const c=document.createElement('div');c.id='cer';c.setAttribute('role','status');
+ c.innerHTML=`<div class="cer-in"><div class="cer-ring"><svg viewBox="${sy[0]}" aria-hidden="true">${sy[1]}</svg></div><div class="cer-s">Sequence ${d2.seq}</div><div class="cer-n">${esc(SEQ[S.path][d2.seq])}</div><div class="cer-p">${esc(S.path)} Pathway</div><button class="cer-x">Continue</button></div>`;
+ document.body.appendChild(c);const end=()=>{c.classList.add('out');setTimeout(()=>c.remove(),450)};const tm=setTimeout(end,4200);
+ c.addEventListener('click',()=>{clearTimeout(tm);end()});c.querySelector('.cer-x').focus({preventScroll:true})}
+// drink the potion
+function drinkDlg(d){const cur=d.seq,nx=cur===null?9:cur-1;if(nx<0)return;const NP=nextPath(d),key=`${NP}-${nx}`,f=(FD.F[NP]||{})[nx],got=S.got||{};
+ const nIng=f?f.m.split('; ').length+f.s.split('; ').length:0,nGot=f?[...f.m.split('; ').map((_,i)=>got[key+'-m'+i]),...f.s.split('; ').map((_,i)=>got[key+'-s'+i])].filter(Boolean).length:0;
+ const T=dgT(),dig=S.dig,rit=nx<=5;
+ const ln=[];
+ if(cur!==null){if(dig<60)ln.push(['bad',`Digestion ${dig}/${T}: below 60. Drinking now means immediate Absolute Loss of Control (rung 4).`]);else if(dig<T)ln.push(['warn',`Digestion ${dig}/${T}: not complete. Hasty Ingestion: 4 Transgression Points and a roll against Loss of Control.`]);else ln.push(['ok',`Digestion complete (${dig}/${T}).`])}
+ if(f)ln.push([nGot<nIng?'warn':'ok',nGot<nIng?`Ingredients ticked: ${nGot} of ${nIng}. A missing or substituted ingredient makes it an impure potion (Hasty Ingestion; see Impure Potion for permanent effects).`:'All ingredients ticked.']);
+ if(NP!==S.path){const m0=M(d);ln.push(['warn',`Pathway switch: ${S.path} → ${NP}. Maximum Determination roll (${m0.bi===5?0:m0.eff} dice) at difficulty 10; a failure still switches, with +2 Transgression Points and a new derangement.`])}
+ if(rit)ln.push(['', `<label><input type="checkbox" id="d_rit" ${(S.ritd||{})[key]?'checked':''}> The advancement ritual is done</label><span class="sm">Skipping it: 4 Transgression Points, 40 digestion lost and a roll against Loss of Control.</span>`]);
+ overlay(`<h2>Drink the ${esc(SEQ[NP][nx])} potion?</h2>${ln.map(x=>`<p class="${x[0]==='bad'?'warn':x[0]==='warn'?'warn':'sm'}" style="${x[0]==='ok'?'color:var(--ok)':''}">${x[1]}</p>`).join('')}
+ <p class="sm">You can undo this afterwards if it was a mistake.</p><div class="u-flex"><button class="pri" data-act="dodrink">Drink</button><button data-act="close">Cancel</button></div>`)}
+function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${NP}-${nx}`,f=(FD.F[NP]||{})[nx],got=S.got||{};
+ const snap=JSON.stringify(Object.assign({},S,{prev:null}));const rit=$('#d_rit')?$('#d_rit').checked:true;if(nx<=5){S.ritd=Object.assign(S.ritd||{},{[key]:rit})}
+ const T=dgT(),dig=S.dig,out=[];let loc=false,html='';
+ if(NP!==S.path){const m0=M(d),col=m0.bi===5,r=rollQ(col?0:m0.eff,10,'Pathway switch'),ok=!col&&r.s>=1,from=S.path;html+=r.html;
+  S.perm=S.perm||[];S.perm.push({from,to:NP,at:nx,ok,dr:true});S.path=NP;S._nxp='';if(!S.myp)S.myp=from;
+  if(ok)out.push(`Switch complete: you now advance along the ${NP} Pathway and keep every power of the ${from} Pathway.`);
+  else{addTrans(2);let line=`New derangement from switching to the ${NP} Pathway (the Narrator chooses it).`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)line=window.BM_tr(line)}catch(e){}S.der=(S.der?S.der+'\n':'')+line;S.perm[S.perm.length-1].dl=line;out.push(`${col?'Collapse: automatic failure. ':''}The switch happens anyway: +2 Transgression Points and a new derangement, added to Mind.`)}
+  S.log.unshift(ok?`Pathway switch at Sequence ${nx}: ${from} → ${NP} (passed).`:`Pathway switch at Sequence ${nx}: ${from} → ${NP} (failed).`)}
+ const impure=f&&[...f.m.split('; ').map((_,i)=>got[key+'-m'+i]),...f.s.split('; ').map((_,i)=>got[key+'-s'+i])].some(x=>!x);
+ if(cur!==null&&dig<60){S.rung=4;out.push('Below 60 digestion: Absolute Loss of Control. The character is lost to the potion (Undo if this was a test).')}
+ else{if((cur!==null&&dig<T)||impure){S.trans+=4;if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1;out.push('10 Transgression Points: one rung down and a Mark.')}out.push(`Hasty Ingestion${impure?' (impure potion)':''}: +4 Transgression Points.`);loc=true}
+  if(nx<=5&&!rit){S.trans+=4;if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1}S.san=(S.san||0)+2;out.push('Skipped Ritual: +4 Transgression Points; the 40 lost digestion becomes 2 Sanity Penalty.');loc=true}}
+ S.gain=(S.gain||0)+1;S.dig=0;S.xs=0;S.xl=0;S.spi=null;S.prev=snap;fitDmg();
+ const d2=D(),m=M(d2);
+ if(loc&&S.rung<4){if(m.autoFail){S.rung++;out.push('Loss of Control: automatic failure, down one rung.')}else{const r=rollQ(m.eff,m.lod,'Loss of Control (potion)');html+=r.html;if(r.s>0)out.push('Roll against Loss of Control: held.');else{S.rung++;out.push('Roll against Loss of Control failed: down one rung, to '+RUNGS[S.rung][0]+'.')}}}
+ out.unshift(`You are now Sequence ${d2.seq}: ${SEQ[S.path][d2.seq]}. Integrity ${d2.integ}, Spirituality ${d2.spiM}.`);
+ S.log.unshift('Drank the potion: '+out.join(' '));render();
+ if(S.rung<4)ceremony(d2);
+ $('#ovc').innerHTML=`<h2>${esc(SEQ[S.path][d2.seq])}</h2>${html}${out.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">New abilities are on the Play tab. Their attribute gains are already on the sheet (Build tab).</p><button class="pri" data-act="close">Close</button>`}
+
+// ---------- divination, ritual, social, persistent states ----------
+const DIVQ=[['Something you touched in the last 24 hours',4,'No medium needed (Law of Contagion)'],['A person whose hair, blood, belonging or portrait you hold',6,'The medium in hand'],['A person you know only by true name',6,'Say the true name aloud'],['A person known only by code name or description',8,'The answer is vague by nature'],['A future event within one week',8,''],['A Sequence 4+ Beyonder, a Grade 1–0 artifact, or an event over a month away',10,'Direct divination of a Sequence 4+ target fails, and they notice. Ask about their surroundings.']];
+const CLAR=['Nothing. You can’t tell if there is no answer or you failed to hear it.','A single isolated image, without context.','An image and a word.','A two-line couplet, in symbolic language.','The couplet plus a direction, a distance or a time frame.','A direct sentence, still without proper names.'];
+const GAP=[['None (your Sequence or lower)',6,3,0,1,''],['1 Sequence above',6,6,1,3,''],['2 Sequences above',8,9,2,5,''],['3 Sequences above',8,12,3,7,'Stability roll at the end.'],['4 or more above',10,15,4,10,'Stability roll at the end and 1 Transgression Point.']];
+const RTGT=[['Orthodox deity','Date, hour and sanctified metal of their domain, and the correct honorific name.','The prayer is refused: no rituals to that deity for one week of fiction.'],['Hidden being or Astral entity','A symbol drawn without error and an offering tied to its domain.','The entity answers and names its own price.'],['Demon or Outer Deity','A mandatory sacrifice and an intact spirituality wall.','What comes is not what was called: 1 Transgression Point and an immediate Stability roll.'],['Yourself','Three to five lines describing yourself as a Spirit World creature, claiming no authority.','The ritual closes on you: you suffer the effect you meant to produce.']];
+const SAC=[['None',0,0],['A valuable object, your own blood, or a year of memory',1,0],['An animal',1,0],['A living ordinary human',1,1],['A bearer of Beyonder characteristics',3,1],['A Demigod (Sequence 4+)',5,1]];
+const STEPS=[['Requirements',['Intelligence','Enigmas'],['Wisdom','Occult'],'−1 die on later steps per missing component.'],['Altar and Cogitation',['Wisdom','Mysticism'],['Wisdom','Occult'],'No Cogitation: Stability roll at the end, whatever the gap.'],['Spirituality wall',['Wisdom','Occult'],null,'Whatever answers comes in with it; the GM chooses what.'],['Symbol',['Dexterity','Expression'],null,'The wish arrives deformed: the GM changes one detail.'],['Incantation',['Presence','Linguistics'],null,'The whole ritual fails.']];
+//@include data/SOCV.js
+const SOCD=[['Appearance','Etiquette'],['Perception','Investigation'],['Appearance','Etiquette'],['Wisdom','Empathy'],['DET',''],['Appearance','Etiquette'],['Wisdom','Academics'],['DET',''],['Appearance','Etiquette']];
+const MAN=[['Plain attack',0,''],['Press',0,'3+ net successes: the target is Pinned.'],['Demoralize',-1,'Each level applied: −1d on their next defense this round.'],['Bluff',0,'Win: they act on false information with −2d on their next defense. Lose by 2+: you are Exposed.'],['Expose Contradiction',2,'Needs a concrete fact you learned earlier in the fiction.'],['Flatter',0,'No strain. 2+ net successes: Captivated, and −1 difficulty on your next attack on them.'],['Blackmail',1,'−1 difficulty; +1 strain per Contacts or Influence point backing it (max +3). Spends the leverage.'],['Veiled Threat',0,'Audiences give them no defense bonus.'],['Appeal to Dogma',0,'+2 strain vs the faithful, −2 vs unbelievers. Needs 1 dot in Mysticism or Academics.']];
+const SCOND=[['Pinned','−2d on social attacks; no Bluff or Change the Subject. Ends by winning a defense by 2+, or spending 1 temporary Determination.'],['Exposed','Your deceptions get +2 difficulty; opponents get +2d to Expose Contradiction. Ends at scene end or with proof.'],['Discredited','Lose audience, attire and background bonuses; −1d on social rolls with the same witnesses for 24 hours.'],['Captivated','+1 difficulty on attacks against the one you admire; no coercion against them.'],['Subjugated','Obey orders that don’t break your core values; refusing one costs 1 temporary Determination.'],['Outraged','+2d on provocation and coercion, −3d on all defenses and Etiquette; you can’t leave the scene.']];
+const CBANDS=['Calm','Rattled','Shaken','Faltering','Cornered','Broken','Yielded'],CPEN=['','−1d on social attacks','−1d on social and mental rolls','−2d social, −1d mental','−3d social, −2d mental; no aggressive maneuvers','−4d social, −3d mental; only defend, change the subject or leave','You lose the confrontation and give a concession.'];
+function comp(d){const C=Math.max(4,Math.min(20,d.fin('Appearance')+S.det)),b=Math.max(1,Math.floor(C/5)),st=Math.min(C,S.cst||0);const i=st>=C?6:st===0?0:Math.min(5,Math.ceil(st/b));return {C,b,st,i}}
+function socPen(d,kind){const c=comp(d),sc=S.scnd||{};let s=0,m=0;
+ if(c.i===2){s=1;m=1}else if(c.i===3){s=2;m=1}else if(c.i===4){s=3;m=2}else if(c.i>=5){s=4;m=3}
+ return {s,m,c}}
+function socCard(d){const c=comp(d),sc=S.scnd||{},vi=+(S._sv||0),v=SOCV[vi],pi=+(S._sp||0),mi=+(S._sm||0),au=+(S._sau||0);
+ return `<div class="card"><h2>Social conflict · ${CBANDS[c.i]}</h2>
+  <p class="sm">Composure ${c.C} (Appearance + maximum Determination); a band every ${c.b} strain. For long confrontations where both sides push back and losing costs something.</p>
+  <div class="wound">${Array.from({length:c.C},(_,i)=>`<button class="box ${i<c.st?'B':''}" data-cs="${i+1}" aria-label="Strain ${i+1}" style="width:30px;height:30px;font-size:var(--bm-fs-sm)">${(i+1)%c.b===0&&i<4*c.b?'|':''}</button>`).join('')}</div>
+  <p class="sm">${CPEN[c.i]||'No strain.'} Recover: a safe scene clears it all, 1 band per hour away, or 1 temporary Determination for 1 level.</p>
+  <details><summary class="cz u-fs-sm u-ptr">Social conditions${Object.values(sc).filter(Boolean).length?' · '+Object.keys(sc).filter(k=>sc[k]).join(', '):''}</summary>${SCOND.map(x=>`<label class="u-chk"><input type="checkbox" data-scnd="${x[0]}" ${sc[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`).join('')}</details>
+  <div class="f2"><div><label>Ground</label><select data-rs2="_sg">${[['4','Home ground'],['6','Standard'],['8','Intruder']].map(x=>`<option value="${x[0]}" ${x[0]===(S._sg||'6')?'selected':''}>${x[1]} (${x[0]})</option>`).join('')}</select></div>
+  <div><label>Audience</label><select data-rs2="_sau">${['None','Favorable (+1d)','Hostile (−1d)','Neutral, numerous'].map((x,i)=>`<option value="${i}" ${i===au?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <button data-act="sinit" class="u-mt8">Social initiative</button>
+  <label>Your attack</label><select data-rs2="_sv">${SOCV.map((x,i)=>`<option value="${i}" ${i===vi?'selected':''}>${x[0]}</option>`).join('')}</select>
+  <div class="f2"><div><label>Pool</label><select data-rs2="_sp">${v[1].map((p,i)=>`<option value="${i}" ${i===pi?'selected':''}>${p[0]} + ${p[1]}</option>`).join('')}</select></div>
+  <div><label>Maneuver</label><select data-rs2="_sm">${MAN.map((x,i)=>`<option value="${i}" ${i===mi?'selected':''}>${x[0]}</option>`).join('')}</select></div>
+  <div><label>Their defense successes</label><select data-rs2="_sdd">${[0,1,2,3,4,5,6].map(n=>`<option ${n===(+S._sdd||0)?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  <p class="sm">They defend with ${v[2]}. ${esc(MAN[mi][2])}</p>
+  <div class="u-row"><button class="pri" data-act="satk">Attack</button><button data-act="sdef">Defend against this vector</button><button data-act="sclr">Clear strain</button></div><div id="sout2"></div></div>`}
+function pstCard(d){const p=S.pst||{};
+ return `<div class="card"><h2>Lasting harm${[p.bl?'Bleeding':'',p.bu?'Burning':'',p.po?'Poisoned':'',p.si?'Sick':'',p.co?'Corrupted':''].filter(Boolean).length?' · active':''}</h2>
+  <div class="row"><span class="n">Bleeding step <span class="sm">(1 Light to 4 Extreme: that many Lethal a round)</span></span>${step('pst:bl',p.bl||0)}</div>
+  <label><input type="checkbox" data-pst="bu" ${p.bu?'checked':''}> Burning: 2 Lethal a round</label> <label style="display:inline"><input type="checkbox" data-pst="bum" ${p.bum?'checked':''}> mystical flame (Aggravated)</label>
+  <div class="row"><label class="u-m0 u-f1 u-ink"><input type="checkbox" data-pst="po" ${p.po?'checked':''}> Poisoned: 1 Lethal a round, −1d physical</label><select class="u-wauto u-mh36" data-pstv="pod" aria-label="Poison difficulty">${[4,5,6,7,8,9,10].map(n=>`<option ${n===(+p.pod||6)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <label><input type="checkbox" data-pst="si" ${p.si?'checked':''}> Sick: −2d physical, half recovery from rest</label>
+  <label><input type="checkbox" data-pst="co" ${p.co?'checked':''}> Corrupted: +1 difficulty against Loss of Control</label>
+  <label for="curse">Curse (what it does, how it ends)</label><input type="text" id="curse" data-tx="curse" value="${esc(S.curse||'')}">
+  <div class="u-row u-mt10"><button class="pri" data-act="pround">Next round</button>${p.bl?'<button data-act="staunch">Staunch (Dex + Medicine)</button>':''}${p.bu?'<button data-act="putout">Put out the flames</button>':''}</div><div id="pout"></div>
+  <p class="sm">Next round applies Bleeding (Stamina + Survival to resist), Burning, and Poisoned (Stamina vs the poison to shake it off).</p></div>`}
+// ---------- mysticism view ----------
+function mystic(d){const D2=S.dv||{},q=+(D2.q||0),meth=D2.m||'cards',red=Math.min(3,(D2.sim?1:0)+(+D2.red||0)),up=(+D2.anti||0)+(D2.gn?2:0),dd=Math.min(10,Math.max(3,DIVQ[q][1]-red)+up);
+ const at='Wisdom',ab=meth==='sleep'?'Mysticism':'Occult',pool=d.fin(at)+S.abil[ab];
+ const R=S.rt||{},g=GAP[+R.gap||0],tg=RTGT[+R.tg||0],sc=SAC[+R.sac||0],stp=R.st||0,names=+R.nm||1,cost=g[4];
+ return `<div class="card span"><h2>Divination</h2>
+  <p class="sm">The answer comes as an image, a symbol or a couplet, never a ready sentence, and never a proper name. Asking the same thing again within a week gives the same result and costs 1 Sanity Penalty.</p>
+  <div class="cols3"><div><label>Method</label><select data-dv="m">${[['cards','Cards, pendulum, mirror or flame (Wisdom + Occult)'],['sleep','Dream: ask, then sleep (Wisdom + Mysticism)']].map(x=>`<option value="${x[0]}" ${x[0]===meth?'selected':''}>${x[1]}</option>`).join('')}</select>
+   <label>What you ask</label><select data-dv="q">${DIVQ.map((x,i)=>`<option value="${i}" ${i===q?'selected':''}>${x[1]} · ${esc(x[0])}</option>`).join('')}</select><p class="sm">${esc(DIVQ[q][2])}</p></div>
+  <div><label><input type="checkbox" data-dvc="sim" ${D2.sim?'checked':''}> Faithful imitation of the target (Law of Similarity, −1)</label>
+   <div class="row"><span class="n">Your abilities’ reduction (e.g. Seer −1)</span>${step('dv:red',+D2.red||0)}</div>
+   <div class="row"><span class="n">Target’s anti-divination (+1 to +3)</span>${step('dv:anti',+D2.anti||0)}</div>
+   <label><input type="checkbox" data-dvc="gn" ${D2.gn?'checked':''}> Target has a Guarded True Name (+2)</label></div>
+  <div><p><b>${pool} dice at difficulty ${dd}</b> <span class="sm">(reductions max −3, floor 3)</span></p>
+   <label><input type="checkbox" data-dvc="rep" ${D2.rep?'checked':''}> Same question again this week</label>
+   <button class="pri u-mt8" data-act="divine">Divine</button><div id="dout"></div></div></div></div>
+ <div class="card span"><h2>Ritual</h2>
+  <p class="sm">A ritual can produce any Beyonder Effect, even from another pathway. The gap between that effect’s Sequence and yours sets the cost. Five rolled steps add their successes toward the target; then close the ritual.</p>
+  <div class="cols3"><div><label>Gap</label><select data-rt="gap" ${stp?'disabled':''}>${GAP.map((x,i)=>`<option value="${i}" ${i===(+R.gap||0)?'selected':''}>${x[0]} · diff ${x[1]}, target ${x[2]}</option>`).join('')}</select>
+   <p class="sm">${g[3]?`−${g[3]} dice on every step. `:''}Costs ${cost} Spirituality. ${g[5]}</p>
+   <div class="row"><span class="n">Spirituality from helpers</span>${step('rt:help',+R.help||0)}</div></div>
+  <div><label>Addressed to</label><select data-rt="tg" ${stp?'disabled':''}>${RTGT.map((x,i)=>`<option value="${i}" ${i===(+R.tg||0)?'selected':''}>${x[0]}</option>`).join('')}</select><p class="sm">Needs: ${esc(tg[1])}<br>Catastrophic Failure: ${esc(tg[2])}</p></div>
+  <div><label>Honorific names in the incantation</label><select data-rt="nm" ${stp?'disabled':''}>${[[1,'One name or symbol'],[2,'Two names (+2 dice, it learns who called)'],[3,'Three names (+4 dice, Stability roll at the end)']].map(x=>`<option value="${x[0]}" ${x[0]===names?'selected':''}>${x[1]}</option>`).join('')}</select>
+   <label>Sacrifice</label><select data-rt="sac" ${stp?'disabled':''}>${SAC.map((x,i)=>`<option value="${i}" ${i===(+R.sac||0)?'selected':''}>${x[0]}${x[1]?` (+${x[1]})`:''}</option>`).join('')}</select>
+   <div class="row"><span class="n">Missing components</span>${step('rt:miss',+R.miss||0)}</div></div></div>
+  <label><input type="checkbox" data-rtc="nok" ${R.nok?'checked':''}> My pathway lets me perform rites without study (no automatic failure for a Knowledge at 0, e.g. the Seer)</label>
+  <h3 class="u-mt12">Progress · ${R.acc||0} of ${g[2]} successes${R.dead?' · the ritual failed':stp?` · step ${Math.min(stp,5)} done`:''}</h3>
+  <div class="u-bar"><div style="height:100%;width:${Math.min(100,(R.acc||0)/g[2]*100)}%;background:var(--gold)"></div></div>
+  ${(R.lg||[]).map(x=>`<p class="sm" style="color:var(--ink);margin:4px 0">${esc(x)}</p>`).join('')}
+  <div class="u-row u-mt8">${stp<5&&!R.dead?`<button class="pri" data-act="rstep">${stp?'Roll step '+(stp+1)+': '+STEPS[stp][0]:'Begin: pay '+cost+' Spirituality and roll step 1'}</button>`:''}${stp>=5&&!R.closed&&!R.dead?'<button class="pri" data-act="rclose">Close the ritual properly</button><button data-act="ropen">Leave it open</button>':''}<button data-act="rreset">${stp?'New ritual':'Reset'}</button></div><div id="rout"></div></div>`}
+
+// ---------- events ----------
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.logcp!==undefined){const l=S.log[+ds.logcp];if(l)copyText(discLine(l));return}
+ if(ds.act==='autobuild'){if(spentAny())overlay(`<h2>Replace the current points?</h2><p>The suggested build overwrites the attributes, abilities and backgrounds already filled in. Name, archetype, advantages and Determination stay as they are.</p><div class="u-flex u-mt10"><button class="pri" data-act="autobuild2">Replace</button><button data-act="close">Cancel</button></div>`);else autoBuild();return}
+ if(ds.act==='autobuild2'){close();autoBuild();return}
+ if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
+ if(ds.dot){const [k,n]=ds.dot.split(':');let v=+ds.v;const cur=S[k][n];if(v===cur)v--;S[k][n]=Math.max(+ds.min,v);fitDmg();render();return}
+ if(ds.st){const k=ds.st,d=+ds.d;
+  if(k.startsWith('ex:')){const a=k.slice(3);S.ex[a]=(+S.ex[a]||0)+d}
+  else if(k==='det'){S.det=Math.min(10,Math.max(1,S.det+d));S.detT=Math.min(S.det,S.detT+(d>0?1:0))}
+  else if(k==='buy'){const T=TIERS[S.tier];S.buy=Math.min(T.cap-T.sp,Math.max(0,S.buy+d))}
+  else if(k==='trans'){if(d>0)addTrans(1);else{S.trans=Math.max(0,S.trans-1);S.tsess=Math.max(0,(S.tsess||0)-1)}}
+  else if(k==='san'){S.san=Math.max(0,Math.min(20,(S.san||0)+d))}
+  else if(k==='exh'){S.exh=Math.max(0,Math.min(4,(S.exh||0)+d))}
+  else if(['anch','loose','cvr'].includes(k)){S[k]=Math.max(0,Math.min(10,(S[k]||0)+d))}
+  else if(k==='xp'){S.xp=Math.max(S.xps||0,(S.xp||0)+d)}
+  else if(k==='pst:bl'){S.pst=S.pst||{};S.pst.bl=Math.max(0,Math.min(4,(S.pst.bl||0)+d))}
+  else if(k.startsWith('dv:')){S.dv=S.dv||{};const f=k.slice(3);S.dv[f]=Math.max(0,Math.min(3,(+S.dv[f]||0)+d))}
+  else if(k.startsWith('rt:')){S.rt=S.rt||{};const f=k.slice(3);S.rt[f]=Math.max(0,Math.min(f==='help'?30:6,(+S.rt[f]||0)+d))}
+  else if(k==='sus'){S.sus=Math.max(0,Math.min(7,(S.sus||0)+d))}
+  else if(k.startsWith('ef:')){const f=k.slice(3),cap={sp:3,bd:5,rd:3,as:10}[f];S.ef=S.ef||{};S.ef[f]=Math.max(0,Math.min(cap,(+S.ef[f]||0)+d))}
+  else if(k==='xs'||k==='xl'){S[k]=Math.min(4,Math.max(0,(S[k]||0)+d));S.dig=Math.min(S.dig,dgT())}
+  else if(k==='hit')S._hit=Math.min(20,Math.max(1,(S._hit||1)+d));
+  else if(k==='bon')S._bon=Math.min(20,Math.max(-10,(S._bon||0)+d));
+  else if(k==='spend')S._spend=Math.min(3,Math.max(0,(S._spend||0)+d));
+  fitDmg();render();return}
+ if(ds.box!==undefined){const sorted=[...S.dmg].sort((a,b)=>'ALB '.indexOf(a||' ')-'ALB '.indexOf(b||' '));const cur=sorted[+ds.box];
+  const nx={'':'B',B:'L',L:'A',A:''}[cur||''];sorted[+ds.box]=nx;S.dmg=sorted;render();return}
+ if(ds.hit){hit(ds.hit,S._hit||1);render();return}
+ if(ds.heal){const i=S.dmg.indexOf(ds.heal);if(i>=0)S.dmg[i]='';render();return}
+ if(ds.pip){const [k,n]=ds.pip.split(':');const cur=k==='spi'?(S.spi??D().spiM):S.detT;S[k]=+n===cur?+n-1:+n;render();return}
+ if(ds.dg){S.dig=Math.max(0,Math.min(dgT(),S.dig+(+ds.dg)));render();return}
+ if(ds.rev){S.rev=Object.assign(S.rev||{},{[ds.rev]:!(S.rev||{})[ds.rev]});render();return}
+ if(ds.add){S[ds.add].push({n:'',c:''});render();return}
+ if(ds.del){const [k,i]=ds.del.split(':');const x=S[k][+i];if(x&&x.id==='Supernatural Gift'){S.gift=false;S.giftA=''}S[k].splice(+i,1);render();return}
+ const act=ds.act;const d=D();
+ if(ds.cs){const n=+ds.cs;S.cst=(S.cst||0)===n?n-1:n;render();return}
+ if(ds.slot){putSlot();const L=slots();if(L[ds.slot]){S=fromRaw(L[ds.slot].d);fitDmg();render()}return}
+ if(ds.sdel){overlay(`<h2>Delete ${esc(slots()[ds.sdel]?.n||'this character')}?</h2><p>This can’t be undone. Copy its sheet code first if you might want it back.</p><div class="u-flex"><button class="pri" data-sdel2="${ds.sdel}">Delete</button><button data-act="close">Cancel</button></div>`);return}
+ if(ds.sdel2){const L=slots();delete L[ds.sdel2];try{localStorage.setItem(SKEY,JSON.stringify(L))}catch(e){}close();render();return}
+ if(ds.art!==undefined){const i=+ds.art,a=S.art[i],m=M(d),at=tierOf(+a.q),out=[];
+  const cd=at===1?8:10,c=rollQ(m.eff,cd,'Contamination');let h=`<h3 class="u-mt8">Contamination · difficulty ${cd}</h3>`+c.html;
+  if(c.s>0)out.push('Contamination resisted.');else{a.x=(+a.x||0)+1;
+   if(at===1){S.detT=Math.max(0,S.detT-2);out.push('Contamination: −2 temporary Determination and a new derangement.')}
+   else if(at===2){S.detT=0;out.push('Contamination: temporary Determination drops to 0 and the GM declares a physical mutation.')}
+   else{S.rung=4;out.push('Contamination: immediate Loss of Control, rung 4.')}
+   if(a.x>=3)out.push('Third failure with this artifact: the characteristic inside gains a voice.')}
+  const sd=Math.min(10,8+(m.bi===1?1:0)),st=rollQ(m.bi===5?0:m.eff,sd,'Stability (artifact)');h+=`<h3>Stability · difficulty ${sd}</h3>`+st.html;
+  if(st.s>0)out.push('Stability held.');else{const cat=st.ones>0;S.san=(S.san||0)+(cat?4:2);out.push(`Stability failed: +${cat?4:2} Sanity Penalty${cat?' and a derangement':''}.`)}
+  addTrans(2);out.push('+2 Transgression Points (broken sealing protocol).');fitDmg();render();
+  const el=$('#aout'+i);if(el)el.innerHTML=h+out.map(x=>`<p class="sm u-ink">${esc(x)}</p>`).join('');return}
+ if(act==='stab'){const m=M(d),ti=+(S._tg??0),tg=TRIG[ti],diff=Math.max(3,Math.min(10,(tg[1]||(+S._tgd||6))+(m.bi===1?1:0)+(S.openrit?1:0))-(S.srDet?1:0));S.srDet=false;
+  const pool=m.bi===5?0:m.eff+($('#sanc')?.checked?(S.anch||0):0),r=rollQ(pool,diff,'Stability');let msg;
+  if($('#sdet')?.checked&&S.detT>0&&m.bi<5){S.detT--;r.s++;S.log[0]+=' +1 (Determination)'}
+  if(r.s>=2){S.san=Math.max(0,(S.san||0)-1);msg='Perfect Success: no loss, and −1 Sanity Penalty.'}
+  else if(r.s===1)msg='Success: no loss.';
+  else{const cat=r.ones>0,mul=cat?2:1;if(tg[2]==='det'){S.detT=Math.max(0,S.detT-mul);msg=`Failure: −${mul} temporary Determination.`}
+   else{const n=(tg[1]?tg[3]:(+S._tgl||1))*mul;S.san=(S.san||0)+n;msg=`${cat?'Catastrophic Failure':'Failure'}: +${n} Sanity Penalty.`}
+   if(cat)msg+=' Gain a derangement.';if(tg[4]&&!cat&&ti!==4)msg+=' '+tg[4]}
+  fitDmg();render();$('#sout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
+ if(act==='loc'){const m=M(d);let r={html:'',s:0};if(!m.autoFail)r=rollQ(m.eff,m.lod,'Loss of Control');
+  const ok=!m.autoFail&&r.s>0;if(!ok)S.rung=Math.min(4,(S.rung||0)+1);render();
+  $('#lout').innerHTML=r.html+`<p>${ok?'Held: no change.':'Failed: down one rung, to '+RUNGS[S.rung][0]+'.'}</p>`;return}
+ if(act==='climb'){const m=M(d),r=rollQ(m.eff,8,'Climb back');const ok=r.s>0;if(ok)S.rung=Math.max(0,S.rung-1);render();
+  $('#lout').innerHTML=r.html+`<p>${ok?'Up one rung, to '+RUNGS[S.rung][0]+'.':'No change.'}</p><p class="sm">Only counts if a ritual was done on your behalf, a full Interlude passed and you restored a lost anchor. On rung 3, help from Mind, Purification, Healing or Tranquility powers gives −2 difficulty (ask the GM).</p>`;return}
+ if(act==='collapse'){S.rung=Math.min(4,(S.rung||0)+1);render();return}
+ if(act==='clrc'){S.cnd={};render();return}
+ if(act==='cvroll'){const m=M(d),r=rollQ(d.fin('Wisdom')+S.abil.Occult,Math.min(10,6+m.cv),'Convergence');render();
+  $('#cout').innerHTML=r.html+`<p>${r.s>0?'Nothing converges this time.':esc(CVT.find(x=>m.cv<=x[0])[1])}</p>`;return}
+ if(act==='gain'||act==='spend'){const v=parseFloat(($('#amt').value||'').replace(',','.'))||0,u=+$('#unit').value;S.cash=(S.cash||0)+(act==='gain'?1:-1)*Math.round(v*u);S.log.unshift(`${act==='gain'?'Gained':'Spent'} ${lsd(v*u)}.`);render();return}
+ if(act==='week'){S.cash=(S.cash||0)+WEEK[S.bg.Resources];render();return}
+ if(act==='startm'){S.cash=START[S.bg.Resources];render();return}
+ if(act==='additem'){S.inv.push({n:'',q:1,s:1});render();return}
+ if(act==='addcont'){const c=CONT[+$('#cont').value];S.inv.push({n:c[0],q:1,s:0,cs:c[1],ms:c[2]});render();return}
+ if(act==='addart'){S.art.push({n:'',g:3,q:9,e:'',f:'',p:'',x:0});render();return}
+ if(act==='addjr'){S.jr.unshift({t:'Session '+(S.sess||1),x:''});render();return}
+ if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
+ if(act==='interlude'){interludeDlg(d);return}
+ if(act==='doint'){runInterlude(d);return}
+ if(act==='srest'||act==='lrest'){rest(d,act==='lrest');return}
+ if(act==='resist'){const m=M(d),fix=S._rdm==='fix',sp=m.bi<5&&$('#rdsp')&&$('#rdsp').checked&&S.detT>0,me=$('#rme')&&$('#rme').checked;S._rme=me;
+  const cs=+(S._rcs??7),cn=+(S._rcn??1),rb=S.srDet?1:0;let df=fix?(+S._rdd||6):Math.max(3,10-cs);df=Math.max(3,df-rb);S.srDet=false;
+  if(sp)S.detT--;const pool=Math.max(0,m.eff-((S.cnd||{}).Frightened?2:0));render();
+  const o=$('#out');let res,extra='',dh='';
+  if(m.bi===5){S.log.unshift('Determination resistance: automatic failure (Collapse).');res='Automatic failure: Collapse.'}
+  else{const r=rollQ(pool,df,'Maximum Determination'+(fix?'':` vs Sequence ${cs}`));const net=Math.max(r.s,r.s)+(sp?1:0);if(sp)S.log[0]+=' +1 (Determination)';
+   if(fix){const t=+S._rdn||1;res=net>t?'Perfect Success':net===t?'Common Success':net<=0?(r.ones?'Catastrophic Failure':'Failure'):t-net===1?'Partial Success':t-net===2?'Common Failure':'Severe Failure';res=`${net} success${net===1?'':'es'} · ${res}`}
+   else{res=net>cn?`${net} vs ${cn}: you resist the effect.`:net===cn?`${net} vs ${cn}: tie. The higher base value wins; if it is still tied, roll again.`:`${net} vs ${cn}: the effect takes hold.`;
+    if(net<cn&&me&&cs<=4){const sp2=cn-Math.max(0,net);S.san=(S.san||0)+sp2;S.detT=Math.min(S.detT,Math.max(0,S.det-S.san));extra=` +${sp2} Sanity Penalty (mental effect from Sequence ${cs}).`;S.log.unshift(`Sanity Penalty +${sp2} (mental effect from Sequence ${cs}).`)}}
+   dh=r.html;}
+  save();if(extra)render();const o2=$('#out');if(o2){o2.innerHTML=(m.bi===5?'':dh)+`<div class="res">${esc(res)}</div><div class="sm">${esc((fix?'Maximum Determination':`Against Sequence ${cs}`)+` · ${pool} ${pool===1?'die':'dice'} · difficulty ${df}`+(rb?' (short rest −1)':'')+(sp?' · +1 Determination':'')+'.'+extra)}</div>`;o2.scrollIntoView({block:'nearest'})}
+  const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');return}
+ if(act==='pain'){if(S.suppUsed)return;const m=M(d),df=Math.max(3,painDiff(d)-(S.srDet?1:0)),r=rollQ(m.eff,df,'Suppress Pain');S.suppUsed=true;S.srDet=false;S.supp=Math.max(0,r.s);S.exh=Math.min(4,(S.exh||0)+1);
+  const g=r.s>0?`${r.s} success${r.s===1?'':'es'}: −${r.s} ${r.s===1?'die':'dice'} of wound penalty until the scene ends.`:r.ones&&r.s<=0?'Catastrophic Failure: the character is Stunned.':'Failure: the pain stays.';
+  if(r.s<=0&&r.ones)S.log[0]+=' (Stunned)';S.log.unshift('Suppress Pain: +1 Exhaustion.');render();
+  const o=$('#out');if(o){o.innerHTML=r.html+`<div class="res">${esc(g)}</div><div class="sm">Suppress Pain · maximum Determination ${m.eff} ${m.eff===1?'die':'dice'} · difficulty ${df} · +1 Exhaustion. Aggravated boxes keep 1 die each.</div>`;o.scrollIntoView({block:'nearest'})}return}
+ if(act==='painend'){S.supp=0;S.suppUsed=false;S.log.unshift('Scene ended: pain suppression cleared.');render();return}
+ if(act==='print'){window.print();return}
+ if(act==='noemb'){S.emb='';render();return}
+ if(act==='rest'){S.spi=d.spiM;render()}
+ if(act==='rules'){rulesDlg();return}
+ if(act==='sinit'){const p=Math.max(d.fin('Presence'),d.fin('Manipulation')),a=Math.max(S.abil.Etiquette,S.abil.Subterfuge),sp=socPen(d),r=rollQ(p+a-sp.s,+(S._sg||6),'Social initiative');render();$('#sout2').innerHTML=r.html+`<p>${r.s} success${r.s===1?'':'es'}: your social initiative for the whole scene.</p>`;return}
+ if(act==='satk'){const vi=+(S._sv||0),v=SOCV[vi],pp=v[1][+(S._sp||0)]||v[1][0],mi=+(S._sm||0),mn=MAN[mi],sc=S.scnd||{},au=+(S._sau||0),sp=socPen(d),m=M(d),mo=mods(d,m,pp[0],'attr',pp[1]);
+  let dice=d.fin(pp[0])+(S.abil[pp[1]]||0)+mo.dice,diff=6+mo.diff;const why=[...mo.why];
+  if(comp(d).i===1){dice--;why.push('Rattled −1d')}if(sc.Pinned){dice-=2;why.push('Pinned −2d')}
+  if(au===1){dice++;why.push('Favorable audience +1d')}if(au===2){dice--;why.push('Hostile audience −1d')}if(au===3&&vi===5){dice+=2;why.push('Numerous audience +2d')}if(au===3&&vi===0){diff++;why.push('Numerous audience +1 diff')}
+  if(sc.Outraged&&(vi===0||vi===8)){dice+=2;why.push('Outraged +2d')}if(sc.Exposed&&vi===1){diff+=2;why.push('Exposed +2 diff')}if(mi===6){diff--;why.push('Blackmail −1 diff')}
+  if(!(S.abil[pp[1]])&&ABIL.Skills.includes(pp[1])){diff++;why.push('untrained +1 diff')}
+  if(!(S.abil[pp[1]])&&ABIL.Knowledges.includes(pp[1])){$('#sout2').innerHTML='<p class="warn">No dots in '+pp[1]+': automatic failure.</p>';return}
+  const r=rollQ(dice,Math.min(10,Math.max(3,diff)),`Social · ${mn[0]} (${v[0]})`),net=r.s-(+S._sdd||0),strain=mi===5?0:Math.max(0,net>0?net+mn[1]:0);
+  render();$('#sout2').innerHTML=r.html+`<p><b>${net>0?net+' net':'No net success'}${net>0?` → ${strain} strain`:''}</b>${mi===5&&net>=2?' · Captivated':''}${mi===1&&net>=3?' · Pinned':''}. <span class="sm">${why.join(', ')}</span></p>`;return}
+ if(act==='sdef'){const vi=+(S._sv||0),dp=SOCD[vi],sc=S.scnd||{},au=+(S._sau||0),m=M(d);let dice,why=[];
+  if(dp[0]==='DET'){dice=m.eff}else{const mo=mods(d,m,dp[0],'attr',dp[1]);dice=d.fin(dp[0])+(S.abil[dp[1]]||0)+mo.dice;why=mo.why}
+  if(sc.Outraged){dice-=3;why.push('Outraged −3d')}if(au===1){dice++}if(au===2){dice--}
+  const r=rollQ(dice,6,`Social defense (${SOCV[vi][0]})`);render();$('#sout2').innerHTML=r.html+`<p>${r.s} success${r.s===1?'':'es'}: each cancels one of theirs. <span class="sm">${why.join(', ')}</span></p>`;return}
+ if(act==='sclr'){S.cst=0;render();return}
+ if(act==='pround'){const p=S.pst||{},out=[];let h='';
+  if(p.bl){const sv=S.abil.Survival,r=rollQ(d.fin('Stamina')+sv,sv?6:7,'Resist bleeding'),lv=Math.max(0,p.bl-Math.max(0,r.s));h+=r.html;hit('L',lv);out.push(`Bleeding: ${lv} Lethal.`)}
+  if(p.bu){hit(p.bum?'A':'L',2);out.push(`Burning: 2 ${p.bum?'Aggravated':'Lethal'}.`)}
+  if(p.po){const r=rollQ(d.fin('Stamina'),+p.pod||6,'Resist poison');h+=r.html;if(r.s>0){p.po=false;out.push('You shake off the poison.')}else{hit('L',1);out.push('Poison: 1 Lethal.')}}
+  S.pst=p;fitDmg();render();$('#pout').innerHTML=h+(out.length?out.map(x=>`<p>${x}</p>`).join(''):'<p class="sm">Nothing active.</p>');return}
+ if(act==='staunch'){if(!S.abil.Medicine){$('#pout').innerHTML='<p class="warn">No dots in Medicine: automatic failure. Someone else must do it.</p>';return}
+  const r=rollQ(d.fin('Dexterity')+S.abil.Medicine,6,'Staunch bleeding');if(r.s>0)S.pst.bl=0;render();$('#pout').innerHTML=r.html+`<p>${r.s>0?'The bleeding stops.':'Still bleeding.'}</p>`;return}
+ if(act==='putout'){S.pst.bu=false;render();return}
+ if(act==='divine'){const D2=S.dv||{},q=+(D2.q||0),ab=(D2.m||'cards')==='sleep'?'Mysticism':'Occult';
+  if(D2.rep){S.san=(S.san||0)+1;S.log.unshift('Divination repeated: same answer as before, +1 Sanity Penalty.');fitDmg();render();$('#dout').innerHTML='<p>The same answer as last time. +1 Sanity Penalty.</p>';return}
+  if(!S.abil[ab]){$('#dout').innerHTML=`<p class="warn">No dots in ${ab}: automatic failure.</p>`;return}
+  const red=Math.min(3,(D2.sim?1:0)+(+D2.red||0)),up=(+D2.anti||0)+(D2.gn?2:0),m=M(d),mo=mods(d,m,'Wisdom','attr',ab),dd=Math.min(10,Math.max(3,DIVQ[q][1]-red)+up+mo.diff);
+  const r=rollQ(d.fin('Wisdom')+S.abil[ab]+mo.dice,dd,'Divination'),cat=r.s<=0&&r.ones>0;render();
+  $('#dout').innerHTML=r.html+`<p><b>${CLAR[Math.max(0,Math.min(5,r.s))]}</b>${cat?' <span class="warn">Catastrophic Failure: the target learns who asked, clearly. The GM must tell you.</span>':''}${q===5?' <span class="sm">A Sequence 4+ target: +1 Convergence Level for a week.</span>':''}</p>`;return}
+ if(act==='rstep'){const R=S.rt=S.rt||{},g=GAP[+R.gap||0],st=R.st||0;R.lg=R.lg||[];
+  if(st===0){const cur=S.spi??d.spiM,need=Math.max(0,g[4]-(+R.help||0));if(need>cur){$('#rout').innerHTML=`<p class="warn">You need ${need} Spirituality of your own (you have ${cur}). Add helpers, or choose a smaller gap.</p>`;return}
+   S.spi=cur-need;R.acc=0;const sc=SAC[+R.sac||0];if(sc[1]){R.acc+=sc[1];R.lg.push(`Sacrifice: +${sc[1]} automatic success${sc[1]>1?'es':''}.`)}if(sc[2]){addTrans(1);S.san=(S.san||0)+1;R.lg.push('The sacrifice costs 1 Transgression Point and 1 Sanity Penalty.')}R.lg.push(`Paid ${need} Spirituality${+R.help?` (helpers gave ${Math.min(+R.help,g[4])})`:''}.`)}
+  const S1=STEPS[st],m=M(d),opts=[S1[1],S1[2]].filter(Boolean).map(o=>{const mo=mods(d,m,o[0],'attr',o[1]);return {o,mo,ok:R.nok||!(ABIL.Knowledges.includes(o[1])&&!S.abil[o[1]]),p:d.fin(o[0])+(S.abil[o[1]]||0)+mo.dice}}).filter(x=>x.ok).sort((a,b)=>b.p-a.p),best=opts[0];
+  let h='',got=0,ones=0;
+  if(!best){R.lg.push(`Step ${st+1} · ${S1[0]}: no dots in ${S1[1][1]}${S1[2]?' or '+S1[2][1]:''}, automatic failure. ${S1[3]}`)}
+  else{let pool=best.p-g[3]-(st>0?(+R.miss||0):0)+(st===4?(+R.nm===3?4:+R.nm===2?2:0):0);
+   const r=rollQ(pool,Math.min(10,g[1]+best.mo.diff),`Ritual step ${st+1}`);h=r.html;got=Math.max(0,r.s);ones=r.ones;R.acc=(R.acc||0)+got;
+   R.lg.push(`Step ${st+1} · ${S1[0]} (${best.o[0]} + ${best.o[1]}): ${r.s} success${r.s===1?'':'es'}.${r.s<=0?' '+S1[3]:''}`)}
+  if((!best||got<=0)&&st===1)R.nocog=true;
+  if((!best||got<=0)&&st===4){R.dead=true;if(best&&ones>0){const tg=RTGT[+R.tg||0];R.lg.push('Catastrophic Failure: '+tg[2]);if(+R.tg===2)addTrans(1)}}
+  R.st=st+1;if(R.st===5&&!R.dead){R.lg.push(R.acc>=g[2]?`Target reached (${R.acc}/${g[2]}): the effect happens in full.`:`Short of the target (${R.acc}/${g[2]}): reduced form, one scale band lower, half duration, no refinements.`)}
+  render();$('#rout').innerHTML=h;return}
+ if(act==='rclose'||act==='ropen'){const R=S.rt,g=GAP[+R.gap||0];R.closed=true;const out=[];
+  if(+R.gap>=4){addTrans(1);out.push('Gap of 4+: 1 Transgression Point.')}if(+R.gap>=3){S.cvr=(S.cvr||0)+1;out.push('Gap of 3+: counts toward Convergence this week.')}
+  if(+R.gap>=3||R.nocog||+R.nm===3)out.push('Make a Stability roll now (Mind card on the Play tab).');
+  if(act==='ropen'){S.openrit=true;out.push('Left open: +1 difficulty on your Stability rolls until your next long rest.')}else out.push('Closed: oil on each candle, the paper burned, candles out in reverse order.');
+  R.lg.push(...out);render();return}
+ if(act==='rreset'){S.rt={gap:(S.rt||{}).gap,tg:(S.rt||{}).tg,nok:(S.rt||{}).nok};render();return}
+ if(act==='copyd'){const t=lastLine();if(t)copyText(t);else{const n=$('#cpd');if(n)n.textContent='No roll yet.'}return}
+ if(act==='drink'){drinkDlg(d);return}
+ if(act==='efxconv'){const ask=S.efxAsk||[];d.efxAll.filter(e=>ask.includes(e.key)).forEach(e=>{S.ex[e.a]=Math.max(0,(+S.ex[e.a]||0)-e.n)});S.efxAsk=[];S.log.unshift('Ability attribute gains moved from “extra” to automatic.');render();return}
+ if(act==='efxkeep'){const ask=S.efxAsk||[];S.efxOff=Object.assign(S.efxOff||{},Object.fromEntries(ask.map(k=>[k,true])));S.efxAsk=[];render();return}
+ if(act==='perm'){const g=grpOf(S.path),opts=g[2].filter(p=>p!==S.path),tg=opts.includes(S._pmt)?S._pmt:opts[0];if(!tg||d.seq===null||d.seq>pmStart())return;
+  if(!$('#pmc')||!$('#pmc').checked){$('#pmout').innerHTML='<p class="warn">Tick the box first: the switch needs the characteristic of the new pathway.</p>';return}
+  const m=M(d),col=m.bi===5,r=rollQ(col?0:m.eff,10,'Pathway switch'),ok=!col&&r.s>=1,from=S.path;
+  S.perm=S.perm||[];S.perm.push({from,to:tg,at:d.seq,ok});S.path=tg;S._pmt='';if(!S.myp)S.myp=from;
+  let msg;if(ok)msg=`Switch complete: you now advance along the ${tg} Pathway and keep every power of the ${from} Pathway.`;
+  else{addTrans(2);let line=`New derangement from switching to the ${tg} Pathway (the Narrator chooses it).`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)line=window.BM_tr(line)}catch(e){}S.der=(S.der?S.der+'\n':'')+line;S.perm[S.perm.length-1].dl=line;
+   msg=`${col?'Collapse: automatic failure. ':''}The switch happens anyway: +2 Transgression Points and a new derangement, added to Mind.`}
+  S.log.unshift(ok?`Pathway switch at Sequence ${d.seq}: ${from} → ${tg} (passed).`:`Pathway switch at Sequence ${d.seq}: ${from} → ${tg} (failed).`);save();render();$('#pmout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
+ if(act==='pmadd'){const g=grpOf(origin()),P2=S.perm=S.perm||[],last=P2.length?P2[P2.length-1].at:5,at=P2.length?(last===0?0:last-1):pmStart(),free=g[2].filter(p=>!owned().includes(p));
+  if(d.seq===null||at<d.seq||!free.length||P2.length+1>=Math.min(pmMax(d.seq),g[2].length))return;const from=S.path;P2.push({from,to:free[0],at,ok:true,c:true});S.path=free[0];if(!S.myp)S.myp=origin();fitDmg();render();return}
+ if(act==='permundo'){const x=(S.perm||[]).pop();if(!x)return;S.path=x.from;if(!x.ok){S.trans=Math.max(0,(S.trans||0)-2);S.tsess=Math.max(0,(S.tsess||0)-2);if(x.dl&&S.der)S.der=S.der.split('\n').filter(l=>l!==x.dl).join('\n')}
+  if(!S.perm.length)S.myp='';S.log.unshift(`Undid the pathway switch: back to ${x.from}.`);fitDmg();render();return}
+ if(act==='goorit'){const m=M(d),col=m.bi===5,r=rollQ(col?0:m.eff+(S.abil.Occult||0),10,'Sefirotic Accommodation');S.gooS=S.sess||1;let msg;
+  if(r.s<=0&&r.ones){S.gooR=0;S.rung=Math.min(4,(S.rung||0)+2);msg='Catastrophic Failure: the attempt ends, progress returns to 0 and you drop two rungs on the Loss of Control Ladder.'}
+  else if(r.s<=0){S.anch=Math.max(0,(S.anch||0)-1);msg='Failure: you lose an Anchor.'}
+  else{S.gooR=Math.min(50,(S.gooR||0)+r.s);msg=`+${r.s} toward the 50 successes.`;if(S.gooR>=50){S.goo=true;S.sefi=true;S.spi=null;msg='The Sefirah is accommodated. You are a Great Old One.'}}
+  S.log.unshift(`Sefirotic Accommodation: ${msg}`);save();render();$('#gout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
+ if(act==='goowill'){const m=M(d),col=m.bi===5,r=rollQ(col?0:m.eff,10,'Will of the Great Old One'),ok=!col&&r.s>=1;
+  const msg=ok?'You hold the will at bay this session.':'The Narrator takes one action of the Great Old One through your body, declared now and irreversible this scene.';
+  save();render();$('#gout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
+ if(act==='gooscene'){S.spi=null;S.log.unshift('New scene: Spirituality refilled (Great Old One).');render();return}
+ if(act==='gooundo'){S.goo=false;S.gooR=0;S.log.unshift('Undid the ascension to Great Old One.');render();return}
+ if(act==='dodrink'){doDrink(d);return}
+ if(act==='undodrink'){try{const p=JSON.parse(S.prev);S=Object.assign(blank(),p);S.log.unshift('Undid the last potion.');fitDmg();render()}catch(e){}return}
+ if(act==='xpbuy'){const [k,n]=(S._xk||'attr:Strength').split(':'),c=xpCost(d,k,n);if(xpOk(d,k,n)&&c<=(S.xp||0)-(S.xps||0)){xpApply(k,n,1);S.xps=(S.xps||0)+c;S.xph=S.xph||[];S.xph.push({k,n,c});S.log.unshift(`XP: ${n} raised for ${c} XP.`);fitDmg();render()}return}
+ if(act==='xpundo'){const h=(S.xph||[]).pop();if(h){xpApply(h.k,h.n,-1);S.xps-=h.c;fitDmg();render()}return}
+ if(act==='xpdig'){const c=2*d.pts;if((S.xp||0)-(S.xps||0)>=c){S.xps=(S.xps||0)+c;S.dig=dgT();S.log.unshift(`Digested the potion with ${c} XP (optional rule).`);render()}return}
+ if(act==='attack'){const ws=weapons(),wi=S._wi??-1,cur=ws.find(x=>+x[0]===+wi)||ws[0],w=WPN[cur[0]<0?0:+cur[2]],th=S._th&&/Throwable/.test(w[6]);
+  const ab=w[1]==='r'?'Firearms':(w[1]==='t'||th)?'Athletics':(cur[0]<0?'Brawl':'Melee'),at=(w[1]!=='m'||th)?'Dexterity':w[3],m=M(d),mo=mods(d,m,at,'attr',ab);
+  const fl=S.dmg.filter(Boolean),wp=ATTR.Physical.includes(at)?woundPen(d):0;
+  let diff=Math.min(10,(+S._ad||6)+mo.diff);const lv=S.abil[ab]||0;if(!lv&&ABIL.Skills.includes(ab))diff=Math.min(10,diff+1);
+  const pen=wp>0||mo.dice<0,auto=pen?0:(+S._sa||0),r=rollQ(d.fin(at)+lv+(S._bon||0)+mo.dice-wp,diff,`Attack · ${cur[1]||w[0]}`);
+  const net=r.s+auto-(+S._dd||0);let h=`<h3 class="u-mt8">Attack · ${at} + ${ab} · difficulty ${diff}</h3>`+r.html+`<p class="sm">${r.s} success${r.s===1?'':'es'}${auto?` +${auto} Sequence advantage`:''}${+S._dd?` − ${S._dd} defense`:''} = ${net} net.${pen&&+S._sa?' Sequence advantage suspended by your penalties.':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}</p>`;
+  if(net<=0){h+='<p><b>Miss.</b></p>'}else{const dp=(w[1]==='m'&&!th?d.fin('Strength'):0)+w[4]+net+(/Two-handed/.test(w[6])?1:0),rd=rollQ(dp,6,'Damage'),arm=Math.max(0,(+S._ta||0)-(/Piercing/.test(w[6])?1:0)),lvl=Math.max(0,rd.s-arm);
+   h+=`<h3>Damage · ${dp} dice</h3>`+rd.html+`<p><b>${lvl} level${lvl===1?'':'s'} of ${TN[w[5]]}</b>${arm?` after ${arm} Armor`:''}. The target can still erase levels with Stamina (difficulty 6).${/Fast/.test(w[6])?' Fast: you could attack twice in the main action at −2 dice each.':''}</p>`;
+   S.log[0]+=` · damage ${lvl} ${TN[w[5]]}`}
+  render();$('#aout').innerHTML=h;return}
+ if(act==='defend'){const m=M(d),mo=mods(d,m,'Dexterity','attr','Dodge'),fl=S.dmg.filter(Boolean),wp=woundPen(d);
+  const r=rollQ(d.fin('Dexterity')+S.abil.Dodge+SHD[+S.shd||0][2]+mo.dice-wp,Math.min(10,6+mo.diff),'Defense');render();$('#aout').innerHTML=r.html+`<p>${r.s} success${r.s===1?'':'es'}: each one cancels one attack success.</p>`;return}
+ if(act==='soak'){const n=+S._is||1,t=S._it||'L',arm=Math.max(0,armor(t)-(S._ip?1:0)),rem=Math.max(0,n-arm);let h=`<p class="sm">${n} ${TN[t]} − ${arm} Armor = ${rem}.</p>`;
+  if(rem>0){const r=rollQ(d.fin('Stamina'),6,'Resist damage'),lv=Math.max(0,rem-Math.max(0,r.s));h+=r.html+`<p><b>${lv} level${lv===1?'':'s'} of ${TN[t]} marked.</b></p>`;hit(t,lv);S.log[0]+=` · took ${lv} ${TN[t]}`}
+  fitDmg();render();$('#kout').innerHTML=h;return}
+ if(act==='effroll'){const E=S.ef||{},m=M(d),mo=mods(d,m,null,'seq'),sp=Math.min(+E.sp||0,3),cur=S.spi??d.spiM,pay=Math.min(sp,cur,Math.floor(d.spiM/2));S.spi=cur-pay;
+  const base=+E.dif||6,diff=Math.min(10,Math.max(3,base-pay)+mo.diff),cost=1+['dm','du','tg','cn','bd','as'].reduce((a,k)=>a+(+E[k]||0),0)+2*(+E.rd||0);
+  const r=rollQ(d.pts+(S._bon||0)+mo.dice,diff,'Beyonder Effect');const g=r.s>cost?'Perfect Success':r.s===cost?'Success':r.s>=1?'The effect exists but can’t pay for everything':'Failure';
+  render();$('#eout').innerHTML=r.html+`<p><b>${r.s} of ${cost} needed: ${g}.</b> ${pay?`Spent ${pay} Spirituality. `:''}${pay<sp?'(Not enough Spirituality for the full spend.) ':''}<span class="sm">${mo.why.join(', ')}</span></p>`;return}
+ if(act==='sustain'){S.sus=Math.min(7,(S.sus||0)+1);render();return}
+ if(act==='effclr'){S.ef={};render();return}
+ if(act==='mcfon'){const cur=S.spi??d.spiM;if(cur<3){overlay('<h2>Not enough Spirituality</h2><p>Assuming the form costs 3 points.</p><button data-act="close">Close</button>');return}
+  S.spi=cur-3;const mo=mods(d,M(d),null,'seq'),r=rollQ(d.pts+mo.dice,Math.min(10,6+mo.diff),'Assume the form');let msg;
+  if(r.s>0){S.mcf=true;S.mbox=0;msg=d.seq===4?`The form holds for ${3+r.s-1} rounds.`:`The form takes shape. Duration: ${STAGE[d.seq][8]}.`}else{hit('B',2);S.cnd=Object.assign(S.cnd||{},{Stunned:true});msg='Stuck halfway: 2 Bashing and Stunned. You can try again next round.'}
+  fitDmg();render();$('#fout').innerHTML=r.html+`<p>${msg}</p>`;return}
+ if(act==='upkeep'){const cur=S.spi??d.spiM;if(cur>0)S.spi=cur-1;else hit('L',1);S.upk=(S.upk||0)+1;fitDmg();render();$('#fout').innerHTML=`<p class="sm">${cur>0?'1 Spirituality spent':'No Spirituality left: 1 Lethal, no armor'}. +${S.upk} to Loss of Control rolls until the session ends.</p>`;return}
+ if(act==='revert'||act==='frevert'){const f=act==='frevert';S.mcf=false;S.mbox=0;hit('B',f?4:2);S.rev1=f?2:1;let h=`<p>Back in human form: ${f?4:2} Bashing, −${f?2:1}d on physical rolls this scene. Spirituality spent in the form only returns after a long rest.</p>`;
+  if(f){fitDmg();const m=M(D()),r=m.autoFail?null:rollQ(m.eff,m.lod,'Loss of Control (forced reversion)');if(!r||r.s<=0){S.rung=Math.min(4,(S.rung||0)+1);h+=(r?r.html:'')+`<p>Loss of Control: down one rung, to ${RUNGS[S.rung][0]}.</p>`}else h+=r.html+'<p>Loss of Control: held.</p>'}
+  fitDmg();render();$('#fout').innerHTML=h;return}
+ if(act==='auth'){const sc=SCOPE[d.seq],name=S._au||AUTH[S.path].split(', ')[0];
+  if(d.seq===0){S.log.unshift(`Authority of ${name}: automatic maximum successes.`);render();$('#uout').innerHTML=`<p>Sequence 0: the Authority of ${esc(name)} takes hold with automatic maximum successes.</p>`;return}
+  const cur=S.spi??d.spiM;if((S.auu||0)>=sc[3]){$('#uout').innerHTML='<p class="warn">No uses left this scene.</p>';return}if(cur<sc[4]){$('#uout').innerHTML=`<p class="warn">Needs ${sc[4]} Spirituality.</p>`;return}
+  S.spi=cur-sc[4];S.auu=(S.auu||0)+1;const mo=mods(d,M(d),null,'seq'),r=rollQ(d.pts+mo.dice,Math.min(10,8+mo.diff),`Authority of ${name}`);render();
+  $('#uout').innerHTML=r.html+`<p>${r.s>0?`<b>The decree forms</b> with ${r.s-1} extra success${r.s===2?'':'es'} to spend.`:'<b>No decree.</b> The Spirituality stays spent.'}</p>`;return}
+ if(act==='newscene'){S.auu=0;S.rev1=false;render();return}
+ if(act==='addw'){const w=WPN[+$('#wadd').value];S.inv.push({n:w[0],q:1,s:w[2],w:+$('#wadd').value});render();return}
+ if(act==='roll'){const a=$('#ra').value,ab=$('#rb').value,cat=ab?Object.keys(ABIL).find(k=>ABIL[k].includes(ab)):'';
+  let diff=+$('#rd').value,note='';const lv=ab?S.abil[ab]:0;
+  if(ab&&lv===0&&cat==='Skills'){diff=Math.min(10,diff+1);note=' (untrained skill +1)'}
+  if(ab&&lv===0&&cat==='Knowledges'){$('#out').innerHTML='<p class="warn">No points in this Knowledge: automatic failure, unless it is common knowledge for the era.</p>';return}
+  if(ab&&d.sig.includes(ab)&&d.sigRed)diff=Math.max(3,diff-d.sigRed);
+  const fl=S.dmg.filter(Boolean),phys=ATTR.Physical.includes(a)?woundPen(d):0;let auto=0;
+  const mo=mods(d,M(d),a,'attr',ab);diff=Math.min(10,diff+mo.diff);
+  if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
+  S._qr=[{a,b:ab,d:+$('#rd').value,t:+$('#rt').value},...(S._qr||[]).filter(x=>!(x.a===a&&x.b===ab))].slice(0,4);
+  roll(d.fin(a)+lv+(S._bon||0)-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`);
+  if(auto)render()}
+ if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
+  let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
+  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,6-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`)}
+ if(act==='export'){const code=JSON.stringify(S);overlay(`<h2>Sheet code</h2><textarea class="u-mh180" readonly>${esc(code)}</textarea><div class="u-flex u-mt10"><button class="pri" data-act="copy">Copy</button><button data-act="close">Close</button></div><div class="sm" id="cm"></div>`)}
+ if(act==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#cm').textContent='Copied.',()=>$('#cm').textContent='Copy was blocked: select the text and copy it yourself.')}
+ if(act==='import')overlay(`<h2>Load a sheet</h2><textarea class="u-mh180" id="imp" placeholder="Paste sheet code here"></textarea><div class="u-flex u-mt10"><button class="pri" data-act="doimp">Load</button><button data-act="close">Cancel</button></div><div class="warn" id="ie"></div>`);
+ if(act==='doimp'){try{S=fromRaw(JSON.parse($('#imp').value));S._id='';fitDmg();close();render()}catch(err){$('#ie').textContent='That code could not be read.'}}
+ if(act==='example')overlay(`<h2>Load the book's example?</h2><p>Elowen Harcourt, the Moon Apothecary from Rulebook Chapter 3, opens as a new character; this one stays in the Characters list.</p><div class="u-flex"><button class="pri" data-act="doex">Load Elowen</button><button data-act="close">Cancel</button></div>`);
+ if(act==='doex'){const n=blank();S=Object.assign(n,JSON.parse(JSON.stringify(EX)),{attr:Object.assign(n.attr,EX.attr),abil:Object.assign(n.abil,EX.abil),bg:Object.assign(n.bg,EX.bg)});fitDmg();close();render()}
+ if(act==='reset')overlay(`<h2>Start a new character?</h2><p>A blank sheet opens. This character stays in the Characters list.</p><div class="u-flex"><button class="pri" data-act="doreset">Clear the sheet</button><button data-act="close">Cancel</button></div>`);
+ if(act==='doreset'){S=blank();fitDmg();close();render()}
+ if(act==='close')close();
+});
+document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
+ if(t.id==='nm'){S.name=t.value;save();return}
+ if(ds.tx){S[ds.tx]=t.value;save();return}
+ if(ds.li){const [k,i,f]=ds.li.split(':');S[k][+i][f]=t.value;save();if(f==='c')clearTimeout(window._t),window._t=setTimeout(()=>{const d=D();$('#chips').querySelector('b').textContent=d.left},150);return}
+ if(ds.iv){const [k,i,f]=ds.iv.split(':');S[k][+i][f]=t.value;save();return}
+ if(ds.rg){S[ds.rg]=+t.value;t.nextElementSibling.textContent=t.value+'/'+dgT();save()}
+});
+document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
+ if(ds.pick!==undefined){const it=ADV.find(a=>a.en===t.value);if(it){S[ds.pick].push({n:it.en,c:it.min,id:it.en,g:0});if(it.en==='Supernatural Gift')S.gift=true}t.value='';render();return}
+ if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
+ if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
+ if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
+ if(ds.ck){S[ds.ck]=t.checked;render()}
+ if(ds.iv){const [k,i,f]=ds.iv.split(':');S[k][+i][f]=t.value;if(t.tagName==='SELECT'||f==='q'||f==='s')render();else save()}
+ if(ds.rs2){S[ds.rs2]=ds.rs2==='rung'?+t.value:t.value;render()}
+ if(ds.scnd){S.scnd=Object.assign(S.scnd||{},{[ds.scnd]:t.checked});render()}
+ if(ds.pst){S.pst=Object.assign(S.pst||{},{[ds.pst]:t.checked});render()}
+ if(ds.pstv){S.pst=Object.assign(S.pst||{},{[ds.pstv]:t.value});save()}
+ if(ds.dv){S.dv=Object.assign(S.dv||{},{[ds.dv]:t.value});render()}
+ if(ds.dvc){S.dv=Object.assign(S.dv||{},{[ds.dvc]:t.checked});render()}
+ if(ds.rt){S.rt=Object.assign(S.rt||{},{[ds.rt]:t.value});render()}
+ if(ds.rtc){S.rt=Object.assign(S.rt||{},{[ds.rtc]:t.checked});render()}
+ if(ds.ef){S.ef=Object.assign(S.ef||{},{[ds.ef]:+t.value});render()}
+ if(ds.cnd){S.cnd=Object.assign(S.cnd||{},{[ds.cnd]:t.checked});render()}
+ if(t.id==='emb'&&t.files[0]){const f=t.files[0],rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=160,k=Math.max(z/im.width,z/im.height);c.width=c.height=z;
+   c.getContext('2d').drawImage(im,(z-im.width*k)/2,(z-im.height*k)/2,im.width*k,im.height*k);S.emb=c.toDataURL('image/png');render()};im.src=rd.result};rd.readAsDataURL(f)}
+ if(ds.got!==undefined){S.got=Object.assign(S.got||{},{[ds.got]:t.checked});save()}
+ if(ds.pm!==undefined){const [i,k]=ds.pm.split(':'),x=(S.perm||[])[+i];if(x){if(k==='at'){x.at=+t.value;for(let j=+i+1;j<S.perm.length;j++){const pa=S.perm[j-1].at;if(S.perm[j].at>=pa&&pa>0)S.perm[j].at=pa-1}S.perm=S.perm.filter((y,j)=>j<=+i||y.at>=D().seq)}else{x.to=t.value;S.perm=S.perm.slice(0,+i+1)}fixChain();render()}}
+ if(ds.efx!==undefined){S.efxOff=Object.assign(S.efxOff||{},{[ds.efx]:!t.checked});if(t.checked)delete S.efxOff[ds.efx];render()}
+ if(ds.gg!==undefined){S.goog=Object.assign(S.goog||{},{[ds.gg]:t.checked});render()}
+ if(ds.rs){S._r=Object.assign(S._r||{},{[ds.rs]:t.value});save()}
+ if(ds.li){const f=ds.li.split(':')[2];if(f==='c')setTimeout(()=>{const ae=document.activeElement;let sel=null;if(ae&&ae.dataset){for(const k of ['li','del','pick','add','gr'])if(ae.dataset[k]!==undefined){sel='[data-'+k+'="'+ae.dataset[k]+'"]';break}}render();if(sel){const el=document.querySelector(sel);if(el)el.focus()}},0)}
+});
+
+// ---------- portrait and icon ----------
+const PEN=320;let PE=null;
+function picUI(){const b=$('#avb');if(!b)return;b.classList.toggle('has',!!S.ico);
+ b.innerHTML=S.ico?`<img src="${S.ico}" alt="">`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';
+ b.setAttribute('aria-label',S.ico?'Change the portrait':'Add a portrait');b.title=S.ico?'Change the portrait':'Add a portrait'}
+function peBase(){return Math.max(PEN/PE.img.naturalWidth,PEN/PE.img.naturalHeight)}
+function peClamp(){if(!PE.img)return;const s=peBase()*PE.z,w=PE.img.naturalWidth*s,h=PE.img.naturalHeight*s;const mx=(w-PEN)/2,my=(h-PEN)/2;PE.x=Math.max(-mx,Math.min(mx,PE.x));PE.y=Math.max(-my,Math.min(my,PE.y))}
+function peDraw(){const c=$('#pec');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,PEN,PEN);g.fillStyle='#14151f';g.fillRect(0,0,PEN,PEN);
+ if(PE.img){peClamp();const s=peBase()*PE.z,w=PE.img.naturalWidth*s,h=PE.img.naturalHeight*s;g.imageSmoothingQuality='high';g.drawImage(PE.img,PEN/2-w/2+PE.x,PEN/2-h/2+PE.y,w,h)}
+ g.save();g.beginPath();g.rect(0,0,PEN,PEN);g.arc(PEN/2,PEN/2,PEN/2-6,0,Math.PI*2,true);g.fillStyle='rgba(8,9,14,.62)';g.fill('evenodd');g.restore();
+ g.beginPath();g.arc(PEN/2,PEN/2,PEN/2-6,0,Math.PI*2);g.strokeStyle='#cfa95e';g.lineWidth=2;g.stroke();
+ const sv=$('#pesave');if(sv)sv.disabled=!PE.img;const z=$('#pez');if(z){z.disabled=!PE.img;z.value=PE.z}}
+function peLoad(src,pos){const im=new Image();im.onload=()=>{PE.img=im;PE.z=pos?pos.z:1;PE.x=pos?pos.x*PEN:0;PE.y=pos?pos.y*PEN:0;if(pos&&pos.face){PE.z=2.3;PE.x=0;PE.y=(.5-pos.face)*im.naturalHeight*peBase()*PE.z}const m=$('#pem');if(m)m.textContent='Drag to move. Scroll or use the slider to zoom.';peDraw()};
+ im.onerror=()=>{const m=$('#pem');if(m)m.textContent='That file could not be opened as an image.'};im.src=src}
+function peOut(size,q){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),k=size/(PEN-12),s=peBase()*PE.z*k,w=PE.img.naturalWidth*s,h=PE.img.naturalHeight*s;
+ g.imageSmoothingQuality='high';g.drawImage(PE.img,size/2-w/2+PE.x*k,size/2-h/2+PE.y*k,w,h);let u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);return u}
+function peFull(){const im=PE.img,m=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*m);c.height=Math.round(im.naturalHeight*m);
+ const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.82);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.82);return u}
+function picOpen(){PE={img:null,x:0,y:0,z:1,p:new Map(),d0:0,z0:1};
+ overlay(`<h2>Character portrait</h2><p class="sm">Choose an image, then frame the face inside the circle. The circle becomes the icon of this sheet.</p>
+ <div class="pe"><canvas id="pec" width="${PEN}" height="${PEN}" tabindex="0" role="img" aria-label="Portrait framing area"></canvas>
+ <div class="pectl"><label for="pez">Zoom</label><input type="range" id="pez" min="1" max="5" step="0.01" value="1" disabled>
+ <p class="sm" id="pem">${S.pic?'':'No image yet.'}</p>
+ <div class="pebt"><button class="pri" data-pic="file">Choose image</button>${/[?&]embed=1/.test(location.search)?'<button data-pic="gal">Pick from the gallery</button>':''}<button data-pic="save" id="pesave" disabled>Save portrait</button>${S.pic?'<button data-pic="rm">Remove portrait</button>':''}<button data-act="close">Cancel</button></div>
+ <input type="file" id="pef" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div></div><div id="pegal" hidden></div>`);
+ const c=$('#pec');
+ c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);PE.p.set(e.pointerId,[e.clientX,e.clientY]);if(PE.p.size===2){const [a,b]=[...PE.p.values()];PE.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);PE.z0=PE.z}});
+ c.addEventListener('pointermove',e=>{if(!PE.p.has(e.pointerId)||!PE.img)return;const o=PE.p.get(e.pointerId),k=PEN/c.getBoundingClientRect().width;PE.p.set(e.pointerId,[e.clientX,e.clientY]);
+  if(PE.p.size===1){PE.x+=(e.clientX-o[0])*k;PE.y+=(e.clientY-o[1])*k}else if(PE.p.size===2&&PE.d0){const [a,b]=[...PE.p.values()];PE.z=Math.max(1,Math.min(5,PE.z0*Math.hypot(a[0]-b[0],a[1]-b[1])/PE.d0))}peDraw()});
+ const up=e=>{PE.p.delete(e.pointerId);PE.d0=0};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ c.addEventListener('wheel',e=>{if(!PE.img)return;e.preventDefault();PE.z=Math.max(1,Math.min(5,PE.z*(e.deltaY<0?1.08:1/1.08)));peDraw()},{passive:false});
+ c.addEventListener('keydown',e=>{if(!PE.img)return;const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(k){e.preventDefault();PE.x+=k[0];PE.y+=k[1];peDraw()}else if(e.key==='+'||e.key==='='){PE.z=Math.min(5,PE.z*1.08);peDraw()}else if(e.key==='-'){PE.z=Math.max(1,PE.z/1.08);peDraw()}});
+ $('#pez').addEventListener('input',e=>{PE.z=+e.target.value;peDraw()});
+ $('#pef').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const m=$('#pem');if(!/^image\//.test(f.type)){m.textContent='That file is not an image.';return}if(f.size>15*1048576){m.textContent='That image is too large. The limit is 15 MB.';return}
+  const r=new FileReader();r.onload=()=>peLoad(r.result,null);r.readAsDataURL(f)});
+ peDraw();if(S.pic)peLoad(S.pic,S.icp)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(!b)return;const a=b.dataset.pic;
+ if(a==='open')picOpen();
+ if(a==='file')$('#pef').click();
+ if(a==='gal'){const g=$('#pegal');if(!g.hidden){g.hidden=true;return}g.hidden=false;if(!g.dataset.ok){g.innerHTML='<p class="sm">…</p>';fetch('img/gal/index.json').then(r=>r.json()).then(L=>{g.dataset.ok='1';g.innerHTML='<p class="sm">Official character art. Pick one, then frame it.</p><div class="pegrid">'+L.filter(x=>x.t==='c').map(x=>`<button data-pic="pick" data-k="${esc(x.k)}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img src="img/gal/${esc(x.k)}-200.webp" alt="" loading="lazy"></button>`).join('')+'</div>'}).catch(()=>{g.innerHTML='<p class="sm">The gallery could not be loaded.</p>'})}}
+ if(a==='pick'){peLoad('img/gal/'+b.dataset.k+'-560.webp',{x:0,y:0,z:1,face:.19});$('#pegal').hidden=true;$('#pec').focus()}
+ if(a==='rm'){S.pic='';S.ico='';S.icp=null;close();render()}
+ if(a==='save'&&PE&&PE.img){peClamp();S.ico=peOut(160,.86);S.pic=peFull();S.icp={x:PE.x/PEN,y:PE.y/PEN,z:PE.z};close();render()}});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+addEventListener('hashchange',render);
+fitDmg();render();
+}
+</script>
+<script>try{if(window.self!==window.top){const a=document.getElementById('tomesa');if(a){const n=a.nextSibling;if(n&&n.nodeType===3)n.textContent=n.textContent.replace(/^ · /,'');a.remove()}}}catch(e){}</script>
+</body>
+</html>

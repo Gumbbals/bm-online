@@ -20,11 +20,34 @@ const X=()=>L==='pt'?{cards:'Cartas',fav:'Favoritas',favAdd:'Favoritar',favRm:'T
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z" fill="var(--f,none)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 
+// ---------- Tabelas: todas as tabelas do Livro de Regras, por capítulo, com busca ----------
+const TB=()=>L==='pt'?{tab:'Tabelas',sub:'Todas as tabelas do Livro de Regras num lugar só, na ordem dos capítulos. Busque por qualquer palavra de dentro da tabela.',q:'Buscar nas tabelas (ex.: dificuldade, dano, Recursos)…',all:'Todos os capítulos',ch:'Cap.',book:'Livro de Regras',n:(a,b)=>`${a} de ${b} tabelas`,none:'Nenhuma tabela com esse termo.',open:'Abrir todas',close:'Fechar todas'}
+ :{tab:'Tables',sub:'Every table in the Rulebook in one place, in chapter order. Search for any word inside a table.',q:'Search the tables (e.g. difficulty, damage, Resources)…',all:'All chapters',ch:'Ch.',book:'Rulebook',n:(a,b)=>`${a} of ${b} tables`,none:'No table matches that term.',open:'Open all',close:'Close all'};
+const TBC={};
+async function tables(box,arg){const x=TB();bev('tables');
+ const D=TBC[L]||(TBC[L]=await (await fetch('data/tables-'+(L==='pt'?'pt':'en')+'.json')).json());
+ const chs=[...new Map(D.map(d=>[d.c,d.cn])).entries()];
+ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const IDX=D.map(d=>norm([d.cn,d.s,d.t,...d.r.flat()].join(' ')));
+ box.innerHTML=`<p class="sub">${esc(x.sub)}</p><div class="row tbf"><input type="search" id="tq" class="sp" placeholder="${esc(x.q)}" aria-label="${esc(x.q)}"><select id="tc" aria-label="${esc(x.all)}"><option value="">${esc(x.all)}</option>${chs.map(([n,cn])=>`<option value="${n}">${esc(x.ch)} ${n} · ${esc(cn)}</option>`).join('')}</select><button class="btn ghost sm" type="button" id="topen">${esc(x.open)}</button></div><p class="muted sm" id="tn" aria-live="polite"></p><div id="tl"></div>`;
+ const tl=$('#tl',box),tn=$('#tn',box),q=$('#tq',box),cs=$('#tc',box);
+ const tbl=r=>`<div class="tw"><table class="t lt"><tr>${r[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${r.slice(1).map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ const draw=()=>{const k=norm(q.value.trim()),cf=cs.value;let last=0,h='',n=0;
+  D.forEach((d,i)=>{if(cf&&String(d.c)!==cf)return;if(k&&!k.split(/\s+/).every(w=>IDX[i].includes(w)))return;n++;
+   if(d.c!==last){if(last)h+='</section>';h+=`<section class="tbch"><h3>${esc(x.ch)} ${d.c} · ${esc(d.cn)}</h3>`;last=d.c}
+   h+=`<details class="panel tbx" data-i="${i}" ${k?'open':''}><summary><b>${esc(d.t||d.s)}</b> <span class="muted sm">· ${esc(d.s)}</span></summary><p class="cite">${esc(x.book)}, ${esc(x.ch.toLowerCase())} ${d.c} · ${esc(d.s)}</p>${k?tbl(d.r):''}</details>`});
+  if(last)h+='</section>';tl.innerHTML=n?h:`<p class="empty">${esc(x.none)}</p>`;tn.textContent=x.n(n,D.length)};
+ tl.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open&&!d.querySelector('table'))d.insertAdjacentHTML('beforeend',tbl(D[+d.dataset.i].r))},true);
+ let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};cs.onchange=draw;
+ $('#topen',box).onclick=e=>{const ds=[...tl.querySelectorAll('details')];const op=!ds.every(d=>d.open);ds.forEach(d=>d.open=op);e.currentTarget.textContent=op?x.close:x.open};
+ if(arg&&/^\d+$/.test(arg))cs.value=arg;draw();
+}
+
 export async function viewCompendium(el,[tab='caminhos',arg,arg2],c){const s=t().comp;
- const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,cartas:X().cards},s.tabs,{comparar:et().cmpTab})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
- el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
+ const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
+ el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
  const box=$('#cb',el);
- const f=({caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
+ const f=({tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
  try{await f(box,arg,c,arg2)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}
 }
 
@@ -86,7 +109,7 @@ async function archetypes(box){bev('arch');const s=t().comp;const {S}=await core
 
 function roller(box){const s=t().comp;let dif=6;
  box.innerHTML=`<p class="sub">${esc(s.rolSub)}</p><div class="side s340"><form class="panel" id="rf">
-  <label class="f">${esc(s.pool)}<input type="number" id="pool" min="1" max="30" value="5"></label><div class="f" style="font-family:var(--disp);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px">${esc(s.dif)}<div class="chips" id="difs" style="margin-top:6px"></div></div>
+  <label class="f">${esc(s.pool)}<input type="number" id="pool" min="1" max="30" value="5"></label><div class="f" style="font-family:var(--disp);font-size:var(--bm-fs-2xs);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px">${esc(s.dif)}<div class="chips" id="difs" style="margin-top:6px"></div></div>
   <label class="f">${esc(s.meta)}<input type="number" id="meta" min="1" max="20" value="2"></label><label class="f">${esc(s.espS)}<input type="number" id="esp" min="0" max="3" value="0"></label><label class="f">${esc(s.det)}<input type="number" id="det" min="0" max="10" value="0"></label>
   <button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form><div><div class="panel" id="res"><p class="empty">${esc(s.empty)}</p></div><div class="panel" style="margin-top:16px"><h3>${esc(s.hist)}</h3><div class="feed" id="hi"></div></div></div></div>`;
  const difs=()=>{$('#difs',box).innerHTML=[3,4,5,6,7,8,9,10].map(d=>`<button type="button" class="chip" data-d="${d}" aria-pressed="${d===dif}">${d}</button>`).join('')};difs();

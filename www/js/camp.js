@@ -58,7 +58,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   else mine();
   c.addClean(c.store.watchRolls(id,x=>{rolls=x;fresh=SE?SE.rolls(x):new Set();feed()}));feed();
   $('#qr',el).onsubmit=async e=>{e.preventDefault();const p=Math.max(1,Math.min(30,+$('#qp',el).value||1)),d=Math.max(3,Math.min(10,+$('#qd',el).value||6)),g=Math.max(1,+$('#qg',el).value||1);const lab=$('#ql',el).value.trim();
-   const q=quickRoll(p,d,g);sess.dice();$('#qo',el).innerHTML=`<div class="dice">${q.r.map(x=>`<span class="die ${x===1?'one':x===10&&d<10?'crit':x>=d?'hit':''}">${x}</span>`).join('')}</div><p class="verdict ${q.net>=g?'good':'bad'}" style="font-size:18px">${esc(q.grade)} · ${q.net}/${g}</p>`;
+   const q=quickRoll(p,d,g);sess.dice();$('#qo',el).innerHTML=`<div class="dice">${q.r.map(x=>`<span class="die ${x===1?'one':x===10&&d<10?'crit':x>=d?'hit':''}">${x}</span>`).join('')}</div><p class="verdict ${q.net>=g?'good':'bad'}" style="font-size:var(--bm-fs-base)">${esc(q.grade)} · ${q.net}/${g}</p>`;
    try{await c.store.addRoll(id,`${lab?lab+': ':''}${q.r.join(' ')} vs ${d} → ${q.net}/${g} · ${q.grade}`,gm()?s.gmBy:'')}catch(x){console.warn(x)}};
   danger();
  }

@@ -21,7 +21,10 @@
  addEventListener('message',e=>{const m=e.data;if(!m||typeof m!=='object')return;
   if(m.bmLoad){S=fromRaw(m.bmLoad);if(!S.attr||!S.abil){S=blank()}fitDmg();ready=true;lastLog=(S.log&&S.log[0])||'';last=JSON.stringify(S);
    if(m.focus!==undefined)focusK=m.focus;H.classList.toggle('bm-wiz',!!m.wiz);
-   if(m.tab&&location.hash!=='#'+m.tab)location.hash='#'+m.tab;render();lock(false);post({loaded:1,info:info()})}
+   if(m.tab&&location.hash!=='#'+m.tab)location.hash='#'+m.tab;
+   // personagem pronto: preenche os pontos de criação com a distribuição sugerida do Caminho, uma vez
+   if(S.pregen){delete S.pregen;try{autoBuild()}catch(e){console.warn(e)}}
+   render();lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
   if(m.bmGet)post({state:JSON.parse(JSON.stringify(S)),info:info()});

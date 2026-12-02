@@ -13,11 +13,12 @@
 <link rel="canonical" href="https://beyonders-mysteries.web.app/discord/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css">
 <style>
 @font-face{font-family:'Cinzel';src:url(../fonts/Cinzel-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'EB Garamond';src:url(../fonts/EBGaramond-400.woff2) format('woff2');font-weight:400;font-display:swap}
-:root{--night:#0d0e16;--panel:#161724;--ink:#ebe5d6;--soft:#b3acc2;--faint:#8d88a4;--gold:#cfa95e;--gold2:#e6c88a;--line:rgba(207,169,94,.28);--bad:#e8776d;
- --disp:"Cinzel","Times New Roman",serif;--body:"EB Garamond",Georgia,serif;color-scheme:dark}
+:root{--night:var(--bm-night);--panel:var(--bm-panel);--ink:var(--bm-ink);--soft:var(--bm-soft);--faint:var(--bm-faint);--gold:var(--bm-gold);--gold2:var(--bm-gold-hi);--line:var(--bm-line);--bad:var(--bm-bad);
+ --disp:var(--bm-disp);--body:var(--bm-body);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--night);color:var(--ink);font:19px/1.55 var(--body)}
 body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:24px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));
@@ -30,7 +31,7 @@ main{width:100%;max-width:460px;text-align:center}
 .done .hand{animation:none}
 h1{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:.04em;margin:0 0 6px;text-wrap:balance}
 p{margin:0 0 14px;color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#16130b;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:var(--bm-on-gold);
  font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--gold2)}
 .btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}

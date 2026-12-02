@@ -2,6 +2,32 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v22 (2026-12-02)
+
+**Compêndio**
+- Aba Tabelas: as 236 tabelas do Livro de Regras (PT e EN), por capítulo, com busca e filtro (`data/tables-*.json`, extraídas por `build/book_tables.py`). Sugestão da comunidade no Discord.
+
+**Criação e mesa**
+- 22 personagens prontos, um por Caminho (`www/js/pregen.js`), em Minhas fichas e a partir da criação guiada. A ficha preenche os pontos com a distribuição sugerida ao abrir.
+- Fila de sincronização: sem rede, a gravação da nuvem fica no aparelho (`bm_q_<id>`) e sobe quando a conexão volta, com estado visível.
+
+**Regras e nomes**
+- Cada card de regra da ficha cita capítulo e seção do livro (19 cards, `v2/deco.js`).
+- “Narrador”/“Narrator” em todo o site, como nos livros.
+
+**Visual**
+- Escala tipográfica única: o site passou de 27 tamanhos para 7 tokens (mais os títulos fluidos).
+- Tokens de componente compartilhados (botões, bordas, raios); cores dos Caminhos movidas para `tokens.css`.
+- Estilos inline da ficha: 88 → 45.
+
+**SEO e PWA**
+- `/ver/?f=<id>`: link de ficha compartilhada com cartão OG próprio.
+- Manifest com atalhos, capturas de tela e ícones `any`/`maskable` separados.
+
+**Manutenção**
+- Código-fonte da ficha no repositório (`sheet/`), montado por `sheet/build.sh`.
+- GitHub Actions roda a suíte de testes em todo push e pull request; publica só se passar.
+
 ## bm-v21 (2026-12-01)
 
 **Manutenção**

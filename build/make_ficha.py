@@ -1,5 +1,7 @@
 import sys
-src='/tmp/claude-0/-home-claude/9f5c37ca-7efc-5956-9cff-968465eeb0a2/scratchpad/ficha/ficha_v3.html'
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+src='../sheet/ficha_v3.html'
 s=open(src).read()
 i=s.find('<script>\n{');j=s.find('\n}\n</script>',i)
 assert i>0 and j>0

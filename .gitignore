@@ -6,4 +6,9 @@ build/audit/lh_base/
 build/fonts_src/
 __pycache__/
 *.pyc
-build/audit/tests.json
+sheet/ficha.html
+sheet/ficha_v3.html
+sheet/src/.last_build
+build/audit/*.txt
+build/audit/crawl*.json
+build/audit/dash/

@@ -151,6 +151,24 @@ MED={
  ('C7',4):(13,'Ficha e site abrem offline; rolagens da mesa precisam de rede'),
  ('C8',0):(30,'Busca responde às 8 tarefas que antes eram difíceis de achar (troca de caminho, personagem rápido, campanha, lixeira…), PT e EN'),
  ('C15',0):(27,'run_tests.py: 13 suítes, 121 asserções'),
+},
+'c9':{
+ ('C4',2):(14,'19 cards de regra da ficha citam capítulo e seção do livro (PT e EN); 236 tabelas do livro no compêndio, cada uma com capítulo e seção'),
+ ('C6',4):(15,'22 personagens prontos (1 por Caminho) com nome, conceito, arquétipo e pontos distribuídos, em Minhas fichas e na criação guiada (t_c6c)'),
+ ('C8',0):(31,'Personagens prontos e tabelas do livro achados por Minhas fichas, criação guiada, compêndio e busca (Ctrl K)'),
+ ('C8',2):(19,'“Narrador/Narrator” unificado no site, como nos livros; Sequência Alta/Baixa consistente'),
+ ('C9',0):(28,'tokens.css: escala tipográfica, componentes (botão, card, linhas), cores dos Caminhos e sombras; estilos inline da ficha 88→45; página do Discord nos tokens'),
+ ('C9',2):(19,'Site: 27 tamanhos de fonte → 7 tokens + títulos fluidos; ficha nos mesmos tokens'),
+ ('C9',3):(14,'Botões (raio, altura 44 px, borda, hover, primário em versaletes) e cards (fundo, recorte, moldura) com os mesmos tokens no site e na ficha'),
+ ('C13',0):(25,'Lighthouse SEO 100 em início, ficha e página de Caminho'),
+ ('C13',3):(15,'Link de ficha compartilhada /ver/?f= com cartão OG próprio'),
+ ('C14',0):(15,'Manifest com id, atalhos, capturas narrow/wide e ícones any/maskable separados'),
+ ('C14',3):(23,'Fila de sincronização visível: sem rede a gravação fica no aparelho e sobe quando a conexão volta (cloud.py)'),
+ ('C15',0):(29,'run_tests.py: 15 suítes, 143 asserções; roda no GitHub Actions em todo push e pull request'),
+ ('C15',1):(20,'Build num comando (release.sh → sheet/build.sh); publicação automática pelo GitHub Actions só depois dos testes'),
+ ('C15',2):(15,'Ficha em fonte modular no repositório (lógica + 12 arquivos de dados + tema/i18n); site em 14 módulos ES'),
+ ('C15',3):(14,'Sondagens arquivadas; saídas de auditoria fora do repositório (.gitignore)'),
+ ('C15',4):(14,'CHANGELOG por versão (v16–v22) + NEWS no site a cada publicação'),
 }}
 import copy,sys
 def score(C):

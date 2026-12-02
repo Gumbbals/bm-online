@@ -1,13 +1,36 @@
-# Publica o B&M Online no Firebase Hosting a cada push na branch main (dois domínios: beyonders-mysteries e bm-online-cbd97).
-# A credencial fica no segredo FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97, criado pelo `firebase init hosting:github`.
+# Testa e publica o B&M Online.
+# - Todo push e pull request roda a suíte (build/audit/run_tests.py) num navegador real.
+# - Push na main que mexe em www/ publica no Firebase Hosting (beyonders-mysteries e bm-online-cbd97), só se os testes passarem.
+# A credencial fica no segredo FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97 (conta de serviço github-deploy, só Hosting).
 name: Publicar site
 on:
   push:
     branches: [main]
-    paths: ['www/**']
+  pull_request:
   workflow_dispatch:
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Dependências
+        run: |
+          pip install "playwright==1.63.0"
+          python -m playwright install --with-deps chromium
+          cd build/audit && npm ci --no-audit --no-fund
+      - name: Suíte de testes
+        run: python build/audit/run_tests.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: resultados-dos-testes, path: build/audit/tests.json}
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

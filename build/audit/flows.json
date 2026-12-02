@@ -2,7 +2,7 @@
  {
   "flow": "criação guiada: cria a ficha",
   "pass": true,
-  "info": "http://127.0.0.1:8790/index.html#/ficha/Lmx542qpun658tk"
+  "info": "http://127.0.0.1:8790/index.html#/ficha/Lmx5f5q61bq13an"
  },
  {
   "flow": "ficha: beber a próxima poção",
@@ -12,7 +12,7 @@
  {
   "flow": "ficha: rolagem comum",
   "pass": true,
-  "info": "10\n2 sucessos · Sucesso Perfeito\nForça · dificuldade 6 · precisa de 1. O Narrado"
+  "info": "6\n1 sucesso · Sucesso Comum\nForça · dificuldade 6 · precisa de 1. O Narrador tem"
  },
  {
   "flow": "ficha: exportar e importar sem perda",
@@ -42,12 +42,12 @@
  {
   "flow": "offline: ficha abre sem rede",
   "pass": true,
-  "info": "14905"
+  "info": "15443"
  },
  {
   "flow": "offline: site abre sem rede",
   "pass": true,
-  "info": "390"
+  "info": "408"
  },
  {
   "flow": "i18n: trocar idioma não perde dados",

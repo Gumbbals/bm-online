@@ -118,8 +118,8 @@
   {
    "id": "C4",
    "nome": "Fidelidade às regras",
-   "nota": 87,
-   "faixa": "atenção",
+   "nota": 92,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Matriz de conformidade (≥60 regras)",
@@ -136,8 +136,8 @@
     {
      "indicador": "Cada mecânica cita capítulo e seção",
      "max": 15,
-     "pontos": 9,
-     "evidencia": "Maioria dos cards cita o capítulo; várias mecânicas sem fonte visível"
+     "pontos": 14,
+     "evidencia": "19 cards de regra da ficha citam capítulo e seção do livro (PT e EN); 236 tabelas do livro no compêndio, cada uma com capítulo e seção"
     },
     {
      "indicador": "Casos-limite",
@@ -182,8 +182,8 @@
   {
    "id": "C6",
    "nome": "Criação de personagem",
-   "nota": 87,
-   "faixa": "atenção",
+   "nota": 90,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Novato cria ficha Baixa e Alta com múltiplos caminhos",
@@ -212,8 +212,8 @@
     {
      "indicador": "Exemplo do livro e prontos por Caminho",
      "max": 15,
-     "pontos": 12,
-     "evidencia": "Distribuição sugerida por Caminho nos 22 Caminhos (atributos, habilidades, antecedentes); exemplo do livro; sem fichas prontas com nome e história"
+     "pontos": 15,
+     "evidencia": "22 personagens prontos (1 por Caminho) com nome, conceito, arquétipo e pontos distribuídos, em Minhas fichas e na criação guiada (t_c6c)"
     }
    ]
   },
@@ -258,14 +258,14 @@
   {
    "id": "C8",
    "nome": "Arquitetura da informação e navegação",
-   "nota": 86,
-   "faixa": "atenção",
+   "nota": 90,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Teste de árvore (10 tarefas, ≥80%)",
      "max": 35,
-     "pontos": 30,
-     "evidencia": "Busca responde às 8 tarefas que antes eram difíceis de achar (troca de caminho, personagem rápido, campanha, lixeira…), PT e EN"
+     "pontos": 31,
+     "evidencia": "Personagens prontos e tabelas do livro achados por Minhas fichas, criação guiada, compêndio e busca (Ctrl K)"
     },
     {
      "indicador": "Rotas com URL, voltar e compartilhar",
@@ -276,8 +276,8 @@
     {
      "indicador": "Nomenclatura consistente com os livros",
      "max": 20,
-     "pontos": 16,
-     "evidencia": "Glossário PT consistente; “Distúrbios” × “desarranjo” e outros pares divergentes"
+     "pontos": 19,
+     "evidencia": "“Narrador/Narrator” unificado no site, como nos livros; Sequência Alta/Baixa consistente"
     },
     {
      "indicador": "No máximo 3 cliques até qualquer função",
@@ -290,14 +290,14 @@
   {
    "id": "C9",
    "nome": "Identidade visual",
-   "nota": 80,
-   "faixa": "atenção",
+   "nota": 90,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Sistema de tokens único site + ficha",
      "max": 30,
-     "pontos": 24,
-     "evidencia": "tokens.css único para site, ficha e páginas estáticas; cores literais do tema da ficha 58→15; estilos inline da ficha 172→88"
+     "pontos": 28,
+     "evidencia": "tokens.css: escala tipográfica, componentes (botão, card, linhas), cores dos Caminhos e sombras; estilos inline da ficha 88→45; página do Discord nos tokens"
     },
     {
      "indicador": "Fidelidade à identidade dos livros",
@@ -308,14 +308,14 @@
     {
      "indicador": "Escala tipográfica e medida ≤80 car.",
      "max": 20,
-     "pontos": 16,
-     "evidencia": "Escala tipográfica nos tokens; o site ainda usa 27 tamanhos"
+     "pontos": 19,
+     "evidencia": "Site: 27 tamanhos de fonte → 7 tokens + títulos fluidos; ficha nos mesmos tokens"
     },
     {
      "indicador": "Componentes consistentes",
      "max": 15,
-     "pontos": 11,
-     "evidencia": "Botões e cards ainda diferem entre site e ficha"
+     "pontos": 14,
+     "evidencia": "Botões (raio, altura 44 px, borda, hover, primário em versaletes) e cards (fundo, recorte, moldura) com os mesmos tokens no site e na ficha"
     },
     {
      "indicador": "Arte creditada, sem IA",
@@ -430,14 +430,14 @@
   {
    "id": "C13",
    "nome": "SEO e compartilhamento",
-   "nota": 86,
-   "faixa": "atenção",
+   "nota": 91,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Lighthouse SEO ≥95",
      "max": 25,
-     "pontos": 22,
-     "evidencia": "Início 100; ficha 91 (sem meta description)"
+     "pontos": 25,
+     "evidencia": "Lighthouse SEO 100 em início, ficha e página de Caminho"
     },
     {
      "indicador": "Páginas indexáveis com conteúdo real",
@@ -454,8 +454,8 @@
     {
      "indicador": "Cartões OG e Twitter",
      "max": 15,
-     "pontos": 13,
-     "evidencia": "Páginas estáticas com OG próprio e arte do Caminho; ficha compartilhada ainda sem cartão"
+     "pontos": 15,
+     "evidencia": "Link de ficha compartilhada /ver/?f= com cartão OG próprio"
     },
     {
      "indicador": "Search Console e Bing sem erros",
@@ -468,14 +468,14 @@
   {
    "id": "C14",
    "nome": "PWA, offline e confiabilidade",
-   "nota": 86,
-   "faixa": "atenção",
+   "nota": 93,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Instalável",
      "max": 15,
-     "pontos": 13,
-     "evidencia": "Manifest com ícones 192/512 maskable"
+     "pontos": 15,
+     "evidencia": "Manifest com id, atalhos, capturas narrow/wide e ícones any/maskable separados"
     },
     {
      "indicador": "Offline depois da 1ª visita",
@@ -492,51 +492,51 @@
     {
      "indicador": "Falhas de rede degradam com elegância",
      "max": 25,
-     "pontos": 18,
-     "evidencia": "Sem rede: fichas locais, compêndio e rolagens funcionam; nuvem sem fila visível de sincronização"
+     "pontos": 23,
+     "evidencia": "Fila de sincronização visível: sem rede a gravação fica no aparelho e sobe quando a conexão volta (cloud.py)"
     }
    ]
   },
   {
    "id": "C15",
    "nome": "Qualidade de código, testes e manutenção",
-   "nota": 76,
-   "faixa": "atenção",
+   "nota": 92,
+   "faixa": "aprovado",
    "sub": [
     {
      "indicador": "Suíte automatizada num comando",
      "max": 30,
-     "pontos": 27,
-     "evidencia": "run_tests.py: 13 suítes, 121 asserções"
+     "pontos": 29,
+     "evidencia": "run_tests.py: 15 suítes, 143 asserções; roda no GitHub Actions em todo push e pull request"
     },
     {
      "indicador": "Build reprodutível e documentado",
      "max": 20,
-     "pontos": 16,
-     "evidencia": "release.sh reconstrói, gera, testa e empacota; DEPLOY.md documenta a publicação (ainda manual)"
+     "pontos": 20,
+     "evidencia": "Build num comando (release.sh → sheet/build.sh); publicação automática pelo GitHub Actions só depois dos testes"
     },
     {
      "indicador": "Modularidade",
      "max": 20,
-     "pontos": 8,
-     "evidencia": "ficha.html monolítico com 2 MB de dados inline; JS do site modular"
+     "pontos": 15,
+     "evidencia": "Ficha em fonte modular no repositório (lógica + 12 arquivos de dados + tema/i18n); site em 14 módulos ES"
     },
     {
      "indicador": "Código morto e pendências",
      "max": 15,
-     "pontos": 12,
-     "evidencia": "Backups e sondagens movidos para arquivo/; scripts de teste antigos ainda soltos"
+     "pontos": 14,
+     "evidencia": "Sondagens arquivadas; saídas de auditoria fora do repositório (.gitignore)"
     },
     {
      "indicador": "CHANGELOG e NEWS a cada deploy",
      "max": 15,
-     "pontos": 13,
-     "evidencia": "CHANGELOG.md por versão + NEWS no site"
+     "pontos": 14,
+     "evidencia": "CHANGELOG por versão (v16–v22) + NEWS no site a cada publicação"
     }
    ]
   }
  ],
- "media": 89.1,
+ "media": 92.4,
  "historico": [
   {
    "medicao": "base",
@@ -683,6 +683,27 @@
     "C13": 86,
     "C14": 86,
     "C15": 76
+   }
+  },
+  {
+   "medicao": "c9",
+   "media": 92.4,
+   "notas": {
+    "C1": 98,
+    "C2": 97,
+    "C3": 91,
+    "C4": 92,
+    "C5": 93,
+    "C6": 90,
+    "C7": 93,
+    "C8": 90,
+    "C9": 90,
+    "C10": 90,
+    "C11": 94,
+    "C12": 92,
+    "C13": 91,
+    "C14": 93,
+    "C15": 92
    }
   }
  ]

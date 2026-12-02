@@ -162,10 +162,10 @@ const ACH=[
  ['search1','Quem procura','Usou a busca do site.','Seek and find','Used the site search.',()=>c('search')>=1],
  ['gen1','Achado perigoso','Gerou um Artefato Selado.','Dangerous find','Generated a Sealed Artifact.',()=>c('gen')>=1],
  ['gen10','Curador de artefatos','Gerou dez Artefatos Selados.','Artifact curator','Generated ten Sealed Artifacts.',()=>c('genAll')>=10],
- ['shield','Atrás do escudo','Abriu o Escudo do Mestre.','Behind the screen','Opened the Narrator\'s Screen.',()=>c('shield')>=1],
+ ['shield','Atrás do escudo','Abriu o Escudo do Narrador.','Behind the screen','Opened the Narrator\'s Screen.',()=>c('shield')>=1],
  ['ladder','Degrau por degrau','Abriu a Escada de poder.','Rung by rung','Opened the power Ladder.',()=>c('ladder')>=1],
  ['arch','Quem você é','Leu os Arquétipos.','Who you are','Read the Archetypes.',()=>c('arch')>=1],
- ['camp1','Mestre de mesa','Criou uma campanha.','Table Narrator','Created a campaign.',()=>c('camp')>=1],
+ ['camp1','Narrador de mesa','Criou uma campanha.','Table Narrator','Created a campaign.',()=>c('camp')>=1],
  ['join1','Convite aceito','Entrou numa campanha.','Invitation accepted','Joined a campaign.',()=>c('join')>=1],
  ['lang','Duas línguas','Trocou o idioma do site.','Two tongues','Switched the site language.',()=>c('lang')>=1],
  ['credits','Dar o crédito','Leu os créditos das imagens.','Credit where due','Read the image credits.',()=>c('credits')>=1],
@@ -387,6 +387,14 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-02T00:30',['Tabelas do livro, personagens prontos e ficha que funciona sem internet','Rulebook tables, ready-made characters and a sheet that works offline'],[
+  ['Compêndio → Tabelas: as 236 tabelas do Livro de Regras num lugar só, por capítulo, com busca por qualquer palavra. Pedido da comunidade no Discord.','Compendium → Tables: all 236 Rulebook tables in one place, by chapter, searchable by any word. Requested by the community on Discord.'],
+  ['22 personagens prontos, um por Caminho: em Minhas fichas → Personagem pronto. Cada um vem com nome, conceito, arquétipo e os pontos já distribuídos.','22 ready-made characters, one per Pathway: My sheets → Ready-made character. Each comes with a name, a concept, an archetype and points already spent.'],
+  ['Ficha na nuvem sem internet: as mudanças ficam guardadas no aparelho e sobem sozinhas quando a conexão volta.','Cloud sheets offline: changes are kept on your device and sync by themselves when you are back online.'],
+  ['Cada card de regra da ficha mostra o capítulo e a seção do livro de onde a regra vem.','Every rule card on the sheet shows the book chapter and section the rule comes from.'],
+  ['Link de ficha compartilhada com cartão próprio no Discord e nas redes.','Shared sheet links now show their own preview card on Discord and social media.'],
+  ['“Narrador” em todo o site, como nos livros; botões e tamanhos de texto iguais no site e na ficha.','“Narrator” across the site, as in the books; buttons and text sizes now match between site and sheet.'],
+  ['O app instalado ganhou atalhos (Fichas, Criar, Compêndio, Campanhas).','The installed app now has shortcuts (Sheets, Create, Compendium, Campaigns).']]],
  ['2026-12-01T12:00',['Busca que ensina, cópia de qualquer rolagem e visual unificado','Search that teaches, copy any roll and a unified look'],[
   ['A busca (Ctrl K) agora responde “como fazer”: trocar de caminho, personagem rápido, criar ou entrar numa campanha, recuperar ficha apagada, imprimir.','Search (Ctrl K) now answers “how to”: switch Pathway, quick character, create or join a campaign, recover a deleted sheet, print.'],
   ['Registro de rolagens da ficha: cada linha tem um botão para copiar já formatado para o Discord, não só a última.','Sheet roll log: every line has a button to copy it formatted for Discord, not just the last one.'],
@@ -436,7 +444,7 @@ const NEWS=[
   ['Nova aba Cartas no compêndio: os 22 Caminhos em cartas que viram.','New Cards tab in the compendium: the 22 Pathways as cards that flip.'],
   ['Estrela nas habilidades para guardar favoritas, com filtro próprio.','A star on abilities to keep favorites, with its own filter.'],
   ['A aba Escada ganhou a escada vertical: cada degrau abre as habilidades daquela Sequência.','The Ladder tab gained the vertical ladder: each rung opens that Sequence\'s abilities.'],
-  ['Os painéis do Escudo do Mestre podem ser reordenados.','The GM Screen panels can be reordered.'],
+  ['Os painéis do Escudo do Narrador podem ser reordenados.','The Narrator’s Screen panels can be reordered.'],
   ['Textos discretos ficaram mais legíveis.','Muted text is now easier to read.']]],
  ['2026-11-25',['Modo sessão e ficha mais leve','Session mode and a lighter sheet'],[
   ['Modo sessão na campanha: esconde o menu, amplia os números da mesa, mantém a tela acesa, marca o tempo e mostra um resumo ao encerrar.','Session mode in a campaign: hides the menu, enlarges the table numbers, keeps the screen awake, tracks time and shows a summary at the end.'],

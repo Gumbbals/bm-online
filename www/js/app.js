@@ -4,6 +4,7 @@ import * as soc from './soc.js';
 import * as move from './move.js';
 import {tarot,cmdk,bindCmdk,tour,credits,pathArt,emptyState,x as xt} from './x.js';
 import * as store from './store.js';
+import {PREGENS} from './pregen.js';
 import {viewCampaigns,viewCampaign} from './camp.js';
 import {viewCompendium} from './comp.js';
 
@@ -155,13 +156,19 @@ async function sheets(el,_,c){const s=t().sheets;const u=store.user();
  let list=[],trash=[];try{list=await store.listSheets()}catch(e){console.error(e)}try{trash=await store.listTrash()}catch(e){console.warn(e)}
  const nLocal=u?store.local.count():0;
  el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div>
-  <div class="row"><a class="btn" href="#/criar">${esc(s.newW)}</a><button class="btn ghost" id="blank" type="button">${esc(s.newB)}</button><button class="btn ghost" id="imp" type="button">${esc(s.imp)}</button></div></div>
+  <div class="row"><a class="btn" href="#/criar">${esc(s.newW)}</a><button class="btn ghost" id="blank" type="button">${esc(s.newB)}</button><button class="btn ghost" id="pre" type="button" aria-expanded="false" aria-controls="prebox">${esc(s.preB)}</button><button class="btn ghost" id="imp" type="button">${esc(s.imp)}</button></div></div>
   ${!u?`<div class="notice">${esc(s.localNote)} ${c.mode==='cloud'?`<a href="#/entrar">${esc(s.localSign)}</a>`:''}</div>`:''}
   ${nLocal?`<div class="notice row"><span class="sp">${esc(s.move(nLocal))}</span><button class="btn sm" id="mv" type="button">${esc(s.moveBtn)}</button></div>`:''}
+  <div id="prebox" hidden class="panel" style="margin-bottom:18px"><h3>${esc(s.preT)}</h3><p class="sub sm">${esc(s.preSub)}</p><div class="pregrid">${PREGENS.map((g,i)=>{const tx=L==='pt'?g[4]:g[5];return `<button type="button" class="pre" data-pre="${i}"><span class="sy">${sym(g[0])}</span><span><b>${esc(g[2])}</b><span class="meta">${esc(pathName(g[0]))} · ${esc(s.seq9)}</span><span class="sm">${esc(tx[0])}</span></span></button>`}).join('')}</div></div>
   <div id="impbox" hidden class="panel" style="margin-bottom:18px"><h3>${esc(s.impT)}</h3><p class="sub sm">${esc(s.impSub)}</p><textarea id="impt" spellcheck="false"></textarea><p class="err" id="impe"></p><button class="btn" id="impgo" type="button">${esc(s.impGo)}</button></div>
   <div class="grid" id="list">${list.length?list.map(m=>sheetCard(m,`<div class="cardact"><span class="muted sm sp">${esc(s.upd)} ${esc(fmtDate(m.updated))}</span><button class="btn ghost sm" data-card="${esc(m.id)}" type="button">${esc(eng.e().cardBtn)}</button><button class="btn ghost sm" data-dup="${esc(m.id)}" type="button">${esc(s.dup)}</button><button class="btn bad sm" data-del="${esc(m.id)}" type="button">${esc(s.del)}</button></div>`)).join(''):emptyState('sheets')}</div>
   ${trash.length?`<details class="panel trash" id="trash" style="margin-top:22px"><summary><b>${esc(s.trash)}</b> <span class="muted sm">· ${trash.length}</span></summary><p class="sub sm">${esc(s.trashNote)}</p>${trash.map(m=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0;flex-wrap:wrap"><span class="sp">${esc(m.name||s.unnamed)} <span class="muted sm">· ${esc(pathName(m.path||'Fool'))} · ${esc(s.daysLeft(store.trashLeft(m)))}</span></span><span class="row"><button class="btn sm" data-rst="${esc(m.id)}" type="button">${esc(s.restore)}</button><button class="btn bad sm" data-prg="${esc(m.id)}" type="button">${esc(s.purge)}</button></span></div>`).join('')}</details>`:''}`;
  $('#blank',el).onclick=async e=>{e.currentTarget.disabled=true;const id=await store.createSheet({name:'',path:'Fool',seq:9,seqName:'Seer',tier:'Low Sequence',sum:{}},{});eng.ev('sheet');location.hash='#/ficha/'+encodeURIComponent(id)};
+ $('#pre',el).onclick=e=>{const bx=$('#prebox',el);bx.hidden=!bx.hidden;e.currentTarget.setAttribute('aria-expanded',String(!bx.hidden));if(!bx.hidden)bx.querySelector('button').focus()};
+ if(_&&_[0]==='prontos'){history.replaceState(null,'','#/fichas');$('#pre',el).click()}
+ $('#prebox',el).onclick=async e=>{const b=e.target.closest('[data-pre]');if(!b)return;b.disabled=true;const g=PREGENS[+b.dataset.pre],tx=L==='pt'?g[4]:g[5];
+  const d={name:g[2],path:g[0],tier:'Low Sequence',arch1:g[3],who:tx[0],want:tx[1],stops:tx[2],pregen:1};
+  try{const id=await store.createSheet({name:g[2],path:g[0],seq:9,seqName:g[1],tier:'Low Sequence',sum:{}},d);eng.ev('sheet');location.hash='#/ficha/'+encodeURIComponent(id)}catch(x){console.error(x);toast(t().sheet.err);b.disabled=false}};
  $('#imp',el).onclick=()=>{$('#impbox',el).hidden=!$('#impbox',el).hidden;$('#impt',el).focus()};
  $('#impgo',el).onclick=async()=>{try{const d=JSON.parse($('#impt',el).value.trim());if(!d||typeof d!=='object'||!d.attr)throw 0;delete d._id;
    const id=await store.createSheet({name:d.name||'',path:d.path||'Fool',seq:null,seqName:'',tier:d.tier||'',sum:{}},d);location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){$('#impe',el).textContent=s.impErr}};
@@ -180,8 +187,12 @@ async function sheets(el,_,c){const s=t().sheets;const u=store.user();
 // ---------- ficha aberta ----------
 async function publicView(el,[id]){const s=eng.e();let o=null;try{o=await store.getPublicSheet(id)}catch(e){}
  if(!o){el.innerHTML=`<p class="notice bad">${esc(s.pubNo)}</p><a class="btn ghost" href="#/">${esc(t().nav.home)}</a>`;return}
- el.innerHTML=`<div class="sheetbar"><h1 class="sp" style="font-size:22px;margin:0">${esc(o.name||t().sheets.unnamed)}</h1><a class="btn sm" href="#/criar">${esc(s.pubMake)}</a></div><div class="notice">${esc(s.pubNote)}${o.ownerName?' · '+esc(o.ownerName):''}</div><div id="fb"></div>`;
+ el.innerHTML=`<div class="sheetbar"><h1 class="sp" style="font-size:var(--bm-fs-xl);margin:0">${esc(o.name||t().sheets.unnamed)}</h1><a class="btn sm" href="#/criar">${esc(s.pubMake)}</a></div><div class="notice">${esc(s.pubNote)}${o.ownerName?' · '+esc(o.ownerName):''}</div><div id="fb"></div>`;
  const sh=mountSheet($('#fb',el),{data:o.data||{},onState:()=>{}});addClean(()=>{try{sh.destroy()}catch(e){}})}
+const QK='bm_q_';
+const qGet=id=>{try{return JSON.parse(localStorage.getItem(QK+id)||'null')}catch(e){return null}};
+const qPut=(id,p)=>{try{localStorage.setItem(QK+id,JSON.stringify(p))}catch(e){}};
+const qDel=id=>{try{localStorage.removeItem(QK+id)}catch(e){}};
 async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
  let o=null;try{o=await store.getSheet(id)}catch(e){console.warn(e)}
  if(!o){el.innerHTML=`<p class="notice bad">${esc(s.notFound)}</p><a class="btn ghost" href="#/fichas">← ${esc(s.back)}</a>`;return}
@@ -193,7 +204,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
   <span class="status" id="st" data-k="${ro?'':o.local?'local':'saved'}">${ro?'':esc(o.local?s.local:s.saved)}</span></div>
   ${ro?`<div class="notice">${esc(s.ro)}</div>`:''}<div id="fb"></div>`;
  const st=$('#st',el);let timer=null,pending=null,curCamp=o.campaign||null,rev=o.rev??0,held=null;
- const okSt=()=>{st.className='status ok';st.dataset.k=o.local?'local':'saved';st.textContent=o.local?s.local:s.saved};
+ const okSt=()=>{qDel(id);st.className='status ok';st.dataset.k=o.local?'local':'saved';st.textContent=o.local?s.local:s.saved};
  const showConflict=()=>{if($('#cf',el))return;const box=document.createElement('div');box.className='notice bad';box.id='cf';box.setAttribute('role','alert');
   box.innerHTML=`<p style="margin:0 0 8px">${esc(s.conflict)}</p><div class="row" style="flex-wrap:wrap"><button class="btn sm" type="button" id="cfk">${esc(s.keepBoth)}</button><button class="btn ghost sm" type="button" id="cfo">${esc(s.overwrite)}</button></div>`;
   $('.sheetbar',el).after(box);
@@ -201,10 +212,16 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
   $('#cfo',box).onclick=async()=>{const p=pending||held;if(!p)return;try{rev=await store.saveSheet(id,p.meta,p.data,{force:true});held=null;pending=null;box.remove();okSt()}catch(x){console.error(x);toast(s.err)}}};
  const flush=async()=>{if(!pending)return;const p=pending;if(held){held=p;pending=null;return}pending=null;st.className='status';st.textContent=s.saving;
   try{if(JSON.stringify(p.data).length>880000)throw Object.assign(new Error('big'),{big:1});const r=await store.saveSheet(id,p.meta,p.data,{rev});if(r!=null)rev=r;lastMeta=p.meta;if(shown)store.refreshShow(id,p.meta).catch(()=>{});okSt()}
-  catch(e){if(e.code==='conflict'){held=p;st.className='status bad';st.textContent=s.conflictSt;showConflict();return}console.error(e);st.className='status bad';st.textContent=e.big?s.big:s.err}};
+  catch(e){if(e.code==='conflict'){held=p;st.className='status bad';st.textContent=s.conflictSt;showConflict();return}
+   if(!o.local&&!e.big&&(!navigator.onLine||/unavailable|offline|network/i.test((e.code||'')+' '+(e.message||'')))){qPut(id,p);pending=null;st.className='status warn';st.dataset.k='queued';st.textContent=s.queued;return}
+   console.error(e);st.className='status bad';st.textContent=e.big?s.big:s.err}};
+ // Fila de sincronização: sem rede, a gravação da nuvem fica guardada neste aparelho e é enviada quando a conexão volta.
+ {const q=qGet(id);if(q&&!pending){pending=q;st.className='status warn';st.dataset.k='queued';st.textContent=s.queued}}
+ const goOnline=async()=>{const q=qGet(id);if(!q)return;if(!pending)pending=q;qDel(id);await flush();if(st.dataset.k!=='queued')toast(s.synced)};
+ addEventListener('online',goOnline);addClean(()=>removeEventListener('online',goOnline));if(navigator.onLine&&qGet(id))setTimeout(goOnline,500);
  let hadIco=!!((o.data||{}).ico),shown=!!(o.pub&&o.show),lastMeta={name:o.name,path:o.path,seq:o.seq,seqName:o.seqName,ico:o.ico};
  {const sb=$('#shw',el);if(sb)sb.onclick=async()=>{const on=!shown;sb.disabled=true;try{await store.setShow(id,on?lastMeta:null);shown=on;sb.setAttribute('aria-pressed',on?'true':'false');sb.textContent=on?soc.tx().showStop:soc.tx().showBtn;toast(on?soc.tx().showOn:soc.tx().showOff);if(on)eng.ev('show')}catch(x){console.error(x);toast(soc.tx().showFail)}sb.disabled=false}}
- {const pb=$('#pub',el);if(pb)pb.onclick=async()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.disabled=true;try{await store.setPublic(id,on);pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?eng.e().pubStop:eng.e().pubBtn;{const sb=$('#shw',el);if(sb){sb.hidden=!on;if(!on){shown=false;sb.setAttribute('aria-pressed','false');sb.textContent=soc.tx().showBtn}}}if(on){await copy(base()+'#/ver/'+encodeURIComponent(id));toast(eng.e().pubOn)}else toast(eng.e().pubOff)}catch(x){console.error(x);toast(eng.e().pubFail)}pb.disabled=false}}
+ {const pb=$('#pub',el);if(pb)pb.onclick=async()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.disabled=true;try{await store.setPublic(id,on);pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?eng.e().pubStop:eng.e().pubBtn;{const sb=$('#shw',el);if(sb){sb.hidden=!on;if(!on){shown=false;sb.setAttribute('aria-pressed','false');sb.textContent=soc.tx().showBtn}}}if(on){await copy(new URL('ver/?f='+encodeURIComponent(id),base()).href);toast(eng.e().pubOn)}else toast(eng.e().pubOff)}catch(x){console.error(x);toast(eng.e().pubFail)}pb.disabled=false}}
  const sh=mountSheet($('#fb',el),{data:o.data||{},onState:(state,info)=>{if(ro)return;if(info&&info.ico&&hadIco===false){eng.ev('pic')}hadIco=!!(info&&info.ico);$('#nmh',el).textContent=state.name||t().sheets.unnamed;pending={meta:metaOf(info,state),data:state};clearTimeout(timer);timer=setTimeout(flush,1200)},
   onRoll:(text,ch)=>{if(!ro&&curCamp&&store.user())store.addRoll(curCamp,text,ch).catch(e=>console.warn(e))}});
  addClean(()=>{sh.destroy();clearTimeout(timer);flush()});
@@ -222,7 +239,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
  if(!W||!W.d||want)W={step:want?1:0,d:{tier:'Low Sequence',path:want||'Fool',buy:0,det:1,detT:1}};
  if(want)history.replaceState(null,'','#/criar');
  let info=null;const saveW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(W))}catch(e){}};
- el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div><button class="btn ghost sm" id="rs" type="button">${esc(s.reset)}</button></div>
+ el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)} <a href="#/fichas/prontos">${esc(t().sheets.preLink)}</a></p></div><button class="btn ghost sm" id="rs" type="button">${esc(s.reset)}</button></div>
   <nav class="steps" id="steps" aria-label="${esc(s.title)}"></nav><div class="budget" id="bud">${esc(s.frameLoad)}</div><div id="body"></div><div id="fb" hidden></div><div class="wnav" id="wn"></div>`;
  const body=$('#body',el),fb=$('#fb',el);
  const sh=mountSheet(fb,{data:W.d,focus:['attr'],wiz:true,onReady:i=>{info=i;bud()},onState:(st,i)=>{W.d=st;info=i;saveW();bud();if(W.step===7)draw()}});

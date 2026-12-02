@@ -4,9 +4,10 @@ O site é estático (`www/`) e fica no Firebase Hosting do projeto `bm-online-cb
 
 ## Publicação automática (padrão)
 
-1. Prepare a versão: `bash build/release.sh bm-vNN` (reconstrói ficha, páginas estáticas, herói e service worker; roda os testes).
+1. Prepare a versão: `bash build/release.sh bm-vNN` (reconstrói a ficha a partir de `sheet/`, as páginas estáticas, o herói e o service worker; roda os testes).
 2. Registre a versão em `CHANGELOG.md` e em `NEWS` (`www/js/eng.js`).
-3. Faça commit e push na `main`. O workflow **Publicar site** (`.github/workflows/deploy.yml`) publica `www/` no canal live.
+3. Faça commit e push na `main`. O workflow **Publicar site** (`.github/workflows/deploy.yml`) roda a suíte de testes e, se ela passar, publica `www/` no canal live.
+   - Pull requests também rodam a suíte, sem publicar.
    - Também pode ser disparado à mão em Actions → Publicar site → Run workflow.
    - A credencial é o segredo `FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97` (conta de serviço `github-deploy`, só Hosting).
 

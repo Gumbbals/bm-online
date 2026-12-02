@@ -17,8 +17,17 @@
  --bm-bad:#e8776d;--bm-ok:#9fd1ae;--bm-blue:#9aa3dc;
  --bm-gold-rgb:207,169,94;--bm-night-rgb:13,14,22;--bm-ink-rgb:235,229,214;
  --bm-disp:"Cinzel","Trajan Pro","Times New Roman",serif;--bm-body:"EB Garamond",Garamond,Georgia,serif;
- --bm-fs-xs:.75rem;--bm-fs-sm:.875rem;--bm-fs-md:1rem;--bm-fs-lg:1.25rem;--bm-fs-xl:1.6rem;--bm-fs-2xl:2.2rem;
- --bm-r-sm:6px;--bm-r:10px;--bm-r-lg:14px;--bm-space:8px
+ --bm-fs-2xs:.6875rem;--bm-fs-xs:.75rem;--bm-fs-sm:.875rem;--bm-fs-md:1rem;--bm-fs-base:1.125rem;--bm-fs-lg:1.25rem;--bm-fs-xl:1.6rem;--bm-fs-2xl:2.2rem;
+ --bm-r-xs:4px;--bm-r-sm:6px;--bm-r:10px;--bm-r-lg:14px;--bm-space:8px;
+ /* componentes compartilhados (site, ficha e páginas estáticas) */
+ --bm-line:rgba(var(--bm-gold-rgb),.36);--bm-line-soft:rgba(var(--bm-gold-rgb),.16);--bm-gold-wash:rgba(var(--bm-gold-rgb),.12);
+ --bm-btn-r:var(--bm-r-xs);--bm-btn-h:44px;--bm-btn-h-sm:34px;--bm-btn-track:.12em
+ /* cor de cada Caminho (sigilos, cartas e destaques) */
+ --p-fool:#b9b4c9;--p-door:#8fb6d9;--p-error:#c7b06a;--p-visionary:#c9a6e0;--p-sun:#ecc45c;--p-tyrant:#6fb2d6;--p-hanged:#b07a7a;--p-whitetower:#d8dde6;--p-darkness:#8e8be0;--p-death:#9fb8a6;--p-twilight:#e0a05a;--p-redpriest:#e07060;--p-demoness:#d68ab8;--p-hermit:#9a9ae0;--p-paragon:#b7a78a;--p-blackemperor:#a9a3b5;--p-justiciar:#d9c27a;--p-mother:#9ccc8a;--p-moon:#e07a8e;--p-chained:#b58c6a;--p-abyss:#c45a5a;--p-wheel:#d4b45e;
+ --bm-deep-rgb:9,10,16;--bm-panel-rgb:22,23,36;--bm-panel2-rgb:29,30,46;
+ --bm-card-bg:linear-gradient(180deg,rgba(var(--bm-panel2-rgb),.94),rgba(var(--bm-panel-rgb),.96));
+ --bm-card-clip:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+ --bm-card-frame:inset 0 0 0 4px rgba(var(--bm-night-rgb),.55),inset 0 0 0 5px var(--bm-line-soft);--bm-bad-rgb:232,119,109
 }
 
 /* LAYOUT: a Beyonder's record kept above the Gray Fog. Night paper, brass rules, notched panels with
@@ -26,7 +35,7 @@
 :root{color-scheme:dark;
 --night:var(--bm-night);--night2:var(--bm-night2);--panel:var(--bm-panel);--panel2:var(--bm-panel2);
 --ink:var(--bm-ink);--soft:var(--bm-soft);--faint:var(--bm-faint);
---gold:var(--bm-gold);--gold2:var(--bm-gold-lo);--line:rgba(var(--bm-gold-rgb),.42);--line2:rgba(var(--bm-gold-rgb),.18);
+--gold:var(--bm-gold);--gold2:var(--bm-gold-lo);--line:var(--bm-line);--line2:var(--bm-line-soft);
 --bad:var(--bm-bad);--ok:var(--bm-ok);--B:var(--bm-blue);--L:var(--bm-ink);--A:var(--bm-bad);--navy:var(--bm-ink);--card:var(--bm-panel);--bg:var(--bm-night);
 --disp:var(--bm-disp);--body:var(--bm-body)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -36,18 +45,18 @@ body{margin:0;background:var(--night);color:var(--ink);font:17px/1.5 var(--body)
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--night)}
 #bmbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 h1,h2,h3,.cz{font-family:var(--disp);font-weight:700;letter-spacing:.04em;text-wrap:balance}
-h3{font-size:13px;margin:0 0 6px;color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-weight:600}
+h3{font-size:var(--bm-fs-sm);margin:0 0 6px;color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-weight:600}
 a{color:var(--gold)}
 input,select,textarea,button{font:inherit;color:inherit}
-input[type=text],input[type=number],select,textarea{width:100%;background:rgba(var(--bm-night-rgb),.55);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;font-size:17px;min-height:44px;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{width:100%;background:rgba(var(--bm-night-rgb),.55);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;font-size:var(--bm-fs-md);min-height:44px;color:var(--ink)}
 select{background:rgba(var(--bm-night-rgb),.75);border:1px solid var(--line2);border-bottom-color:var(--line);border-radius:3px}
 select option{background:var(--panel);color:var(--ink)}
 input::placeholder,textarea::placeholder{color:var(--faint);font-style:italic}
 textarea{min-height:84px;resize:vertical;border:1px solid var(--line2);border-radius:3px;background:rgba(var(--bm-night-rgb),.55)}
-button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(180deg,rgba(var(--bm-gold-rgb),.07),rgba(var(--bm-gold-rgb),.02));border-radius:3px;min-height:40px;padding:6px 14px;color:var(--ink);font-family:var(--body);transition:border-color .15s,background .15s,color .15s}
-button:hover{border-color:var(--gold);background:rgba(var(--bm-gold-rgb),.12)}
-button.pri{background:var(--gold);color:var(--bm-on-gold);border-color:var(--gold);font-family:var(--disp);font-weight:700;letter-spacing:.06em;font-size:14px}
-button.pri:hover{background:#e0bd74}
+button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(180deg,rgba(var(--bm-gold-rgb),.07),rgba(var(--bm-gold-rgb),.02));border-radius:var(--bm-btn-r);min-height:var(--bm-btn-h);padding:6px 14px;color:var(--ink);font-family:var(--body);transition:border-color .15s,background .15s,color .15s}
+button:hover{border-color:var(--gold);background:var(--bm-gold-wash)}
+button.pri{background:var(--gold);color:var(--bm-on-gold);border-color:var(--gold);font-family:var(--disp);font-weight:700;letter-spacing:var(--bm-btn-track);text-transform:uppercase;font-size:var(--bm-fs-sm)}
+button.pri:hover{background:var(--bm-gold-hi)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;height:18px;vertical-align:-3px}
 input[type=range]{accent-color:var(--gold)}
@@ -67,7 +76,7 @@ header .clockbg{position:absolute;left:50%;top:-58px;width:300px;height:300px;tr
 #nm{font:700 clamp(24px,3.6vw,36px)/1.15 var(--disp);border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;min-height:0;border-radius:0;color:var(--ink);letter-spacing:.03em}
 .nmlab{font:600 10px var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-top:4px}
 .seal{display:flex;gap:16px;align-items:center}
-.seal .t{font-size:15px;color:var(--soft);text-align:right;line-height:1.3}
+.seal .t{font-size:var(--bm-fs-md);color:var(--soft);text-align:right;line-height:1.3}
 .seal .t b{display:block;font:700 20px var(--disp);color:var(--gold);letter-spacing:.04em;margin:2px 0}
 .seal svg,.seal img{flex:none;filter:drop-shadow(0 0 14px rgba(var(--bm-gold-rgb),.28))}
 
@@ -80,17 +89,15 @@ header .clockbg{position:absolute;left:50%;top:-58px;width:300px;height:300px;tr
 .tabs a svg{width:18px;height:18px;flex:none}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}
-.chip{font-size:14px;padding:3px 11px;border-radius:2px;border:1px solid var(--line);background:rgba(var(--bm-gold-rgb),.06);white-space:nowrap}
+.chip{font-size:var(--bm-fs-sm);padding:3px 11px;border-radius:2px;border:1px solid var(--line);background:rgba(var(--bm-gold-rgb),.06);white-space:nowrap}
 .chip b{font-variant-numeric:tabular-nums;color:var(--gold)}.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.bad b{color:var(--bad)}.chip.ok{border-color:var(--ok);color:var(--ok)}
-.strip button[data-act=rules]{font-family:var(--disp)!important;letter-spacing:.1em;text-transform:uppercase;font-size:12px!important}
+.strip button[data-act=rules]{font-family:var(--disp)!important;letter-spacing:.1em;text-transform:uppercase;font-size:var(--bm-fs-xs)!important}
 
 main{padding-block:22px 70px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;align-items:start}
 
 /* notched panel with cartouche */
-.card{position:relative;background:linear-gradient(180deg,rgba(29,30,46,.92),rgba(20,21,34,.94));border:1px solid var(--line);padding:22px 18px 18px;
- clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
- box-shadow:inset 0 0 0 4px rgba(var(--bm-night-rgb),.55),inset 0 0 0 5px var(--line2)}
+.card{position:relative;background:var(--bm-card-bg);border:1px solid var(--line);padding:22px 18px 18px;clip-path:var(--bm-card-clip);box-shadow:var(--bm-card-frame)}
 .span{grid-column:1/-1}
 .card>h2:first-child,.card h2{display:flex;align-items:center;gap:10px;font:600 16px/1.3 var(--disp);letter-spacing:.1em;color:var(--gold);margin:0 0 14px}
 .card h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:24px}
@@ -99,15 +106,15 @@ main{padding-block:22px 70px}
 .card h2 .ic.sym svg{width:22px;height:22px}
 .row{display:flex;align-items:center;gap:8px;min-height:38px;border-bottom:1px dotted rgba(var(--bm-gold-rgb),.22)}
 .row:last-child{border-bottom:0}.row .n{flex:1}.row .v{font-variant-numeric:tabular-nums;white-space:nowrap}
-.sm{font-size:14.5px;color:var(--soft)}.warn{color:var(--bad);font-size:15px}
+.sm{font-size:var(--bm-fs-sm);color:var(--soft)}.warn{color:var(--bad);font-size:var(--bm-fs-md)}
 .dots{display:flex;gap:1px}.dots button{width:24px;height:30px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center}
 .dots i{width:14px;height:14px;border-radius:50%;border:1.3px solid var(--gold);display:block;transition:background .15s}
 .dots i.f{background:radial-gradient(circle at 35% 35%,#f0d495,var(--gold) 60%,var(--bm-gold-lo))}.dots i.x{border-style:dashed;opacity:.35}
-.tag{font-size:11.5px;padding:1px 7px;border:1px solid var(--gold2);color:var(--gold);white-space:nowrap;font-family:var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.tag{font-size:var(--bm-fs-2xs);padding:1px 7px;border:1px solid var(--gold2);color:var(--gold);white-space:nowrap;font-family:var(--disp);letter-spacing:.08em;text-transform:uppercase}
 .cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 label{display:block;font:600 10.5px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:12px 0 2px}
-label input[type=checkbox]+*,label:has(input[type=checkbox]){font-family:var(--body);letter-spacing:0;text-transform:none;font-size:15px;color:var(--ink);font-weight:400}
+label input[type=checkbox]+*,label:has(input[type=checkbox]){font-family:var(--body);letter-spacing:0;text-transform:none;font-size:var(--bm-fs-md);color:var(--ink);font-weight:400}
 .step{display:inline-flex;align-items:center;gap:6px}.step button{width:34px;min-height:34px;padding:0;border-radius:50%}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
 .stat div{border:1px solid var(--line2);border-top:1px solid var(--line);padding:7px 10px;background:rgba(var(--bm-night-rgb),.45)}
@@ -124,7 +131,7 @@ label input[type=checkbox]+*,label:has(input[type=checkbox]){font-family:var(--b
 .pathhead{display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line2);background:radial-gradient(circle at 12% 50%,rgba(var(--bm-gold-rgb),.14),transparent 60%);margin-bottom:6px}
 .pathhead svg{width:58px;height:58px;color:var(--gold);flex:none;filter:drop-shadow(0 0 10px rgba(var(--bm-gold-rgb),.4))}
 .pathhead b{display:block;font:700 18px var(--disp);color:var(--ink);letter-spacing:.04em}
-.pathhead span{font-size:14px;color:var(--soft)}
+.pathhead span{font-size:var(--bm-fs-sm);color:var(--soft)}
 
 /* wound card: marks drawn like ink on a ledger */
 .wound{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -133,7 +140,7 @@ label input[type=checkbox]+*,label:has(input[type=checkbox]){font-family:var(--b
 .box.L{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 31 31 9M9 9l22 22' stroke='%23ebe5d6' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E")}
 .box.A{border-color:var(--A);background-color:rgba(232,119,109,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 5v30M7 12.5l26 15M7 27.5l26-15' stroke='%23e8776d' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 .cond{font:700 22px var(--disp);color:var(--ink);letter-spacing:.05em}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:2px 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:var(--bm-fs-sm);color:var(--soft);margin:2px 0 8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:18px;height:18px;border:1px solid var(--line);background:no-repeat center/80%}
 .pips{display:flex;flex-wrap:wrap;gap:5px}
 .pip{width:24px;height:24px;border-radius:50%;border:1.3px solid var(--gold);padding:0;min-height:0;background:rgba(var(--bm-night-rgb),.6)}
@@ -147,7 +154,7 @@ label input[type=checkbox]+*,label:has(input[type=checkbox]){font-family:var(--b
 .d.c{color:var(--bm-on-gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 46'%3E%3Cpath d='M21 2 40 20 21 44 2 20Z' fill='%23f6dea6' stroke='%23fff3cf' stroke-width='2'/%3E%3Cpath d='M2 20 21 27 40 20M21 27v17' fill='none' stroke='%2316130b' stroke-width='.8' opacity='.3'/%3E%3C/svg%3E");filter:drop-shadow(0 0 8px rgba(246,222,166,.6))}
 .d.o{color:var(--bad);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 46'%3E%3Cpath d='M21 2 40 20 21 44 2 20Z' fill='%23241418' stroke='%23e8776d' stroke-width='1.6'/%3E%3C/svg%3E")}
 .res{font:700 24px var(--disp);color:var(--gold);letter-spacing:.04em}
-.log{font-size:14.5px;max-height:240px;overflow:auto}
+.log{font-size:var(--bm-fs-sm);max-height:240px;overflow:auto}
 .log div{border-bottom:1px dotted rgba(var(--bm-gold-rgb),.2);padding:5px 0}
 table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line2);padding:5px 6px;text-align:left;vertical-align:top}
 th{font:600 11px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -183,7 +190,7 @@ details>summary{cursor:pointer;color:var(--gold)}
 .cer-ring svg{width:66%;height:66%;animation:cerSym 1.8s .3s ease both}
 .cer-s{font:600 15px var(--disp);letter-spacing:.3em;color:var(--soft);margin-top:18px;animation:cerUp .7s 1s ease both}
 .cer-n{font:700 clamp(30px,7vw,54px)/1.1 var(--disp);color:var(--gold);letter-spacing:.04em;animation:cerUp .8s 1.25s ease both}
-.cer-p{font-size:20px;color:var(--ink);animation:cerUp .7s 1.6s ease both}
+.cer-p{font-size:var(--bm-fs-lg);color:var(--ink);animation:cerUp .7s 1.6s ease both}
 #cer .cer-x{margin-top:22px;animation:cerUp .6s 2.2s ease both}
 @keyframes cerIn{from{opacity:0}to{opacity:1}}@keyframes cerOut{to{opacity:0}}
 @keyframes cerRing{from{transform:scale(.4) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
@@ -204,7 +211,7 @@ html,body{overflow-x:clip}
 summary{min-height:24px;padding-block:3px}
 header{overflow-x:clip}
 .qr .qrrow{display:flex;flex-wrap:wrap;gap:8px}.qr .qrrow button{min-height:44px;flex:1 1 auto}.qr #qout:empty{display:none}.qr #qout{margin-top:10px}
-/* utilitários: substituem estilos inline repetidos (mesma precedência) */.u-mt4{margin-top:4px!important}.u-mt6{margin-top:6px!important}.u-mt8{margin-top:8px!important}.u-mt10{margin-top:10px!important}.u-mt12{margin-top:12px!important}.u-mb8{margin-bottom:8px!important}.u-m0{margin:0!important}.u-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important}.u-flex{display:flex!important;gap:8px!important}.u-ink{color:var(--ink)!important}.u-fs15{font-size:15px!important}.u-h44{min-height:44px!important}
+/* utilitários: substituem estilos inline repetidos (mesma precedência) */.u-mt4{margin-top:4px!important}.u-mt6{margin-top:6px!important}.u-mt8{margin-top:8px!important}.u-mt10{margin-top:10px!important}.u-mt12{margin-top:12px!important}.u-mb8{margin-bottom:8px!important}.u-m0{margin:0!important}.u-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important}.u-flex{display:flex!important;gap:8px!important}.u-ink{color:var(--ink)!important}.u-fs15{font-size:var(--bm-fs-md)!important}.u-h44{min-height:44px!important}
 .log .logl{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.log .logcp{min-width:32px;min-height:32px;padding:2px 6px;flex:none;opacity:.75}.log .logcp:hover,.log .logcp:focus-visible{opacity:1}
 @media print{.logcp{display:none}}
 /* v18 impressão: tinta escura em papel branco (o tema noturno usava tinta clara, quase invisível no papel) */
@@ -221,6 +228,17 @@ header{overflow-x:clip}
  .pv .box{background:#fff!important;border:1.5px solid #17161f!important}
  .pv{break-inside:auto}.pv h3{break-after:avoid}
 }
+
+.card .cite{margin:-4px 0 10px;font-size:var(--bm-fs-xs);font-style:italic;color:var(--bm-faint);letter-spacing:.01em}
+@media print{.card .cite{color:#555}}
+
+.u-bar{height:10px!important;border-radius:5px!important;background:var(--line)!important;overflow:hidden!important}
+.u-fs-sm{font-size:var(--bm-fs-sm)!important}.u-fs-xl{font-size:var(--bm-fs-xl)!important}.u-ptr{cursor:pointer!important}.u-wauto{width:auto!important}.u-f1{flex:1!important}.u-mw0{min-width:0!important}
+.u-sq44{width:44px!important;min-height:36px!important;padding:4px!important}.u-ffi{font-family:inherit!important}.u-iflex{display:inline-flex!important;gap:6px!important;align-items:center!important}
+.u-chk{display:flex!important;gap:8px!important;align-items:flex-start!important;margin:3px 0!important;color:var(--ink)!important;font-size:var(--bm-fs-md)!important}
+.u-sep{border-top:1px solid var(--line)!important;padding:6px 0!important}.u-mh36{min-height:36px!important}.u-mh50{min-height:50px!important}.u-mh56{min-height:56px!important}.u-mh90{min-height:90px!important}.u-mh120{min-height:120px!important}.u-mh180{min-height:180px!important}.u-mh200{min-height:200px!important}
+.u-tr{text-align:right!important}.u-mt14{margin-top:14px!important}.u-mb6{margin-bottom:6px!important}.u-fw6{font-weight:600!important}.u-my8-10{margin:8px 0 10px!important}.u-gap8{gap:8px!important}
+.u-box{margin:8px 0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:8px!important}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -243,7 +261,7 @@ header{overflow-x:clip}
 </header>
 <div class="strip"><div class="wrap">
   <nav class="tabs"><a href="#build" id="tb">Build</a><a href="#play" id="tp">Play</a><a href="#gear" id="tg">Gear</a><a href="#mystic" id="tm">Mysticism</a><a href="#journal" id="tj">Journal</a><a href="#print" id="tq">Print</a></nav>
-  <span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:14px">Rules</button>
+  <span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
 </div></div>
 <script src="js/ficha-data.js" async onload="try{if(window.BM_decoSym)BM_decoSym();var e=document.getElementById('seal');if(e&&window.seal&&window.D)e.innerHTML=seal(D())}catch(x){}"></script>
 <main class="wrap">
@@ -322,9 +340,9 @@ function efxCard(d){const A=d.efxAll,ask=(S.efxAsk||[]),rv=d.seq===null?[]:segs(
  if(!A.length&&!rv.length)return '';const off=S.efxOff||{};const ask1=A.filter(e=>ask.includes(e.key));
  return `<div class="card span"><h2>Attribute gains from abilities</h2>
  <p class="sm">The attribute gains written in your Sequences' abilities are added to the sheet automatically, on top of the Attribute Value Increase. Untick one only if the Narrator ruled it out at your table.</p>
- ${ask1.length?`<div class="warn" style="margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px"><p style="margin:0 0 6px">This sheet was made before the gains were automatic, and these look already added by hand in “extra”:</p>${ask1.map(e=>`<div class="sm">• <span>${esc(e.a)} +${e.n}</span> · <span>${esc(e.src)}</span> · <span>Sequence ${e.q}</span></div>`).join('')}<div class="u-row u-mt8"><button class="pri" data-act="efxconv">Move them from “extra” to automatic</button><button data-act="efxkeep">Keep my “extra” as it is</button></div></div>`:''}
+ ${ask1.length?`<div class="warn u-box"><p class="u-m0 u-mb6">This sheet was made before the gains were automatic, and these look already added by hand in “extra”:</p>${ask1.map(e=>`<div class="sm">• <span>${esc(e.a)} +${e.n}</span> · <span>${esc(e.src)}</span> · <span>Sequence ${e.q}</span></div>`).join('')}<div class="u-row u-mt8"><button class="pri" data-act="efxconv">Move them from “extra” to automatic</button><button data-act="efxkeep">Keep my “extra” as it is</button></div></div>`:''}
  ${A.map(e=>`<label style="display:flex;gap:8px;align-items:center;margin:3px 0"><input type="checkbox" data-efx="${esc(e.key)}" ${!off[e.key]&&!ask.includes(e.key)?'checked':''} ${ask.includes(e.key)?'disabled':''}> <span><span>${esc(e.a)} +${e.n}</span> <span class="sm">· <span>${esc(e.src)}</span> · <span>${esc(e.p)} Pathway</span> · <span>Sequence ${e.q}</span></span></span></label>`).join('')}
- ${rv.length?`<details class="u-mt8"><summary class="sm" style="cursor:pointer">Not added automatically (${rv.length})</summary><p class="sm">These gains match the automatic Attribute Value Increase of their Sequence and may be the same point. Add one in “extra” only if the Narrator says it comes on top.</p>${rv.map(e=>`<div class="sm">• <span>${esc(e.a)} +${e.n}</span> · <span>${esc(e.src)}</span> · <span>Sequence ${e.q}</span></div>`).join('')}</details>`:''}</div>`}
+ ${rv.length?`<details class="u-mt8"><summary class="sm u-ptr">Not added automatically (${rv.length})</summary><p class="sm">These gains match the automatic Attribute Value Increase of their Sequence and may be the same point. Add one in “extra” only if the Narrator says it comes on top.</p>${rv.map(e=>`<div class="sm">• <span>${esc(e.a)} +${e.n}</span> · <span>${esc(e.src)}</span> · <span>Sequence ${e.q}</span></div>`).join('')}</details>`:''}</div>`}
 const mythP=()=>S.myp&&owned().includes(S.myp)?S.myp:S.path;
 // ---------- derived ----------
 function D(){
@@ -387,7 +405,7 @@ function build(d){
  const attrCard=Object.entries(ATTR).map(([g,list])=>{const r=d.ag[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const role=a===d.pri?'<span class="tag">Primary</span>':a===d.sec?'<span class="tag">Secondary</span>':'';
    return `<div class="row"><span class="n">${a} ${role}</span>${dots('attr:'+a,S.attr[a],capA(a),1)}</div>
-   <div class="row sm"><span class="n">Sequence +${d.inc(a)}${d.efx(a)?` · <span title="${esc(d.efxOn.filter(e=>e.a===a).map(e=>e.src+' (Seq. '+e.q+')').join(', '))}">abilities +${d.efx(a)}</span>`:''} · extra ${step('ex:'+a,+S.ex[a]||0)}</span><span class="v">= <b style="color:var(--ink);font-size:18px">${d.fin(a)}</b> / ${d.ceil(a)}</span></div>`}).join('')}</div>`}).join('');
+   <div class="row sm"><span class="n">Sequence +${d.inc(a)}${d.efx(a)?` · <span title="${esc(d.efxOn.filter(e=>e.a===a).map(e=>e.src+' (Seq. '+e.q+')').join(', '))}">abilities +${d.efx(a)}</span>`:''} · extra ${step('ex:'+a,+S.ex[a]||0)}</span><span class="v">= <b style="color:var(--ink);font-size:var(--bm-fs-base)">${d.fin(a)}</b> / ${d.ceil(a)}</span></div>`}).join('')}</div>`}).join('');
  const abilCard=Object.entries(ABIL).map(([g,list])=>{const r=d.bg[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const sig=d.sig.includes(a)?` <span class="tag" title="Signature ability">${d.sigRed?'−'+d.sigRed+' diff':'Signature'}</span>`:'';
    const lim=DANGER.includes(a)?dLim(d.seq,a):5;
@@ -397,7 +415,7 @@ function build(d){
  const advRow=(k,x,i)=>{const it=x.id?ADV.find(a=>a.en===x.id):null;const bad=it&&(isNaN(+x.c)||+x.c<it.min||+x.c>it.max);const gi=Math.max(0,+x.g||0);
   return `<div class="advrow"><div class="row">${it?`<span class="n an"><b>${esc(it.en)}</b></span>`:`<input type="text" data-li="${k}:${i}:n" value="${esc(x.n)}" placeholder="Custom name" aria-label="Name">`}${it&&it.gr?`<select data-gr="${k}:${i}" style="max-width:190px">${it.gr.map((g,j)=>`<option value="${j}" ${gi===j?'selected':''}>${esc(g.en||rng(g))}</option>`).join('')}</select>`:''}<input type="text" inputmode="numeric" data-li="${k}:${i}:c" value="${esc(x.c)}" style="width:56px${bad?';border-color:var(--bad)':''}" aria-label="Points"><button data-del="${k}:${i}" aria-label="Remove">×</button></div>
    ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
- const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row" style="gap:8px;margin-top:6px"><select data-pick="${k}" aria-label="${lab}" style="flex:1;min-width:0"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c).map(a=>`<option value="${esc(a.en)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
+ const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c).map(a=>`<option value="${esc(a.en)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
  return `
  <div class="card"><h2>Table and concept</h2>
   <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
@@ -418,16 +436,16 @@ function build(d){
   <div><label>Extra Sequence Points (10 each)</label>${d.T.sp?step('buy',S.buy)+` <span class="sm">max ${d.T.cap-d.T.sp}</span>`:'<div class="sm">Mundane tier: no potion.</div>'}</div></div>
   <div class="stat"><div><small>Sequence</small><b>${d.seq===null?'—':d.seq}</b></div><div><small>Seq. Points</small><b>${d.pts}</b></div><div><small>Integrity</small><b>${d.integ}</b></div><div><small>Spirituality</small><b>${d.spiM}</b></div></div>
   <p class="sm">${d.prof} profile · primary ${d.pri} · secondary ${d.sec} · signature abilities ${d.sig.join(' and ')}. Its abilities are listed on the Play tab; the attribute gains they grant are added on their own (see Attribute gains from abilities).</p>
-  <label for="emb">Pathway emblem (your own image)</label><div style="display:flex;gap:8px;align-items:center"><input type="file" id="emb" accept="image/*" style="font-size:14px">${S.emb?'<button data-act="noemb">Remove</button>':''}</div>
+  <label for="emb">Pathway emblem (your own image)</label><div style="display:flex;gap:8px;align-items:center"><input class="u-fs-sm" type="file" id="emb" accept="image/*">${S.emb?'<button data-act="noemb">Remove</button>':''}</div>
   <label><input type="checkbox" data-ck="acting" ${S.acting?'checked':''}> Knows the Acting Method</label>
  </div>
  ${multiCard(d)}
  ${efxCard(d)}
- <div class="card span"><h2>Attributes <span class="sm" style="font-family:inherit">· 7 / 5 / 3 points, ranked automatically; extra points cost 5 each · max 5 at creation, 6 for the Supernatural Gift attribute</span></h2>
+ <div class="card span"><h2>Attributes <span class="sm u-ffi">· 7 / 5 / 3 points, ranked automatically; extra points cost 5 each · max 5 at creation, 6 for the Supernatural Gift attribute</span></h2>
    <div class="abrow" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px"><button type="button" data-act="autobuild">Suggested build for this Pathway</button><span class="sm">Fills attributes, abilities and backgrounds following the Pathway’s profile. You can adjust everything after.</span></div>
   <div class="cols3">${attrCard}</div>
   <label for="gfa">Supernatural Gift (3 points): attribute with ceiling +1</label><select id="gfa" data-sel="giftA" style="max-width:320px"><option value="">— none —</option>${Object.values(ATTR).flat().map(a=>`<option value="${a}" ${S.giftA===a?'selected':''}>${a}</option>`).join('')}</select></div>
- <div class="card span"><h2>Abilities <span class="sm" style="font-family:inherit">· 13 / 8 / 5 points, ranked automatically; extra points cost 2 each · faded dots are locked</span></h2>
+ <div class="card span"><h2>Abilities <span class="sm u-ffi">· 13 / 8 / 5 points, ranked automatically; extra points cost 2 each · faded dots are locked</span></h2>
   <div class="cols3">${abilCard}</div></div>
  <div class="card"><h2>Backgrounds · ${d.bgTot}/${d.T.bg}${d.bgCost?` <span class="warn">+${d.bgCost} pts</span>`:''}</h2>
   ${BG.map(b=>`<div class="row"><span class="n">${b}${b==='Resources'?`<div class="sm">${MONEY[S.bg[b]]} (start / week)</div>`:''}</span>${dots('bg:'+b,S.bg[b],5)}</div>`).join('')}
@@ -436,7 +454,7 @@ function build(d){
  <div class="card"><h2>Bonds and notes</h2>
   <label for="bd">Bonds and first-scene goal</label><textarea id="bd" data-tx="bonds">${esc(S.bonds)}</textarea>
   <p class="sm">Money, items and Sealed Artifacts are on the Gear tab.</p>
-  <label for="nt">Notes</label><textarea id="nt" data-tx="notes" style="min-height:120px">${esc(S.notes)}</textarea></div>
+  <label for="nt">Notes</label><textarea class="u-mh120" id="nt" data-tx="notes">${esc(S.notes)}</textarea></div>
  ${slotCard()}
  <div class="card nosite"><h2>Save and share</h2>
   <p class="sm">The sheet saves in this browser by itself. To keep it safe or move it, copy the code and paste it into a file or a chat.</p>
@@ -485,7 +503,7 @@ function play(d){
   ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><span>Take</span>${step('hit',S._hit||1)}
    <button data-hit="B">Bashing</button><button data-hit="L">Lethal</button><button data-hit="A">Aggravated</button>
-   <span style="flex:1"></span><button data-heal="B">Heal 1 B</button><button data-heal="L">Heal 1 L</button><button data-heal="A">Heal 1 A</button></div>
+   <span class="u-f1"></span><button data-heal="B">Heal 1 B</button><button data-heal="L">Heal 1 L</button><button data-heal="A">Heal 1 A</button></div>
   <p class="sm">Overflow: extra Bashing turns a box to Lethal, extra Lethal to Aggravated. Aggravated past full Integrity kills.</p>
   <div class="u-row"><button data-act="srest">Short rest</button><button data-act="lrest">Long rest</button></div></div>
  <div class="card"><h2>Spirituality · ${spiCur}/${d.spiM}</h2>
@@ -493,7 +511,7 @@ function play(d){
   <p class="sm">Spend up to ${Math.floor(d.spiM/2)} on one casting. Refills with rest (Spirituality background ${S.bg.Spirituality}).</p><button data-act="rest">Refill</button></div>
  <div class="card"><h2>Determination · ${S.detT}/${m.eff}</h2>
   <div class="pips">${Array.from({length:m.eff},(_,i)=>`<button class="pip ${i<S.detT?'f':''}" data-pip="detT:${i+1}" aria-label="Determination ${i+1}"></button>`).join('')}</div>
-  <p class="sm">${esc([S.arch1,S.arch2].filter(Boolean).join(' + ')||'No archetype')}. Against a Beyonder effect, roll ${m.eff} dice (effective maximum Determination${m.san?`: ${S.det} − ${m.san} Sanity Penalty`:''}).</p>
+  <p class="sm">${esc([S.arch1,S.arch2].filter(Boolean).join(' + ')||'No archetype')}. Against a Beyonder effect, roll ${m.eff} ${m.eff===1?'die':'dice'} (effective maximum Determination${m.san?`: ${S.det} − ${m.san} Sanity Penalty`:''}).</p>
   <div class="f2 u-mt8"><div><label for="rdm">Roll</label><select id="rdm" data-rs2="_rdm"><option value="opp" ${S._rdm!=='fix'?'selected':''}>Against a Beyonder effect</option><option value="fix" ${S._rdm==='fix'?'selected':''}>Fixed difficulty</option></select></div>
   ${S._rdm==='fix'?`<div><label for="rdd">Difficulty</label><select id="rdd" data-rs2="_rdd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._rdd||6)?'selected':''}>${n}</option>`).join('')}</select></div></div>
   <div class="f2"><div><label for="rdn">Successes needed</label><select id="rdn" data-rs2="_rdn">${[1,2,3,4,5,6,7,8].map(n=>`<option ${n===(+S._rdn||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>`
@@ -541,7 +559,7 @@ function adv(d){
  h+=`<div><h3>Acting now${cur!==null?' · '+esc(d.name):''}</h3>`+(cur===null?'<p class="sm">No potion yet. Your first one is below.</p>':
    curF?`<p>${curF.a==='—'?'<span class="sm">The canon gives no acting rule. Act out the role its name describes (Rulebook, Ch. 4).</span>':esc(curF.a)}</p>`:'<p class="sm">Beyond the formula tables (Sequence 4 and higher): use the Volume entry and the role’s name.</p>')+
    `<h3 class="u-mt12">Digestion · ${S.dig}/${dgT()}${S.dig>=dgT()?' · ready to advance':''}</h3>
-   <div style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.min(100,S.dig/dgT()*100)}%;background:var(--gold)"></div></div>
+   <div class="u-bar"><div style="height:100%;width:${Math.min(100,S.dig/dgT()*100)}%;background:var(--gold)"></div></div>
    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${[-10,5,10,20].map(n=>`<button data-dg="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>
    <p class="sm">The GM awards points at the end of each session for good acting, and takes 10 away for each Transgression Point. At ${dgT()} the potion is digested.</p>
 </div>`;
@@ -552,9 +570,9 @@ function adv(d){
   if(NO.length)h+=`<label for="nxp">Pathway of the next potion</label><select id="nxp" data-rs2="_nxp"><option value="${esc(S.path)}" ${NP===S.path?'selected':''}>${esc(S.path)} Pathway</option>${NO.map(p=>`<option value="${esc(p)}" ${p===NP?'selected':''}>${esc(p)} Pathway</option>`).join('')}</select><p class="sm">${NP===S.path?`From Sequence ${pmStart()} you may drink the potion of a neighboring pathway of your group instead, switching pathways (Permutability).`:`Drinking this potion switches you to the ${esc(NP)} Pathway: a maximum Determination roll at difficulty 10. A failure doesn't stop the switch: it adds 2 Transgression Points and a new derangement.`}</p>`;
   h+=`<h3>Next potion · Sequence ${nx}: ${esc(SEQ[NP][nx])}</h3>`;
   if(!rev){h+=`<p class="sm">The formula, the ritual and the next role are hidden, in case you would rather discover them in play.</p><button data-rev="${key}" aria-expanded="false">Show the spoilers</button>`;return h+'</div></div>'}
-  h+=`<button data-rev="${key}" aria-expanded="true" style="margin-bottom:6px">Hide the spoilers</button><p class="sm">Formulas, rituals and acting come from the Lord of the Mysteries novels, not from the Beyonders &amp; Mysteries books. The Narrator has the final word.</p>`;
+  h+=`<button class="u-mb6" data-rev="${key}" aria-expanded="true">Hide the spoilers</button><p class="sm">Formulas, rituals and acting come from the Lord of the Mysteries novels, not from the Beyonders &amp; Mysteries books. The Narrator has the final word.</p>`;
   if(f){
-   const box=(t,i,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:2px 0;color:var(--ink);font-size:15px"><input type="checkbox" data-got="${key}-${k}${i}" ${got[key+'-'+k+i]?'checked':''} class="u-mt4"> <span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span></label>`;
+   const box=(t,i,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:2px 0;color:var(--ink);font-size:var(--bm-fs-md)"><input type="checkbox" data-got="${key}-${k}${i}" ${got[key+'-'+k+i]?'checked':''} class="u-mt4"> <span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span></label>`;
    h+='<div class="sm">Main ingredients (or a Beyonder characteristic of this Sequence)</div>'+f.m.split('; ').map((t,i)=>box(t,i,'m')).join('');
    h+='<div class="sm u-mt6">Supplementary ingredients</div>'+f.s.split('; ').map((t,i)=>box(t,i,'s')).join('');
   } else h+='<p class="sm">The formula tables stop at Sequence 5. Above that, the formula is an adventure of its own: ask the Narrator.</p>';
@@ -664,7 +682,7 @@ function mind(d,m){
   <div class="row"><span class="n">Effective maximum Determination</span><span class="v"><b>${m.eff}</b> of ${S.det}</span></div>
   <p class="sm">${b[1]}</p>
   <div class="row"><span class="n">Active anchors</span>${step('anch',S.anch||0)}</div>
-  <label for="der">Derangements</label><textarea id="der" data-tx="der" style="min-height:56px">${esc(S.der||'')}</textarea>
+  <label for="der">Derangements</label><textarea class="u-mh56" id="der" data-tx="der">${esc(S.der||'')}</textarea>
   <h3 class="u-mt12">Stability roll</h3>
   <select data-rs2="_tg" aria-label="Trigger">${TRIG.map((t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${esc(t[0])}${t[1]?` · ${t[1]}`:''}</option>`).join('')}</select>
   ${tg[1]===0?`<div class="f2"><div><label>Difficulty</label><select data-rs2="_tgd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._tgd||6)?'selected':''}>${n}</option>`).join('')}</select></div><div><label>Sanity Penalty on a failure</label><select data-rs2="_tgl">${[1,2,3].map(n=>`<option ${n===(+S._tgl||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>`:`<div class="sm">On a failure: ${tg[2]==='det'?'1 temporary Determination':tg[3]+' Sanity Penalty'}. ${esc(tg[4])}</div>`}
@@ -682,11 +700,11 @@ function mind(d,m){
   <div id="lout"></div></div>`;
 }
 function conds(d,m){const c=S.cnd||{};const on=[...PHYS,...MENT].filter(x=>c[x[0]]);
- const box=x=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:3px 0;color:var(--ink);font-size:15px"><input type="checkbox" data-cnd="${x[0]}" ${c[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`;
+ const box=x=>`<label class="u-chk"><input type="checkbox" data-cnd="${x[0]}" ${c[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`;
  return `<div class="card"><h2>Conditions${on.length?' · '+on.length+' active':''}</h2>
   <div class="row"><span class="n">Exhaustion level</span>${step('exh',S.exh||0)}</div><p class="sm">${EXH[S.exh||0]}. A short rest removes 1 level, a long rest all.</p>
-  <details ${on.some(x=>PHYS.includes(x))?'open':''}><summary class="cz" style="font-size:14px;cursor:pointer">Physical</summary>${PHYS.map(box).join('')}</details>
-  <details ${on.some(x=>MENT.includes(x))?'open':''}><summary class="cz" style="font-size:14px;cursor:pointer">Mental</summary>${MENT.map(box).join('')}</details>
+  <details ${on.some(x=>PHYS.includes(x))?'open':''}><summary class="cz u-fs-sm u-ptr">Physical</summary>${PHYS.map(box).join('')}</details>
+  <details ${on.some(x=>MENT.includes(x))?'open':''}><summary class="cz u-fs-sm u-ptr">Mental</summary>${MENT.map(box).join('')}</details>
   ${on.length?`<button data-act="clrc" class="u-mt8">Clear all conditions</button>`:''}</div>`}
 function conv(d,m){const e=CVT.find(x=>m.cv<=x[0]);
  return `<div class="card"><h2>Convergence · Level ${m.cv}</h2>
@@ -703,8 +721,8 @@ function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Bey
  const tag={N:'New',E:'Enhanced'},multi=(S.perm||[]).length>0;let h='';
  segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||(ablNeed(g.p),{}));if(!ABL[g.p]){h+=`<p class="muted">Loading abilities…</p>`;return}if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
  for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
-  h+=`<details ${last?'open':''} style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
-  ${L.map(a=>`<div style="margin:8px 0 10px"><b>${esc(a[1])}</b> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15">${esc(a[3])}</div></div>`).join('')}</details>`}});
+  h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
+  ${L.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15">${esc(a[3])}</div></div>`).join('')}</details>`}});
  return h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}
 // ---------- gear view ----------
 function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
@@ -720,12 +738,12 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
   <p class="sm">Base load is Strength + Stamina (${d.fin('Strength')+d.fin('Stamina')}). Containers add slots. Coins, rings and keys take 0 slots; pistols, daggers and potion vials 1; longswords and rifles 2.</p>
   <p class="${m.ov?'warn':'sm'}">${ovl}</p>
   ${inv.map((x,i)=>{const lack=x.cs&&str<+x.ms;return `<div class="row" style="flex-wrap:wrap"><input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
-   <label class="sm u-m0">×<input type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" style="width:44px;min-height:36px;padding:4px" aria-label="How many"></label>
-   <label class="sm u-m0">slots<input type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" style="width:44px;min-height:36px;padding:4px" aria-label="Slots"></label>
+   <label class="sm u-m0">×<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" aria-label="How many"></label>
+   <label class="sm u-m0">slots<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" aria-label="Slots"></label>
    ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<button data-del="inv:${i}" aria-label="Remove">×</button>
    ${lack?`<div class="warn" style="flex-basis:100%">Needs Strength ${x.ms}: ${CONT.find(c=>c[0]===x.n)?.[3]||'penalty'} while you carry it.</div>`:''}</div>`}).join('')}
-  <div class="u-row u-mt8"><button data-act="additem">+ Item</button><select id="cont" aria-label="Container" style="width:auto;flex:1">${CONT.map((c,i)=>`<option value="${i}">${c[0]} (+${c[1]}, Str ${c[2]})</option>`).join('')}</select><button data-act="addcont">+ Container</button></div>
-  <div class="u-row u-mt8"><select id="wadd" aria-label="Weapon" style="width:auto;flex:1">${WPN.map((w,i)=>`<option value="${i}">${w[0]} (${w[2]} slot${w[2]===1?'':'s'}, ${w[4]?'+'+w[4]:'+0'} ${TN[w[5]]})</option>`).join('')}</select><button data-act="addw">+ Weapon</button></div>
+  <div class="u-row u-mt8"><button data-act="additem">+ Item</button><select class="u-wauto u-f1" id="cont" aria-label="Container">${CONT.map((c,i)=>`<option value="${i}">${c[0]} (+${c[1]}, Str ${c[2]})</option>`).join('')}</select><button data-act="addcont">+ Container</button></div>
+  <div class="u-row u-mt8"><select class="u-wauto u-f1" id="wadd" aria-label="Weapon">${WPN.map((w,i)=>`<option value="${i}">${w[0]} (${w[2]} slot${w[2]===1?'':'s'}, ${w[4]?'+'+w[4]:'+0'} ${TN[w[5]]})</option>`).join('')}</select><button data-act="addw">+ Weapon</button></div>
   <div class="f2"><div><label for="wear">Worn attire</label><select id="wear" data-rs2="wear">${ATT.map((a,i)=>`<option value="${i}" ${i===(+S.wear||0)?'selected':''}>${a[0]}</option>`).join('')}</select></div>
   <div><label for="shd">Shield</label><select id="shd" data-rs2="shd">${SHD.map((a,i)=>`<option value="${i}" ${i===(+S.shd||0)?'selected':''}>${a[0]}${i?` (+${a[2]} defense, Str ${a[3]})`:''}</option>`).join('')}</select></div></div>
   <p class="sm">${(()=>{const a=attire(),ar=a[2],p=a[1];return `Armor: ${Object.keys(ar).length?Object.entries(ar).map(([t,n])=>n+' '+TN[t]).join(', '):'none'}${Object.keys(p).length?' · '+Object.entries(p).map(([k,n])=>'−'+n+'d '+k).join(', '):''}${a[3]?' · '+a[3]:''}. Worn clothes take no slots.${+S.shd&&d.fin('Strength')<SHD[+S.shd][3]?' Your Strength is too low for this shield.':''}`})()}</p>
@@ -736,7 +754,7 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
    <input type="text" data-iv="art:${i}:n" value="${esc(x.n)}" placeholder="Artifact name" aria-label="Artifact name">
    <div class="f2"><div><label>Grade</label><select data-iv="art:${i}:g">${[3,2,1,0].map(g=>`<option ${+x.g===g?'selected':''}>${g}</option>`).join('')}</select></div>
    <div><label>Effects' Sequence</label><select data-iv="art:${i}:q">${[9,8,7,6,5,4,3,2,1,0].map(g=>`<option ${+x.q===g?'selected':''}>${g}</option>`).join('')}</select></div></div>
-   <label>Effect</label><textarea data-iv="art:${i}:e" style="min-height:50px">${esc(x.e||'')}</textarea>
+   <label>Effect</label><textarea class="u-mh50" data-iv="art:${i}:e">${esc(x.e||'')}</textarea>
    <label>Flaw</label><textarea data-iv="art:${i}:f" class="u-h44">${esc(x.f||'')}</textarea>
    <label>Sealing Protocol</label><textarea data-iv="art:${i}:p" class="u-h44">${esc(x.p||'')}</textarea>
    <p class="${above?'warn':'sm'}">${above?'Above your tier.':'At or below your tier: no roll, only the Protocol.'}${+x.x?` Failed contamination ${x.x}×${+x.x>=3?': the characteristic inside has a voice.':'.'}`:''}</p>
@@ -747,20 +765,20 @@ function journal(){const jr=S.jr||[],npc=S.npc||[];
  return `
  <div class="card span"><h2>Sessions</h2>
   <button data-act="addjr">+ New entry</button>
-  ${jr.map((x,i)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title" style="font-weight:600"><button data-del="jr:${i}" aria-label="Remove">×</button></div>
+  ${jr.map((x,i)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input class="u-fw6" type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title"><button data-del="jr:${i}" aria-label="Remove">×</button></div>
    <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}</div>
  <div class="card"><h2>People</h2>
   ${npc.map((x,i)=>`<div class="u-mb8"><div class="row"><input type="text" data-iv="npc:${i}:n" value="${esc(x.n)}" placeholder="Name" aria-label="Name"><button data-del="npc:${i}" aria-label="Remove">×</button></div>
    <input type="text" data-iv="npc:${i}:x" value="${esc(x.x)}" placeholder="Who they are, what they want" aria-label="Notes"></div>`).join('')}
   <button data-act="addnpc">+ Person</button></div>
- <div class="card"><h2>Clues and open questions</h2><textarea data-tx="clues" style="min-height:200px">${esc(S.clues||'')}</textarea></div>
+ <div class="card"><h2>Clues and open questions</h2><textarea class="u-mh200" data-tx="clues">${esc(S.clues||'')}</textarea></div>
  <div class="card"><h2>Bonds</h2><textarea data-tx="bonds">${esc(S.bonds)}</textarea></div>`}
 // ---------- print view ----------
 function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.values(ABIL).flat().filter(a=>S.abil[a]>0);
  const A=(ABL[S.path]||(ablNeed(S.path),{}))[d.seq]||[];
  return `<div class="card span pv">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${S.pic?`<img class="pvpic" src="${S.pic}" alt="">`:''}<div style="flex:1;min-width:0"><h2 style="font-size:26px;margin:0">${esc(S.name||'Unnamed')}</h2><div class="sm">${esc(S.who)}</div></div>
-  <div style="text-align:right"><b class="cz">${esc(S.path)} · ${esc(d.name)}</b><div class="sm">${d.seq===null?'No potion':'Sequence '+d.seq} · ${esc(S.tier)}${S.player?' · Player '+esc(S.player):''}</div></div></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${S.pic?`<img class="pvpic" src="${S.pic}" alt="">`:''}<div class="u-f1 u-mw0"><h2 class="u-fs-xl u-m0">${esc(S.name||'Unnamed')}</h2><div class="sm">${esc(S.who)}</div></div>
+  <div class="u-tr"><b class="cz">${esc(S.path)} · ${esc(d.name)}</b><div class="sm">${d.seq===null?'No potion':'Sequence '+d.seq} · ${esc(S.tier)}${S.player?' · Player '+esc(S.player):''}</div></div></div>
   <div class="stat"><div><small>Integrity</small><b>${d.integ}</b></div><div><small>Spirituality</small><b>${d.spiM}</b></div><div><small>Determination</small><b>${m.eff}/${S.det}</b></div><div><small>Digestion</small><b>${S.dig}/${dgT()}</b></div><div><small>Transgression</small><b>${S.trans}</b></div><div><small>Convergence</small><b>${m.cv}</b></div></div>
   <div class="cols3 u-mt10">${Object.entries(ATTR).map(([g,l])=>`<div><h3>${g}</h3>${l.map(a=>`<div class="row"><span class="n">${a}</span><b>${d.fin(a)}</b></div>`).join('')}</div>`).join('')}</div>
   <h3 class="u-mt10">Abilities</h3><div class="sm u-ink">${ab.map(a=>`${a} ${S.abil[a]}`).join(' · ')||'—'}</div>
@@ -772,7 +790,7 @@ function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.value
   <h3 class="u-mt8">Gear</h3><div class="sm u-ink">${lsd(S.cash||0)}${(S.inv||[]).length?' · '+S.inv.map(x=>esc(x.n)+((+x.q||1)>1?' ×'+x.q:'')).join(', '):''}${S.gear?' · '+esc(S.gear):''}</div>
   ${(S.art||[]).length?`<h3 class="u-mt8">Sealed Artifacts</h3><div class="sm u-ink">${S.art.map(x=>`${esc(x.n)} (Grade ${x.g}, Seq. ${x.q}) · Protocol: ${esc(x.p||'—')}`).join('<br>')}</div>`:''}
   ${S.bonds?`<h3 class="u-mt8">Bonds</h3><div class="sm u-ink">${esc(S.bonds)}</div>`:''}
-  <div class="noprint" style="margin-top:14px;display:flex;gap:8px"><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
+  <div class="noprint u-mt14 u-flex"><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
 function interludeDlg(d){const m=M(d);
  overlay(`<h2>Interlude · session ${S.sess||1}</h2>
   <label for="i_dg">Digestion points for acting this session</label><input type="text" inputmode="numeric" id="i_dg" value="0">
@@ -889,7 +907,7 @@ function formCard(d){if(d.seq===null||d.seq>6)return '';
   ${S.mcf?`<div class="wound">${Array.from({length:st[2]},(_,i)=>`<span class="box ${i<(S.mbox||0)?'A':''}" style="border-style:dashed">${i<(S.mbox||0)?'×':''}</span>`).join('')}</div><p class="sm">Mythic Boxes take damage first and vanish when you revert. Mythic dice are added to rolls with those attributes; Sequence dice to Sequence rolls.${S.upk?` Upkeep so far: +${S.upk} to Loss of Control rolls this session.`:''}</p>
    <div class="u-row"><button data-act="upkeep">Upkeep a round (1 Spirituality)</button><button class="pri" data-act="revert">Revert</button><button data-act="frevert">Forced reversion</button></div>`
   :`<button class="pri" data-act="mcfon">Assume the form (3 Spirituality, Sequence roll difficulty 6)</button>`}<div id="fout"></div>
-  ${d.seq<=3?`<h3 style="margin-top:14px">Authority</h3>
+  ${d.seq<=3?`<h3 class="u-mt14">Authority</h3>
   <p class="sm">Scope at Sequence ${d.seq}: radius ${esc(sc[0])} · ${esc(sc[1])} · up to ${esc(sc[2])} · ${sc[3]>9?'unlimited uses':sc[3]+' uses per scene'} · ${sc[4]?sc[4]+' Spirituality':'no cost'}${S.auu?` · used ${S.auu} this scene`:''}.</p>
   <select data-rs2="_au" aria-label="Authority">${[...new Set(own.flatMap(p=>AUTH[p].split(', ')))].map(a=>`<option ${a===S._au?'selected':''}>${esc(a)}</option>`).join('')}</select>
   <p class="sm">Say the Authority’s word as the subject of what you impose. Decree, Deny, Reveal or the fourth operation, per Ch. 5. Sequence roll at difficulty 8; each extra success buys effect-table rows or 1 automatic success on a later roll tied to the concept. A target that resists rolls maximum Determination; each net success cancels one of yours.</p>
@@ -921,12 +939,12 @@ function gooCard(d){if(d.seq!==0)return '';const g=grpOf(S.path),own=owned(),gg=
  const ck=b=>b?'<span style="color:var(--ok)">✓</span>':'<span class="warn">✗</span>';
  return `<div class="card span"><h2>Toward Great Old One · ${esc(g[1])}</h2>
   <p class="sm">A True God becomes a Great Old One by accommodating the Sefirah of their group, ${esc(g[0])}. It is not a roll: it is the climax of a campaign. The four requirements are cumulative (Rulebook, Ch. 6 · Sefirot).</p>
-  <p>${ck(okU)} <b>True God.</b> <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" data-ck="uniq" ${S.uniq?'checked':''}> The pathway's Uniqueness is integrated</label></p>
+  <p>${ck(okU)} <b>True God.</b> <label class="u-iflex"><input type="checkbox" data-ck="uniq" ${S.uniq?'checked':''}> The pathway's Uniqueness is integrated</label></p>
   <p>${ck(okG)} <b>The whole group.</b> <span class="sm">The Uniqueness and the Sequence 1 characteristic of every pathway of the group.</span></p>
   ${g[2].map(p=>`<label style="display:flex;gap:8px;align-items:center;margin:2px 0 2px 18px"><input type="checkbox" data-gg="${esc(p)}" ${own.includes(p)||gg[p]?'checked':''} ${own.includes(p)?'disabled':''}> <span>${esc(p)} Pathway</span></label>`).join('')}
-  <p>${ck(okA)} <b>Anchors en masse.</b> <span class="sm">Active anchors ${S.anch||0} of ${n} (one per pathway of the group, set them in Mind).</span> <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" data-ck="gooF" ${S.gooF?'checked':''}> Faithful in the millions</label></p>
+  <p>${ck(okA)} <b>Anchors en masse.</b> <span class="sm">Active anchors ${S.anch||0} of ${n} (one per pathway of the group, set them in Mind).</span> <label class="u-iflex"><input type="checkbox" data-ck="gooF" ${S.gooF?'checked':''}> Faithful in the millions</label></p>
   <p><b>Sefirotic Accommodation Ritual · ${S.gooR||0}/50</b> <span class="sm">Extended roll of maximum Determination + Occult, difficulty 10, one roll per session. Each failure costs an Anchor; a Catastrophic Failure ends the attempt and drops you two rungs on the Loss of Control Ladder.</span></p>
-  <div style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.min(100,(S.gooR||0)*2)}%;background:var(--gold)"></div></div>
+  <div class="u-bar"><div style="height:100%;width:${Math.min(100,(S.gooR||0)*2)}%;background:var(--gold)"></div></div>
   <div class="u-row u-mt8"><button class="pri" data-act="goorit" ${all&&!done?'':'disabled'}>Ritual roll (${m.bi===5?0:m.eff+(S.abil.Occult||0)} dice)</button></div>
   <p class="sm">${!all?'Meet the four requirements to begin the ritual.':done?'Already rolled this session: run the Interlude to move to the next one.':'Ready for this session’s roll.'}</p><div id="gout"></div></div>`}
 // slots
@@ -939,11 +957,11 @@ function slotCard(){const L=slots();const ids=Object.keys(L);
 // discord
 function discLine(l){return `**${S.name||'Unnamed'}** · ${l.replace(/: ([0-9 ]+) vs/,(m,ds)=>`: 🎲 [${ds.trim().split(' ').join(', ')}] vs`)}`}
 function lastLine(){return S.log[0]?discLine(S.log[0]):''}
-function copyText(t){const fb=()=>overlay(`<h2>Copy this</h2><textarea readonly style="min-height:90px">${esc(t)}</textarea><button data-act="close" class="u-mt8">Close</button>`);
+function copyText(t){const fb=()=>overlay(`<h2>Copy this</h2><textarea class="u-mh90" readonly>${esc(t)}</textarea><button data-act="close" class="u-mt8">Close</button>`);
  try{navigator.clipboard.writeText(t).then(()=>{const n=$('#cpd');if(n)n.textContent='Copied. Paste it in Discord.'},fb)}catch(e){fb()}}
 // rules drawer
-function rulesDlg(){const sec=(t,b)=>`<details style="border-top:1px solid var(--line);padding:6px 0"><summary class="cz" style="cursor:pointer;font-size:15px">${t}</summary><div class="u-fs15">${b}</div></details>`;
- const tbl=rows=>`<table style="width:100%;border-collapse:collapse;font-size:14px">${rows.map((r,i)=>`<tr>${r.map(c=>`<${i?'td':'th'} style="text-align:left;border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top">${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
+function rulesDlg(){const sec=(t,b)=>`<details class="u-sep"><summary class="cz" style="cursor:pointer;font-size:var(--bm-fs-md)">${t}</summary><div class="u-fs15">${b}</div></details>`;
+ const tbl=rows=>`<table style="width:100%;border-collapse:collapse;font-size:var(--bm-fs-sm)">${rows.map((r,i)=>`<tr>${r.map(c=>`<${i?'td':'th'} style="text-align:left;border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top">${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
  overlay(`<h2>Quick rules</h2><div style="max-height:70vh;overflow:auto">
  ${sec('Rolling dice',`<p>Roll one d10 per dot of Attribute + Ability. Each die at or above the difficulty is a success; a 10 counts twice (not at difficulty 10); each 1 removes a success. Modifiers can lower difficulty by at most 3, never below 3.</p>`+tbl([['Difficulty','When'],['4','Routine, favorable'],['6','Standard effort, light pressure'],['8','Hard, needs real skill'],['10','Extreme']])+tbl([['Target','For'],['1','Direct, one-off actions'],['2–3','Elaborate actions, notable obstacles'],['4+','Great feats, formidable resistance'],['10+','Long, multi-stage feats']]))}
  ${sec('Degrees of result',tbl([['Result','When'],['Perfect Success','More than the target'],['Common Success','Exactly the target'],['Partial Success','Just short'],['Common Failure','Well short'],['Severe Failure','Far short, but at least 1 success'],['Catastrophic Failure','No successes and at least one 1']]))}
@@ -1013,9 +1031,9 @@ function socPen(d,kind){const c=comp(d),sc=S.scnd||{};let s=0,m=0;
 function socCard(d){const c=comp(d),sc=S.scnd||{},vi=+(S._sv||0),v=SOCV[vi],pi=+(S._sp||0),mi=+(S._sm||0),au=+(S._sau||0);
  return `<div class="card"><h2>Social conflict · ${CBANDS[c.i]}</h2>
   <p class="sm">Composure ${c.C} (Appearance + maximum Determination); a band every ${c.b} strain. For long confrontations where both sides push back and losing costs something.</p>
-  <div class="wound">${Array.from({length:c.C},(_,i)=>`<button class="box ${i<c.st?'B':''}" data-cs="${i+1}" aria-label="Strain ${i+1}" style="width:30px;height:30px;font-size:13px">${(i+1)%c.b===0&&i<4*c.b?'|':''}</button>`).join('')}</div>
+  <div class="wound">${Array.from({length:c.C},(_,i)=>`<button class="box ${i<c.st?'B':''}" data-cs="${i+1}" aria-label="Strain ${i+1}" style="width:30px;height:30px;font-size:var(--bm-fs-sm)">${(i+1)%c.b===0&&i<4*c.b?'|':''}</button>`).join('')}</div>
   <p class="sm">${CPEN[c.i]||'No strain.'} Recover: a safe scene clears it all, 1 band per hour away, or 1 temporary Determination for 1 level.</p>
-  <details><summary class="cz" style="font-size:14px;cursor:pointer">Social conditions${Object.values(sc).filter(Boolean).length?' · '+Object.keys(sc).filter(k=>sc[k]).join(', '):''}</summary>${SCOND.map(x=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:3px 0;color:var(--ink);font-size:15px"><input type="checkbox" data-scnd="${x[0]}" ${sc[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`).join('')}</details>
+  <details><summary class="cz u-fs-sm u-ptr">Social conditions${Object.values(sc).filter(Boolean).length?' · '+Object.keys(sc).filter(k=>sc[k]).join(', '):''}</summary>${SCOND.map(x=>`<label class="u-chk"><input type="checkbox" data-scnd="${x[0]}" ${sc[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`).join('')}</details>
   <div class="f2"><div><label>Ground</label><select data-rs2="_sg">${[['4','Home ground'],['6','Standard'],['8','Intruder']].map(x=>`<option value="${x[0]}" ${x[0]===(S._sg||'6')?'selected':''}>${x[1]} (${x[0]})</option>`).join('')}</select></div>
   <div><label>Audience</label><select data-rs2="_sau">${['None','Favorable (+1d)','Hostile (−1d)','Neutral, numerous'].map((x,i)=>`<option value="${i}" ${i===au?'selected':''}>${x}</option>`).join('')}</select></div></div>
   <button data-act="sinit" class="u-mt8">Social initiative</button>
@@ -1029,7 +1047,7 @@ function pstCard(d){const p=S.pst||{};
  return `<div class="card"><h2>Lasting harm${[p.bl?'Bleeding':'',p.bu?'Burning':'',p.po?'Poisoned':'',p.si?'Sick':'',p.co?'Corrupted':''].filter(Boolean).length?' · active':''}</h2>
   <div class="row"><span class="n">Bleeding step <span class="sm">(1 Light to 4 Extreme: that many Lethal a round)</span></span>${step('pst:bl',p.bl||0)}</div>
   <label><input type="checkbox" data-pst="bu" ${p.bu?'checked':''}> Burning: 2 Lethal a round</label> <label style="display:inline"><input type="checkbox" data-pst="bum" ${p.bum?'checked':''}> mystical flame (Aggravated)</label>
-  <div class="row"><label style="margin:0;flex:1;color:var(--ink)"><input type="checkbox" data-pst="po" ${p.po?'checked':''}> Poisoned: 1 Lethal a round, −1d physical</label><select data-pstv="pod" aria-label="Poison difficulty" style="width:auto;min-height:36px">${[4,5,6,7,8,9,10].map(n=>`<option ${n===(+p.pod||6)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div class="row"><label class="u-m0 u-f1 u-ink"><input type="checkbox" data-pst="po" ${p.po?'checked':''}> Poisoned: 1 Lethal a round, −1d physical</label><select class="u-wauto u-mh36" data-pstv="pod" aria-label="Poison difficulty">${[4,5,6,7,8,9,10].map(n=>`<option ${n===(+p.pod||6)?'selected':''}>${n}</option>`).join('')}</select></div>
   <label><input type="checkbox" data-pst="si" ${p.si?'checked':''}> Sick: −2d physical, half recovery from rest</label>
   <label><input type="checkbox" data-pst="co" ${p.co?'checked':''}> Corrupted: +1 difficulty against Loss of Control</label>
   <label for="curse">Curse (what it does, how it ends)</label><input type="text" id="curse" data-tx="curse" value="${esc(S.curse||'')}">
@@ -1061,7 +1079,7 @@ function mystic(d){const D2=S.dv||{},q=+(D2.q||0),meth=D2.m||'cards',red=Math.mi
    <div class="row"><span class="n">Missing components</span>${step('rt:miss',+R.miss||0)}</div></div></div>
   <label><input type="checkbox" data-rtc="nok" ${R.nok?'checked':''}> My pathway lets me perform rites without study (no automatic failure for a Knowledge at 0, e.g. the Seer)</label>
   <h3 class="u-mt12">Progress · ${R.acc||0} of ${g[2]} successes${R.dead?' · the ritual failed':stp?` · step ${Math.min(stp,5)} done`:''}</h3>
-  <div style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.min(100,(R.acc||0)/g[2]*100)}%;background:var(--gold)"></div></div>
+  <div class="u-bar"><div style="height:100%;width:${Math.min(100,(R.acc||0)/g[2]*100)}%;background:var(--gold)"></div></div>
   ${(R.lg||[]).map(x=>`<p class="sm" style="color:var(--ink);margin:4px 0">${esc(x)}</p>`).join('')}
   <div class="u-row u-mt8">${stp<5&&!R.dead?`<button class="pri" data-act="rstep">${stp?'Roll step '+(stp+1)+': '+STEPS[stp][0]:'Begin: pay '+cost+' Spirituality and roll step 1'}</button>`:''}${stp>=5&&!R.closed&&!R.dead?'<button class="pri" data-act="rclose">Close the ritual properly</button><button data-act="ropen">Leave it open</button>':''}<button data-act="rreset">${stp?'New ritual':'Reset'}</button></div><div id="rout"></div></div>`}
 
@@ -1295,9 +1313,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
   let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
   const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,6-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`)}
- if(act==='export'){const code=JSON.stringify(S);overlay(`<h2>Sheet code</h2><textarea readonly style="min-height:180px">${esc(code)}</textarea><div class="u-flex u-mt10"><button class="pri" data-act="copy">Copy</button><button data-act="close">Close</button></div><div class="sm" id="cm"></div>`)}
+ if(act==='export'){const code=JSON.stringify(S);overlay(`<h2>Sheet code</h2><textarea class="u-mh180" readonly>${esc(code)}</textarea><div class="u-flex u-mt10"><button class="pri" data-act="copy">Copy</button><button data-act="close">Close</button></div><div class="sm" id="cm"></div>`)}
  if(act==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#cm').textContent='Copied.',()=>$('#cm').textContent='Copy was blocked: select the text and copy it yourself.')}
- if(act==='import')overlay(`<h2>Load a sheet</h2><textarea id="imp" placeholder="Paste sheet code here" style="min-height:180px"></textarea><div class="u-flex u-mt10"><button class="pri" data-act="doimp">Load</button><button data-act="close">Cancel</button></div><div class="warn" id="ie"></div>`);
+ if(act==='import')overlay(`<h2>Load a sheet</h2><textarea class="u-mh180" id="imp" placeholder="Paste sheet code here"></textarea><div class="u-flex u-mt10"><button class="pri" data-act="doimp">Load</button><button data-act="close">Cancel</button></div><div class="warn" id="ie"></div>`);
  if(act==='doimp'){try{S=fromRaw(JSON.parse($('#imp').value));S._id='';fitDmg();close();render()}catch(err){$('#ie').textContent='That code could not be read.'}}
  if(act==='example')overlay(`<h2>Load the book's example?</h2><p>Elowen Harcourt, the Moon Apothecary from Rulebook Chapter 3, opens as a new character; this one stays in the Characters list.</p><div class="u-flex"><button class="pri" data-act="doex">Load Elowen</button><button data-act="close">Cancel</button></div>`);
  if(act==='doex'){const n=blank();S=Object.assign(n,JSON.parse(JSON.stringify(EX)),{attr:Object.assign(n.attr,EX.attr),abil:Object.assign(n.abil,EX.abil),bg:Object.assign(n.bg,EX.bg)});fitDmg();close();render()}
@@ -1408,7 +1426,10 @@ fitDmg();render();
  addEventListener('message',e=>{const m=e.data;if(!m||typeof m!=='object')return;
   if(m.bmLoad){S=fromRaw(m.bmLoad);if(!S.attr||!S.abil){S=blank()}fitDmg();ready=true;lastLog=(S.log&&S.log[0])||'';last=JSON.stringify(S);
    if(m.focus!==undefined)focusK=m.focus;H.classList.toggle('bm-wiz',!!m.wiz);
-   if(m.tab&&location.hash!=='#'+m.tab)location.hash='#'+m.tab;render();lock(false);post({loaded:1,info:info()})}
+   if(m.tab&&location.hash!=='#'+m.tab)location.hash='#'+m.tab;
+   // personagem pronto: preenche os pontos de criação com a distribuição sugerida do Caminho, uma vez
+   if(S.pregen){delete S.pregen;try{autoBuild()}catch(e){console.warn(e)}}
+   render();lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
   if(m.bmGet)post({state:JSON.parse(JSON.stringify(S)),info:info()});
@@ -1476,6 +1497,7 @@ const MAP=[[/^to fix/i,'warn'],[/^table and concept/i,'card'],[/^archetype/i,'ma
  [/^convergence/i,'rings'],[/^authority/i,'crown'],[/^people|^bonds/i,'people'],[/^clues/i,'lens'],[/^sessions|^interlude/i,'watch'],[/^social conflict/i,'mask'],
  [/^beyonder abilities/i,'star'],[/^beyonder effect/i,'compass'],[/^save and share|^copy this|^sheet code/i,'stamp'],[/^characters|^start a new|^load a sheet|^load the book|^delete/i,'portrait'],
  [/^quick rules/i,'book'],[/^not enough/i,'flame'],[/^gear|^equipment|^weapons|^armor/i,'satchel']];
+const SRC=[[/^archetype/i,"Rulebook, Ch. 3 · Archetype and Determination"],[/^pathway and sequence/i,"Rulebook, Ch. 3 (Step 1, tier table) and Ch. 4"],[/^attribute gains/i,"Volumes I and II, each Sequence’s “Attributes”; Rulebook, Ch. 4"],[/^attributes/i,"Rulebook, Ch. 4 · Attribute Value Increase"],[/^abilities/i,"Rulebook, Ch. 3 · Abilities"],[/^backgrounds/i,"Rulebook, Ch. 3 · Backgrounds"],[/^integrity/i,"Rulebook, Ch. 3 · How Integrity fills; Ch. 4 · Spi./Int. table"],[/^spirituality/i,"Rulebook, Ch. 4 · Spi./Int. table; Ch. 5 · spending Spirituality"],[/^determination/i,"Rulebook, Ch. 3 · Determination; Ch. 9 · Stability"],[/^advancement/i,"Rulebook, Ch. 4 · Advancement and Acting; Ch. 9 · Transgressions"],[/^mind/i,"Rulebook, Ch. 9 · Stability"],[/^loss of control/i,"Rulebook, Ch. 9 · Loss of Control"],[/^conditions/i,"Rulebook, Ch. 8 · Conditions"],[/^experience/i,"Rulebook, Ch. 3 · Progression"],[/^multiple pathways/i,"Rulebook, Ch. 6 · Divine Laws"],[/^beyonder abilities/i,"Volumes I and II · Paths to the Divine"],[/^beyonder effect/i,"Rulebook, Ch. 5 · Creating Effects"],[/^mythical/i,"Rulebook, Ch. 5 · Mythical Creature Form"],[/^sealed artifacts/i,"Volume III · Sealed Artifacts"]];
 const TABIC={tb:'quill',tp:'d10',tg:'satchel',tm:'eye',tj:'book',tq:'scroll'};
 function curPath(){const s=document.getElementById('pw');if(s)return s.value;const t=document.querySelector('#seal .t');return t?t.firstChild.textContent.replace(/ Pathway$/,'').trim():'Fool'}
 // Acessibilidade: dá nome a campos cujo rótulo é um <label> solto antes deles (ou o título do card),
@@ -1499,7 +1521,9 @@ document.addEventListener('keydown',e=>{const ov=document.getElementById('ov');i
 const TT=x=>document.documentElement.lang==='pt-BR'&&window.BM_tr?window.BM_tr(x):x;const esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function decorate(root){a11y();
  (root||document).querySelectorAll('.card h2').forEach(h=>{if(h.querySelector('.ic'))return;const t=h.textContent.trim();const m=MAP.find(([r])=>r.test(t));const k=m?m[1]:'star';
-  const sp=document.createElement('span');sp.className='ic'+(k==='SYM'?' sym':'');sp.innerHTML=k==='SYM'?sym(curPath()):IC[k];h.prepend(sp)});
+  const sp=document.createElement('span');sp.className='ic'+(k==='SYM'?' sym':'');sp.innerHTML=k==='SYM'?sym(curPath()):IC[k];h.prepend(sp);
+  // fonte da regra: capítulo e seção do livro logo abaixo do título do card
+  const sr=SRC.find(([r])=>r.test(t));if(sr&&!(h.nextElementSibling&&h.nextElementSibling.classList.contains('cite'))){const c=document.createElement('p');c.className='cite';c.textContent=sr[1];h.after(c)}});
  const pw=document.getElementById('pw');
  if(pw&&!document.getElementById('pathgrid')){const card=pw.closest('.card');
   const head=document.createElement('div');head.className='pathhead';head.id='pathhead';

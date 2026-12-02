@@ -17,6 +17,8 @@ const TX={pt:{
   hidden:'Carta virada para baixo',
   cmdTitle:'Buscar no B&M Online',cmdPh:'Caminho, Sequência, habilidade ou página…',cmdEmpty:'Nada encontrado. Tente o nome de um Caminho, de uma Sequência ou de uma habilidade.',
   cmdHow:'Como fazer',tasks:[['fichas','Trocar de caminho','Ficha → aba Jogo → card “Troca de caminho” ao chegar na Seq. 4 (grupo Senhor dos Mistérios: Seq. 3), ou ao beber a poção de um caminho vizinho','permutabilidade troca caminho vizinho mudar'],
+   ['compendio/tabelas','Tabelas do livro (todas, com busca)','Compêndio → Tabelas','tabela tabelas livro regras dificuldade dano custo referencia consulta'],
+   ['fichas','Personagem pronto (um por Caminho)','Minhas fichas → Personagem pronto → escolha o Beyonder','pronto pregen rapido personagem feito exemplo caminho'],
    ['criar','Distribuição sugerida (personagem rápido)','Criação guiada → etapa Atributos → “Distribuição sugerida para este Caminho”','pronto rapido automatico preencher sugerido build'],
    ['campanhas','Criar uma campanha','Campanhas → Criar campanha; depois compartilhe o código com a mesa','mesa mestre narrador grupo'],
    ['campanhas','Entrar numa campanha com código','Campanhas → Entrar com código; depois vincule sua ficha','codigo convite jogador entrar'],
@@ -25,11 +27,11 @@ const TX={pt:{
    ['fichas','Rolar dados rápido','Ficha → aba Jogo → Rolagens rápidas (1 toque)','dado rolar teste rolagem discord'],
    ['fichas','Vários caminhos e Grande Antigo','Ficha → aba Construção → “Múltiplos caminhos”; aba Jogo → “Grande Antigo”','goo grande antigo seq 0 multiplos']],
   cmdGo:'Páginas',cmdPaths:'Caminhos',cmdSeqs:'Sequências',cmdAbl:'Habilidades',cmdHint:'Ctrl K abre esta busca de qualquer página.',search:'Buscar',
-  pages:[['','Início'],['fichas','Minhas fichas'],['criar','Criar personagem'],['campanhas','Campanhas'],['compendio/caminhos','Compêndio · Caminhos'],['compendio/escada','Compêndio · Escada de poder'],['compendio/cartas','Compêndio · Cartas dos Caminhos'],['comunidade','Comunidade · Vitrine de fichas'],['apoiadores','Mural de apoiadores'],['compendio/rolador','Rolador de dados'],['compendio/gerador','Gerador de Mestre'],['compendio/escudo','Escudo do Mestre'],['perfil','Perfil e conquistas'],['teste','Teste: qual é o seu Caminho?'],['compendio/comparar','Compêndio · Comparar Caminhos'],['novidades','Novidades'],['creditos','Créditos das imagens'],['sobre','Sobre']],
+  pages:[['','Início'],['fichas','Minhas fichas'],['criar','Criar personagem'],['campanhas','Campanhas'],['compendio/caminhos','Compêndio · Caminhos'],['compendio/escada','Compêndio · Escada de poder'],['compendio/cartas','Compêndio · Cartas dos Caminhos'],['comunidade','Comunidade · Vitrine de fichas'],['apoiadores','Mural de apoiadores'],['compendio/rolador','Rolador de dados'],['compendio/gerador','Gerador de Narrador'],['compendio/escudo','Escudo do Narrador'],['perfil','Perfil e conquistas'],['teste','Teste: qual é o seu Caminho?'],['compendio/comparar','Compêndio · Comparar Caminhos'],['novidades','Novidades'],['creditos','Créditos das imagens'],['sobre','Sobre']],
   tourT:['Bem-vindo à mesa','Sua primeira ficha','Jogue com o grupo','Consulte o livro'],
   tourP:['Este é o B&M Online: fichas, campanhas e o compêndio de Beyonders & Mysteries. Quatro passos rápidos mostram onde fica cada coisa.',
    'A criação guiada leva você do conceito ao Caminho em oito passos, conferindo as regras enquanto você escolhe.',
-   'Em Campanhas o Mestre cria a mesa e compartilha um código. As fichas e as rolagens aparecem para ele ao vivo.',
+   'Em Campanhas o Narrador cria a mesa e compartilha um código. As fichas e as rolagens aparecem para ele ao vivo.',
    'O Compêndio traz as 2.085 habilidades oficiais dos 22 Caminhos. Ctrl K busca em tudo de qualquer página.'],
   tourNext:'Próximo',tourDone:'Começar',tourSkip:'Pular',
   credT:'Créditos das imagens',credS:'Toda imagem do site tem autor. Se você é o autor de alguma delas e quer que ela saia ou que o crédito mude, fale com a gente no Discord.',
@@ -44,6 +46,8 @@ const TX={pt:{
   hidden:'Face-down card',
   cmdTitle:'Search B&M Online',cmdPh:'Pathway, Sequence, ability or page…',cmdEmpty:'Nothing found. Try the name of a Pathway, a Sequence or an ability.',
   cmdHow:'How to',tasks:[['fichas','Switch Pathway','Sheet → Play tab → “Pathway switch” card at Seq. 4 (Lord of Mysteries group: Seq. 3), or by drinking a neighboring Pathway’s potion','permutability switch pathway neighbor change'],
+   ['compendio/tabelas','Rulebook tables (all, searchable)','Compendium → Tables','table tables book rules difficulty damage cost reference lookup'],
+   ['fichas','Ready-made character (one per Pathway)','My sheets → Ready-made character → pick the Beyonder','premade pregen ready quick character example pathway'],
    ['criar','Suggested build (quick character)','Guided creation → Attributes step → “Suggested build for this Pathway”','premade quick automatic fill suggested build'],
    ['campanhas','Create a campaign','Campaigns → Create campaign; then share the code with your table','table gm narrator group'],
    ['campanhas','Join a campaign with a code','Campaigns → Join with code; then link your sheet','code invite player join'],
@@ -52,11 +56,11 @@ const TX={pt:{
    ['fichas','Quick dice rolls','Sheet → Play tab → Quick rolls (one tap)','dice roll test discord'],
    ['fichas','Multiple pathways and Great Old One','Sheet → Build tab → “Multiple pathways”; Play tab → “Great Old One”','goo great old one seq 0 multiple']],
   cmdGo:'Pages',cmdPaths:'Pathways',cmdSeqs:'Sequences',cmdAbl:'Abilities',cmdHint:'Ctrl K opens this search from any page.',search:'Search',
-  pages:[['','Home'],['fichas','My sheets'],['criar','Create a character'],['campanhas','Campaigns'],['compendio/caminhos','Compendium · Pathways'],['compendio/escada','Compendium · Power ladder'],['compendio/cartas','Compendium · Pathway cards'],['comunidade','Community · Sheet showcase'],['apoiadores','Supporters wall'],['compendio/rolador','Dice roller'],['compendio/gerador','GM generator'],['compendio/escudo','GM screen'],['perfil','Profile and achievements'],['teste','Test: which Pathway are you?'],['compendio/comparar','Compendium · Compare Pathways'],['novidades','What\'s new'],['creditos','Image credits'],['sobre','About']],
+  pages:[['','Home'],['fichas','My sheets'],['criar','Create a character'],['campanhas','Campaigns'],['compendio/caminhos','Compendium · Pathways'],['compendio/escada','Compendium · Power ladder'],['compendio/cartas','Compendium · Pathway cards'],['comunidade','Community · Sheet showcase'],['apoiadores','Supporters wall'],['compendio/rolador','Dice roller'],['compendio/gerador','Narrator generator'],['compendio/escudo','Narrator’s screen'],['perfil','Profile and achievements'],['teste','Test: which Pathway are you?'],['compendio/comparar','Compendium · Compare Pathways'],['novidades','What\'s new'],['creditos','Image credits'],['sobre','About']],
   tourT:['Welcome to the table','Your first sheet','Play with your group','Look it up'],
   tourP:['This is B&M Online: sheets, campaigns and the Beyonders & Mysteries compendium. Four quick steps show where everything lives.',
    'Guided creation takes you from concept to Pathway in eight steps, checking the rules as you choose.',
-   'In Campaigns the GM creates the table and shares a code. Sheets and rolls show up for them live.',
+   'In Campaigns the Narrator creates the table and shares a code. Sheets and rolls show up for them live.',
    'The Compendium holds the 2,085 official abilities of the 22 Pathways. Ctrl K searches everything from any page.'],
   tourNext:'Next',tourDone:'Start',tourSkip:'Skip',
   credT:'Image credits',credS:'Every image on this site has an author. If you made one of them and want it removed or credited differently, tell us on Discord.',
@@ -68,9 +72,9 @@ const TX={pt:{
 export const x=()=>TX[L];
 // Estado vazio com arte e uma ação clara.
 export function emptyState(kind){const E={pt:{sheets:['A névoa ainda não revelou ninguém.','Crie o primeiro Beyonder em oito passos guiados, ou abra uma ficha em branco se já conhece as regras.','Criar personagem','#/criar','ch3'],
-  camps:['Nenhuma mesa reunida ainda.','Crie uma campanha e mande o código para o grupo, ou entre com o código que o seu Mestre enviou.','','','ch10']},
+  camps:['Nenhuma mesa reunida ainda.','Crie uma campanha e mande o código para o grupo, ou entre com o código que o seu Narrador enviou.','','','ch10']},
  en:{sheets:['The fog has revealed no one yet.','Create your first Beyonder in eight guided steps, or open a blank sheet if you already know the rules.','Create a character','#/criar','ch3'],
-  camps:['No table gathered yet.','Create a campaign and send the code to your group, or join with the code your GM sent you.','','','ch10']}}[L][kind];
+  camps:['No table gathered yet.','Create a campaign and send the code to your group, or join with the code your Narrator sent you.','','','ch10']}}[L][kind];
  return `<div class="empty2">${sceneArt(E[4],{cls:'e2-art',sizes:'(max-width:700px) 100vw, 560px'})}<div class="e2-t"><h2>${esc(E[0])}</h2><p class="sub">${esc(E[1])}</p>${E[2]?`<a class="btn" href="${E[3]}">${esc(E[2])}</a>`:''}</div></div>`}
 
 // ---------- tiragem de tarô ----------
