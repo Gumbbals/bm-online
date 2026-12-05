@@ -630,3 +630,4 @@ body.has-movebar{padding-bottom:132px}
 .lt tbody th{font-family:inherit;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;font-weight:600}
 #toast .tact{margin-left:10px;background:none;border:1px solid currentColor;color:inherit;font:inherit;letter-spacing:inherit;padding:4px 10px;border-radius:var(--r);cursor:pointer;min-height:32px}
 #cards[data-fs="-1"] .acard p{font-size:.92em}#cards[data-fs="1"] .acard p{font-size:1.12em}#cards[data-fs="2"] .acard p{font-size:1.25em}#cards[data-lh="1"] .acard p{line-height:1.85}.rdset{margin-left:auto}
+.cnote{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}

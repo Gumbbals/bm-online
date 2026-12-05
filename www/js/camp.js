@@ -32,6 +32,12 @@ function quickRoll(pool,dif,goal){const r=Array.from({length:pool},()=>1+Math.fl
  const grade=hits===0&&ones>0?g.cat:net>goal?g.perf:net===goal?g.com:goal>1&&net===goal-1?g.par:net>=1?g.fal:g.zero;
  return {r,net,grade}}
 
+// Aviso do Mestre e link do Discord da campanha (também usados na ficha vinculada)
+const CN=()=>L==='pt'?{h:'Aviso e canal da mesa',nl:'Aviso para os jogadores (aparece no topo da campanha e das fichas)',nph:'ex.: Sessão de sexta começa 18h; tragam a ficha atualizada.',ll:'Link do canal da campanha no Discord',ok:'Salvo.',bad:'Use um link do Discord (https://discord.com/… ou https://discord.gg/…).',from:'Aviso do Mestre',open:'Abrir o canal da campanha no Discord'}
+ :{h:'Table notice and channel',nl:'Notice for the players (shown at the top of the campaign and of their sheets)',nph:'e.g. Friday\'s session starts at 6 pm; bring your sheet up to date.',ll:'Campaign channel link on Discord',ok:'Saved.',bad:'Use a Discord link (https://discord.com/… or https://discord.gg/…).',from:'Notice from the GM',open:'Open the campaign channel on Discord'};
+export const okLink=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/^(www\.)?(discord\.com|discord\.gg|discordapp\.com)$/.test(x.hostname)}catch(e){return false}};
+export function campNote(C){if(!C)return '';const n=(C.notice||'').trim(),l=okLink(C.link||'')?C.link:'';if(!n&&!l)return '';
+ return `<div class="notice cnote">${n?`<b>${esc(CN().from)}:</b> ${esc(n)}`:''}${l?` <a class="btn ghost sm" href="${esc(l)}" target="_blank" rel="noopener">${esc(CN().open)}</a>`:''}</div>`}
 export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!gate(el,c))return;const u=c.store.user();
  el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
  let C=null,first=true,sheets=[],rolls=[],mySheets=null,SE=null,fresh=new Set();
@@ -41,6 +47,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
  c.addClean(unC);
  function layout(){
   el.innerHTML=`<div class="head"><div><a class="btn ghost sm" href="#/campanhas">← ${esc(sc.title)}</a><div class="kick" style="margin-top:14px" id="role"></div><h1 id="cn"></h1><p class="sub" id="cd"></p></div><div class="row" style="align-items:flex-end"><div id="codebox"></div>${sess.button()}</div></div>
+  <div id="cnote"></div>
   <div class="side"><div>
    ${gm()?`<h2 style="margin-bottom:12px">${esc(s.sheets)}</h2><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
@@ -48,12 +55,16 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   </div><div style="display:grid;gap:18px">
    <form class="panel" id="qr"><h3>${esc(s.roll)}</h3><label class="f">${esc(s.label)}<input type="text" id="ql" maxlength="80"></label><div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">${esc(s.pool)}<input type="number" id="qp" min="1" max="30" value="5"></label><label class="f" style="flex:1">${esc(s.dif)}<input type="number" id="qd" min="3" max="10" value="6"></label><label class="f" style="flex:1">${esc(s.goal)}<input type="number" id="qg" min="1" max="20" value="1"></label></div><div id="qo"></div><button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form>
    <div class="panel"><h3>${esc(s.members)}</h3><div id="mem"></div></div>
+   ${gm()?`<div class="panel"><h3>${esc(CN().h)}</h3><label class="f">${esc(CN().nl)}<textarea id="cno" maxlength="400" placeholder="${esc(CN().nph)}"></textarea></label><label class="f">${esc(CN().ll)}<input type="url" id="clk" maxlength="200" placeholder="https://discord.com/channels/…" inputmode="url"></label><p class="status" id="cns" aria-live="polite"></p></div>`:''}
    ${gm()?`<div class="panel"><h3>${esc(s.notes)}</h3><textarea id="nt"></textarea><p class="status" id="nts"></p></div>`:''}
    <div class="panel"><div id="danger"></div></div>
   </div></div>`;
   head();members();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getNotes(id).then(v=>{const n=$('#nt',el);if(!n)return;n.value=v;let tm;n.oninput=()=>{clearTimeout(tm);$('#nts',el).textContent='…';tm=setTimeout(async()=>{await c.store.setNotes(id,n.value);$('#nts',el).textContent=s.notesSaved},900)}}).catch(e=>console.warn(e))}
+  if(gm()){let tm;const save=()=>{clearTimeout(tm);$('#cns',el).textContent='…';tm=setTimeout(async()=>{const lk=$('#clk',el).value.trim();if(lk&&!okLink(lk)){$('#cns',el).textContent=CN().bad;return}
+   try{await c.store.updateCampaign(id,{notice:$('#cno',el).value.trim().slice(0,400),link:lk});$('#cns',el).textContent=CN().ok}catch(e){console.warn(e);$('#cns',el).textContent=t().sheet.err}},900)};
+   $('#cno',el).oninput=save;$('#clk',el).oninput=save}
   if(gm())threats();
   else mine();
   c.addClean(c.store.watchRolls(id,x=>{rolls=x;fresh=SE?SE.rolls(x):new Set();feed()}));feed();
@@ -80,7 +91,9 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   box.addEventListener('input',e=>{const x=e.target;if(x.dataset.f===undefined)return;const it=TH.list[+x.dataset.i];if(!it)return;it[x.dataset.f]=x.type==='number'?(x.value===''?'':+x.value):x.value;if(x.dataset.f==='m'){it.d=Math.min(it.d||0,+x.value||0)}save()});
   box.addEventListener('change',e=>{if(e.target.dataset.f==='m')draw()});
   draw()}
- function head(){$('#cn',el).textContent=C.name;$('#cd',el).textContent=C.desc||'';$('#role',el).textContent=gm()?sc.gm:`${sc.player} · ${sc.gm}: ${C.gmName||''}`;
+ function head(){const nb=$('#cnote',el);if(nb)nb.innerHTML=campNote(C);
+  const no=$('#cno',el),lk=$('#clk',el);if(no&&document.activeElement!==no)no.value=C.notice||'';if(lk&&document.activeElement!==lk)lk.value=C.link||'';
+  $('#cn',el).textContent=C.name;$('#cd',el).textContent=C.desc||'';$('#role',el).textContent=gm()?sc.gm:`${sc.player} · ${sc.gm}: ${C.gmName||''}`;
   $('#codebox',el).innerHTML=gm()?`<div><div class="kick">${esc(s.code)}</div><div class="row" style="margin-top:6px"><span class="code">${esc(C.code)}</span><button class="btn ghost sm" id="cc" type="button">${esc(s.copy)}</button><button class="btn ghost sm" id="ccl" type="button">${esc(L==='pt'?'Copiar link de convite':'Copy invite link')}</button></div></div>`:'';{const b=$('#ccl',el);if(b)b.onclick=async()=>{await copy(base()+'#/campanhas/'+encodeURIComponent(C.code));toast(L==='pt'?'Link de convite copiado':'Invite link copied')}}
   const cc=$('#cc',el);if(cc)cc.onclick=async()=>{if(await copy(C.code))toast(s.copied);else toast(t().copyFail)}}
  function members(){const m=Object.entries(C.members||{});const box=$('#mem',el);if(!box)return;

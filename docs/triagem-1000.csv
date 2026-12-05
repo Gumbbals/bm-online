@@ -134,7 +134,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 133,"Trilha de Semelhança de 0 a 10 com os efeitos dos degraus 3, 6, 8 e 10 escritos, vindos do Volume IV.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 134,Grande Antigo: barra do Ritual de Acomodação Sefirótica com a meta de sucessos e o acumulado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 135,"Opção ""sandbox"" para pular o Ritual de Acomodação, prometida no Discord, como interruptor da campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
-136,"Vantagens e Defeitos com o efeito em jogo escrito na própria ficha, não só o nome.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+136,"Vantagens e Defeitos com o efeito em jogo escrito na própria ficha, não só o nome.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Vantagens e Defeitos do livro mostram o efeito escrito na ficha (advRow)
 137,"Marcar quais Vantagens já foram usadas na sessão, quando elas têm uso limitado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 138,"Idade, aparência e marcas físicas que mudam com a Semelhança e com o Distúrbio, em campo próprio.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 139,"Bloco de contatos e aliados com nome, ligação e o que devem ao personagem.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Bloco Pessoas no Diário
@@ -382,7 +382,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 381,Enviar rolagem para o log da campanha com um clique.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 382,"Receber do Mestre dano, condições e Espiritualidade gasta, com confirmação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 383,Mestre aprova digestão e experiência pela própria ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
-384,"Avisos do Mestre aparecem no topo da ficha, não em pop-up.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+384,"Avisos do Mestre aparecem no topo da ficha, não em pop-up.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v31),,Aviso do Mestre e link do canal no Discord no topo da campanha e da ficha vinculada
 385,Ficha mostra a cena atual da campanha (nome e lugar).,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 386,"Mostrar aliados da mesa com Integridade resumida, se a campanha permitir.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 387,Iniciativa da campanha visível na ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
@@ -398,7 +398,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 397,"Ficha com versão da campanha e versão pessoal, se o jogador quiser testar builds.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 398,Contador de sessões ligado à campanha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 399,"Chat curto da mesa só se a campanha não usar Discord, desligado por padrão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
-400,"Link para o canal da campanha no Discord, se houver.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+400,"Link para o canal da campanha no Discord, se houver.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v31),,Aviso do Mestre e link do canal no Discord no topo da campanha e da ficha vinculada
 401,"Carregar os dados de um Caminho só quando ele é aberto, em vez de `ficha-data.js` inteiro (~1,47 MB).","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 402,"Separar os textos longos das habilidades dos números, e carregar os textos sob demanda.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 403,"Fontes em woff2 com subset latino, no lugar dos 472 KB de CSS de fontes.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,

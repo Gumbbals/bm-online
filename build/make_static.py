@@ -7,7 +7,7 @@ BASE='https://beyonders-mysteries.web.app'
 D=json.load(open(os.path.join(W,'data','caminhos.json'),encoding='utf8'))
 S=json.load(open(os.path.join(W,'data','sheet.json'),encoding='utf8'))
 KEYS=[p[0] for p in S['P']]
-ART={'Fool':'fool','Door':'door','Error':'error','Visionary':'visionary','Sun':'sun','Tyrant':'tyrant','Hanged Man':'hanged','White Tower':'whitetower','Darkness':'darkness','Death':'death','Twilight Giant':'twilight','Red Priest':'redpriest','Demoness':'demoness','Hermit':'hermit','Black Emperor':'blackemperor','Justiciar':'justiciar','Mother':'mother','Moon':'moon','Chained':'chained','Abyss':'abyss','Wheel of Fortune':'wheel'}
+ART={'Fool':'fool','Door':'door','Error':'error','Visionary':'visionary','Sun':'sun','Tyrant':'tyrant','Hanged Man':'hanged','White Tower':'whitetower','Darkness':'darkness','Death':'death','Twilight Giant':'twilight','Red Priest':'redpriest','Demoness':'demoness','Hermit':'hermit','Black Emperor':'blackemperor','Justiciar':'justiciar','Mother':'mother','Moon':'moon','Chained':'chained','Abyss':'abyss','Wheel of Fortune':'wheel','Paragon':'paragon'}
 e=lambda x:html.escape(str(x),quote=True)
 slug=lambda k:re.sub(r'[^a-z0-9]+','-',k.lower()).strip('-')
 TODAY=datetime.date.today().isoformat()

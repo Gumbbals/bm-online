@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T15:00',['Retrato do Paragon e aviso do Mestre','Paragon portrait and GM notice'],[
+  ['O Caminho do Paragon ganhou retrato, como os outros 21. A arte veio da comunidade; se é sua, fale conosco no Discord.','The Paragon Pathway now has a portrait, like the other 21. The art came from the community; if it is yours, tell us on Discord.'],
+  ['Campanhas: o Mestre escreve um aviso para a mesa e põe o link do canal no Discord. Os dois aparecem no topo da campanha e das fichas vinculadas, sem pop-up.','Campaigns: the GM writes a notice for the table and adds the Discord channel link. Both show at the top of the campaign and of linked sheets, with no pop-up.']]],
  ['2026-12-06T12:00',['Desfazer e leitura ajustável','Undo and adjustable reading'],[
   ['Arquivou ou excluiu uma ficha sem querer? O aviso traz "Desfazer" por alguns segundos.','Archived or deleted a sheet by mistake? The notice offers "Undo" for a few seconds.'],
   ['Compêndio: aumente ou diminua o texto das habilidades e espace as linhas; a escolha fica lembrada.','Compendium: make ability text larger or smaller and widen the line spacing; your choice is remembered.']]],

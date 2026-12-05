@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v31 (2026-12-06)
+
+- Paragon: retrato `img/art/pw_paragon-{320,640}.webp`, a partir da carta enviada pelo dono (Reddit): recorte dentro da moldura e acima do título, restos de ornamento nos cantos removidos por inpainting clássico (OpenCV, sem IA generativa), contraste local leve, nitidez e vinheta. `ARTKEY` e `make_static.py` incluem o Paragon. Crédito atualizado em `#/creditos` (autor ainda não confirmado).
+- Campanha: campos `notice` (até 400 caracteres) e `link` (só `https://discord.com|discord.gg|discordapp.com`), editados no painel do Mestre com salvamento automático; `campNote` mostra os dois no topo da campanha e da ficha vinculada (`watchCampaign`). Sem mudança nas regras do Firestore.
+- `build/t_v32.py`.
+
 ## bm-v30 (2026-12-06)
 
 - `toast(m,{label,fn})`: aviso com botão (7 s). Arquivar e excluir em Minhas fichas oferecem "Desfazer" (desarquiva / restaura da lixeira).

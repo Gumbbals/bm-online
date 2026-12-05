@@ -2,9 +2,9 @@
 import {$,$$,esc,L,core,caminhos,sym,pathName,N} from './util.js';
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-export const ARTKEY={Fool:'fool',Door:'door',Error:'error',Visionary:'visionary',Sun:'sun',Tyrant:'tyrant','Hanged Man':'hanged','White Tower':'whitetower',Darkness:'darkness',Death:'death','Twilight Giant':'twilight','Red Priest':'redpriest',Demoness:'demoness',Hermit:'hermit','Black Emperor':'blackemperor',Justiciar:'justiciar',Mother:'mother',Moon:'moon',Chained:'chained',Abyss:'abyss','Wheel of Fortune':'wheel'};
+export const ARTKEY={Fool:'fool',Door:'door',Error:'error',Visionary:'visionary',Sun:'sun',Tyrant:'tyrant','Hanged Man':'hanged','White Tower':'whitetower',Darkness:'darkness',Death:'death','Twilight Giant':'twilight','Red Priest':'redpriest',Demoness:'demoness',Hermit:'hermit','Black Emperor':'blackemperor',Justiciar:'justiciar',Mother:'mother',Moon:'moon',Chained:'chained',Abyss:'abyss','Wheel of Fortune':'wheel',Paragon:'paragon'};
 const CARDW=[320,640];
-// Retrato oficial do Caminho (sem retrato para o Paragon: a arte disponível ainda não tem autor confirmado).
+// Retrato do Caminho. O do Paragon veio da comunidade (Reddit), recortado e ajustado pelo projeto; autor ainda não confirmado.
 export function pathArt(path,{cls='',sizes='(max-width:600px) 45vw, 220px',alt=''}={}){const k=ARTKEY[path];if(!k)return '';
  return `<img class="${cls}" src="img/art/pw_${k}-320.webp" srcset="${CARDW.map(w=>`img/art/pw_${k}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="320" height="451" loading="lazy" decoding="async" alt="${esc(alt)}">`}
 export function sceneArt(key,{cls='',sizes='100vw',alt='',eager=false}={}){const ws=[640,1280,1570];
@@ -38,7 +38,7 @@ const TX={pt:{
   credOff:'Arte promocional oficial de Lord of the Mysteries',credOffD:'Retratos dos Caminhos, cenários e cenas usados no site e nos livros. Direitos: Cuttlefish That Loves Diving e Qidian / Yuewen Group (阅文集团).',
   credSym:'Símbolos dos 22 Caminhos',credSymD:'Redesenhados em vetor pelo projeto a partir dos símbolos oficiais da obra.',
   credFont:'Fontes',credFontD:'Cinzel (Natanael Gama) e EB Garamond (Georg Duffner e Octavio Pardo), sob a SIL Open Font License.',
-  credNo:'O Caminho do Paragon aparece só com o símbolo: a ilustração disponível é de fã e ainda não tem o autor confirmado.'
+  credNo:'Retrato do Caminho do Paragon: carta no estilo das ilustrações oficiais, compartilhada pela comunidade no Reddit, recortada e ajustada pelo projeto (moldura e título removidos). O autor ainda não está confirmado: se a arte é sua, fale conosco no Discord para receber o crédito ou pedir a retirada.'
  },en:{
   tarotH:'Draw a card',tarotP:'Twenty-two Pathways wait above the fog. Turn a card over and see which one calls to you.',
   pick:'Pick one of the three cards.',again:'Shuffle again',make:n=>`Create a ${n}`,read:'Read the Pathway',seq9:'Sequence 9',
@@ -67,7 +67,7 @@ const TX={pt:{
   credOff:'Official Lord of the Mysteries promotional art',credOffD:'Pathway portraits, settings and scenes used on the site and in the books. Rights: Cuttlefish That Loves Diving and Qidian / Yuewen Group (阅文集团).',
   credSym:'Symbols of the 22 Pathways',credSymD:'Redrawn as vectors by the project from the official symbols of the novel.',
   credFont:'Typefaces',credFontD:'Cinzel (Natanael Gama) and EB Garamond (Georg Duffner and Octavio Pardo), under the SIL Open Font License.',
-  credNo:'The Paragon Pathway appears with its symbol only: the available illustration is fan art whose author is not yet confirmed.'
+  credNo:'Paragon Pathway portrait: a card in the style of the official illustrations, shared by the community on Reddit, cropped and adjusted by the project (frame and title removed). Its author is not yet confirmed: if the art is yours, tell us on Discord to be credited or to have it removed.'
  }};
 export const x=()=>TX[L];
 // Estado vazio com arte e uma ação clara.
