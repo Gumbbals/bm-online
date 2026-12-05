@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T01:00',['Privacidade mais clara e próxima sessão na lista','Clearer privacy page and next session in the list'],[
+  ['Privacidade: explica a cópia diária das fichas (só no seu navegador) e por que não há aviso de cookies: o site não usa cookies de rastreio.','Privacy: explains the daily sheet backup (only in your browser) and why there is no cookie banner: the site uses no tracking cookies.'],
+  ['Campanhas: a lista mostra a data da próxima sessão de cada mesa, no seu horário.','Campaigns: the list shows each table\'s next session date, in your own time.']]],
  ['2026-12-06T23:00',['Guia para o Mestre e "Sou Mestre" no início','GM guide and "I am the GM" on the home page'],[
   ['Novo guia "Para o Mestre", com as tabelas do capítulo 10 (ciclo da sessão, interlúdios, recompensas, fechamento de arcos) e um resumo do que a campanha do site oferece.','New "For the GM" guide, with the chapter 10 tables (session cycle, interludes, rewards, closing arcs) and a summary of what the site\'s campaigns offer.'],
   ['O início agora tem três caminhos claros: criar personagem, minhas fichas e Sou Mestre, além do link para os guias.','The home page now has three clear paths: create a character, my sheets and I am the GM, plus a link to the guides.']]],

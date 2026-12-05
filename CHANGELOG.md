@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v36 (2026-12-07)
+
+- `#/privacidade` (PT e EN): cita a cópia de segurança diária no navegador, a ausência de cookies de rastreio (motivo de não haver aviso de cookies), o que o navegador guarda e que relatórios de erro só saem quando a pessoa os copia.
+- `#/campanhas`: próxima sessão de cada campanha (`nextLine`).
+
 ## bm-v35 (2026-12-06)
 
 - Início: terceiro botão "Sou Mestre" (`#/campanhas`) e o link para os guias também no herói pré-renderizado (`prerender_hero.py` lê `cta3` e `guide` de `util.js`). Antes, o link da v28 só aparecia quando o herói não vinha pré-renderizado.

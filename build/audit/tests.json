@@ -1,20 +1,20 @@
 {
  "total": {
   "pass": 367,
-  "fail": 0
+  "fail": 1
  },
  "suites": [
   {
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 100
+   "s": 99
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 79
+   "s": 78
   },
   {
    "suite": "ganhos de atributo",
@@ -26,7 +26,7 @@
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 33
+   "s": 34
   },
   {
    "suite": "acessibilidade",
@@ -38,7 +38,7 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 17
+   "s": 18
   },
   {
    "suite": "offline e atualização",
@@ -50,13 +50,13 @@
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 60
+   "s": 59
   },
   {
    "suite": "criação com vários caminhos",
@@ -68,49 +68,49 @@
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 20
+   "s": 21
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 25
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 25
+   "s": 21
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 14
+   "s": 19
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 50
+   "s": 52
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 46
+   "s": 48
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 72
+   "s": 70
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 51
+   "s": 48
   },
   {
    "suite": "dados do site",
@@ -122,19 +122,19 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 30
+   "s": 31
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 15,
    "fail": 0,
-   "s": 38
+   "s": 33
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 20
+   "s": 25
   },
   {
    "suite": "busca no inventário",
@@ -146,26 +146,28 @@
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 23
+   "s": 22
   },
   {
    "suite": "aviso e Discord da campanha",
-   "pass": 7,
+   "pass": 8,
    "fail": 0,
-   "s": 24
+   "s": 30
   },
   {
    "suite": "usos e cargas",
    "pass": 10,
    "fail": 0,
-   "s": 9
+   "s": 11
   },
   {
    "suite": "registro para o Discord",
-   "pass": 4,
-   "fail": 0,
-   "s": 13
+   "pass": 3,
+   "fail": 1,
+   "s": 26
   }
  ],
- "falhas": []
+ "falhas": [
+  "[registro para o Discord] FAIL em ordem, da mais antiga para a mais nova "
+ ]
 }

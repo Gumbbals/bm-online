@@ -36,3 +36,13 @@ with sync_playwright() as p:
   nx=pg.evaluate(f"JSON.parse(localStorage.getItem('FAKEFB'))['campaigns/{cid}'].next")
   ok(nx==1894309200000,'guardado como instante único (18:00 em São Paulo = 21:00 UTC)',nx)
   ok(not errs,'sem erros',errs[:2]);b.close()
+# lista de campanhas mostra a próxima sessão
+with sync_playwright() as p:
+  b=p.chromium.launch();c=b.new_context(timezone_id='America/Sao_Paulo')
+  c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page()
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'u_gm4',displayName:'Mestre',email:'g@t'}))")
+  pg.goto(B+'index.html#/fichas');pg.wait_for_timeout(1500)
+  pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Mesa Lista','');await s.updateCampaign(id,{next:1894309200000});return id})()")
+  pg.goto(B+'index.html#/campanhas');pg.wait_for_selector('.nxt',timeout=15000);ok('18:00' in pg.locator('.nxt').first.text_content(),'lista de campanhas mostra a próxima sessão',pg.locator('.nxt').first.text_content())
+  b.close()
