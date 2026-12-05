@@ -245,6 +245,9 @@ header{overflow-x:clip}
 
 .sess .sessrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}.sess .sessnote{flex:1 1 320px;min-width:0}.sess .sessnote textarea{min-height:56px}.sess .sessrnd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sess .sessnote p{margin:4px 0 0}
 @media print{.sess{display:none}}
+
+.ctr{flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.ctr .step .u-sq44{width:44px}.ctr select{width:auto}
+.row.ctr>input.u-f1{flex:1 1 220px!important;min-width:0}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -495,6 +498,14 @@ function qrCard(d){const q=qrList();
  return `<div class="card span qr"><h2>Quick rolls</h2><div class="qrrow">${q.map((x,i)=>`<button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
   <p class="sm">One tap rolls the pool with your current conditions and penalties. Your last rolls replace these.</p><div id="qout" data-nolive></div></div>`}
 
+// Usos e cargas: contadores livres (cena, dia ou sem recarga). A Nova cena recarrega os de cena; o descanso, também os de dia.
+function ctrCard(){const C=S.ctr||[];const R={scene:'per scene',day:'per day',none:'no refill'};
+ return `<div class="card span"><h2>Uses and charges</h2><p class="sm">Limited powers, Advantages with uses, talisman charges, ammunition. A new scene refills the per-scene ones; a rest refills those too, and the per-day ones.</p>
+  ${C.map((c,i)=>`<div class="row ctr"><input type="text" data-iv="ctr:${i}:n" value="${esc(c.n||'')}" placeholder="What it counts" aria-label="What it counts" class="u-f1 u-mw0">
+   <span class="step"><button data-act="ctrdn" data-ci="${i}" aria-label="use one">−</button><b>${+c.v||0}</b><span class="sm">/</span><input type="text" inputmode="numeric" data-iv="ctr:${i}:m" value="${esc(c.m??1)}" aria-label="Maximum" class="u-sq44"><button data-act="ctrup" data-ci="${i}" aria-label="refill one">+</button></span>
+   <select data-iv="ctr:${i}:r" aria-label="Refill">${Object.entries(R).map(([k,v])=>`<option value="${k}" ${(c.r||'scene')===k?'selected':''}>${v}</option>`).join('')}</select><button data-del="ctr:${i}" aria-label="Remove">×</button></div>`).join('')}
+  <div class="u-row u-mt8"><button data-act="addctr">+ Counter</button>${C.length?'<button data-act="newscene">New scene</button>':''}</div></div>`}
+function ctrRefill(kinds){(S.ctr||[]).forEach(c=>{if(kinds.includes(c.r||'scene'))c.v=Math.max(0,+c.m||0)})}
 function play(d){
  const m=M(d),md=mods(d,m,null,'seq');
  const boxes=[...S.dmg].sort((a,b)=>'ALB '.indexOf(a||' ')-'ALB '.indexOf(b||' '));
@@ -505,6 +516,7 @@ function play(d){
  return `${qrCard(d)}
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
   <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div></div>
+ ${ctrCard()}
  <div class="card span"><h2${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1} ${b||'empty'}">${b||''}</button>`).join('')}</div>
   <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
@@ -829,7 +841,7 @@ function runInterlude(d){const m0=M(d),out=[];
  S.cvr=0;S.upk=0;S.auu=0;S.rev1=false;const nt=$('#i_nt').value.trim();S.snote='';S.rnd=0;S.jr=S.jr||[];S.jr.unshift({t:sessT(S.sess||1),x:[nt,...out].filter(Boolean).join('\n')});S.sess=(S.sess||1)+1;
  S.log.unshift('Interlude: '+out.join(' '));
  $('#ovc').innerHTML=`<h2>Interlude done</h2>${cvh}${out.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">Saved to the Journal. Big-gap rituals reset for the new week.</p><button class="pri" data-act="close">Close</button>`;render()}
-function rest(d,long){const sta=d.fin('Stamina');let n;S.supp=0;S.suppUsed=false;
+function rest(d,long){const sta=d.fin('Stamina');let n;S.supp=0;S.suppUsed=false;ctrRefill(long?['scene','day']:['scene']);
  if(long){S.dmg=S.dmg.map(x=>x==='B'?'':x);const hasL=S.dmg.includes('L');n=hasL?sta:Math.ceil(sta/2);const t=hasL?'L':'A';
   for(let k=0;k<n;k++){const i=S.dmg.indexOf(t);if(i<0)break;S.dmg[i]=''}
   const m=M(d);S.san=Math.max(0,(S.san||0)-1);if(m.bi<3)S.detT=Math.min(Math.max(0,S.det-S.san),S.detT+1);S.exh=0;S.spi=d.spiM;S.openrit=false;
@@ -1186,6 +1198,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
  if(act==='rndz'){S.rnd=0;render();return}
+ if(act==='addctr'){S.ctr=S.ctr||[];S.ctr.push({n:'',v:1,m:1,r:'scene'});render();return}
+ if(act==='ctrdn'||act==='ctrup'){const c=(S.ctr||[])[+ds.ci];if(c){c.v=Math.max(0,Math.min(+c.m||0,(+c.v||0)+(act==='ctrup'?1:-1)))}render();return}
+ if(act==='newscene'){ctrRefill(['scene']);S.log.unshift('New scene: per-scene uses refilled.');render();return}
  if(act==='interlude'){interludeDlg(d);return}
  if(act==='doint'){runInterlude(d);return}
  if(act==='srest'||act==='lrest'){rest(d,act==='lrest');return}

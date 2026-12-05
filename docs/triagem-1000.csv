@@ -135,7 +135,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 134,Grande Antigo: barra do Ritual de Acomodação Sefirótica com a meta de sucessos e o acumulado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 135,"Opção ""sandbox"" para pular o Ritual de Acomodação, prometida no Discord, como interruptor da campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 136,"Vantagens e Defeitos com o efeito em jogo escrito na própria ficha, não só o nome.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Vantagens e Defeitos do livro mostram o efeito escrito na ficha (advRow)
-137,"Marcar quais Vantagens já foram usadas na sessão, quando elas têm uso limitado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+137,"Marcar quais Vantagens já foram usadas na sessão, quando elas têm uso limitado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 138,"Idade, aparência e marcas físicas que mudam com a Semelhança e com o Distúrbio, em campo próprio.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 139,"Bloco de contatos e aliados com nome, ligação e o que devem ao personagem.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Bloco Pessoas no Diário
 140,"Bloco de organizações (Falcões da Noite, Punidores, Clube do Tarô) com cargo e reputação.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
@@ -170,7 +170,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 169,Busca dentro do inventário quando ele passa de 20 itens.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v29),,Busca no inventário com mais de 12 itens
 170,"Ícones simples por tipo de item, sem imagens pesadas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 171,"Itens criados pelo jogador marcados como homebrew, para o Mestre aprovar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
-172,Talismãs e amuletos com cargas e o teste de criação registrado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+172,Talismãs e amuletos com cargas e o teste de criação registrado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 173,Objetos selados de terceiros que o personagem carrega com o risco de contaminação explicado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 174,"Peso de itens místicos ignorado por padrão, para não punir quem joga sem regra de carga.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 175,"Botão ""Equipar"" que coloca a arma no painel de ataques rápidos da aba Jogo.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
@@ -295,7 +295,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 294,"Habilidades passivas mostradas com fundo diferente, sem botão de rolar.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 295,"Filtro de habilidades por uso: combate, investigação, social, utilidade.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 296,Recolher o texto longo da habilidade e mostrar só a linha de custo e teste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
-297,"Marcar habilidades de uso limitado por cena ou por dia, com contador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+297,"Marcar habilidades de uso limitado por cena ou por dia, com contador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 298,Habilidades com duração mostram um temporizador de rodadas quando ativadas.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 299,"Visão Espiritual com botão próprio e indicador ""ativa"", porque é usada o tempo todo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 300,"Adivinhação com o método escolhido (sonho, pêndulo, espelho) e a dificuldade da Sequência.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Adivinhação

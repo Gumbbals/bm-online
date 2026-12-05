@@ -213,3 +213,6 @@ header{overflow-x:clip}
 
 .sess .sessrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}.sess .sessnote{flex:1 1 320px;min-width:0}.sess .sessnote textarea{min-height:56px}.sess .sessrnd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sess .sessnote p{margin:4px 0 0}
 @media print{.sess{display:none}}
+
+.ctr{flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.ctr .step .u-sq44{width:44px}.ctr select{width:auto}
+.row.ctr>input.u-f1{flex:1 1 220px!important;min-width:0}

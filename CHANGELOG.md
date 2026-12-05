@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v32 (2026-12-06)
+
+- Ficha, aba Jogo: card "Usos e cargas" (`S.ctr`: nome, atual, máximo, recarga por cena/dia/nenhuma). "Nova cena" recarrega os de cena (registrado no log); `rest()` recarrega os de cena e, no descanso longo, também os de dia. Só contagem, sem aplicar regra.
+- `build/t_v33.py`.
+
 ## bm-v31 (2026-12-06)
 
 - Paragon: retrato `img/art/pw_paragon-{320,640}.webp`, a partir da carta enviada pelo dono (Reddit): recorte dentro da moldura e acima do título, restos de ornamento nos cantos removidos por inpainting clássico (OpenCV, sem IA generativa), contraste local leve, nitidez e vinheta. `ARTKEY` e `make_static.py` incluem o Paragon. Crédito atualizado em `#/creditos` (autor ainda não confirmado).

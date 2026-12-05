@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T17:00',['Usos e cargas na aba Jogo','Uses and charges on the Play tab'],[
+  ['Conte usos por cena ou por dia, cargas de talismã e munição. "Nova cena" recarrega os de cena; o descanso recarrega também os de dia. A ficha só registra: a regra continua com a mesa.','Track uses per scene or per day, talisman charges and ammunition. "New scene" refills the per-scene ones; a rest also refills the per-day ones. The sheet only keeps count: the rule stays with the table.']]],
  ['2026-12-06T15:00',['Retrato do Paragon e aviso do Mestre','Paragon portrait and GM notice'],[
   ['O Caminho do Paragon ganhou retrato, como os outros 21. A arte veio da comunidade; se é sua, fale conosco no Discord.','The Paragon Pathway now has a portrait, like the other 21. The art came from the community; if it is yours, tell us on Discord.'],
   ['Campanhas: o Mestre escreve um aviso para a mesa e põe o link do canal no Discord. Os dois aparecem no topo da campanha e das fichas vinculadas, sem pop-up.','Campaigns: the GM writes a notice for the table and adds the Discord channel link. Both show at the top of the campaign and of linked sheets, with no pop-up.']]],

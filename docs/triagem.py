@@ -64,6 +64,7 @@ put('Feito (bm-v29)',[781],'Títulos do Diário nascem no idioma da ficha; conte
 put('Feito (bm-v30)',[933,932],'Desfazer no aviso em vez de confirmação (arquivar, excluir); confirmação só no destrutivo')
 put('Feito (bm-v30)',[575,816],'Compêndio: tamanho do texto e espaçamento de linha ajustáveis')
 put('Feito (bm-v31)',[384,400],'Aviso do Mestre e link do canal no Discord no topo da campanha e da ficha vinculada')
+put('Feito (bm-v32)',[297,137,172],'Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  136:'Vantagens e Defeitos do livro mostram o efeito escrito na ficha (advRow)',
