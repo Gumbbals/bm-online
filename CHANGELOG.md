@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v28 (2026-12-06)
+
+- `#/guia` e `#/guia/<pocao|perda|troca>` (more.js): intro curta + tabelas do Livro de Regras achadas por capítulo e título em inglês (não por posição). Link no início ("Novo no sistema?"), no rodapé e na busca. Rewrites do Hosting para `/faq` e `/guia`.
+- Início: "Continuar lendo o compêndio" (`bm-lastread`).
+- Tabelas: `th scope="row"` sem o estilo de cabeçalho (correção da v26).
+- `build/t_v28.py`.
+
 ## bm-v27 (2026-12-06)
 
 **Ficha**

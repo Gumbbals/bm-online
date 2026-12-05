@@ -5,7 +5,7 @@ Firebase sob demanda, troca de caminho. As regras do Firestore têm suíte próp
 import subprocess,os,sys,socket,time,re,json
 H=os.path.dirname(os.path.abspath(__file__));B=os.path.dirname(H);W=os.path.join(B,'..','www')
 SUITES=[('nuvem',H,'cloud.py'),('fluxos',H,'flows.py'),('ganhos de atributo',H,'efx.py'),('carregamento',B,'t_c3.py'),
-        ('acessibilidade',B,'t_c4.py'),('Firebase sob demanda',B,'t_lazyfb.py'),('offline e atualização',B,'t_c8.py'),('estático e SEO',B,'t_seo.py'),('distribuição sugerida',B,'t_c6.py'),('criação com vários caminhos',B,'t_c6b.py'),('campanha',B,'t_c7.py'),('busca de tarefas',B,'t_c8b.py'),('personagens prontos',B,'t_c6c.py'),('tabelas do livro',B,'t_tables.py'),('início, glossário e erratas',B,'t_more.py'),('FAQ, exportar e Grande Antigo',B,'t_v24.py'),('poção, busca e cópia de segurança',B,'t_v25.py'),('arquivar, tabelas e relatório',B,'t_v26.py'),('dados do site',B,'t_data.py'),('diário, conta e Perda de Controle',B,'t_v27.py')]
+        ('acessibilidade',B,'t_c4.py'),('Firebase sob demanda',B,'t_lazyfb.py'),('offline e atualização',B,'t_c8.py'),('estático e SEO',B,'t_seo.py'),('distribuição sugerida',B,'t_c6.py'),('criação com vários caminhos',B,'t_c6b.py'),('campanha',B,'t_c7.py'),('busca de tarefas',B,'t_c8b.py'),('personagens prontos',B,'t_c6c.py'),('tabelas do livro',B,'t_tables.py'),('início, glossário e erratas',B,'t_more.py'),('FAQ, exportar e Grande Antigo',B,'t_v24.py'),('poção, busca e cópia de segurança',B,'t_v25.py'),('arquivar, tabelas e relatório',B,'t_v26.py'),('dados do site',B,'t_data.py'),('diário, conta e Perda de Controle',B,'t_v27.py'),('guias e continuar lendo',B,'t_v28.py')]
 def up():
   s=socket.socket();s.settimeout(.5)
   try:s.connect(('127.0.0.1',8790));return True

@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 305,
+  "pass": 318,
   "fail": 0
  },
  "suites": [
@@ -8,13 +8,13 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 101
+   "s": 99
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 78
+   "s": 79
   },
   {
    "suite": "ganhos de atributo",
@@ -26,7 +26,7 @@
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 36
+   "s": 34
   },
   {
    "suite": "acessibilidade",
@@ -44,7 +44,7 @@
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 23
   },
   {
    "suite": "estático e SEO",
@@ -56,7 +56,7 @@
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 58
+   "s": 59
   },
   {
    "suite": "criação com vários caminhos",
@@ -80,7 +80,7 @@
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 25
   },
   {
    "suite": "tabelas do livro",
@@ -98,19 +98,19 @@
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 46
+   "s": 47
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 70
+   "s": 66
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 48
+   "s": 50
   },
   {
    "suite": "dados do site",
@@ -122,7 +122,13 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 31
+   "s": 32
+  },
+  {
+   "suite": "guias e continuar lendo",
+   "pass": 13,
+   "fail": 0,
+   "s": 33
   }
  ],
  "falhas": []

@@ -12,10 +12,16 @@ with sync_playwright() as p:
   t=pg.inner_text('#drev') if pg.query_selector('#drev') else ''
   ok(len(t)>60,'revelação do dia aparece',t[:80].replace('\n',' | '))
   fonts=pg.evaluate("[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)");ok(len(fonts)>=2,'fontes woff2 carregam',fonts)
-  reqs.clear();pg.goto(B+'index.html#/compendio/caminhos/Sun');pg.wait_for_timeout(3000)
+  reqs.clear();pg.goto(B+'index.html#/compendio/caminhos/Sun')
+  try:pg.wait_for_selector('#cards .acard',timeout=20000)
+  except Exception:pass
   ok(not any('caminhos.json' in u for u in reqs),'página do Sol baixa só um Caminho',[u.split('/')[-1] for u in reqs if '/data/' in u])
   n=pg.eval_on_selector_all('#cards .acard','e=>e.length');ok(n>0,'habilidades do Sol aparecem',n)
-  pg.fill('#q','sol');pg.wait_for_timeout(7000);r=pg.inner_text('#cards')[:80];ok('caminhos.json' in ' '.join(reqs) and pg.eval_on_selector_all('#cards .acard','e=>e.length')>0,'busca baixa tudo e acha',r.replace('\n',' | '))
+  pg.fill('#q','sol')
+  for _ in range(100):
+    if 'caminhos.json' in ' '.join(reqs) and pg.eval_on_selector_all('#cards .acard','e=>e.length')>0:break
+    pg.wait_for_timeout(250)
+  r=pg.inner_text('#cards')[:80];ok('caminhos.json' in ' '.join(reqs) and pg.eval_on_selector_all('#cards .acard','e=>e.length')>0,'busca baixa tudo e acha',r.replace('\n',' | '))
   pg.goto(B+'index.html#/compendio/escada');pg.wait_for_timeout(2500);ok('·' in pg.inner_text('#cb') and 'undefined' not in pg.inner_text('#cb'),'escada sem undefined')
   pg.goto(B+'index.html#/compendio/cartas');pg.wait_for_timeout(2500);ok('NaN' not in pg.inner_text('#cb') and 'undefined' not in pg.inner_text('#cb'),'cartas sem NaN/undefined')
   # ficha: aba Habilidades em EN e PT

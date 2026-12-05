@@ -387,6 +387,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T07:00',['Guias com as tabelas do livro e "continuar lendo"','Guides with the book tables and "continue reading"'],[
+  ['Guias: como funciona uma poção, como funciona a Perda de Controle e troca de caminho, cada um com as tabelas do Livro de Regras que regem o assunto.','Guides: how a potion works, how Loss of Control works and switching Pathways, each with the Rulebook tables that govern the topic.'],
+  ['O início lembra o último Caminho e Sequência que você leu no compêndio.','The home page remembers the last Pathway and Sequence you read in the compendium.'],
+  ['Tabelas: a primeira coluna volta a ser lida em texto normal.','Tables: the first column reads as normal text again.']]],
  ['2026-12-06T04:00',['Diário com busca, conta mais clara e "selagem" em todo o site','Searchable journal, clearer account page and consistent terms'],[
   ['Diário da ficha: busca por palavra, fixar uma entrada no topo e exportar tudo em Markdown.','Sheet journal: search by word, pin an entry to the top and export everything as Markdown.'],
   ['Conta: quantas fichas estão na conta e quantas só neste aparelho, com um botão para baixar todas.','Account: how many sheets are in your account and how many only on this device, with a button to download them all.'],
