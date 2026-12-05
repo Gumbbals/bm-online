@@ -26,6 +26,16 @@ put('Feito (bm-v23)',[8,792],'LivePix só na interface PT; Apoia.se nas duas')
 put('Feito (bm-v23)',[433,434,435,437,459,460],'Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar')
 put('Feito (bm-v23)',[509,198,516,628],'Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)')
 put('Feito (bm-v23)',[865,410,863],'i18n da ficha dividido: i18n-ui.json (242 KB) primeiro, textos longos depois; ficha PT abre em ~1,6 s (antes ~6 s)')
+# ---------- Feito no bm-v24 ----------
+put('Feito (bm-v24)',[40,42,849,852],'#/faq (data/faq.json), a partir das respostas do autor no Discord')
+put('Feito (bm-v24)',[134,135,248,355,513,604],'Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox')
+put('Feito (bm-v24)',[54,55],'Ficha: aba lembrada (bm-tab); ficha pronta abre em Jogo')
+put('Feito (bm-v24)',[257,812],'Integridade na metade ou menos com cor e etiqueta em texto')
+put('Feito (bm-v24)',[251,894,931],'Campos de número: inputmode numérico e roda do mouse desligada no campo focado')
+put('Feito (bm-v24)',[436],'Dados da ficha e do rolador com crypto.getRandomValues')
+put('Feito (bm-v24)',[216,223,748,418,419],'Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)')
+put('Feito (bm-v24)',[57],'Aviso ao fechar com alteração na nuvem pendente')
+put('Feito (bm-v24)',[417,853,850],'Tela de erro com rota, versão e Discord')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  6:'Ponto de novidade no rodapé (eng.newsUnseen)',15:'Rodapé com Discord, Drive, créditos, privacidade',16:'Menu com 5 itens',17:'aria-current com sublinhado dourado',21:'Botão ← Fichas na ficha',22:'Atalho / abre a busca (x.js)',25:'Busca sem acento (fold)',
@@ -40,7 +50,7 @@ JF={
  501:'Compêndio → Tabelas',502:'Tabelas HTML reais',511:'Coluna Grande Antigo corrigida',519:'Condições no Escudo do Narrador',616:'Campanha acompanha as fichas ao vivo',676:'Modo sessão (sess.js)',741:'Entrar com Google e e-mail; site inteiro sem conta',747:'Levar meus dados e ir (move.js)',765:'Ficha local preservada',771:'Troca de idioma sem recarregar',773:'Teste t_ptscan.py',
  796:'Axe nos testes (t_c4.py)',801:'Diálogos com foco preso (bm-v18)',806:'aria-live',809:'prefers-reduced-motion',810:'Alvos de 44 px',826:'Sem rastreadores',828:'#/privacidade',860:'#/novidades em linguagem de jogador',861:'Testes de carregamento (t_c3.py)',864:'data/cam/ por Caminho',869:'preload de fontes',873:'Firebase sob demanda (t_lazyfb.py)',
  881:'Service Worker com pré-cache',882:'Versão bm-vN',883:'Aviso de versão nova',886:'Manifesto',887:'Atalhos do app',888:'Abre offline',906:'tokens.css',908:'Escala de 7 tamanhos (bm-v22)',909:'Cinzel + EB Garamond',915:'Estados vazios (emptyState)',921:'favicon.svg',922:'img/og.jpg',925:'Toasts',
- 943:'#/comunidade',947:'Contador do Discord',960:'Content-Security-Policy',961:'esc() em todo texto',965:'build/rules_test no emulador',968:'nosniff, Referrer-Policy, Permissions-Policy',969:'Páginas estáticas com título próprio',970:'sitemap.xml',971:'robots.txt',974:'/ver/?f= com OG (bm-v22)',979:'Suíte Playwright no CI',983:'GitHub Actions publica',989:'make_static.py',991:'Auditoria de 15 critérios',994:'DEPLOY.md'}
+ 943:'#/comunidade',947:'Contador do Discord',960:'Content-Security-Policy',961:'esc() em todo texto',965:'build/rules_test no emulador',968:'nosniff, Referrer-Policy, Permissions-Policy',969:'Páginas estáticas com título próprio',972:'/ver com noindex',53:'Selo Neste navegador nos cartões de ficha',28:'move.js no domínio antigo',289:'Nova cena (newscene)',448:'Copiar para o Discord (copyd)',253:'Copiar rolagem (copyd)',970:'sitemap.xml',971:'robots.txt',974:'/ver/?f= com OG (bm-v22)',979:'Suíte Playwright no CI',983:'GitHub Actions publica',989:'make_static.py',991:'Auditoria de 15 critérios',994:'DEPLOY.md'}
 for n,e in JF.items():
   if n not in S:S[n]=('Já feito',e)
 # ---------- Descartado / fora do código ----------

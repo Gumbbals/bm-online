@@ -614,3 +614,4 @@ body.has-movebar{padding-bottom:132px}
 .gl .sysr td{font-weight:600}
 .err-e{margin:0 0 16px}.err-e h2{margin:.2em 0 .4em}.err-e ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
 @media (max-width:720px){.contin{grid-template-columns:1fr}}
+.faq{display:grid;gap:10px}.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.faq details p{margin:8px 0 0}

@@ -74,7 +74,10 @@ document.addEventListener('keydown',e=>{const ov=document.getElementById('ov');i
  if(!f.length){e.preventDefault();return}const a=f[0],z=f[f.length-1];
  if(e.shiftKey&&(document.activeElement===a||!ov.contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(document.activeElement===z||!ov.contains(document.activeElement))){e.preventDefault();a.focus()}});
 const TT=x=>document.documentElement.lang==='pt-BR'&&window.BM_tr?window.BM_tr(x):x;const esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function decorate(root){a11y();
+// Campos de número: teclado numérico no celular (inputmode) e a roda do mouse não muda o valor sem querer.
+function numFields(root){(root||document).querySelectorAll('input[type=number]:not([inputmode])').forEach(i=>i.setAttribute('inputmode','numeric'))}
+addEventListener('wheel',e=>{const t=e.target;if(t&&t.type==='number'&&document.activeElement===t)t.blur()},{passive:true});
+function decorate(root){a11y();numFields(root);
  (root||document).querySelectorAll('.card h2').forEach(h=>{if(h.querySelector('.ic'))return;const t=h.textContent.trim();const m=MAP.find(([r])=>r.test(t));const k=m?m[1]:'star';
   const sp=document.createElement('span');sp.className='ic'+(k==='SYM'?' sym':'');sp.innerHTML=k==='SYM'?sym(curPath()):IC[k];h.prepend(sp);
   // fonte da regra: capítulo e seção do livro logo abaixo do título do card

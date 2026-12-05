@@ -44,6 +44,15 @@ async function glossary(el){const s=T();el.innerHTML=`<p class="empty"><span cla
  $('#gq',el).oninput=draw;draw();
 }
 
+// ---------- perguntas frequentes (#/faq) ----------
+// Respostas tiradas do que o autor respondeu nos fóruns do Discord e do funcionamento do site; no máximo 12.
+async function faq(el,a){const s=T();el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
+ let Q=[];try{Q=await fetch('data/faq.json').then(r=>r.json())}catch(e){}const k=L==='pt'?'pt':'en';
+ const open=(a&&a[0])||'';
+ el.innerHTML=`<div class="head"><div><div class="kick">${esc(s.refK)}</div><h1>${esc(s.fT)}</h1><p class="sub">${esc(s.fSub)}</p></div><div class="row"><a class="btn ghost" href="discord/" data-discord>${esc(s.eDisc)}</a></div></div>
+  <div class="faq">${Q.slice(0,12).map(x=>`<details class="panel" id="q-${esc(x.k)}"${open===x.k?' open':''}><summary><b>${esc(x[k][0])}</b></summary><p>${esc(x[k][1])}</p></details>`).join('')}</div>
+  <p class="muted sm" style="margin-top:18px">${esc(s.fMore)} <a href="${'https://drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ'}" target="_blank" rel="noopener">${esc(s.fBooks)}</a> · <a href="#/glossario">${esc(s.gT)}</a> · <a href="#/erratas">${esc(s.eT)}</a></p>`}
+
 // ---------- erratas (#/erratas) ----------
 async function errata(el){const s=T();el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
  let E=[];try{E=await fetch('data/erratas.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
@@ -61,17 +70,19 @@ async function version(el){const s=T();let v='?',sz='?';
   <table class="t lt"><tbody><tr><th scope="row">${esc(s.vV)}</th><td><code>${esc(v)}</code></td></tr><tr><th scope="row">${esc(s.vC)}</th><td>${esc(sz)}</td></tr><tr><th scope="row">${esc(s.vL)}</th><td>${esc((loc/1024).toFixed(0))} KB</td></tr><tr><th scope="row">${esc(s.vN)}</th><td>${navigator.onLine?esc(s.on):esc(s.off)}</td></tr></tbody></table>
   <p><a class="btn ghost" href="#/novidades">${esc(s.eNews)}</a> <a class="btn ghost" href="#/erratas">${esc(s.eT)}</a></p></article>`}
 
-export const routes={rolar:goto('#/compendio/rolador'),referencia:goto('#/compendio/escudo'),glossario:glossary,erratas:errata,versao:version};
+export const routes={rolar:goto('#/compendio/rolador'),referencia:goto('#/compendio/escudo'),glossario:glossary,faq,erratas:errata,versao:version};
 
 const PT={now:'agora mesmo',min:m=>`há ${m} min`,hour:h=>`há ${h} h`,day:d=>d===1?'ontem':`há ${d} dias`,unnamed:'Sem nome',seq:n=>`Sequência ${n}`,
  contK:'Bem-vindo de volta',contT:'Continue de onde parou',wizT:'Sua criação está esperando',contB:n=>`Abrir ${n}`,wizN:(a,b)=>`Você parou no passo ${a} de ${b} da criação guiada.`,wizB:'Continuar a criação',
  refK:'Consulta',none:'Nada por aqui ainda.',
  gT:'Glossário PT↔EN',gSub:'Os termos oficiais do sistema e da tradução, nos dois idiomas. Os nomes vêm do mesmo dicionário que traduz a ficha.',gQ:'Buscar em português ou inglês',gPh:'ex.: Seer, Vidente, Flaw',gNone:'Nenhum termo encontrado.',gN:n=>`${n} ${n===1?'termo':'termos'}`,
+ fT:'Perguntas frequentes',fSub:'As dúvidas que mais aparecem no Discord, respondidas como o autor respondeu lá.',fMore:'Não achou a resposta? Pergunte no fórum de dúvidas do Discord.',fBooks:'Livros em PDF',
  eT:'Erratas',eSub:'As correções dos livros, na mesma ordem do canal de Erratas do Discord. O que já está nos PDFs e o que vem na próxima revisão.',eDisc:'Canal no Discord',eNews:'Novidades do site',ePlan:'Planejada',eDone:'Já nos PDFs',
  vT:'Versão do site',vV:'Versão publicada',vC:'Espaço usado no aparelho',vL:'Dados do B&M neste navegador',vN:'Conexão',on:'online',off:'sem internet'};
 const EN={now:'just now',min:m=>`${m} min ago`,hour:h=>`${h} h ago`,day:d=>d===1?'yesterday':`${d} days ago`,unnamed:'Unnamed',seq:n=>`Sequence ${n}`,
  contK:'Welcome back',contT:'Pick up where you left off',wizT:'Your character is waiting',contB:n=>`Open ${n}`,wizN:(a,b)=>`You stopped at step ${a} of ${b} of guided creation.`,wizB:'Continue creating',
  refK:'Reference',none:'Nothing here yet.',
  gT:'PT↔EN glossary',gSub:'The official terms of the system and the translation, in both languages. Names come from the same dictionary that translates the sheet.',gQ:'Search in Portuguese or English',gPh:'e.g. Seer, Vidente, Flaw',gNone:'No terms found.',gN:n=>`${n} ${n===1?'term':'terms'}`,
+ fT:'Frequently asked questions',fSub:'The questions that come up most on Discord, answered the way the author answered them there.',fMore:'Didn’t find it? Ask in the Discord questions forum.',fBooks:'PDF books',
  eT:'Errata',eSub:'The book corrections, in the same order as the Discord Errata channel. What is already in the PDFs and what comes in the next revision.',eDisc:'Discord channel',eNews:'Site news',ePlan:'Planned',eDone:'In the PDFs',
  vT:'Site version',vV:'Published version',vC:'Space used on this device',vL:'B&M data in this browser',vN:'Connection',on:'online',off:'offline'};

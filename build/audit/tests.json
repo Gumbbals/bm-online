@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 185,
+  "pass": 208,
   "fail": 0
  },
  "suites": [
@@ -8,13 +8,13 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 105
+   "s": 109
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 80
+   "s": 125
   },
   {
    "suite": "ganhos de atributo",
@@ -26,7 +26,7 @@
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 37
+   "s": 36
   },
   {
    "suite": "acessibilidade",
@@ -38,19 +38,19 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 17
+   "s": 18
   },
   {
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 23
+   "s": 22
   },
   {
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 15
+   "s": 14
   },
   {
    "suite": "distribuição sugerida",
@@ -92,7 +92,13 @@
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 55
+   "s": 50
+  },
+  {
+   "suite": "FAQ, exportar e Grande Antigo",
+   "pass": 23,
+   "fail": 0,
+   "s": 49
   }
  ],
  "falhas": []

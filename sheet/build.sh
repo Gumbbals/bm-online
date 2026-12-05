@@ -7,4 +7,5 @@ cd "$H/v2" && python3 build.py >/dev/null
 python3 "$H/../build/make_ficha.py" | tail -1
 cp "$H/i18n/pt_min.json" "$H/../www/data/i18n.json"
 python3 "$H/../build/split_i18n.py"
+python3 "$H/../build/export_fd.py"
 echo ficha reconstruída

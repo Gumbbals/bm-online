@@ -15,6 +15,16 @@ async def frame_name(p,v):
       except Exception:pass
     await p.wait_for_timeout(250)
   await fr.fill('#nm',v)
+async def sheet_ready(p,ms=20000,named=True):
+  # a aba só conta como aberta quando o iframe da ficha montou e já mostra o nome guardado
+  for _ in range(ms//250):
+    fr=next((f for f in p.frames if 'ficha.html' in f.url),None)
+    if fr:
+      try:
+        if await fr.locator('#nm').count() and (not named or await fr.evaluate("()=>document.querySelector('#nm').value!==''")):return True
+      except Exception:pass
+    await p.wait_for_timeout(250)
+  return False
 async def main():
   async with async_playwright() as pw:
     b=await pw.chromium.launch();ctx=await b.new_context(viewport={'width':1200,'height':900});await ctx.add_init_script(INIT)
@@ -49,7 +59,7 @@ async def main():
     ok('lixeira local: some sozinha depois de 30 dias',gone)
     # --- conflito entre duas abas (local)
     a=p;b2=await ctx.new_page();b2.on('pageerror',lambda e:errs.append(str(e)))
-    await a.goto(B+'index.html#/ficha/Lold4');await b2.goto(B+'index.html#/ficha/Lold4');await a.wait_for_timeout(2500)
+    await a.goto(B+'index.html#/ficha/Lold4');await b2.goto(B+'index.html#/ficha/Lold4');await sheet_ready(a);await sheet_ready(b2);await a.wait_for_timeout(800)
     await frame_name(a,'Versão A');await a.wait_for_timeout(4000)
     await frame_name(b2,'Versão B');await b2.wait_for_timeout(4000)
     cf=await b2.locator('#cf').count();rec=await b2.evaluate("JSON.parse(localStorage.getItem('bm-site-sheets')).Lold4")
@@ -66,7 +76,7 @@ async def main():
     await p.locator('#blank').click();await p.wait_for_timeout(2500)
     cid=p.url.split('#/ficha/')[-1]
     ok('nuvem: criar ficha na nuvem',not cid.startswith('L') and len(cid)>5,cid)
-    b2=await ctx.new_page();await b2.goto(B+'index.html#/ficha/'+cid);await b2.wait_for_timeout(2500)
+    b2=await ctx.new_page();await b2.goto(B+'index.html#/ficha/'+cid);await sheet_ready(p,named=False);await sheet_ready(b2,named=False);await b2.wait_for_timeout(1500)
     await frame_name(p,'Nuvem A');await p.wait_for_timeout(4000)
     await frame_name(b2,'Nuvem B');await b2.wait_for_timeout(4000)
     doc=await b2.evaluate(f"JSON.parse(localStorage.getItem('FAKEFB'))['sheets/{cid}']")

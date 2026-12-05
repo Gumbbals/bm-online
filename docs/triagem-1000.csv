@@ -26,7 +26,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 25,"Busca tolerante a acento e erro de digitação (""vidente"", ""vidênte"", ""vident"").","Início, navegação e estrutura (1–60)",Navegação,Já feito,,Busca sem acento (fold)
 26,"Lembrar as últimas 5 buscas no aparelho, com botão de limpar.","Início, navegação e estrutura (1–60)",Navegação,Feito (bm-v23),,"Busca bilíngue e buscas recentes com limpar (js/x.js, bm-cmdq)"
 27,Página 404 temática com link para as rotas principais e busca embutida.,"Início, navegação e estrutura (1–60)",Navegação,Feito (bm-v23),,404 com busca e atalhos (app.js notFound)
-28,"Avisar quando um link aponta para o domínio antigo e oferecer o novo, sem forçar.","Início, navegação e estrutura (1–60)",Navegação,A fazer,8,
+28,"Avisar quando um link aponta para o domínio antigo e oferecer o novo, sem forçar.","Início, navegação e estrutura (1–60)",Navegação,Já feito,,move.js no domínio antigo
 29,"Menu de conta com avatar e nome, e o idioma atual visível ao lado.","Início, navegação e estrutura (1–60)",Navegação,A fazer,8,
 30,"No celular, menu inferior de 4 ícones em vez de hambúrguer, porque a ficha é usada em pé, na mesa.","Início, navegação e estrutura (1–60)",Navegação,A fazer,8,
 31,"Separar o compêndio por livro: Livro de Regras, Volume I, II, III, IV, para o jogador saber onde está cada regra no PDF.","Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
@@ -38,9 +38,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 37,"Página de parceiros (Epoch, The Tarot Club) com descrição curta e convite, em inglês e português.","Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
 38,"Página ""/discord"" com o widget do servidor e os canais principais explicados.","Início, navegação e estrutura (1–60)",Estrutura e organização,Já feito,,/discord/
 39,"Página de homebrews da comunidade separada do conteúdo oficial, com selo ""Homebrew"".","Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
-40,FAQ curta (no máximo 12 perguntas) a partir das dúvidas repetidas no Discord.,"Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
+40,FAQ curta (no máximo 12 perguntas) a partir das dúvidas repetidas no Discord.,"Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"
 41,"Glossário PT↔EN com os termos oficiais do sistema (Defeito/Flaw, selagem, Determinação).","Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
-42,"Página ""Como imprimir"" com dicas de impressão da ficha em A4 e Carta.","Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
+42,"Página ""Como imprimir"" com dicas de impressão da ficha em A4 e Carta.","Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"
 43,"Unificar ""Perfil"" e ""Conta"" numa só página com duas abas, porque hoje são duas rotas para pouca coisa.","Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
 44,Sitemap HTML simples no rodapé para quem navega sem JavaScript.,"Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
 45,Página de status com a versão do site (`bm-vN`) e a data do último deploy.,"Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v23),,#/versao + link no rodapé
@@ -51,11 +51,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 50,"Quando chega por convite de campanha, pular a home e ir direto para ""Entrar na campanha"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
 51,"Mostrar o que mudou desde a última visita do usuário logado, numa linha.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
 52,"Avisar quando existem fichas locais que não estão na conta, com botão ""Salvar na nuvem"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Aviso ""Levar para a nuvem"" em Minhas fichas"
-53,Indicar com um ícone se cada ficha está só no aparelho ou sincronizada.,"Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
-54,"Lembrar a aba da ficha em que a pessoa estava (Jogo, Misticismo) ao reabrir.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
-55,"Abrir a ficha em modo Jogo quando o personagem já está pronto, e em Construção quando está incompleto.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
+53,Indicar com um ícone se cada ficha está só no aparelho ou sincronizada.,"Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Selo Neste navegador nos cartões de ficha
+54,"Lembrar a aba da ficha em que a pessoa estava (Jogo, Misticismo) ao reabrir.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Feito (bm-v24),,Ficha: aba lembrada (bm-tab); ficha pronta abre em Jogo
+55,"Abrir a ficha em modo Jogo quando o personagem já está pronto, e em Construção quando está incompleto.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Feito (bm-v24),,Ficha: aba lembrada (bm-tab); ficha pronta abre em Jogo
 56,Tempo de sessão: não deslogar no meio de uma sessão de jogo de quatro horas.,"Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Sessão persistente do Firebase
-57,"Ao fechar a aba com alteração não salva, um aviso nativo do navegador, só nesse caso.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
+57,"Ao fechar a aba com alteração não salva, um aviso nativo do navegador, só nesse caso.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Feito (bm-v24),,Aviso ao fechar com alteração na nuvem pendente
 58,"Link curto para compartilhar a home do projeto no Reddit, com prévia (Open Graph) bonita.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Open Graph na home
 59,"Botão ""Instalar o app"" (PWA) que aparece só depois da segunda visita, para não incomodar.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Feito (bm-v23),,Botão Instalar o app a partir da 2ª visita
 60,"Atalho na tela inicial do celular abrindo direto em ""Minhas fichas"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Atalhos no manifest (bm-v22)
@@ -132,8 +132,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 131,"Bloco de Caminhos secundários para Beyonder de múltiplos caminhos, com a forma mista indicada.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Card ""Múltiplos caminhos"""
 132,"Selo visual quando o personagem tem Dádiva Não Padrão, com a Semelhança atual.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 133,"Trilha de Semelhança de 0 a 10 com os efeitos dos degraus 3, 6, 8 e 10 escritos, vindos do Volume IV.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-134,Grande Antigo: barra do Ritual de Acomodação Sefirótica com a meta de sucessos e o acumulado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-135,"Opção ""sandbox"" para pular o Ritual de Acomodação, prometida no Discord, como interruptor da campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+134,Grande Antigo: barra do Ritual de Acomodação Sefirótica com a meta de sucessos e o acumulado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
+135,"Opção ""sandbox"" para pular o Ritual de Acomodação, prometida no Discord, como interruptor da campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 136,"Vantagens e Defeitos com o efeito em jogo escrito na própria ficha, não só o nome.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 137,"Marcar quais Vantagens já foram usadas na sessão, quando elas têm uso limitado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 138,"Idade, aparência e marcas físicas que mudam com a Semelhança e com o Distúrbio, em campo próprio.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
@@ -214,14 +214,14 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 213,"Ordem dos blocos personalizável na aba Jogo, guardada por ficha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 214,"Recolher blocos que o jogador não usa (Diário, contatos).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 215,"Abrir duas fichas lado a lado no computador, útil para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
-216,"Lista de fichas com filtro por campanha, Caminho e Sequência.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+216,"Lista de fichas com filtro por campanha, Caminho e Sequência.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 217,Arquivar personagens mortos ou aposentados sem apagar.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 218,Lápide: personagem morto ganha uma página de memória com a última entrada do Diário.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 219,Lixeira de fichas apagadas por 30 dias.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Lixeira de 30 dias
 220,Duplicar ficha com novo nome.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Duplicar ficha
 221,Importar ficha a partir do JSON exportado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Importar código
 222,"Importar ficha a partir do PDF editável dos livros, lendo os campos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Descartado,,Ler campos de PDF exige pdf.js (~400 KB) só para importar
-223,Exportar todas as fichas de uma vez em um arquivo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+223,Exportar todas as fichas de uma vez em um arquivo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 224,"Selo de ""ficha validada pelo Mestre"" com data.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 225,"Campo de tags livres na ficha (""one-shot"", ""principal"").","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 226,Ordenar fichas por última edição.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Lista ordenada por edição
@@ -246,16 +246,16 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 245,"Atualizar o texto de habilidades quando sai errata, mantendo as escolhas do jogador.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 246,Mostrar na habilidade a versão do livro de onde o texto veio.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 247,"Campo de Âncoras para Sequências altas, com contagem de Âncoras vivas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
-248,"Âncoras ligadas ao bônus do Ritual de Acomodação (+1d por Âncora viva), quando a campanha usa a regra nova.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
+248,"Âncoras ligadas ao bônus do Ritual de Acomodação (+1d por Âncora viva), quando a campanha usa a regra nova.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 249,Separar claramente o que é regra do Livro e o que é adaptação marcada nos Volumes.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 250,"Ficha de NPC simplificada (só paradas e poderes), para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
-251,"Campos numéricos com rolagem do mouse desativada, para não mudar valores sem querer.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
+251,"Campos numéricos com rolagem do mouse desativada, para não mudar valores sem querer.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
 252,Clique duplo em qualquer número da ficha abre a origem do cálculo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
-253,"Copiar uma parada pronta (""Percepção 3 + Investigação 2 = 5d"") para colar no Discord.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
+253,"Copiar uma parada pronta (""Percepção 3 + Investigação 2 = 5d"") para colar no Discord.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Já feito,,Copiar rolagem (copyd)
 254,"Tooltip de cada condição (Atordoado, Paralisado) com o efeito exato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
 255,"Datas no formato do idioma (dd/mm em PT, mm/dd em EN).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
 256,Nome do personagem no título da aba do navegador.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
-257,Cor de alerta quando Integridade cai abaixo da metade.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
+257,Cor de alerta quando Integridade cai abaixo da metade.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v24),,Integridade na metade ou menos com cor e etiqueta em texto
 258,"Ficha abre rolada para o topo, não onde parou outra ficha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
 259,"Remover campos que nenhum Caminho usa, para a ficha ficar menor.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
 260,"Nota fixa da sessão no topo da aba Jogo, apagada ao fim da sessão.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
@@ -287,7 +287,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 286,"Modo social com Lábia, Expressão, Intimidação e Etiqueta à mão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 287,Rolagens recentes do personagem em lista curta (últimas 10).,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Registro de rolagens
 288,Botão de descanso que restaura Espiritualidade e Determinação temporária conforme a regra.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Descanso curto e longo
-289,Fim de cena: limpa condições de cena e duração de efeitos.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+289,Fim de cena: limpa condições de cena e duração de efeitos.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Nova cena (newscene)
 290,"Fim de sessão: pergunta sobre digestão, experiência e Pontos de Transgressão ganhos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Interlúdio
 291,"Habilidades da Sequência agrupadas em Novas e Aprimoramentos, como nos Volumes.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 292,"Cada habilidade com custo, teste, dificuldade e efeito por sucesso em linhas separadas.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
@@ -353,7 +353,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 352,Bônus de Vantagens somados às paradas certas.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 353,Penalidades de Defeitos aplicadas nas situações descritas.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 354,Semelhança aumentada quando a regra manda (primeira forma mítica de Dádiva).,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-355,"Ritual de Acomodação com +1d por Âncora viva e corte pela metade na Falha Catastrófica, quando a regra nova estiver no livro.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
+355,"Ritual de Acomodação com +1d por Âncora viva e corte pela metade na Falha Catastrófica, quando a regra nova estiver no livro.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 356,Limite de pactos ou recursos de homebrews carregado só quando a campanha usa aquele homebrew.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 357,Cada automação registra o que fez num log curto da sessão.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 358,Desfazer qualquer automação pelo log.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
@@ -415,9 +415,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 414,"Backup local diário automático das fichas, guardando 7 dias.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
 415,Aviso quando o armazenamento local está quase cheio.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
 416,Fichas grandes (Diário longo) com aviso de tamanho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
-417,Tela de erro com o código da versão para facilitar o suporte.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
-418,Validar o JSON importado antes de substituir qualquer coisa.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
-419,Nunca sobrescrever ficha existente na importação sem perguntar.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
+417,Tela de erro com o código da versão para facilitar o suporte.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v24),,"Tela de erro com rota, versão e Discord"
+418,Validar o JSON importado antes de substituir qualquer coisa.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
+419,Nunca sobrescrever ficha existente na importação sem perguntar.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 420,Teste de migração com fichas reais antigas antes de cada deploy que mude o formato.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
 421,"Rolar a parada com dificuldade escolhida e contar sucessos, uns e sucessos líquidos como o Livro de Regras define.",Rolador de dados (421–470),Rolagem,Já feito,,Rolador da ficha conta sucessos e graus
 422,"Mostrar cada dado com cor por resultado: sucesso, falha, 1.",Rolador de dados (421–470),Rolagem,Já feito,,Dados coloridos por resultado
@@ -434,7 +434,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 433,Botão de repetir a última rolagem.,Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 434,"Histórico das últimas 50 rolagens do personagem, com data e motivo.",Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 435,"Campo opcional de motivo da rolagem (""arrombar a porta"").",Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
-436,"Gerador de números aleatórios do navegador (`crypto.getRandomValues`), não `Math.random`.",Rolador de dados (421–470),Rolagem,A fazer,2,
+436,"Gerador de números aleatórios do navegador (`crypto.getRandomValues`), não `Math.random`.",Rolador de dados (421–470),Rolagem,Feito (bm-v24),,Dados da ficha e do rolador com crypto.getRandomValues
 437,"Rolagem livre de dados comuns (1d6, 1d10, 2d20) para tabelas dos livros.",Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 438,"Rolar direto nas tabelas dos livros (olhar 1d10, Estranheza, ganchos) com o resultado escrito.",Rolador de dados (421–470),Rolagem,A fazer,2,
 439,Rolagem de iniciativa com o modificador da ficha.,Rolador de dados (421–470),Rolagem,A fazer,2,
@@ -446,7 +446,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 445,"Rolador acessível por teclado: Enter rola, setas mudam a dificuldade.",Rolador de dados (421–470),Apresentação,A fazer,2,
 446,Rolador em painel lateral no computador e em gaveta inferior no celular.,Rolador de dados (421–470),Apresentação,A fazer,2,
 447,"Resultado grande no centro e detalhes dos dados embaixo, recolhíveis.",Rolador de dados (421–470),Apresentação,A fazer,2,
-448,Copiar o resultado em texto formatado para o Discord.,Rolador de dados (421–470),Apresentação,A fazer,2,
+448,Copiar o resultado em texto formatado para o Discord.,Rolador de dados (421–470),Apresentação,Já feito,,Copiar para o Discord (copyd)
 449,Marcar a rolagem com o símbolo do Caminho quando é uma habilidade.,Rolador de dados (421–470),Apresentação,A fazer,2,
 450,"Mostrar a parada como fórmula legível: ""Manipulação 4 + Lábia 3 + 1d (Vantagem) = 8d, dif. 6"".",Rolador de dados (421–470),Apresentação,A fazer,2,
 451,"Enviar a rolagem para um canal do Discord por webhook da campanha, configurado pelo Mestre no servidor (sem token no cliente).",Rolador de dados (421–470),Integração,A fazer · G (protótipo para o dono aprovar),2,Precisa de servidor (Worker) com o webhook; protótipo antes
@@ -511,7 +511,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 510,"Calculadora de dificuldade (Sequência do efeito, investimento, modificadores).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 511,"Página das Nove Sefirot com a coluna ""Grande Antigo (título que dá nome ao grupo)"" corrigida, como já está no site.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Coluna Grande Antigo corrigida
 512,Página das Divindades Exteriores com o 1d10 do olhar e o que cada uma quer.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
-513,Página de Grandes Antigos e do Ritual de Acomodação com a regra atual e a opção sandbox.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
+513,Página de Grandes Antigos e do Ritual de Acomodação com a regra atual e a opção sandbox.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 514,"Linha do tempo das Épocas, curta, com links para os Caminhos ligados a cada uma.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 515,Mapa simples do Continente Norte e do Mar de Sonia com as cidades citadas nos livros.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 516,Página de moedas e preços de Loen para referência de mesa.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
@@ -602,7 +602,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 601,"Configuração inicial em uma tela: nome, Sequência inicial, Caminhos permitidos, livros usados, idioma.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 602,"Escolher quais volumes e homebrews valem na campanha, e a ficha dos jogadores obedece.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 603,"Regras de casa escritas pelo Mestre, exibidas na ficha de cada jogador com selo.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
-604,"Interruptores das regras opcionais: carga, automação, sandbox do Ritual de Acomodação, mutações.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
+604,"Interruptores das regras opcionais: carga, automação, sandbox do Ritual de Acomodação, mutações.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 605,"Código de convite curto e link que expira, com limite de jogadores.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 606,Aprovar ou recusar pedido de entrada.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 607,"Copiar uma campanha como modelo, sem os jogadores.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
@@ -746,7 +746,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 745,"Nome público separado do e-mail, que nunca aparece para outros jogadores.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 746,Página de conta mostrando quantas fichas estão na nuvem e quantas só no aparelho.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 747,"Botão ""Levar meus dados e ir"" mantido, com explicação do que será copiado do domínio antigo.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,Já feito,,Levar meus dados e ir (move.js)
-748,"Exportar todos os dados da conta num arquivo, a qualquer momento.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
+748,"Exportar todos os dados da conta num arquivo, a qualquer momento.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 749,Excluir a conta com confirmação e com a opção de baixar tudo antes.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 750,Sair de todos os aparelhos.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 751,Lista de aparelhos com sessão ativa.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
@@ -810,7 +810,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 809,Respeitar `prefers-reduced-motion` em todo o site.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,prefers-reduced-motion
 810,Alvos de toque com pelo menos 44 px no celular.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Alvos de 44 px
 811,Zoom de 200% sem quebrar a ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-812,"Não usar só cor para indicar dano, sucesso ou erro.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+812,"Não usar só cor para indicar dano, sucesso ou erro.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v24),,Integridade na metade ou menos com cor e etiqueta em texto
 813,"Fonte com tamanho mínimo de 16 px em campos, para o iPhone não dar zoom sozinho.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 814,Modo de alto contraste opcional.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -847,11 +847,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 846,"Botão de ajuda contextual em cada tela, abrindo a regra ou o guia daquela tela.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 847,"Guia em vídeo curto (até 2 minutos) da criação guiada, hospedado fora do site.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Descartado,,"Vídeo precisa ser gravado pelo dono, fora do site"
 848,"Tour opcional da ficha na primeira abertura, com 5 passos.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
-849,"FAQ de problemas comuns (ficha sumiu, sincronização, domínio antigo).","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
-850,Relatar erro com captura automática da versão do site e da rota.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+849,"FAQ de problemas comuns (ficha sumiu, sincronização, domínio antigo).","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"
+850,Relatar erro com captura automática da versão do site e da rota.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"Tela de erro com rota, versão e Discord"
 851,"Status do site (Firebase fora do ar) numa linha no topo, quando acontecer.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
-852,"Página ""Tenho uma ficha no domínio antigo"" com passo a passo.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
-853,Contato pelo Discord indicado em toda tela de erro.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+852,"Página ""Tenho uma ficha no domínio antigo"" com passo a passo.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"
+853,Contato pelo Discord indicado em toda tela de erro.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"Tela de erro com rota, versão e Discord"
 854,Ajuda para Mestres numa página própria.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 855,Exemplo de campanha pronta para o Mestre testar o painel.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 856,Dicas que aparecem uma vez e não voltam.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
@@ -892,7 +892,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 891,"Ficha em coluna única abaixo de 600 px, com abas no rodapé.","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 892,"Cabeçalho da ficha compacto no celular, só nome, Integridade e Espiritualidade.","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 893,Gesto de deslizar entre abas da ficha.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
-894,Teclado numérico nos campos de número (`inputmode`).,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+894,Teclado numérico nos campos de número (`inputmode`).,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
 895,Rolador em gaveta que sobe com um toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 896,Botões grandes de −/+ para Integridade e Espiritualidade.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 897,"Tela não apaga durante a sessão, se o jogador ligar (Wake Lock).","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
@@ -929,7 +929,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 928,"Ilustração pequena no vazio da lista de campanhas, com crédito.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 929,"Guia de estilo interno (cores, tipos, componentes) numa página escondida, para manter a coerência.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 930,Auditoria visual em cada rota com captura de tela a cada deploy.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
-931,Campos de número aceitam só números e mostram o limite.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
+931,Campos de número aceitam só números e mostram o limite.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
 932,"Confirmação só para ações destrutivas (apagar), nunca para salvar.","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 933,"Desfazer em vez de confirmação onde possível (""Ficha arquivada. Desfazer"").","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 934,"Textos dos botões com o verbo da ação (""Avançar de Sequência"", não ""OK"").","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
@@ -970,7 +970,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 969,Título e descrição únicos em cada página estática de Caminho.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,Páginas estáticas com título próprio
 970,"Sitemap XML com as páginas PT e EN, enviado ao Search Console.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,sitemap.xml
 971,`robots.txt` que libera compêndio e bloqueia fichas privadas e contas.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,robots.txt
-972,"Fichas compartilhadas com `noindex`, para não aparecerem em busca.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
+972,"Fichas compartilhadas com `noindex`, para não aparecerem em busca.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,/ver com noindex
 973,URLs legíveis (`/caminhos/tolo/sequencia-7`).,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
 974,"Prévia de link de ficha compartilhada com nome, Caminho e Sequência.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,/ver/?f= com OG (bm-v22)
 975,Prévia de convite de campanha com nome da campanha e do Mestre.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,

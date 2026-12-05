@@ -320,7 +320,7 @@ function play(d){
  const pen0=Math.max(0,d.cond[2]-(allB&&d.cond[2]?1:0)),pen=woundPen(d),spiCur=S.spi??d.spiM;
  const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
  return `${qrCard(d)}
- <div class="card span"><h2>Integrity · ${d.free} of ${d.integ} free</h2>
+ <div class="card span"><h2${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1} ${b||'empty'}">${b||''}</button>`).join('')}</div>
   <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
   ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
@@ -409,7 +409,11 @@ function adv(d){
 // ---------- render ----------
 function render(){
  const d=D();$('#seal').innerHTML=seal(d);$('#nm').value=S.name;picUI();
- const V=['build','play','gear','mystic','journal','print'],v=V.find(x=>location.hash==='#'+x)||'build';
+ // Sem aba no endereço: volta à última aba usada nesta ficha; se não houver, abre Jogo na ficha pronta e Construção na incompleta.
+ const V=['build','play','gear','mystic','journal','print'];let v=V.find(x=>location.hash==='#'+x);
+ {let tm={};try{tm=JSON.parse(localStorage.getItem('bm-tab')||'{}')}catch(e){}const tk=S._id||S.name||'_';
+  if(!v){v=V.includes(tm[tk])?tm[tk]:(!d.warns.length&&S.name?'play':'build');try{history.replaceState(null,'','#'+v)}catch(e){}}
+  else if(tm[tk]!==v){tm[tk]=v;const ks=Object.keys(tm);if(ks.length>60)delete tm[ks[0]];try{localStorage.setItem('bm-tab',JSON.stringify(tm))}catch(e){}}}
  V.forEach(x=>{const t=$('#t'+{build:'b',play:'p',gear:'g',mystic:'m',journal:'j',print:'q'}[x]);t.classList.toggle('on',v===x);const sec=$('#v'+x);sec.hidden=v!==x;if(v!==x)sec.innerHTML=''});
  $('#chips').innerHTML=`<span class="chip ${d.left<0?'bad':d.left===0?'ok':''}">Customization left <b>${d.left}</b></span>`+
   (d.warns.length?`<span class="chip bad" title="${esc(d.warns.join(' '))}">${d.warns.length} issue${d.warns.length>1?'s':''}</span>`:`<span class="chip ok">Sheet valid</span>`);
@@ -428,7 +432,7 @@ function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<
   if(t==='L'){j=S.dmg.indexOf('B');if(j<0)j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   S.log.unshift('☠ Aggravated damage past full Integrity: the character dies.');break}}
 function roll(pool,diff,target,auto,label){
- const dice=Array.from({length:Math.max(0,pool)},()=>1+Math.floor(Math.random()*10));let s=0,ones=0;
+ const dice=d10s(pool);let s=0,ones=0;
  dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});const net=s+auto;
  const g=net>target?'Perfect Success':net===target?'Common Success':net<=0?(ones?'Catastrophic Failure':'Failure'):target-net===1?'Partial Success':target-net===2?'Common Failure':'Severe Failure';
  $('#out').innerHTML=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')}</div>
@@ -494,7 +498,8 @@ function mods(d,m,a,kind,ab){ // kind: 'attr' or 'seq'
 }
 function addTrans(n){S.trans=(S.trans||0)+n;S.tsess=(S.tsess||0)+n;
  if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1;S.log.unshift('10 Transgression Points: back to 0, one rung down the Loss of Control Ladder, and a permanent Mark.')}}
-function rollQ(pool,diff,label){const dice=Array.from({length:Math.max(0,pool)},()=>1+Math.floor(Math.random()*10));let s=0,ones=0;
+function d10s(n){const a=new Uint32Array(Math.max(0,n));crypto.getRandomValues(a);return Array.from(a,x=>1+x%10)}
+function rollQ(pool,diff,label){const dice=d10s(pool);let s=0,ones=0;
  dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});
  const html=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')||'<span class="sm">No dice.</span>'}</div>`;
  S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${s}`);S.log=S.log.slice(0,40);return {s,ones,dice,html}}
@@ -766,10 +771,13 @@ function gooCard(d){if(d.seq!==0)return '';const g=grpOf(S.path),own=owned(),gg=
   <p>${ck(okG)} <b>The whole group.</b> <span class="sm">The Uniqueness and the Sequence 1 characteristic of every pathway of the group.</span></p>
   ${g[2].map(p=>`<label style="display:flex;gap:8px;align-items:center;margin:2px 0 2px 18px"><input type="checkbox" data-gg="${esc(p)}" ${own.includes(p)||gg[p]?'checked':''} ${own.includes(p)?'disabled':''}> <span>${esc(p)} Pathway</span></label>`).join('')}
   <p>${ck(okA)} <b>Anchors en masse.</b> <span class="sm">Active anchors ${S.anch||0} of ${n} (one per pathway of the group, set them in Mind).</span> <label class="u-iflex"><input type="checkbox" data-ck="gooF" ${S.gooF?'checked':''}> Faithful in the millions</label></p>
-  <p><b>Sefirotic Accommodation Ritual · ${S.gooR||0}/50</b> <span class="sm">Extended roll of maximum Determination + Occult, difficulty 10, one roll per session. Each failure costs an Anchor; a Catastrophic Failure ends the attempt and drops you two rungs on the Loss of Control Ladder.</span></p>
-  <div class="u-bar"><div style="height:100%;width:${Math.min(100,(S.gooR||0)*2)}%;background:var(--gold)"></div></div>
-  <div class="u-row u-mt8"><button class="pri" data-act="goorit" ${all&&!done?'':'disabled'}>Ritual roll (${m.bi===5?0:m.eff+(S.abil.Occult||0)} dice)</button></div>
-  <p class="sm">${!all?'Meet the four requirements to begin the ritual.':done?'Already rolled this session: run the Interlude to move to the next one.':'Ready for this session’s roll.'}</p><div id="gout"></div></div>`}
+  <label class="u-iflex sm"><input type="checkbox" data-ck="gooRev" ${S.gooRev?'checked':''}> Revised ritual announced by the author on Discord (2 Dec 2026): 30 successes, +1 die per living Anchor, a Catastrophic Failure halves the progress. It enters the next Rulebook revision.</label>
+  ${S.gooRev?`<p><b>Sefirotic Accommodation Ritual · ${S.gooR||0}/30</b> <span class="sm">Extended roll of maximum Determination + Occult + 1 die per living Anchor, difficulty 10, one roll per session or per major story beat, whichever comes first. A Catastrophic Failure halves the accumulated successes, costs an Anchor and drops you one rung on the Loss of Control Ladder.</span></p>`
+  :`<p><b>Sefirotic Accommodation Ritual · ${S.gooR||0}/50</b> <span class="sm">Extended roll of maximum Determination + Occult, difficulty 10, one roll per session. Each failure costs an Anchor; a Catastrophic Failure ends the attempt and drops you two rungs on the Loss of Control Ladder.</span></p>`}
+  <div class="u-bar"><div style="height:100%;width:${Math.min(100,(S.gooR||0)*(S.gooRev?100/30:2))}%;background:var(--gold)"></div></div>
+  <div class="u-row u-mt8"><button class="pri" data-act="goorit" ${all&&!done?'':'disabled'}>Ritual roll (${m.bi===5?0:m.eff+(S.abil.Occult||0)+(S.gooRev?(S.anch||0):0)} dice)</button>${S.gooRev&&done&&all?'<button data-act="goobeat">Major story beat: allow another roll</button>':''}</div>
+  <p class="sm">${!all?'Meet the four requirements to begin the ritual.':done?'Already rolled this session: run the Interlude to move to the next one.':'Ready for this session’s roll.'}</p>
+  <details class="u-mt8"><summary class="sm">Sandbox (testing builds)</summary><p class="sm">Skips the ritual to try the Great Old One on the sheet. Marked as sandbox in the roll log; not for a campaign.</p><button data-act="goosand">Accommodate now (sandbox)</button></details><div id="gout"></div></div>`}
 // slots
 const SKEY='bm-slots';
 function slots(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){return {}}}
@@ -1072,10 +1080,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='permundo'){const x=(S.perm||[]).pop();if(!x)return;S.path=x.from;if(!x.ok){S.trans=Math.max(0,(S.trans||0)-2);S.tsess=Math.max(0,(S.tsess||0)-2);if(x.dl&&S.der)S.der=S.der.split('\n').filter(l=>l!==x.dl).join('\n')}
   if(!S.perm.length)S.myp='';S.log.unshift(`Undid the pathway switch: back to ${x.from}.`);fitDmg();render();return}
  if(act==='goorit'){const m=M(d),col=m.bi===5,r=rollQ(col?0:m.eff+(S.abil.Occult||0),10,'Sefirotic Accommodation');S.gooS=S.sess||1;let msg;
-  if(r.s<=0&&r.ones){S.gooR=0;S.rung=Math.min(4,(S.rung||0)+2);msg='Catastrophic Failure: the attempt ends, progress returns to 0 and you drop two rungs on the Loss of Control Ladder.'}
+  const T=S.gooRev?30:50;
+  if(S.gooRev&&r.s<=0&&r.ones){S.gooR=Math.floor((S.gooR||0)/2);S.anch=Math.max(0,(S.anch||0)-1);S.rung=Math.min(4,(S.rung||0)+1);msg=`Catastrophic Failure: the progress is halved to ${S.gooR}, you lose an Anchor and drop one rung on the Loss of Control Ladder.`}
+  else if(r.s<=0&&r.ones){S.gooR=0;S.rung=Math.min(4,(S.rung||0)+2);msg='Catastrophic Failure: the attempt ends, progress returns to 0 and you drop two rungs on the Loss of Control Ladder.'}
   else if(r.s<=0){S.anch=Math.max(0,(S.anch||0)-1);msg='Failure: you lose an Anchor.'}
-  else{S.gooR=Math.min(50,(S.gooR||0)+r.s);msg=`+${r.s} toward the 50 successes.`;if(S.gooR>=50){S.goo=true;S.sefi=true;S.spi=null;msg='The Sefirah is accommodated. You are a Great Old One.'}}
+  else{S.gooR=Math.min(T,(S.gooR||0)+r.s);msg=`+${r.s} toward the ${T} successes.`;if(S.gooR>=T){S.goo=true;S.sefi=true;S.spi=null;msg='The Sefirah is accommodated. You are a Great Old One.'}}
   S.log.unshift(`Sefirotic Accommodation: ${msg}`);save();render();$('#gout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
+ if(act==='goobeat'){S.gooS=0;S.log.unshift('Major story beat: another Sefirotic Accommodation roll allowed.');save();render();return}
+ if(act==='goosand'){S.goo=true;S.sefi=true;S.spi=null;S.log.unshift('Great Old One in sandbox mode: the ritual was skipped.');save();render();return}
  if(act==='goowill'){const m=M(d),col=m.bi===5,r=rollQ(col?0:m.eff,10,'Will of the Great Old One'),ok=!col&&r.s>=1;
   const msg=ok?'You hold the will at bay this session.':'The Narrator takes one action of the Great Old One through your body, declared now and irreversible this scene.';
   save();render();$('#gout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}

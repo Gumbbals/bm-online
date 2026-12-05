@@ -2,6 +2,25 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v24 (2026-12-05)
+
+**Ficha**
+- Grande Antigo: opção "ritual revisado" (anúncio do autor no Discord, 02/12): meta 30, +1d por Âncora viva, Falha Catastrófica corta pela metade, custa Âncora e desce 1 degrau; botão "grande momento da história" libera outro teste. A regra do livro (50) segue como padrão.
+- Sandbox: pula o ritual para testar fichas, registrado como sandbox no log.
+- Aba lembrada por ficha (`bm-tab`); sem aba no endereço, ficha pronta abre em Jogo.
+- Integridade na metade ou menos: cor de alerta e etiqueta em texto.
+- Campos de número com `inputmode=numeric`; a roda do mouse não altera o campo focado.
+- Dados da ficha com `crypto.getRandomValues` (`d10s`).
+
+**Site**
+- `#/faq`: 11 perguntas a partir das respostas do autor no Discord (`data/faq.json`); link direto `#/faq/<chave>`.
+- Minhas fichas: Exportar todas (JSON), Importar arquivo ou texto com várias fichas (sempre como novas), filtro com mais de 6 fichas.
+- Aviso ao fechar a aba com alteração de ficha na nuvem ainda não enviada.
+- Tela de erro com a rota, link para a versão do site e para o Discord.
+
+**Testes**
+- `build/t_v24.py`.
+
 ## bm-v23 (2026-12-05)
 
 **Início e navegação**

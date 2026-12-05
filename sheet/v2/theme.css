@@ -207,3 +207,6 @@ header{overflow-x:clip}
 .u-sep{border-top:1px solid var(--line)!important;padding:6px 0!important}.u-mh36{min-height:36px!important}.u-mh50{min-height:50px!important}.u-mh56{min-height:56px!important}.u-mh90{min-height:90px!important}.u-mh120{min-height:120px!important}.u-mh180{min-height:180px!important}.u-mh200{min-height:200px!important}
 .u-tr{text-align:right!important}.u-mt14{margin-top:14px!important}.u-mb6{margin-bottom:6px!important}.u-fw6{font-weight:600!important}.u-my8-10{margin:8px 0 10px!important}.u-gap8{gap:8px!important}
 .u-box{margin:8px 0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:8px!important}
+
+/* v24: Integridade na metade ou menos: cor de alerta e etiqueta em texto (não só cor) */
+.intlow{color:var(--bad)}.lowtag{font-family:var(--body);font-size:var(--bm-fs-sm);letter-spacing:0;text-transform:none;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
