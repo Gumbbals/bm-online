@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v30 (2026-12-06)
+
+- `toast(m,{label,fn})`: aviso com botão (7 s). Arquivar e excluir em Minhas fichas oferecem "Desfazer" (desarquiva / restaura da lixeira).
+- Compêndio: A−/A+ (−1 a +2) e "Linhas espaçadas" no texto das habilidades (`bm-read`).
+- `build/t_v31.py`.
+
 ## bm-v29 (2026-12-06)
 
 **Ficha**

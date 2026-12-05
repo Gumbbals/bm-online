@@ -125,7 +125,10 @@ export const N=k=>L==='pt'&&_pt?(_pt.N[k]||k):k;
 export const pathName=k=>L==='pt'&&_pt?(_pt.N[k+' Pathway']||k):k+' Pathway';
 export function sym(name,cls=''){const s=_sym&&_sym[name];if(!s)return '';return `<svg class="${cls}" viewBox="${s[0]}" aria-hidden="true">${s[1]}</svg>`}
 
-let tt;export function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+// Aviso curto; com act={label,fn} mostra um botão (ex.: Desfazer) e fica 7 s na tela.
+let tt;export function toast(m,act){const e=document.getElementById('toast');e.textContent=m;
+ if(act&&act.fn){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=act.label;b.onclick=()=>{e.classList.remove('on');clearTimeout(tt);act.fn()};e.append(' ',b)}
+ e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),act?7000:2600)}
 export async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch(e){return false}}
 export const fmtDate=ms=>{if(!ms)return '';try{return new Date(ms).toLocaleString(L==='pt'?'pt-BR':'en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
 

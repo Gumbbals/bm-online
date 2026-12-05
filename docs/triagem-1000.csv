@@ -393,7 +393,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 392,Pistas entregues pelo Mestre caem no Diário.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 393,"Status ""pronto"" do jogador antes da sessão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 394,"Ficha avisa quando o Mestre editou algo, com o que mudou.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
-395,Sair da campanha sem perder a ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+395,Sair da campanha sem perder a ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Já feito,,Sair da campanha mantém a ficha (leaveCampaign só limpa campaign/gm)
 396,Levar a ficha de uma campanha para outra com histórico.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 397,"Ficha com versão da campanha e versão pessoal, se o jogador quiser testar builds.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 398,Contador de sessões ligado à campanha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
@@ -573,7 +573,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 572,"Notas pessoais em qualquer página do compêndio, guardadas na conta.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 573,Destacar trechos e ver todos os destaques numa lista.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 574,Modo noturno de leitura com fundo sépia escuro.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
-575,Ajuste de tamanho de letra no compêndio.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
+575,Ajuste de tamanho de letra no compêndio.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v30),,Compêndio: tamanho do texto e espaçamento de linha ajustáveis
 576,Tempo de leitura estimado em capítulos longos.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 577,"""Continuar lendo"" volta ao último capítulo aberto.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v28),,Novo no sistema? Comece pelos guias; Continuar lendo o compêndio
 578,"Links entre termos do compêndio gerados no build, não à mão.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
@@ -755,19 +755,19 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 754,"Selo de ""relatou errata"" para quem ajudou nos livros, como agradecimento já feito no Discord.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 755,Perfil privado por padrão.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 756,"Unificar `bm-sheet-v1`, `bm-slots` e `bm-site-sheets` num formato só, com migração versionada.","Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
-757,Campo de versão de esquema em cada ficha salva.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
+757,Campo de versão de esquema em cada ficha salva.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,Já feito,,"Campo v (SV) em cada ficha, com migrateRec"
 758,"Sincronização que envia só as diferenças, não a ficha inteira.","Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
-759,Fila de alterações offline enviada em ordem quando a conexão volta.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
+759,Fila de alterações offline enviada em ordem quando a conexão volta.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,Já feito,,Fila offline enviada ao voltar a rede (bm-v22)
 760,Resolver conflito mostrando as duas versões de um campo e deixando escolher.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 761,Data e aparelho da última sincronização visíveis na ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 762,Backup na nuvem com as 10 últimas versões de cada ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 763,Restaurar ficha a partir de backup com pré-visualização.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
-764,"Importar fichas do domínio antigo também sem conta, via arquivo.","Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
+764,"Importar fichas do domínio antigo também sem conta, via arquivo.","Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,Já feito,,"Exportar/Importar todas as fichas em arquivo, sem conta (bm-v24)"
 765,Nunca apagar ficha local depois de subir para a nuvem sem o usuário pedir.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,Já feito,,Ficha local preservada
-766,Limitar tamanho de imagem de retrato para não pesar a sincronização.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
+766,Limitar tamanho de imagem de retrato para não pesar a sincronização.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,Já feito,,Retrato reduzido e em WebP antes de salvar
 767,Guardar imagens no Storage e só o link na ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 768,Compressão de fichas antigas arquivadas.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
-769,Aviso claro do que é guardado localmente e do que vai para a nuvem.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
+769,Aviso claro do que é guardado localmente e do que vai para a nuvem.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,Já feito,,Aviso de fichas só no aparelho em Minhas fichas e na Conta
 770,"Testes de migração com fichas reais antigas, cobrindo cada versão já publicada.","Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 771,Trocar de idioma sem recarregar a página.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Troca de idioma sem recarregar
 772,Trocar o idioma mantendo a mesma rota e a mesma posição.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Trocar idioma mantém a rota
@@ -814,7 +814,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 813,"Fonte com tamanho mínimo de 16 px em campos, para o iPhone não dar zoom sozinho.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 814,Modo de alto contraste opcional.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-816,Espaçamento de linha ajustável no compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+816,Espaçamento de linha ajustável no compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v30),,Compêndio: tamanho do texto e espaçamento de linha ajustáveis
 817,Tabelas com cabeçalho marcado para leitor de tela.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
 818,Erros de formulário anunciados e ligados ao campo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 819,"Tempo esgotado de sessão avisado antes, com opção de estender.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -930,8 +930,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 929,"Guia de estilo interno (cores, tipos, componentes) numa página escondida, para manter a coerência.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 930,Auditoria visual em cada rota com captura de tela a cada deploy.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 931,Campos de número aceitam só números e mostram o limite.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
-932,"Confirmação só para ações destrutivas (apagar), nunca para salvar.","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
-933,"Desfazer em vez de confirmação onde possível (""Ficha arquivada. Desfazer"").","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
+932,"Confirmação só para ações destrutivas (apagar), nunca para salvar.","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v30),,"Desfazer no aviso em vez de confirmação (arquivar, excluir); confirmação só no destrutivo"
+933,"Desfazer em vez de confirmação onde possível (""Ficha arquivada. Desfazer"").","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v30),,"Desfazer no aviso em vez de confirmação (arquivar, excluir); confirmação só no destrutivo"
 934,"Textos dos botões com o verbo da ação (""Avançar de Sequência"", não ""OK"").","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 935,Mesmo nome para a mesma ação em todas as telas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 936,Tooltips com atraso curto e que não cobrem o campo.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,

@@ -212,12 +212,12 @@ async function sheets(el,_,c){const s=t().sheets;const u=store.user();
  import('./more.js').then(async m=>{await m.autoBackup();if(el.isConnected)m.backupPanel($('#bkp',el),(meta,d)=>store.createSheet(meta,d),()=>render())}).catch(()=>{});
  const mv=$('#mv',el);if(mv)mv.onclick=async()=>{mv.disabled=true;const n=await store.importLocal(store.local.list().map(x=>x.id));toast(s.moved(n));render()};
  el.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.arc){b.disabled=true;try{await store.archiveSheet(b.dataset.arc,true);import('./more.js').then(m=>m.dropRecent(b.dataset.arc)).catch(()=>{});toast(AR.ok);render()}catch(x){console.error(x);toast(t().sheet.err);b.disabled=false}return}
+  if(b.dataset.arc){b.disabled=true;try{await store.archiveSheet(b.dataset.arc,true);import('./more.js').then(m=>m.dropRecent(b.dataset.arc)).catch(()=>{});const aid=b.dataset.arc;toast(AR.ok,{label:L==='pt'?'Desfazer':'Undo',fn:async()=>{await store.archiveSheet(aid,false);render()}});render()}catch(x){console.error(x);toast(t().sheet.err);b.disabled=false}return}
   if(b.dataset.unarc){b.disabled=true;try{await store.archiveSheet(b.dataset.unarc,false);toast(AR.uo);render()}catch(x){console.error(x);toast(t().sheet.err);b.disabled=false}return}
   if(b.dataset.card){const m=list.find(x=>x.id===b.dataset.card);if(m)eng.sheetCardDialog(m);return}
   if(b.dataset.dup){const o=await store.getSheet(b.dataset.dup);if(!o)return;const {data,id,owner,ownerName,created,updated,campaign,gm,local,...meta}=o;meta.name=(meta.name||s.unnamed)+' (2)';const d=Object.assign({},data,{name:meta.name});await store.createSheet(meta,d,local?'local':'cloud');render()}
   if(b.dataset.del){const box=b.parentElement;box.innerHTML=`<span class="sp sm" style="color:var(--bad)">${esc(s.mvQ)}</span><button class="btn bad sm" data-delok="${esc(b.dataset.del)}" type="button">${esc(s.mvYes)}</button><button class="btn ghost sm" data-delno="1" type="button">${esc(s.no)}</button>`}
-  if(b.dataset.delok){await store.deleteSheet(b.dataset.delok);import('./more.js').then(m=>m.dropRecent(b.dataset.delok)).catch(()=>{});toast(s.trashed);render()}
+  if(b.dataset.delok){const did=b.dataset.delok;await store.deleteSheet(did);import('./more.js').then(m=>m.dropRecent(did)).catch(()=>{});toast(s.trashed,{label:L==='pt'?'Desfazer':'Undo',fn:async()=>{await store.restoreSheet(did);toast(s.restored);render()}});render()}
   if(b.dataset.rst){b.disabled=true;await store.restoreSheet(b.dataset.rst);toast(s.restored);render()}
   if(b.dataset.prg){const box=b.parentElement;box.innerHTML=`<span class="sp sm" style="color:var(--bad)">${esc(s.purgeQ)}</span><button class="btn bad sm" data-prgok="${esc(b.dataset.prg)}" type="button">${esc(s.purge)}</button><button class="btn ghost sm" data-delno="1" type="button">${esc(s.no)}</button>`}
   if(b.dataset.prgok){await store.purgeSheet(b.dataset.prgok);render()}

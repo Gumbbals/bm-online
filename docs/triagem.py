@@ -61,8 +61,11 @@ put('Feito (bm-v29)',[260,271,150],'Aba Jogo: nota da sessão (vai ao Diário no
 put('Feito (bm-v29)',[937],'Minhas fichas: ordenar por edição, nome ou Sequência')
 put('Feito (bm-v29)',[169],'Busca no inventário com mais de 12 itens')
 put('Feito (bm-v29)',[781],'Títulos do Diário nascem no idioma da ficha; conteúdo do jogador não é traduzido depois')
+put('Feito (bm-v30)',[933,932],'Desfazer no aviso em vez de confirmação (arquivar, excluir); confirmação só no destrutivo')
+put('Feito (bm-v30)',[575,816],'Compêndio: tamanho do texto e espaçamento de linha ajustáveis')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 395:'Sair da campanha mantém a ficha (leaveCampaign só limpa campaign/gm)',757:'Campo v (SV) em cada ficha, com migrateRec',759:'Fila offline enviada ao voltar a rede (bm-v22)',764:'Exportar/Importar todas as fichas em arquivo, sem conta (bm-v24)',766:'Retrato reduzido e em WebP antes de salvar',769:'Aviso de fichas só no aparelho em Minhas fichas e na Conta',
  639:'Painel mostra o degrau da Escada de cada ficha',899:'Tabelas com rolagem horizontal própria (.tw)',
  190:'Diário salva a cada tecla (data-iv)',193:'Impressão em fundo branco (@media print)',571:'Favoritar habilidades no compêndio',580:'Trocar idioma mantém a página',
  254:'Cada condição mostra o efeito ao lado (PHYS/MENT na ficha)',281:'Rolador explica a Falha Catastrófica (catNote)',442:'prefers-reduced-motion no rolador',443:'Sem som (regra do projeto)',461:'Rolador com motivo e explicação do resultado',462:'Dados 1 marcados no rolador',465:'Parada mínima 1 no rolador',772:'Trocar idioma mantém a rota',785:'Idioma do navegador só na 1ª visita, sem redirecionar',

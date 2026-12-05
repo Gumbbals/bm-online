@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T12:00',['Desfazer e leitura ajustável','Undo and adjustable reading'],[
+  ['Arquivou ou excluiu uma ficha sem querer? O aviso traz "Desfazer" por alguns segundos.','Archived or deleted a sheet by mistake? The notice offers "Undo" for a few seconds.'],
+  ['Compêndio: aumente ou diminua o texto das habilidades e espace as linhas; a escolha fica lembrada.','Compendium: make ability text larger or smaller and widen the line spacing; your choice is remembered.']]],
  ['2026-12-06T10:00',['Nota da sessão, rodadas e fichas em ordem','Session note, rounds and sorted sheets'],[
   ['Aba Jogo: nota da sessão logo abaixo das rolagens rápidas, que o Interlúdio passa para o Diário, e um contador de rodadas para quem joga sem campanha online.','Play tab: a session note right below quick rolls, which the Interlude moves to the Journal, and a round counter for tables playing without an online campaign.'],
   ['Minhas fichas: ordene por edição, nome ou Sequência; a escolha fica lembrada.','My sheets: sort by last edit, name or Sequence; your choice is remembered.'],
