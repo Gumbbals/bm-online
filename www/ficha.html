@@ -248,6 +248,8 @@ header{overflow-x:clip}
 
 .ctr{flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.ctr .step .u-sq44{width:44px}.ctr select{width:auto}
 .row.ctr>input.u-f1{flex:1 1 220px!important;min-width:0}
+
+.mil{margin:6px 0 0;padding-left:22px}.mil li{margin:4px 0}.mil li .sm{margin-left:8px}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -792,8 +794,11 @@ let JRQ='';const jrFold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036
 function jrFilter(){const q=jrFold(JRQ.trim());let n=0;document.querySelectorAll('.jre').forEach(el=>{const i=+el.dataset.jri,x=(S.jr||[])[i]||{};const hit=!q||jrFold(x.t+' '+x.x).includes(q);el.hidden=!hit;if(hit)n++});const no=document.getElementById('jrnone');if(no)no.hidden=!(q&&!n)}
 function sessT(n){let pt=false;try{pt=localStorage.getItem('bm-sheet-lang')==='pt'}catch(e){}return (pt?'Sessão ':'Session ')+n}
 let INVQ='';function invFilter(){const q=jrFold(INVQ.trim());document.querySelectorAll('.invr').forEach(el=>{const x=(S.inv||[])[+el.dataset.ii]||{};el.hidden=!!q&&!jrFold(x.n).includes(q)})}
+function milCard(){const M2=S.mil||[];if(!M2.length)return '';let pt=false;try{pt=localStorage.getItem('bm-sheet-lang')==='pt'}catch(e){}
+ const fd=t=>{try{return new Date(t).toLocaleDateString(pt?'pt-BR':'en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+ return `<div class="card span"><h2>Milestones</h2><ol class="mil">${M2.map(x=>`<li><b>Sequence ${x.q}: ${esc((SEQ[x.p]||{})[x.q]||'')}</b> <span class="sm">${esc(x.p)} Pathway</span> <span class="sm">Session ${x.s}</span> <span class="sm">${esc(fd(x.t))}</span></li>`).join('')}</ol></div>`}
 function journal(){const jr=S.jr||[],npc=S.npc||[];
- return `
+ return `${milCard()}
  <div class="card span"><h2>Sessions</h2>
   <div class="row"><button data-act="addjr">+ New entry</button>${jr.length?'<button data-act="jrmd">Export as Markdown</button>':''}${jr.length>2?`<input type="search" id="jrq" class="sp" placeholder="Search the journal" aria-label="Search the journal" value="${esc(JRQ)}">`:''}</div>
   ${jr.map((x,i)=>[x,i]).sort((a,b)=>(b[0].p?1:0)-(a[0].p?1:0)).map(([x,i])=>`<div class="jre" data-jri="${i}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input class="u-fw6" type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title">${x.p?'<span class="sm">Pinned</span>':''}<button data-act="pinjr" data-pj="${i}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Unpin':'Pin to the top'}" title="${x.p?'Unpin':'Pin to the top'}">📌</button><button data-del="jr:${i}" aria-label="Remove">×</button></div>
@@ -1039,7 +1044,7 @@ function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${
  else{if((cur!==null&&dig<T)||impure){S.trans+=4;if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1;out.push('10 Transgression Points: one rung down and a Mark.')}out.push(`Hasty Ingestion${impure?' (impure potion)':''}: +4 Transgression Points.`);loc=true}
   if(nx<=5&&!rit){S.trans+=4;if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1}S.san=(S.san||0)+2;out.push('Skipped Ritual: +4 Transgression Points; the 40 lost digestion becomes 2 Sanity Penalty.');loc=true}}
  S.gain=(S.gain||0)+1;S.dig=0;S.xs=0;S.xl=0;S.spi=null;S.prev=snap;fitDmg();
- const d2=D(),m=M(d2);
+ const d2=D(),m=M(d2);S.mil=S.mil||[];S.mil.push({q:d2.seq,p:S.path,s:S.sess||1,t:Date.now()});
  if(loc&&S.rung<4){if(m.autoFail){S.rung++;out.push('Loss of Control: automatic failure, down one rung.')}else{const r=rollQ(m.eff,m.lod,'Loss of Control (potion)');html+=r.html;if(r.s>0)out.push('Roll against Loss of Control: held.');else{S.rung++;out.push('Roll against Loss of Control failed: down one rung, to '+RUNGS[S.rung][0]+'.')}}}
  out.unshift(`You are now Sequence ${d2.seq}: ${SEQ[S.path][d2.seq]}. Integrity ${d2.integ}, Spirituality ${d2.spiM}.`);
  S.log.unshift('Drank the potion: '+out.join(' '));render();

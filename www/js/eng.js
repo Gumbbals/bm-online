@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T10:00',['Marcos do personagem','Character milestones'],[
+  ['Cada poção bebida fica registrada no Diário: Sequência, Caminho, sessão e data. Desfazer a poção apaga o marco junto.','Every potion you drink is recorded in the Journal: Sequence, Pathway, session and date. Undoing the potion removes the milestone too.']]],
  ['2026-12-07T08:00',['Wiki da mesa','Table wiki'],[
   ['Campanha: o Mestre escreve páginas sobre lugares, pessoas e fatos, e todos da mesa leem. [[Título]] liga uma página à outra.','Campaign: the GM writes pages about places, people and facts, and everyone at the table reads them. [[Title]] links one page to another.']]],
  ['2026-12-07T05:00',['Caminhos por grupo na criação','Pathways by group in creation'],[

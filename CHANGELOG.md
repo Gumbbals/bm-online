@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v40 (2026-12-07)
+
+- Ficha: `S.mil` registra cada poção (Sequência, Caminho, sessão, data); card "Marcos" no topo do Diário. O retrato salvo antes da poção não tem o marco, então "Desfazer" o remove.
+- `build/t_v41.py`.
+
 ## bm-v39 (2026-12-07)
 
 - Campanha: wiki da mesa (`C.wiki`, até 40 páginas de 4.000 caracteres) no próprio documento da campanha, que o Mestre já edita (sem mudança nas regras do Firestore). Lista em ordem alfabética, página com `[[Título]]` virando link (ou "página ainda não escrita"), edição e exclusão com confirmação só para o Mestre. Item 664, aprovado em `docs/decisoes-G.md`.

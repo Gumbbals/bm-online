@@ -121,7 +121,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 120,"Tela final com ""Compartilhar ficha"" e ""Enviar ao Mestre"" lado a lado.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 121,"Mostrar ao lado de cada atributo de onde vem cada ponto: base, Sequência, Vantagem, item.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Card ""Ganhos de atributo das habilidades"""
 122,"Teto do atributo desenhado como uma marca na própria barra de pontos, não só como número.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-123,Histórico de avanço: cada Sequência alcançada com a data e a sessão em que aconteceu.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+123,Histórico de avanço: cada Sequência alcançada com a data e a sessão em que aconteceu.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
 124,"Botão ""Avançar de Sequência"" que mostra antes o que muda (habilidades, Espiritualidade, Integridade, tetos) e pede confirmação.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 125,"Desfazer o último avanço dentro de 24 horas, para corrigir clique errado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 126,"Gasto de experiência com o custo de cada compra mostrado antes de confirmar, conforme a tabela do Livro de Regras.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
@@ -185,7 +185,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 184,"Formatação mínima (negrito, itálico, lista), sem editor pesado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 185,"Contagem de palavras escondida, para não virar meta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 186,"Diário do Mestre por campanha, separado do dos jogadores.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
-187,"Linha do tempo do personagem gerada das entradas, mostrando Sequências e marcos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+187,"Linha do tempo do personagem gerada das entradas, mostrando Sequências e marcos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
 188,"Anexar uma imagem por entrada, com limite de tamanho.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 189,Fixar uma entrada no topo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 190,Rascunho que salva sozinho enquanto o jogador escreve durante a sessão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Diário salva a cada tecla (data-iv)
