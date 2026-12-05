@@ -1,0 +1,36 @@
+"""Conferência dos dados do site a cada build (sem navegador):
+- todo Caminho com as Sequências 9 a 0 em ordem, Espiritualidade e Integridade numéricas e não decrescentes;
+- habilidades com nome e texto nos dois idiomas;
+- tabelas do livro com o mesmo número de tabelas, linhas e colunas em PT e EN;
+- termos proibidos ("selamento" no lugar de "selagem");
+- índice da busca e fórmulas de poção coerentes com os Caminhos."""
+import json,os,re
+W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','www','data')
+ok=lambda c,m,x='':print('PASS' if c else 'FAIL',m,str(x)[:200])
+J=lambda f:json.load(open(os.path.join(W,f),encoding='utf8'))
+C=J('caminhos.json')
+ok(len(C)==22,'22 Caminhos',len(C))
+bad=[c['en'] for c in C if [q['n'] for q in c['seqs']]!=list(range(9,-1,-1))];ok(not bad,'Sequências de 9 a 0 em ordem em todos os Caminhos',bad)
+bad=[]
+for c in C:
+  e=[q['esp'] for q in c['seqs']];i=[q['int'] for q in c['seqs']]
+  if not all(isinstance(x,(int,float)) for x in e+i) or any(e[k]>e[k+1] for k in range(9)) or any(i[k]>i[k+1] for k in range(9)):bad.append(c['en'])
+ok(not bad,'Espiritualidade e Integridade numéricas e crescentes da 9 para a 0',bad)
+bad=[(c['en'],q['n'],h[3][:30] if len(h)>3 else '?') for c in C for q in c['seqs'] for h in q['h'] if len(h)<5 or not all(str(h[k]).strip() for k in (1,2,3,4))]
+ok(not bad,'toda habilidade com nome e texto em PT e EN',bad[:5])
+bad=[(c['en'],q['n']) for c in C for q in c['seqs'] if not (q.get('pt') and q.get('en'))];ok(not bad,'toda Sequência com nome nos dois idiomas',bad[:5])
+TP,TE=J('tables-pt.json'),J('tables-en.json')
+ok(len(TP)==len(TE),'mesmo número de tabelas em PT e EN',(len(TP),len(TE)))
+bad=[i for i,(a,b) in enumerate(zip(TP,TE)) if a['c']!=b['c'] or len(a['r'])!=len(b['r']) or [len(r) for r in a['r']]!=[len(r) for r in b['r']]]
+ok(not bad,'tabelas PT e EN com as mesmas linhas, colunas e capítulos',bad[:10])
+hits=[]
+for f in ['caminhos.json','tables-pt.json','i18n-ui.json','i18n-long.json','sheet.json','busca.json','faq.json','erratas.json']:
+  p=os.path.join(W,f)
+  if os.path.exists(p):
+    n=len(re.findall(r'[Ss]elamento',open(p,encoding='utf8').read()))
+    if n:hits.append((f,n))
+ok(not hits,'sem "selamento" nos textos (o termo do sistema é "selagem")',hits)
+B=J('busca.json');ok(len(B['p'])==22 and len(B['s'])==220 and len(B['a'])==sum(len(q['h']) for c in C for q in c['seqs']),'índice da busca bate com os Caminhos',(len(B['p']),len(B['s']),len(B['a'])))
+F=J('fd.json');keys={x[0] for x in B['p']}
+ok(set(F['F'])<=keys and set(F['R'])<=keys,'fórmulas e rituais só de Caminhos que existem',set(F['F'])-keys)
+ok(sorted(k for g in F['G'] for k in g[2])==sorted(keys),'cada Caminho em exatamente um grupo',sorted(keys-{k for g in F['G'] for k in g[2]}))

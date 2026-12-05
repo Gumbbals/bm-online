@@ -50,8 +50,14 @@ put('Feito (bm-v26)',[14],'Ícone da aba com o símbolo do Caminho da ficha aber
 put('Feito (bm-v26)',[412,834],'Reportar erro com versão, navegador, tela, Caminho e últimos erros, sem dados pessoais')
 put('Feito (bm-v26)',[438,817],'Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas')
 put('Feito (bm-v26)',[441,445,470],'Rolador: animação curta, setas na dificuldade, testes com dados fixos')
+put('Feito (bm-v27)',[179,189,183],'Diário: busca, fixar entrada, exportar em Markdown')
+put('Feito (bm-v27)',[746],'Conta: fichas na nuvem e no aparelho, baixar todas')
+put('Feito (bm-v27)',[326,327],'Aviso a um degrau do Descontrole Absoluto; no 4, passa ao Narrador sem travar')
+put('Feito (bm-v27)',[199],'Impressão sem quebrar blocos nem deixar título sozinho')
+put('Feito (bm-v27)',[581,582,584,795,981],'build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 190:'Diário salva a cada tecla (data-iv)',193:'Impressão em fundo branco (@media print)',571:'Favoritar habilidades no compêndio',580:'Trocar idioma mantém a página',
  254:'Cada condição mostra o efeito ao lado (PHYS/MENT na ficha)',281:'Rolador explica a Falha Catastrófica (catNote)',442:'prefers-reduced-motion no rolador',443:'Sem som (regra do projeto)',461:'Rolador com motivo e explicação do resultado',462:'Dados 1 marcados no rolador',465:'Parada mínima 1 no rolador',772:'Trocar idioma mantém a rota',785:'Idioma do navegador só na 1ª visita, sem redirecionar',
  255:'Datas pelo idioma (fmtDate com pt-BR / en-GB, mês por extenso)',258:'Rota nova rola para o topo (scrollTo no render)',799:'Foco visível :focus-visible 2 px',802:'Link pular para o conteúdo',870:'font-display:swap nas fontes',897:'Wake Lock no modo sessão (sess.js)',940:'Nenhum pop-up abre sozinho (regra do projeto)',
  6:'Ponto de novidade no rodapé (eng.newsUnseen)',15:'Rodapé com Discord, Drive, créditos, privacidade',16:'Menu com 5 itens',17:'aria-current com sublinhado dourado',21:'Botão ← Fichas na ficha',22:'Atalho / abre a busca (x.js)',25:'Busca sem acento (fold)',

@@ -7,7 +7,7 @@ def slug(v):
   v=unicodedata.normalize('NFD',str(v or '').lower());v=re.sub(r'[̀-ͯ]','',v);v=re.sub(r'[^a-z0-9]+','-',v).strip('-');return v[:60]
 P=[];Q=[];A=[]
 for c in C:
-  key=next((p for p in S['P'] if c['en'].startswith(p[0]+' Pathway') or c['en']==p[0]+' Pathway'),None);pk=key[0] if key else c['en'].replace(' Pathway','')
+  key=next((p for p in S['P'] if c['en'].lower()==(p[0]+' Pathway').lower() or c['en'].lower().startswith((p[0]+' Pathway').lower())),None);pk=key[0] if key else c['en'].replace(' Pathway','')
   P.append([pk,c['pt'],c['en']])
   for q in c['seqs']:
     Q.append([pk,q['n'],q['pt'],q['en']])

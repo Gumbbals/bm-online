@@ -2,6 +2,24 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v27 (2026-12-06)
+
+**Ficha**
+- Diário: busca por título e texto (`#jrq`, filtro na tela), fixar entrada (`p:true`, aparece primeiro sem mudar a ordem guardada) e exportar em Markdown (entradas e pessoas).
+- Perda de Controle: aviso no degrau 3 e, no 4, nota de que o personagem passa ao Narrador (Cap. 9). Nada é travado.
+- Impressão: títulos não ficam sozinhos no fim da página e blocos não se partem.
+
+**Site**
+- Conta: fichas na conta e só no aparelho, com "Baixar todas as fichas (JSON)" no formato que Minhas fichas importa.
+- Busca: "Wheel Of Fortune Pathway" ligado à chave "Wheel of Fortune" sem depender de maiúsculas. Antes, o resultado abria o Tolo.
+
+**Conteúdo**
+- "selamento" → "selagem" (termo oficial do sistema) em 352 trechos de `caminhos.json`, `cam/*.json`, `tables-pt.json`, `sheet.json` e `pt_min.json`, com concordância de artigo e adjetivo (`a selagem`, `selagens místicas`).
+
+**Testes**
+- `build/t_data.py` (sem navegador): Sequências 9 a 0 em ordem, Espiritualidade e Integridade crescentes, habilidades com PT e EN, paridade das tabelas PT/EN, termo proibido, índice da busca, fórmulas e grupos.
+- `build/t_v27.py`.
+
 ## bm-v26 (2026-12-06)
 
 **Fichas**

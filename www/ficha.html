@@ -600,7 +600,7 @@ function render(){
  if(v==='build'){$('#vbuild').innerHTML=build(d)+(d.warns.length?`<div class="card span"><h2>To fix</h2>${d.warns.map(w=>`<div class="warn">• ${esc(w)}</div>`).join('')}</div>`:'')}
  else if(v==='play')$('#vplay').innerHTML=play(d);
  else if(v==='gear')$('#vgear').innerHTML=gear(d);
- else if(v==='journal')$('#vjournal').innerHTML=journal();
+ else if(v==='journal'){$('#vjournal').innerHTML=journal();jrFilter()}
  else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
  else $('#vprint').innerHTML=printv(d);
  save();
@@ -700,7 +700,7 @@ function mind(d,m){
   <div id="sout"></div></div>
  <div class="card"><h2>Loss of Control</h2>
   <select data-rs2="rung" aria-label="Rung">${RUNGS.map((x,i)=>`<option value="${i}" ${i===(S.rung||0)?'selected':''}>${x[0]}</option>`).join('')}</select>
-  <p class="sm">${r[1]}</p>
+  <p class="sm">${r[1]}</p>${(S.rung||0)===3?'<div class="warn">One rung from Absolute Loss of Control.</div>':(S.rung||0)>=4?'<div class="warn">Absolute Loss of Control: the character passes to the Narrator (Rulebook, Ch. 9). Nothing on this sheet is locked.</div>':''}
   <div class="row"><span class="n">Transgression Points <span class="sm">(${S.tsess||0} this session${S.marks?`, ${S.marks} Mark${S.marks>1?'s':''}`:''})</span></span>${step('trans',S.trans)}</div>
   <div class="row"><span class="n">Difficulty against Loss of Control</span><span class="v"><b>${m.autoFail?'auto fail':m.lod}</b></span></div>
   <p class="sm">Roll when a structural trigger hits: losing a mental contest by 5+, skipping a ritual, drinking too early. ${m.autoFail?'A Demigod whose effective Determination is below their Sequence Points fails with no roll.':''}${m.bi===5?' <b>Collapse:</b> drop one rung each scene.':''}</p>
@@ -769,12 +769,15 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
    <div class="u-flex">${above?`<button class="pri" data-art="${i}">Use it</button>`:''}<button data-del="art:${i}">Remove</button></div><div id="aout${i}"></div></div>`}).join('')}</div>
   <button data-act="addart" class="u-mt10">+ Sealed Artifact</button></div>`}
 // ---------- journal view ----------
+// Busca no Diário: filtra as entradas na tela (título e texto), sem mudar a ficha; a palavra fica até recarregar.
+let JRQ='';const jrFold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function jrFilter(){const q=jrFold(JRQ.trim());let n=0;document.querySelectorAll('.jre').forEach(el=>{const i=+el.dataset.jri,x=(S.jr||[])[i]||{};const hit=!q||jrFold(x.t+' '+x.x).includes(q);el.hidden=!hit;if(hit)n++});const no=document.getElementById('jrnone');if(no)no.hidden=!(q&&!n)}
 function journal(){const jr=S.jr||[],npc=S.npc||[];
  return `
  <div class="card span"><h2>Sessions</h2>
-  <button data-act="addjr">+ New entry</button>
-  ${jr.map((x,i)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input class="u-fw6" type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title"><button data-del="jr:${i}" aria-label="Remove">×</button></div>
-   <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}</div>
+  <div class="row"><button data-act="addjr">+ New entry</button>${jr.length?'<button data-act="jrmd">Export as Markdown</button>':''}${jr.length>2?`<input type="search" id="jrq" class="sp" placeholder="Search the journal" aria-label="Search the journal" value="${esc(JRQ)}">`:''}</div>
+  ${jr.map((x,i)=>[x,i]).sort((a,b)=>(b[0].p?1:0)-(a[0].p?1:0)).map(([x,i])=>`<div class="jre" data-jri="${i}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input class="u-fw6" type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title">${x.p?'<span class="sm">Pinned</span>':''}<button data-act="pinjr" data-pj="${i}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Unpin':'Pin to the top'}" title="${x.p?'Unpin':'Pin to the top'}">📌</button><button data-del="jr:${i}" aria-label="Remove">×</button></div>
+   <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}<p class="sm" id="jrnone" hidden>No entry matches the search.</p></div>
  <div class="card"><h2>People</h2>
   ${npc.map((x,i)=>`<div class="u-mb8"><div class="row"><input type="text" data-iv="npc:${i}:n" value="${esc(x.n)}" placeholder="Name" aria-label="Name"><button data-del="npc:${i}" aria-label="Remove">×</button></div>
    <input type="text" data-iv="npc:${i}:x" value="${esc(x.x)}" placeholder="Who they are, what they want" aria-label="Notes"></div>`).join('')}
@@ -1169,7 +1172,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='additem'){S.inv.push({n:'',q:1,s:1});render();return}
  if(act==='addcont'){const c=CONT[+$('#cont').value];S.inv.push({n:c[0],q:1,s:0,cs:c[1],ms:c[2]});render();return}
  if(act==='addart'){S.art.push({n:'',g:3,q:9,e:'',f:'',p:'',x:0});render();return}
- if(act==='addjr'){S.jr.unshift({t:'Session '+(S.sess||1),x:''});render();return}
+ if(act==='addjr'){S.jr.unshift({t:'Session '+(S.sess||1),x:''});JRQ='';render();return}
+ if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
+ if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
  if(act==='interlude'){interludeDlg(d);return}
  if(act==='doint'){runInterlude(d);return}
@@ -1339,6 +1344,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='close')close();
 });
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
+ if(t.id==='jrq'){JRQ=t.value;jrFilter();return}
  if(t.id==='nm'){S.name=t.value;save();return}
  if(ds.tx){S[ds.tx]=t.value;save();return}
  if(ds.li){const [k,i,f]=ds.li.split(':');S[k][+i][f]=t.value;save();if(f==='c')clearTimeout(window._t),window._t=setTimeout(()=>{const d=D();$('#chips').querySelector('b').textContent=d.left},150);return}

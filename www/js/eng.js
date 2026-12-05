@@ -387,6 +387,12 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T04:00',['Diário com busca, conta mais clara e "selagem" em todo o site','Searchable journal, clearer account page and consistent terms'],[
+  ['Diário da ficha: busca por palavra, fixar uma entrada no topo e exportar tudo em Markdown.','Sheet journal: search by word, pin an entry to the top and export everything as Markdown.'],
+  ['Conta: quantas fichas estão na conta e quantas só neste aparelho, com um botão para baixar todas.','Account: how many sheets are in your account and how many only on this device, with a button to download them all.'],
+  ['Perda de Controle: aviso discreto a um degrau do Descontrole Absoluto; no degrau 4, a ficha lembra que o personagem passa ao Narrador, sem travar nada.','Loss of Control: a quiet warning one rung from Absolute Loss of Control; at rung 4 the sheet notes the character passes to the Narrator, without locking anything.'],
+  ['Textos em português usam "selagem", o termo do sistema, em todos os Caminhos.','Portuguese texts now use the system term "selagem" across every Pathway.'],
+  ['Busca: o Caminho da Roda da Fortuna abria a página do Tolo. Corrigido.','Search: the Wheel of Fortune Pathway opened the Fool page. Fixed.']]],
  ['2026-12-06T01:00',['Arquivar fichas, rolar nas tabelas e relatório de erro completo','Archive sheets, roll on tables and a fuller error report'],[
   ['Minhas fichas: arquive personagens mortos ou aposentados sem apagar nada. Eles ficam em "Arquivadas" e entram no Exportar todas.','My sheets: archive dead or retired characters without deleting anything. They stay under "Archived" and are included in Export all.'],
   ['Tabelas do livro com 1d10 ganharam um botão de rolar que marca a linha sorteada.','Book tables with a 1d10 column now have a roll button that highlights the result.'],

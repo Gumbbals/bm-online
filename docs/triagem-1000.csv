@@ -177,27 +177,27 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 176,"Entradas por sessão com data, título e campo livre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Sessões no Diário
 177,"Entradas automáticas curtas para eventos de regra: avanço de Sequência, Perda de Controle, novo pacto ou Artefato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 178,"Marcar PNJs, lugares e itens dentro do texto com @, criando links para o bloco de contatos ou inventário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
-179,Busca no Diário por palavra e por PNJ.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+179,Busca no Diário por palavra e por PNJ.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 180,"Diário privado e Diário compartilhado com a mesa, escolhido por entrada.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 181,"Lista de pistas e mistérios em aberto, com caixa para marcar resolvido.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Pistas e perguntas em aberto
 182,"Lista de objetivos do personagem, curta, no topo do Diário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Vínculos no Diário
-183,Exportar o Diário em Markdown ou PDF simples.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+183,Exportar o Diário em Markdown ou PDF simples.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 184,"Formatação mínima (negrito, itálico, lista), sem editor pesado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 185,"Contagem de palavras escondida, para não virar meta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 186,"Diário do Mestre por campanha, separado do dos jogadores.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 187,"Linha do tempo do personagem gerada das entradas, mostrando Sequências e marcos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 188,"Anexar uma imagem por entrada, com limite de tamanho.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
-189,Fixar uma entrada no topo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
-190,Rascunho que salva sozinho enquanto o jogador escreve durante a sessão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+189,Fixar uma entrada no topo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
+190,Rascunho que salva sozinho enquanto o jogador escreve durante a sessão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Diário salva a cada tecla (data-iv)
 191,Pré-visualização exata da página antes de imprimir.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Já feito,,Aba Imprimir com prévia
 192,"Escolha entre A4 e Carta, com margens corretas para cada um.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
-193,"Versão de impressão sem fundo escuro, para economizar tinta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
+193,"Versão de impressão sem fundo escuro, para economizar tinta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Já feito,,Impressão em fundo branco (@media print)
 194,"Versão ""ficha em branco"" para quem joga no papel.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 195,"Imprimir só a página de habilidades da Sequência atual, para levar à mesa.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 196,"Cartas de habilidade em tamanho de baralho, uma por habilidade, para recortar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 197,Cartas de Artefato Selado com o Defeito em destaque.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 198,"Folha de referência rápida do sistema (dificuldades, Escada da Perda de Controle, dano) em uma página.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
-199,Quebra de página que nunca corta uma habilidade ao meio.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
+199,Quebra de página que nunca corta uma habilidade ao meio.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Feito (bm-v27),,Impressão sem quebrar blocos nem deixar título sozinho
 200,Fonte mínima de 9 pt na impressão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 201,QR code pequeno no canto apontando para a ficha online.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 202,"Exportar em PDF com campos preenchíveis, compatível com a ficha editável que já existe nos livros.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
@@ -324,8 +324,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 323,Registrar o motivo de cada descida na Escada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
 324,Distúrbios do personagem com efeito e gatilho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
 325,Pontos de Transgressão com a origem de cada um.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
-326,Aviso visual discreto quando o personagem está a um degrau do Descontrole Absoluto.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
-327,"Em Descontrole Absoluto, a ficha avisa que o personagem passa ao Mestre, sem travar nada sozinha.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
+326,Aviso visual discreto quando o personagem está a um degrau do Descontrole Absoluto.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Feito (bm-v27),,"Aviso a um degrau do Descontrole Absoluto; no 4, passa ao Narrador sem travar"
+327,"Em Descontrole Absoluto, a ficha avisa que o personagem passa ao Mestre, sem travar nada sozinha.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Feito (bm-v27),,"Aviso a um degrau do Descontrole Absoluto; no 4, passa ao Narrador sem travar"
 328,Contaminação mental de Divindades Exteriores separada da Perda de Controle comum.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
 329,Rolagem de olhar (1d10 das Divindades Exteriores) com a tabela do Livro e o resultado escrito.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
 330,"Lembrete de segurança: o Mestre pode marcar temas que não entram na mesa, e a ficha não mostra descrições gráficas desses temas.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
@@ -569,7 +569,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 568,Busca por tipo de dano ou condição retorna as habilidades que causam aquilo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 569,"Índice invertido gerado no build, para a busca não carregar os volumes inteiros.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v25),,"Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro ""seq N"""
 570,Busca carregada só quando a pessoa abre o campo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v25),,"Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro ""seq N"""
-571,Favoritar habilidades e regras para consulta rápida.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
+571,Favoritar habilidades e regras para consulta rápida.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Já feito,,Favoritar habilidades no compêndio
 572,"Notas pessoais em qualquer página do compêndio, guardadas na conta.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 573,Destacar trechos e ver todos os destaques numa lista.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 574,Modo noturno de leitura com fundo sépia escuro.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
@@ -578,11 +578,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 577,"""Continuar lendo"" volta ao último capítulo aberto.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 578,"Links entre termos do compêndio gerados no build, não à mão.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 579,"Notas de rodapé em popover, não no fim da página.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
-580,"Ver a mesma página no outro idioma com um clique, mantendo a posição.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
-581,Script que confere a ordem 9 a 0 e os valores de cada Sequência em todos os Caminhos a cada build.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
-582,"Script que confere a paridade PT/EN de títulos, itens e tabelas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
+580,"Ver a mesma página no outro idioma com um clique, mantendo a posição.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Já feito,,Trocar idioma mantém a página
+581,Script que confere a ordem 9 a 0 e os valores de cada Sequência em todos os Caminhos a cada build.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
+582,"Script que confere a paridade PT/EN de títulos, itens e tabelas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
 583,Script que acha links quebrados entre páginas.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
-584,"Script que procura termos proibidos (""selamento"", ""Maldição"" no lugar de Defeito).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
+584,"Script que procura termos proibidos (""selamento"", ""Maldição"" no lugar de Defeito).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
 585,"Script que lista habilidades sem custo, teste ou dificuldade.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
 586,"Checagem de dificuldades fora da régua da Sequência, com lista de exceções aprovadas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
 587,"Fonte única dos dados: o site e os PDFs gerados do mesmo arquivo, para não divergirem.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
@@ -744,7 +744,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 743,Vincular Google e Discord à mesma conta.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 744,"Perfil com nome público, avatar e campanhas em que joga, nada além.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
 745,"Nome público separado do e-mail, que nunca aparece para outros jogadores.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
-746,Página de conta mostrando quantas fichas estão na nuvem e quantas só no aparelho.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
+746,Página de conta mostrando quantas fichas estão na nuvem e quantas só no aparelho.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,Feito (bm-v27),,"Conta: fichas na nuvem e no aparelho, baixar todas"
 747,"Botão ""Levar meus dados e ir"" mantido, com explicação do que será copiado do domínio antigo.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,Já feito,,Levar meus dados e ir (move.js)
 748,"Exportar todos os dados da conta num arquivo, a qualquer momento.","Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 749,Excluir a conta com confirmação e com a opção de baixar tudo antes.,"Contas, dados, idiomas e acessibilidade (741–860)",Conta e perfil,A fazer,7,
@@ -793,7 +793,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 792,"LivePix mostrado só na interface PT, Apoia.se nas duas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,LivePix só na interface PT; Apoia.se nas duas
 793,Canal certo do Discord por idioma (Announcements / Avisos) nos links do site.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 794,"Revisor nativo em inglês listado nos créditos, se houver.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-795,Teste que compara o número de habilidades por Sequência entre PT e EN.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+795,Teste que compara o número de habilidades por Sequência entre PT e EN.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
 796,Zero violações sérias do axe-core em todas as rotas e abas da ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Axe nos testes (t_c4.py)
 797,"Contraste mínimo de 4,5:1 no texto e 3:1 em controles, nos dois temas.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 798,"Dourado sobre fundo escuro conferido, porque costuma falhar no contraste.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -979,7 +979,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 978,Links do Reddit e do Discord apontando sempre para o domínio novo.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
 979,Testes Playwright para as rotas principais rodando antes de cada deploy.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Já feito,,Suíte Playwright no CI
 980,Teste visual de cada aba da ficha em 360 px e 1280 px.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
-981,Teste de paridade PT/EN no build.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
+981,Teste de paridade PT/EN no build.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
 982,Teste das regras automatizadas com casos tirados dos exemplos de mesa dos livros.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
 983,"Deploy por script único, sem o caminho manual de partes no Drive e Cloud Shell, quando possível (por exemplo, GitHub Actions com Firebase).","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Já feito,,GitHub Actions publica
 984,Ambiente de pré-visualização do Firebase (preview channel) para testar antes de publicar.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
