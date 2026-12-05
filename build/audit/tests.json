@@ -1,95 +1,99 @@
 {
  "total": {
-  "pass": 135,
-  "fail": 1
+  "pass": 185,
+  "fail": 0
  },
  "suites": [
   {
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 94
+   "s": 105
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 77
+   "s": 80
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 19
+   "s": 21
   },
   {
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 32
+   "s": 37
   },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 11
+   "s": 13
   },
   {
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 14
+   "s": 17
   },
   {
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 19
+   "s": 23
   },
   {
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 9
+   "s": 15
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 50
+   "s": 61
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 27
+   "s": 30
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 17
+   "s": 20
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 17
+   "s": 23
   },
   {
    "suite": "personagens prontos",
-   "pass": 1,
-   "fail": 1,
-   "s": 33
+   "pass": 9,
+   "fail": 0,
+   "s": 21
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 10
+   "s": 14
+  },
+  {
+   "suite": "início, glossário e erratas",
+   "pass": 42,
+   "fail": 0,
+   "s": 55
   }
  ],
- "falhas": [
-  "[personagens prontos] FAIL t_c6c.py terminou com erro: ============================================================"
- ]
+ "falhas": []
 }

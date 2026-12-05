@@ -23,11 +23,11 @@ function frame(){const s=t(),r=route()[0]||'';
  if(u){a.href='#/conta';a.innerHTML=`<span class="av">${esc((u.name||'?')[0].toUpperCase())}</span><span class="nm">${esc(u.name)}</span>`;a.title=s.account}
  else{a.href='#/entrar';a.textContent=s.signin;a.removeAttribute('title')}
  const f2=s.foot2,so=s.social;eng.chip();
- $('#social').innerHTML=`<a class="iconbtn" href="discord/" data-discord title="${esc(so.discordT)}" aria-label="${esc(so.discordT)}">${ICON.discord}</a><a class="iconbtn" href="${LINKS.apoia}" target="_blank" rel="noopener" title="${esc(so.apoiaT)}" aria-label="${esc(so.apoiaT)}">${ICON.apoia}</a><a class="iconbtn" href="${LINKS.live}" target="_blank" rel="noopener" title="${esc(so.liveT)}" aria-label="${esc(so.liveT)}">${ICON.live}</a>`;
+ $('#social').innerHTML=`<a class="iconbtn" href="discord/" data-discord title="${esc(so.discordT)}" aria-label="${esc(so.discordT)}">${ICON.discord}</a><a class="iconbtn" href="${LINKS.apoia}" target="_blank" rel="noopener" title="${esc(so.apoiaT)}" aria-label="${esc(so.apoiaT)}">${ICON.apoia}</a>${L==='pt'?`<a class="iconbtn" href="${LINKS.live}" target="_blank" rel="noopener" title="${esc(so.liveT)}" aria-label="${esc(so.liveT)}">${ICON.live}</a>`:''}`;
  $('#foot').innerHTML=`<div class="fcol"><a class="brand" href="#/" aria-label="B&amp;M Online">${BRAND}<span><b>B&amp;M</b> Online</span></a><p class="legal">${esc(f2.legal)}</p></div>
-  <nav class="fcol flinks" aria-label="Links"><a href="#/sobre">${esc(f2.about)}</a><a href="#/privacidade">${esc(f2.privacy)}</a><a href="${L==='pt'?'caminhos/':'en/pathways/'}">${esc(L==='pt'?'Os 22 Caminhos':'The 22 Pathways')}</a><a href="#/perfil">${esc(eng.e().nav)}</a><a href="#/comunidade">${esc(soc.tx().comH)}</a><a href="#/apoiadores">${esc(soc.tx().supH)}</a><a href="#/galeria">${esc(eng.e().galH)}</a><a href="#/teste">${esc(eng.e().quizNav)}</a><a href="#/novidades">${esc(eng.e().newsH)}${eng.newsUnseen()?` <span class="dot" aria-label="${esc(eng.e().newsNew)}"></span>`:''}</a><a href="#/creditos">${esc(xt().credT)}</a><a href="#" data-report>${esc(eng.e().report)}</a><a href="${LINKS.books}" target="_blank" rel="noopener">${esc(f2.books)}</a></nav>
-  <div class="fcol fsoc"><a class="btn ghost sm" href="discord/" data-discord>${ICON.discord}<span class="lbl">${esc(so.discord)}</span></a><a class="btn ghost sm" href="${LINKS.apoia}" target="_blank" rel="noopener" title="${esc(so.apoiaT)}">${ICON.apoia}<span class="lbl">${esc(so.apoia)}</span></a><a class="btn ghost sm" href="${LINKS.live}" target="_blank" rel="noopener" title="${esc(so.liveT)}">${ICON.live}<span class="lbl">${esc(so.live)}</span></a></div>`;
- bindSocial(document);fitHeader();
+  <nav class="fcol flinks" aria-label="Links"><a href="#/sobre">${esc(f2.about)}</a><a href="#/privacidade">${esc(f2.privacy)}</a><a href="${L==='pt'?'caminhos/':'en/pathways/'}">${esc(L==='pt'?'Os 22 Caminhos':'The 22 Pathways')}</a><a href="#/perfil">${esc(eng.e().nav)}</a><a href="#/comunidade">${esc(soc.tx().comH)}</a><a href="#/apoiadores">${esc(soc.tx().supH)}</a><a href="#/galeria">${esc(eng.e().galH)}</a><a href="#/teste">${esc(eng.e().quizNav)}</a><a href="#/novidades">${esc(eng.e().newsH)}${eng.newsUnseen()?` <span class="dot" aria-label="${esc(eng.e().newsNew)}"></span>`:''}</a><a href="#/creditos">${esc(xt().credT)}</a>${(L==='pt'?[['compendio/escudo','Referência rápida'],['glossario','Glossário PT↔EN'],['compendio/rolador','Rolador'],['erratas','Erratas'],['versao','Versão do site']]:[['compendio/escudo','Quick reference'],['glossario','PT↔EN glossary'],['compendio/rolador','Dice roller'],['erratas','Errata'],['versao','Site version']]).map(([k,l])=>`<a href="#/${k}">${esc(l)}</a>`).join('')}<a href="#" data-report>${esc(eng.e().report)}</a><a href="${LINKS.books}" target="_blank" rel="noopener">${esc(f2.books)}</a></nav>
+  <div class="fcol fsoc"><a class="btn ghost sm" href="discord/" data-discord>${ICON.discord}<span class="lbl">${esc(so.discord)}</span></a><a class="btn ghost sm" href="${LINKS.apoia}" target="_blank" rel="noopener" title="${esc(so.apoiaT)}">${ICON.apoia}<span class="lbl">${esc(so.apoia)}</span></a>${L==='pt'?`<a class="btn ghost sm" href="${LINKS.live}" target="_blank" rel="noopener" title="${esc(so.liveT)}">${ICON.live}<span class="lbl">${esc(so.live)}</span></a>`:''}</div>`;
+ bindSocial(document);fitHeader();try{showInstall()}catch(e){}
 }
 // Mede o cabeçalho e aperta em etapas até a navegação não encostar nas ferramentas, em qualquer largura ou zoom.
 function fitHeader(){const bar=$('.bar'),nav=$('#nav'),tools=$('.tools'),H=document.documentElement;if(!bar||!nav||!tools)return;
@@ -60,7 +60,7 @@ async function render(langOnly){
  // o herói pré-renderizado no index.html é reaproveitado (não pisca e não vira um novo LCP)
  const pre=firstView&&!r[0]?$('#app .hero'):null;firstView=false;
  app.replaceChildren(view);if(pre)view.appendChild(pre);else view.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
- if(r[0]){try{await core()}catch(e){if(tok===TOKEN)view.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}}
+ if(r[0]&&!LIGHT.has(r[0])){try{await core()}catch(e){if(tok===TOKEN)view.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}}
  if(tok!==TOKEN)return;
  const v=ROUTES[r[0]||'']||notFound;
  try{await v(view,r.slice(1),ctx)}catch(e){console.error(e);if(tok===TOKEN)view.innerHTML=`<div class="notice bad">${esc(t().err)}</div><a class="btn ghost" href="#/">${esc(t().nav.home)}</a>`}
@@ -69,12 +69,19 @@ async function render(langOnly){
  view.classList.add('in');
 }
 addEventListener('hashchange',()=>render());
+// Instalar o app (PWA): o botão só aparece da segunda visita em diante e só quando o navegador oferece a instalação.
+let installEv=null;{try{if(!sessionStorage.getItem('bm-vs')){sessionStorage.setItem('bm-vs','1');localStorage.setItem('bm-visits',String((+localStorage.getItem('bm-visits')||0)+1))}}catch(e){}}
+const showInstall=()=>{const f=$('#foot .fsoc');if(!installEv||!f||$('#inst',f))return;let n=0;try{n=+localStorage.getItem('bm-visits')||0}catch(e){}if(n<2)return;
+ const b=document.createElement('button');b.type='button';b.id='inst';b.className='btn ghost sm';b.textContent=L==='pt'?'Instalar o app':'Install the app';
+ b.onclick=async()=>{const ev=installEv;installEv=null;b.remove();try{ev.prompt();await ev.userChoice}catch(e){}};f.appendChild(b)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;showInstall()});
+addEventListener('appinstalled',()=>{installEv=null;$('#inst')?.remove()});
 // Versão nova publicada enquanto a aba estava aberta: avisa e deixa recarregar quando a pessoa quiser.
 addEventListener('bm-sw-update',()=>{if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='upd';b.setAttribute('role','status');
  b.innerHTML=`<span>${esc(L==='pt'?'Há uma versão nova do site.':'A new version of the site is available.')}</span><button type="button" class="btn sm">${esc(L==='pt'?'Recarregar':'Reload')}</button><button type="button" class="x" aria-label="${esc(L==='pt'?'Fechar':'Close')}">×</button>`;
  b.querySelector('.btn').onclick=()=>location.reload();b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)});
 function sheetbarText(){const s=t().sheet,bk=$('#bk');if(bk&&!bk.dataset.ro)bk.textContent='← '+s.back;const st=$('#st');if(st&&st.dataset.k)st.textContent=s[st.dataset.k]}
-async function notFound(el){const s=t().nf;el.innerHTML=`<div class="emptyart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 4"/><path d="M60 60V34M60 60l14 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="currentColor"/></svg><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p><a class="btn" href="#/">${esc(s.back)}</a></div>`}
+async function notFound(el){const s=t().nf;el.innerHTML=`<div class="emptyart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 4"/><path d="M60 60V34M60 60l14 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="currentColor"/></svg><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p><div class="row" style="justify-content:center;flex-wrap:wrap"><a class="btn" href="#/">${esc(s.back)}</a><button class="btn ghost" type="button" id="nfq">${esc(xt().search)}</button></div><nav class="chips" style="justify-content:center;margin-top:16px" aria-label="Links">${[['fichas',t().nav.sheets],['criar',t().nav.create],['campanhas',t().nav.camps],['compendio',t().nav.comp],['compendio/rolador',L==='pt'?'Rolador':'Dice roller'],['compendio/escudo',L==='pt'?'Referência rápida':'Quick reference']].map(([k,l])=>`<a class="chip" href="#/${k}">${esc(l)}</a>`).join('')}</nav></div>`;$('#nfq',el).onclick=()=>cmdk()}
 async function about(el){const s=t().about;el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1>${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}<p><a class="btn ghost" href="${LINKS.books}" target="_blank" rel="noopener">${ICON.book}${esc(s.books)}</a></p></article>`}
 async function privacy(el){const s=t().privacy;el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1>${s.items.map(([h,p])=>`<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('')}</article>`}
 export const rerender=()=>render();
@@ -102,14 +109,15 @@ async function home(el){const s=t().home,h2=t().home2;
  {const rg=$('.ring',el);if(rg.querySelector('svg'))rg.insertAdjacentHTML('beforeend',ring);else rg.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width=".3" opacity=".5"/><circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width=".6"/><circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" stroke-width=".25" opacity=".6"/>${ticks}${rom}
   <g class="hands"><path class="mh" d="M50 50 50 33" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path class="hh" d="M50 50 61 56" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="50" cy="50" r="1.6" fill="currentColor"/></svg>${ring}`}
  el.insertAdjacentHTML('beforeend',`
+  <section class="cont" id="cont" aria-labelledby="cont-h"></section>
   <section class="today" id="today" aria-labelledby="today-h"></section>
   <section class="tarot" id="tarot" aria-labelledby="tarot-h"></section>
   <section class="qzcta"><div><h2>${esc(eng.e().quizH)}</h2><p class="sub">${esc(eng.e().quizS)}</p></div><a class="btn" href="#/teste">${esc(eng.e().quizNav)}</a></section>
   <section class="statsbar">${h2.stats(S.STATS).map(([v,l])=>`<div><b>${v.toLocaleString(L==='pt'?'pt-BR':'en')}</b><span>${esc(l)}</span></div>`).join('')}</section>
   ${feat}
-  <section class="duo"><div class="panel support"><div class="kick">${esc(h2.supK)}</div><h2>${esc(h2.supT)}</h2><p class="sub">${esc(h2.supP)}</p><div class="payopts"><div class="payopt"><a class="btn" href="${LINKS.apoia}" target="_blank" rel="noopener">${ICON.apoia}${esc(h2.supA)}</a><p class="muted sm">${esc(h2.supAN)}</p></div><div class="payopt"><a class="btn ghost" href="${LINKS.live}" target="_blank" rel="noopener">${ICON.live}${esc(h2.supB)}</a><p class="muted sm">${esc(h2.supLN)}</p></div></div></div>
+  <section class="duo"><div class="panel support"><div class="kick">${esc(h2.supK)}</div><h2>${esc(h2.supT)}</h2><p class="sub">${esc(h2.supP)}</p><div class="payopts"><div class="payopt"><a class="btn" href="${LINKS.apoia}" target="_blank" rel="noopener">${ICON.apoia}${esc(h2.supA)}</a><p class="muted sm">${esc(h2.supAN)}</p></div>${L==='pt'?`<div class="payopt"><a class="btn ghost" href="${LINKS.live}" target="_blank" rel="noopener">${ICON.live}${esc(h2.supB)}</a><p class="muted sm">${esc(h2.supLN)}</p></div>`:''}</div></div>
    <div class="panel dsc"><div class="kick">${esc(h2.dsK)}</div><h2>${esc(h2.dsT)}</h2><p class="sub">${esc(h2.dsP)}</p><div class="dsrow"><span class="gicon" id="gicon"></span><div><b id="gname">Project Beyonders &amp; Mysteries</b><div class="muted sm" id="gcount">&nbsp;</div></div></div><a class="btn" href="discord/" data-discord>${ICON.discord}<span class="lbl">${esc(h2.dsB)}</span></a></div></section>`);
- bindSocial(el);eng.today($('#today',el));tarot($('#tarot',el));setTimeout(()=>{if(el.isConnected)tour()},900);
+ bindSocial(el);import('./more.js').then(m=>{if(el.isConnected)m.homeContinue($('#cont',el))}).catch(()=>{$('#cont',el)?.remove()});eng.today($('#today',el));tarot($('#tarot',el));setTimeout(()=>{if(el.isConnected)tour()},900);
  // relógio com a hora local
  const now=new Date(),mm=now.getMinutes(),hh=now.getHours()%12;const mh=$('.mh',el),hhd=$('.hh',el);
  if(mh&&hhd){mh.setAttribute('transform',`rotate(${mm*6} 50 50)`);hhd.setAttribute('d','M50 50 50 39');hhd.setAttribute('transform',`rotate(${hh*30+mm/2} 50 50)`)}
@@ -177,7 +185,7 @@ async function sheets(el,_,c){const s=t().sheets;const u=store.user();
   if(b.dataset.card){const m=list.find(x=>x.id===b.dataset.card);if(m)eng.sheetCardDialog(m);return}
   if(b.dataset.dup){const o=await store.getSheet(b.dataset.dup);if(!o)return;const {data,id,owner,ownerName,created,updated,campaign,gm,local,...meta}=o;meta.name=(meta.name||s.unnamed)+' (2)';const d=Object.assign({},data,{name:meta.name});await store.createSheet(meta,d,local?'local':'cloud');render()}
   if(b.dataset.del){const box=b.parentElement;box.innerHTML=`<span class="sp sm" style="color:var(--bad)">${esc(s.mvQ)}</span><button class="btn bad sm" data-delok="${esc(b.dataset.del)}" type="button">${esc(s.mvYes)}</button><button class="btn ghost sm" data-delno="1" type="button">${esc(s.no)}</button>`}
-  if(b.dataset.delok){await store.deleteSheet(b.dataset.delok);toast(s.trashed);render()}
+  if(b.dataset.delok){await store.deleteSheet(b.dataset.delok);import('./more.js').then(m=>m.dropRecent(b.dataset.delok)).catch(()=>{});toast(s.trashed);render()}
   if(b.dataset.rst){b.disabled=true;await store.restoreSheet(b.dataset.rst);toast(s.restored);render()}
   if(b.dataset.prg){const box=b.parentElement;box.innerHTML=`<span class="sp sm" style="color:var(--bad)">${esc(s.purgeQ)}</span><button class="btn bad sm" data-prgok="${esc(b.dataset.prg)}" type="button">${esc(s.purge)}</button><button class="btn ghost sm" data-delno="1" type="button">${esc(s.no)}</button>`}
   if(b.dataset.prgok){await store.purgeSheet(b.dataset.prgok);render()}
@@ -197,6 +205,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
  let o=null;try{o=await store.getSheet(id)}catch(e){console.warn(e)}
  if(!o){el.innerHTML=`<p class="notice bad">${esc(s.notFound)}</p><a class="btn ghost" href="#/fichas">← ${esc(s.back)}</a>`;return}
  const ro=!o.local&&u&&o.owner!==u.uid;
+ if(!ro)import('./more.js').then(m=>m.touchRecent({id,name:o.name,path:o.path,seq:o.seq,seqName:o.seqName})).catch(()=>{});
  let camps=[];if(!o.local&&!ro&&store.cloud()){try{camps=(await store.myCampaigns())}catch(e){}}
  el.innerHTML=`<div class="sheetbar"><a class="btn ghost sm" id="bk" ${ro?'data-ro="1"':''} href="${ro&&o.campaign?'#/campanha/'+encodeURIComponent(o.campaign):'#/fichas'}">← ${esc(ro?t().nav.camps:s.back)}</a><h2 class="sp" id="nmh">${esc(o.name||t().sheets.unnamed)}</h2>
   ${!o.local&&!ro?`<label class="row sm">${esc(s.camp)} <select id="cp"><option value="">${esc(s.none)}</option>${camps.map(c=>`<option value="${esc(c.id)}" ${o.campaign===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
@@ -309,12 +318,15 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
  draw();
 }
 
-const ROUTES={'':home,entrar:login,conta:account,fichas:sheets,ficha:sheetView,criar:wizard,campanhas:viewCampaigns,campanha:viewCampaign,compendio:viewCompendium,sobre:about,privacidade:privacy,creditos:async(el)=>{eng.ev('credits');return credits(el)},perfil:async(el,a,c)=>{await eng.profile(el);const b=$('#ppub',el);if(b)soc.profilePanel(b,c)},comunidade:soc.community,u:soc.publicProfile,apoiadores:soc.supporters,teste:eng.quiz,novidades:eng.news,galeria:eng.gallery,ver:publicView};
+// Páginas leves que não precisam dos dados do jogo (core) para abrir.
+const LIGHT=new Set(['rolar','referencia','glossario','erratas','versao']);
+const lazy=k=>async(el,a,c)=>(await import('./more.js')).routes[k](el,a,c);
+const ROUTES={'':home,rolar:lazy('rolar'),referencia:lazy('referencia'),glossario:lazy('glossario'),erratas:lazy('erratas'),versao:lazy('versao'),entrar:login,conta:account,fichas:sheets,ficha:sheetView,criar:wizard,campanhas:viewCampaigns,campanha:viewCampaign,compendio:viewCompendium,sobre:about,privacidade:privacy,creditos:async(el)=>{eng.ev('credits');return credits(el)},perfil:async(el,a,c)=>{await eng.profile(el);const b=$('#ppub',el);if(b)soc.profilePanel(b,c)},comunidade:soc.community,u:soc.publicProfile,apoiadores:soc.supporters,teste:eng.quiz,novidades:eng.news,galeria:eng.gallery,ver:publicView};
 // ---------- partida ----------
 bindCmdk();eng.visit();
 try{move.init()}catch(e){}
 // Telas que não dependem da conta aparecem já, sem esperar o Firebase (≈500 KB) e o estado de login.
-const EARLY=['','compendio','sobre','privacidade','creditos','teste','novidades'];let early=false;
+const EARLY=['','compendio','sobre','privacidade','creditos','teste','novidades','rolar','referencia','glossario','erratas','versao'];let early=false;
 if(EARLY.includes(route()[0]||'')){early=true;render()}
 // Quem nunca entrou e chega por uma tela pública não baixa o Firebase até ir para uma tela de conta.
 async function lazyFB(){try{if(!early||localStorage.getItem('bm-authed'))return false;if(!indexedDB.databases)return false;const d=await indexedDB.databases();return !d.some(x=>/firebase/i.test(x.name||''))}catch(e){return false}}

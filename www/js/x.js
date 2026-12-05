@@ -27,7 +27,7 @@ const TX={pt:{
    ['fichas','Rolar dados rápido','Ficha → aba Jogo → Rolagens rápidas (1 toque)','dado rolar teste rolagem discord'],
    ['fichas','Vários caminhos e Grande Antigo','Ficha → aba Construção → “Múltiplos caminhos”; aba Jogo → “Grande Antigo”','goo grande antigo seq 0 multiplos']],
   cmdGo:'Páginas',cmdPaths:'Caminhos',cmdSeqs:'Sequências',cmdAbl:'Habilidades',cmdHint:'Ctrl K abre esta busca de qualquer página.',search:'Buscar',
-  pages:[['','Início'],['fichas','Minhas fichas'],['criar','Criar personagem'],['campanhas','Campanhas'],['compendio/caminhos','Compêndio · Caminhos'],['compendio/escada','Compêndio · Escada de poder'],['compendio/cartas','Compêndio · Cartas dos Caminhos'],['comunidade','Comunidade · Vitrine de fichas'],['apoiadores','Mural de apoiadores'],['compendio/rolador','Rolador de dados'],['compendio/gerador','Gerador de Narrador'],['compendio/escudo','Escudo do Narrador'],['perfil','Perfil e conquistas'],['teste','Teste: qual é o seu Caminho?'],['compendio/comparar','Compêndio · Comparar Caminhos'],['novidades','Novidades'],['creditos','Créditos das imagens'],['sobre','Sobre']],
+  pages:[['','Início'],['fichas','Minhas fichas'],['criar','Criar personagem'],['campanhas','Campanhas'],['compendio/caminhos','Compêndio · Caminhos'],['compendio/escada','Compêndio · Escada de poder'],['compendio/cartas','Compêndio · Cartas dos Caminhos'],['comunidade','Comunidade · Vitrine de fichas'],['apoiadores','Mural de apoiadores'],['compendio/rolador','Rolador de dados'],['compendio/gerador','Gerador de Narrador'],['compendio/escudo','Escudo do Narrador'],['perfil','Perfil e conquistas'],['teste','Teste: qual é o seu Caminho?'],['compendio/comparar','Compêndio · Comparar Caminhos'],['glossario','Glossário PT↔EN'],['erratas','Erratas dos livros'],['versao','Versão do site'],['novidades','Novidades'],['creditos','Créditos das imagens'],['sobre','Sobre']],
   tourT:['Bem-vindo à mesa','Sua primeira ficha','Jogue com o grupo','Consulte o livro'],
   tourP:['Este é o B&M Online: fichas, campanhas e o compêndio de Beyonders & Mysteries. Quatro passos rápidos mostram onde fica cada coisa.',
    'A criação guiada leva você do conceito ao Caminho em oito passos, conferindo as regras enquanto você escolhe.',
@@ -56,7 +56,7 @@ const TX={pt:{
    ['fichas','Quick dice rolls','Sheet → Play tab → Quick rolls (one tap)','dice roll test discord'],
    ['fichas','Multiple pathways and Great Old One','Sheet → Build tab → “Multiple pathways”; Play tab → “Great Old One”','goo great old one seq 0 multiple']],
   cmdGo:'Pages',cmdPaths:'Pathways',cmdSeqs:'Sequences',cmdAbl:'Abilities',cmdHint:'Ctrl K opens this search from any page.',search:'Search',
-  pages:[['','Home'],['fichas','My sheets'],['criar','Create a character'],['campanhas','Campaigns'],['compendio/caminhos','Compendium · Pathways'],['compendio/escada','Compendium · Power ladder'],['compendio/cartas','Compendium · Pathway cards'],['comunidade','Community · Sheet showcase'],['apoiadores','Supporters wall'],['compendio/rolador','Dice roller'],['compendio/gerador','Narrator generator'],['compendio/escudo','Narrator’s screen'],['perfil','Profile and achievements'],['teste','Test: which Pathway are you?'],['compendio/comparar','Compendium · Compare Pathways'],['novidades','What\'s new'],['creditos','Image credits'],['sobre','About']],
+  pages:[['','Home'],['fichas','My sheets'],['criar','Create a character'],['campanhas','Campaigns'],['compendio/caminhos','Compendium · Pathways'],['compendio/escada','Compendium · Power ladder'],['compendio/cartas','Compendium · Pathway cards'],['comunidade','Community · Sheet showcase'],['apoiadores','Supporters wall'],['compendio/rolador','Dice roller'],['compendio/gerador','Narrator generator'],['compendio/escudo','Narrator’s screen'],['perfil','Profile and achievements'],['teste','Test: which Pathway are you?'],['compendio/comparar','Compendium · Compare Pathways'],['glossario','PT↔EN glossary'],['erratas','Book errata'],['versao','Site version'],['novidades','What\'s new'],['creditos','Image credits'],['sobre','About']],
   tourT:['Welcome to the table','Your first sheet','Play with your group','Look it up'],
   tourP:['This is B&M Online: sheets, campaigns and the Beyonders & Mysteries compendium. Four quick steps show where everything lives.',
    'Guided creation takes you from concept to Pathway in eight steps, checking the rules as you choose.',
@@ -113,6 +113,8 @@ async function index(){if(IDX)return IDX;const [{S},C]=await Promise.all([core()
    for(const h of q.h)out.push({t:'a',pt:h[1],en:h[3],dpt:`${q.pt} · ${c.pt}`,den:`${q.en} · ${c.en}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}`,pk,n:q.n,txpt:h[2],txen:h[4]})}}
  IDX=out;return out}
 const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const recentQ=()=>{try{return JSON.parse(localStorage.getItem('bm-cmdq')||'[]').slice(0,5)}catch(e){return []}};
+const saveQ=o=>{try{localStorage.setItem('bm-cmdq',JSON.stringify([o,...recentQ().filter(x=>x.q.toLowerCase()!==o.q.toLowerCase())].slice(0,5)))}catch(e){}};
 export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'search'}}));
  const d=document.createElement('div');d.id='cmdk';d.className='cmdk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',s.cmdTitle);
  d.innerHTML=`<div class="cmdk-box"><label class="sr" for="cmdq">${esc(s.cmdTitle)}</label><input id="cmdq" type="search" autocomplete="off" placeholder="${esc(s.cmdPh)}" role="combobox" aria-expanded="true" aria-controls="cmdl"><ul id="cmdl" role="listbox"></ul><p class="cmdk-hint">${esc(s.cmdHint)}</p></div>`;
@@ -122,10 +124,11 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
   q.setAttribute('aria-activedescendant',items[sel]&&!items[sel].h?'co'+sel:'');const a=ul.querySelector('[aria-selected=true]');a&&a.scrollIntoView({block:'nearest'})}
  let stok=0;
  async function search(){const v=fold(q.value.trim());const pages=s.pages.filter(([h,l])=>!v||fold(l).includes(v)).map(([h,l])=>({l,href:'#/'+h}));
-  let res=[];if(pages.length)res.push({h:s.cmdGo},...pages.slice(0,v?6:11));
+  let res=[];if(!v){const R=recentQ();if(R.length)res.push({h:L==='pt'?'Buscas recentes':'Recent searches'},...R.map(r=>({l:r.q,d:r.l,href:r.h})),{l:L==='pt'?'Limpar buscas recentes':'Clear recent searches',href:'#clearq'})}
+  if(pages.length)res.push({h:s.cmdGo},...pages.slice(0,v?6:11));
   if(v.length>=2){const T=s.tasks.filter(([h,l,dd,kw])=>fold(l+' '+kw).includes(v)).map(([h,l,dd])=>({l,d:dd,href:'#/'+h}));if(T.length)res.push({h:s.cmdHow},...T.slice(0,4))}
   const tok=++stok;items=res.slice();sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render();
-  if(v.length>=2){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[];for(const it of I){const name=L==='pt'?it.pt:it.en;const hit=fold(name).includes(v);
+  if(v.length>=2){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[];for(const it of I){const name=L==='pt'?it.pt:it.en;const hit=fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
     if(it.t==='p'&&hit)P.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='s'&&hit)Q.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='a'&&A.length<12&&(hit||fold(L==='pt'?it.txpt:it.txen).includes(v)))A.push({l:name,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit});
@@ -133,7 +136,7 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
    A.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
    if(P.length)res.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)res.push({h:s.cmdSeqs},...Q.slice(0,6));if(A.length)res.push({h:s.cmdAbl},...A.slice(0,8))}
   items=res;sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render()}
- function go(i){const it=items[i];if(!it||it.h)return;close();location.hash=it.href.slice(1)}
+ function go(i){const it=items[i];if(!it||it.h)return;if(it.href==='#clearq'){try{localStorage.removeItem('bm-cmdq')}catch(e){}search();q.focus();return}const qv=q.value.trim();if(qv.length>=2)saveQ({q:qv,l:it.l,h:it.href});close();location.hash=it.href.slice(1)}
  function key(e){if(e.key==='Escape'){e.preventDefault();close()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;let i=sel;do{i=(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length}while(items[i].h);sel=i;render()}
   else if(e.key==='Enter'&&document.activeElement===q){e.preventDefault();go(sel)}

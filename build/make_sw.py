@@ -5,7 +5,7 @@ W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','www')
 V=sys.argv[1]
 rel=lambda p:os.path.relpath(p,W).replace(os.sep,'/')
 pre=['./','index.html','ficha.html','manifest.webmanifest','favicon.svg','img/icon-192.png','css/tokens.css','css/site.css','css/ficha-fonts.css','config.js','convite.js',
-     'data/sheet.json','data/pt.json','data/sym.json','data/cam/idx.json','data/i18n.json','js/ficha-data.js']
+     'data/sheet.json','data/pt.json','data/sym.json','data/cam/idx.json','data/i18n-ui.json','data/i18n-long.json','js/ficha-data.js']
 pre+=sorted(rel(p) for p in glob.glob(os.path.join(W,'js','*.js')) if not p.endswith('ficha-data.js'))
 pre+=sorted(rel(p) for p in glob.glob(os.path.join(W,'fonts','*.woff2')))
 for p in pre:assert p=='./' or os.path.exists(os.path.join(W,p)),p

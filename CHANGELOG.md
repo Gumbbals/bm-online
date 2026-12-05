@@ -2,6 +2,28 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v23 (2026-12-05)
+
+**Início e navegação**
+- "Continue de onde parou": última ficha aberta, até três recentes (`bm-recent`) e aviso da criação guiada inacabada (`bm-wiz`). Não carrega o Firebase.
+- Endereços reais: `/fichas`, `/compendio/...` e as demais rotas caem no `index.html` (rewrites do Hosting) e viram a rota com `#`. Links antigos seguem iguais.
+- Página 404 com busca e atalhos. Busca acha nomes nos dois idiomas e lembra as 5 últimas buscas (`bm-cmdq`), com botão de limpar.
+- Instalar o app (PWA): botão no rodapé a partir da segunda visita, só quando o navegador oferece.
+- LivePix aparece só na interface em português; Apoia.se nas duas.
+
+**Consulta**
+- `#/glossario`: glossário PT↔EN a partir do dicionário oficial da ficha (`N` de `i18n.json`) e dos termos do sistema.
+- `#/erratas`: erratas dos livros (`data/erratas.json`), já aplicadas e planejadas.
+- `#/versao`: versão publicada, espaço usado e conexão.
+- Escudo do Narrador com 8 tabelas do Livro de Regras (dificuldade, modificadores, graus, meta, dano, descanso, moeda, Espiritualidade e Integridade). `#/referencia` leva até ele.
+- Rolador do compêndio: `crypto.getRandomValues`, parada lembrada, motivo, Repetir, histórico de 50 no aparelho e dados comuns. `#/rolar` leva até ele.
+
+**Desempenho**
+- Ficha em português: a tradução foi dividida em `i18n-ui.json` (242 KB, rótulos e nomes) e `i18n-long.json` (textos longos, em segundo plano). A ficha PT aparece em ~1,6 s em vez de ~6 s, e não baixa mais os 3 MB antes de aparecer (`build/split_i18n.py`, chamado por `sheet/build.sh`).
+
+**Testes**
+- `build/t_more.py` (42 asserções). Suíte completa: 185 ok.
+
 ## bm-v22 (2026-12-02)
 
 **Compêndio**

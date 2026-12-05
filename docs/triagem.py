@@ -1,0 +1,59 @@
+"""Gera docs/triagem-1000.csv: estado de cada uma das 1000 melhorias (fonte: doc "B&M Online — 1000 melhorias").
+Estados: Feito (versão) · Já feito (onde) · Descartado (motivo) · A fazer (onda).
+"Já feito" foi conferido no site e na ficha atuais (rotas, cards da ficha, testes); o que não pôde ser conferido fica "A fazer"."""
+import json,csv,sys,os
+H=os.path.dirname(os.path.abspath(__file__))
+items=json.load(open(os.path.join(H,'melhorias-1000.json'),encoding='utf8'))
+OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,'triagem-1000.csv')
+def onda(n):
+  for a,b,o in [(18,19,1),(234,234,1),(401,410,1),(420,420,1),(756,770,1),(861,880,1),(959,968,1),(979,994,1),(206,210,2),(261,290,2),(333,360,2),(421,470,2),(291,332,3),(371,380,3),(61,150,4),(231,250,4),(471,600,5),(381,400,6),(601,740,6),(741,860,7),(1,60,8),(881,958,8),(969,978,8),(995,1000,8),(151,205,4),(211,230,4),(251,260,4),(361,370,2),(411,419,1)]:
+    if a<=n<=b:return o
+  return 8
+S={}
+def put(st,ns,ev=''):
+  for n in ns:S[n]=(st,ev)
+R=lambda a,b:range(a,b+1)
+# ---------- Feito no bm-v23 ----------
+put('Feito (bm-v23)',[1,11,12],'Início: bloco "Continue de onde parou" (js/more.js, bm-recent, bm-wiz)')
+put('Feito (bm-v23)',[18,19],'Rewrites do Hosting + redirecionamento no index.html; links com # seguem iguais')
+put('Feito (bm-v23)',[24,26],'Busca bilíngue e buscas recentes com limpar (js/x.js, bm-cmdq)')
+put('Feito (bm-v23)',[27],'404 com busca e atalhos (app.js notFound)')
+put('Feito (bm-v23)',[33,507],'#/erratas (data/erratas.json)')
+put('Feito (bm-v23)',[41,520,776,788],'#/glossario a partir do dicionário N da ficha')
+put('Feito (bm-v23)',[45,986],'#/versao + link no rodapé')
+put('Feito (bm-v23)',[59],'Botão Instalar o app a partir da 2ª visita')
+put('Feito (bm-v23)',[8,792],'LivePix só na interface PT; Apoia.se nas duas')
+put('Feito (bm-v23)',[433,434,435,437,459,460],'Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar')
+put('Feito (bm-v23)',[509,198,516,628],'Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)')
+put('Feito (bm-v23)',[865,410,863],'i18n da ficha dividido: i18n-ui.json (242 KB) primeiro, textos longos depois; ficha PT abre em ~1,6 s (antes ~6 s)')
+# ---------- Já feito (existia antes desta lista) ----------
+JF={
+ 6:'Ponto de novidade no rodapé (eng.newsUnseen)',15:'Rodapé com Discord, Drive, créditos, privacidade',16:'Menu com 5 itens',17:'aria-current com sublinhado dourado',21:'Botão ← Fichas na ficha',22:'Atalho / abre a busca (x.js)',25:'Busca sem acento (fold)',
+ 34:'#/novidades',35:'#/creditos',36:'#/sobre',38:'/discord/',46:'Idioma do navegador na 1ª visita',47:'setLang grava bm-lang e bm-sheet-lang',52:'Aviso "Levar para a nuvem" em Minhas fichas',56:'Sessão persistente do Firebase',58:'Open Graph na home',60:'Atalhos no manifest (bm-v22)',
+ 61:'Passos clicáveis na criação guiada',62:'Rascunho bm-wiz a cada passo',65:'Barra de orçamento da criação',68:'Passo Revisão',70:'Botão Duplicar ficha',77:'Atributos com −/+ e teto',80:'Habilidades agrupadas',89:'Patamar de poder com pontos',90:'Habilidades das Sequências anteriores',91:'Permutabilidade com a regra do grupo do Senhor dos Mistérios',
+ 104:'Exemplo do livro (Elowen) e 22 personagens prontos',105:'Card "To fix" da ficha',114:'Retrato do personagem',116:'Código da ficha (exportar/importar)',121:'Card "Ganhos de atributo das habilidades"',128:'Digestão',130:'Transgressão e Convergência',131:'Card "Múltiplos caminhos"',139:'Bloco Pessoas no Diário',
+ 151:'Carga e espaços pela Força + Vigor',152:'Armas com dano e tipo',155:'Catálogo de armas do período',157:'Artefatos Selados na aba Equipamento',158:'Faixa de uso do Artefato (Volume III)',163:'Moeda em libras, soli e pence',176:'Sessões no Diário',181:'Pistas e perguntas em aberto',182:'Vínculos no Diário',
+ 191:'Aba Imprimir com prévia',219:'Lixeira de 30 dias',220:'Duplicar ficha',221:'Importar código',226:'Lista ordenada por edição',228:'Ficha pública por link (/ver)',239:'Fila offline (bm-v22)',240:'Estado da sincronização visível',
+ 261:'Rolagens rápidas',263:'Caixas de Integridade B/L/A',264:'Penalidade de ferimento nas rolagens',265:'Suprimir Dor',267:'Espiritualidade com gastar/recarregar',270:'Condições físicas e mentais',272:'Resistir com Determinação máxima efetiva',273:'Determinação temporária',287:'Registro de rolagens',288:'Descanso curto e longo',290:'Interlúdio',
+ 300:'Adivinhação',301:'Planejador de Efeito Beyonder (investimento, piso 3)',311:'Ritual com passos',313:'Próxima poção',321:'Escada da Perda de Controle',332:'Cards citam capítulo e seção (bm-v22)',333:'Penalidade automática',421:'Rolador da ficha conta sucessos e graus',422:'Dados coloridos por resultado',423:'Falha Catastrófica com texto',424:'Dificuldades em botões',425:'Dados bônus separados',
+ 444:'aria-live nas rolagens (bm-v18)',452:'Log de rolagens da campanha',458:'Rolador sem login',471:'Escada de Sequências no compêndio',481:'Criar a partir do Caminho (#/criar/<Caminho>)',482:'Comparar Caminhos',485:'Símbolos SVG (sym.json)',490:'Páginas estáticas /caminhos e /en/pathways',
+ 501:'Compêndio → Tabelas',502:'Tabelas HTML reais',511:'Coluna Grande Antigo corrigida',519:'Condições no Escudo do Narrador',616:'Campanha acompanha as fichas ao vivo',676:'Modo sessão (sess.js)',741:'Entrar com Google e e-mail; site inteiro sem conta',747:'Levar meus dados e ir (move.js)',765:'Ficha local preservada',771:'Troca de idioma sem recarregar',773:'Teste t_ptscan.py',
+ 796:'Axe nos testes (t_c4.py)',801:'Diálogos com foco preso (bm-v18)',806:'aria-live',809:'prefers-reduced-motion',810:'Alvos de 44 px',826:'Sem rastreadores',828:'#/privacidade',860:'#/novidades em linguagem de jogador',861:'Testes de carregamento (t_c3.py)',864:'data/cam/ por Caminho',869:'preload de fontes',873:'Firebase sob demanda (t_lazyfb.py)',
+ 881:'Service Worker com pré-cache',882:'Versão bm-vN',883:'Aviso de versão nova',886:'Manifesto',887:'Atalhos do app',888:'Abre offline',906:'tokens.css',908:'Escala de 7 tamanhos (bm-v22)',909:'Cinzel + EB Garamond',915:'Estados vazios (emptyState)',921:'favicon.svg',922:'img/og.jpg',925:'Toasts',
+ 943:'#/comunidade',947:'Contador do Discord',960:'Content-Security-Policy',961:'esc() em todo texto',965:'build/rules_test no emulador',968:'nosniff, Referrer-Policy, Permissions-Policy',969:'Páginas estáticas com título próprio',970:'sitemap.xml',971:'robots.txt',974:'/ver/?f= com OG (bm-v22)',979:'Suíte Playwright no CI',983:'GitHub Actions publica',989:'make_static.py',991:'Auditoria de 15 critérios',994:'DEPLOY.md'}
+for n,e in JF.items():
+  if n not in S:S[n]=('Já feito',e)
+# ---------- Descartado / fora do código ----------
+D={119:'Mede tempo por passo: conta como rastreio; restrição "nenhum rastreador"',222:'Ler campos de PDF exige pdf.js (~400 KB) só para importar',847:'Vídeo precisa ser gravado pelo dono, fora do site',964:'App Check usa reCAPTCHA de terceiros; conflita com "sem captcha" e "sem rastreador"',
+   996:'Organização da comunidade, não é código',999:'Processo do dono (revisão trimestral)',1000:'Regra de triagem, aplicada a todos os itens',948:'Evento da comunidade, organizado no Discord',949:'Agenda da comunidade, organizada no Discord'}
+for n,e in D.items():S[n]=('Descartado',e)
+G={451:'Precisa de servidor (Worker) com o webhook; protótipo antes',941:'Precisa de servidor (Worker)',945:'Precisa de servidor (Worker)',963:'Depende do 941',687:'Bot do Discord',688:'Bot do Discord',838:'Bot do Discord',610:'Bot do Discord',671:'Mesa ao vivo: custo G',664:'Wiki da campanha: custo G',711:'Mundo compartilhado entre mesas: custo G',832:'Criptografia do Diário: custo G'}
+for n,e in G.items():S[n]=('A fazer · G (protótipo para o dono aprovar)',e)
+os.makedirs(os.path.dirname(OUT),exist_ok=True)
+with open(OUT,'w',newline='',encoding='utf8') as f:
+  w=csv.writer(f);w.writerow(['Nº','Item (resumo)','Área','Subárea','Estado','Onda','Evidência / motivo'])
+  for n,txt,sec,sub in items:
+    st,ev=S.get(n,('A fazer',''));w.writerow([n,txt,sec,sub,st,'' if st.startswith(('Feito','Já','Descartado')) else onda(n),ev])
+from collections import Counter
+c=Counter(v[0] for v in S.values());c['A fazer']=1000-sum(c.values())
+print(dict(c))

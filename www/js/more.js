@@ -1,0 +1,77 @@
+// Páginas leves carregadas só quando abertas: rolador avulso, referência rápida, glossário PT↔EN, erratas e versão do site.
+// Também guarda as fichas abertas recentemente (para "Continuar de onde parei" no início), sem carregar o Firebase.
+import {$,esc,L,t,toast,copy,pathName,sym} from './util.js';
+
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const T=()=>L==='pt'?PT:EN;
+
+// ---------- fichas recentes ----------
+const RKEY='bm-recent';
+export function touchRecent(o){if(!o||!o.id)return;const r=LS.get(RKEY,[]).filter(x=>x&&x.id!==o.id);
+ r.unshift({id:o.id,name:o.name||'',path:o.path||'',seq:o.seq??null,seqName:o.seqName||'',at:Date.now()});LS.set(RKEY,r.slice(0,6))}
+export function dropRecent(id){LS.set(RKEY,LS.get(RKEY,[]).filter(x=>x&&x.id!==id))}
+const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4),s=T();if(m<1)return s.now;if(m<60)return s.min(m);const h=Math.round(m/60);if(h<24)return s.hour(h);return s.day(Math.round(h/24))};
+// Bloco do início: continuar a última ficha, até três recentes e o rascunho da criação guiada.
+export function homeContinue(el){if(!el)return;const s=T();const rec=LS.get(RKEY,[]).filter(x=>x&&x.id).slice(0,3);
+ let wiz=null;try{wiz=JSON.parse(localStorage.getItem('bm-wiz')||'null')}catch(e){}
+ const wizOn=wiz&&wiz.d&&(wiz.step||0)>0&&(wiz.step||0)<8;
+ if(!rec.length&&!wizOn){el.remove();return}
+ const card=x=>`<a class="rcard" href="#/ficha/${encodeURIComponent(x.id)}"><span class="sy" aria-hidden="true">${x.path?sym(x.path):''}</span><span><b>${esc(x.name||s.unnamed)}</b><span class="meta">${esc(x.path?pathName(x.path):'')}${x.seq!=null?` · ${esc(s.seq(x.seq))}`:''}</span><span class="muted sm">${esc(ago(x.at))}</span></span></a>`;
+ el.innerHTML=`<div class="contin"><div><div class="kick">${esc(s.contK)}</div><h2 id="cont-h">${esc(rec.length?s.contT:s.wizT)}</h2>
+  ${rec.length?`<a class="btn" href="#/ficha/${encodeURIComponent(rec[0].id)}">${esc(s.contB(rec[0].name||s.unnamed))}</a>`:''}
+  ${wizOn?`<p class="notice sm" style="margin-top:12px">${esc(s.wizN(wiz.step+1,8))} <a href="#/criar">${esc(s.wizB)}</a></p>`:''}</div>
+  ${rec.length?`<div class="rgrid">${rec.map(card).join('')}</div>`:''}</div>`}
+
+// ---------- atalhos: #/rolar e #/referencia levam às páginas que já existem no compêndio ----------
+const goto=h=>async()=>{location.replace(h)};
+
+// ---------- glossário PT↔EN (#/glossario) ----------
+// Vem do dicionário oficial da ficha (sheet/i18n, chave N), o mesmo que traduz a ficha. Nada traduzido à mão aqui.
+const SYS=[['Flaw','Defeito'],['Sealing','Selagem'],['Determination','Determinação'],['Sequence','Sequência'],['Pathway','Caminho'],['Beyonder Characteristic','Característica Beyonder'],['Acting','Atuação'],['Digestion','Digestão'],
+ ['Loss of Control','Perda de Controle'],['Transgression Points','Pontos de Transgressão'],['Mythical Creature Form','Forma de Criatura Mítica'],['Authority','Autoridade'],['Sealed Artifact','Artefato Selado'],['Anchor','Âncora'],['Narrator','Narrador'],
+ ['Spirituality','Espiritualidade'],['Integrity','Integridade'],['Catastrophic Failure','Falha Catastrófica'],['Suppress Pain','Suprimir Dor'],['Outer Deity','Divindade Exterior'],['Great Old One','Grande Antigo'],['Boon','Dádiva'],['Resemblance','Semelhança'],['Chimera','Quimera']];
+const fold=x=>String(x).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+async function glossary(el){const s=T();el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
+ let N={};try{N=(await fetch('data/i18n-ui.json').then(r=>r.json())).N||{}}catch(e){}
+ const seen=new Set();const all=[];const add=(en,pt,grp)=>{const k=en+'|'+pt;if(seen.has(k)||!en||!pt)return;seen.add(k);all.push({en,pt,grp})};
+ SYS.forEach(([en,pt])=>add(en,pt,'sys'));Object.entries(N).forEach(([en,pt])=>add(en,pt,/Pathway$/.test(en)?'path':'term'));
+ el.innerHTML=`<div class="head"><div><div class="kick">${esc(s.refK)}</div><h1>${esc(s.gT)}</h1><p class="sub">${esc(s.gSub)}</p></div></div>
+  <label class="fl" style="max-width:420px">${esc(s.gQ)} <input id="gq" type="search" placeholder="${esc(s.gPh)}" autocomplete="off"></label>
+  <p class="muted sm" id="gn" aria-live="polite"></p><div class="tblw"><table class="t lt gl"><thead><tr><th scope="col">${esc(L==='pt'?'Português':'Portuguese')}</th><th scope="col">${esc(L==='pt'?'Inglês':'English')}</th></tr></thead><tbody id="gb"></tbody></table></div>`;
+ const draw=()=>{const q=fold($('#gq',el).value.trim());const r=q?all.filter(x=>fold(x.pt).includes(q)||fold(x.en).includes(q)):all;
+  $('#gb',el).innerHTML=r.map(x=>`<tr${x.grp==='sys'?' class="sysr"':''}><td lang="pt-BR">${esc(x.pt)}</td><td lang="en">${esc(x.en)}</td></tr>`).join('')||`<tr><td colspan="2" class="muted">${esc(s.gNone)}</td></tr>`;
+  $('#gn',el).textContent=s.gN(r.length)};
+ $('#gq',el).oninput=draw;draw();
+}
+
+// ---------- erratas (#/erratas) ----------
+async function errata(el){const s=T();el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
+ let E=[];try{E=await fetch('data/erratas.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
+ const k=L==='pt'?'pt':'en';
+ el.innerHTML=`<div class="head"><div><div class="kick">${esc(s.refK)}</div><h1>${esc(s.eT)}</h1><p class="sub">${esc(s.eSub)}</p></div><div class="row"><a class="btn ghost" href="discord/" data-discord>${esc(s.eDisc)}</a><a class="btn ghost" href="#/novidades">${esc(s.eNews)}</a></div></div>
+  ${E.map(x=>`<section class="panel err-e"><div class="kick">${esc(fmt(x.d))} · ${esc(x.st==='plan'?s.ePlan:s.eDone)}</div><h2>${esc(x[k].t)}</h2><ul>${x[k].i.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`).join('')||`<p class="muted">${esc(s.none)}</p>`}`}
+const fmt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(L==='pt'?'pt-BR':'en',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+
+// ---------- versão (#/versao) ----------
+async function version(el){const s=T();let v='?',sz='?';
+ try{const tx=await fetch('sw.js',{cache:'no-store'}).then(r=>r.text());v=(tx.match(/bm-v\d+/)||['?'])[0]}catch(e){}
+ try{if(navigator.storage&&navigator.storage.estimate){const q=await navigator.storage.estimate();sz=(q.usage/1048576).toFixed(1)+' MB'}}catch(e){}
+ const loc=(()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith('bm')).reduce((t,k)=>t+(localStorage.getItem(k)||'').length,0)}catch(e){return 0}})();
+ el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${esc(s.vT)}</h1>
+  <table class="t lt"><tbody><tr><th scope="row">${esc(s.vV)}</th><td><code>${esc(v)}</code></td></tr><tr><th scope="row">${esc(s.vC)}</th><td>${esc(sz)}</td></tr><tr><th scope="row">${esc(s.vL)}</th><td>${esc((loc/1024).toFixed(0))} KB</td></tr><tr><th scope="row">${esc(s.vN)}</th><td>${navigator.onLine?esc(s.on):esc(s.off)}</td></tr></tbody></table>
+  <p><a class="btn ghost" href="#/novidades">${esc(s.eNews)}</a> <a class="btn ghost" href="#/erratas">${esc(s.eT)}</a></p></article>`}
+
+export const routes={rolar:goto('#/compendio/rolador'),referencia:goto('#/compendio/escudo'),glossario:glossary,erratas:errata,versao:version};
+
+const PT={now:'agora mesmo',min:m=>`há ${m} min`,hour:h=>`há ${h} h`,day:d=>d===1?'ontem':`há ${d} dias`,unnamed:'Sem nome',seq:n=>`Sequência ${n}`,
+ contK:'Bem-vindo de volta',contT:'Continue de onde parou',wizT:'Sua criação está esperando',contB:n=>`Abrir ${n}`,wizN:(a,b)=>`Você parou no passo ${a} de ${b} da criação guiada.`,wizB:'Continuar a criação',
+ refK:'Consulta',none:'Nada por aqui ainda.',
+ gT:'Glossário PT↔EN',gSub:'Os termos oficiais do sistema e da tradução, nos dois idiomas. Os nomes vêm do mesmo dicionário que traduz a ficha.',gQ:'Buscar em português ou inglês',gPh:'ex.: Seer, Vidente, Flaw',gNone:'Nenhum termo encontrado.',gN:n=>`${n} ${n===1?'termo':'termos'}`,
+ eT:'Erratas',eSub:'As correções dos livros, na mesma ordem do canal de Erratas do Discord. O que já está nos PDFs e o que vem na próxima revisão.',eDisc:'Canal no Discord',eNews:'Novidades do site',ePlan:'Planejada',eDone:'Já nos PDFs',
+ vT:'Versão do site',vV:'Versão publicada',vC:'Espaço usado no aparelho',vL:'Dados do B&M neste navegador',vN:'Conexão',on:'online',off:'sem internet'};
+const EN={now:'just now',min:m=>`${m} min ago`,hour:h=>`${h} h ago`,day:d=>d===1?'yesterday':`${d} days ago`,unnamed:'Unnamed',seq:n=>`Sequence ${n}`,
+ contK:'Welcome back',contT:'Pick up where you left off',wizT:'Your character is waiting',contB:n=>`Open ${n}`,wizN:(a,b)=>`You stopped at step ${a} of ${b} of guided creation.`,wizB:'Continue creating',
+ refK:'Reference',none:'Nothing here yet.',
+ gT:'PT↔EN glossary',gSub:'The official terms of the system and the translation, in both languages. Names come from the same dictionary that translates the sheet.',gQ:'Search in Portuguese or English',gPh:'e.g. Seer, Vidente, Flaw',gNone:'No terms found.',gN:n=>`${n} ${n===1?'term':'terms'}`,
+ eT:'Errata',eSub:'The book corrections, in the same order as the Discord Errata channel. What is already in the PDFs and what comes in the next revision.',eDisc:'Discord channel',eNews:'Site news',ePlan:'Planned',eDone:'In the PDFs',
+ vT:'Site version',vV:'Published version',vC:'Space used on this device',vL:'B&M data in this browser',vN:'Connection',on:'online',off:'offline'};

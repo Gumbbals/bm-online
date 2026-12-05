@@ -387,6 +387,15 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-05T15:00',['Continuar de onde parou, glossário e erratas no site','Pick up where you left off, glossary and errata on the site'],[
+  ['Início: "Continue de onde parou" abre a última ficha, mostra as três mais recentes e lembra a criação guiada inacabada.','Home: "Pick up where you left off" opens your last sheet, shows the three most recent ones and reminds you of an unfinished guided creation.'],
+  ['Glossário PT↔EN com os termos oficiais (Defeito/Flaw, selagem, Determinação e os nomes de Caminhos e Sequências), com busca nos dois idiomas.','PT↔EN glossary with the official terms (Defeito/Flaw, selagem/sealing, Determination and every Pathway and Sequence name), searchable in both languages.'],
+  ['Página de Erratas com as correções dos livros, o que já está nos PDFs e o que vem na próxima revisão.','Errata page with the book corrections: what is already in the PDFs and what comes in the next revision.'],
+  ['Rolador: lembra a última parada, guarda as 50 últimas rolagens no aparelho, tem motivo da rolagem, botão Repetir e dados comuns (1d4 a 1d100).','Dice roller: remembers your last pool, keeps the last 50 rolls on your device, has a roll reason, a Repeat button and plain dice (1d4 to 1d100).'],
+  ['Escudo do Narrador com as tabelas do Livro de Regras que mais se consultam: dificuldade, graus de resultado, dano, descanso e moeda.','Narrator’s screen now has the Rulebook tables people look up most: difficulty, degrees of result, damage, rest and currency.'],
+  ['Busca: acha pelo nome nos dois idiomas ("Seer" acha o Vidente) e lembra as últimas 5 buscas.','Search: finds names in both languages ("Vidente" finds the Seer) and remembers your last 5 searches.'],
+  ['Endereços diretos como /fichas e /compendio/caminhos/Fool funcionam, e os links antigos com # continuam iguais.','Direct addresses like /fichas and /compendio/caminhos/Fool now work, and old links with # still do.'],
+  ['A ficha em português abre bem mais rápido: os textos longos das habilidades chegam logo depois.','The sheet in Portuguese opens much faster: long ability texts arrive right after.']]],
  ['2026-12-02T00:30',['Tabelas do livro, personagens prontos e ficha que funciona sem internet','Rulebook tables, ready-made characters and a sheet that works offline'],[
   ['Compêndio → Tabelas: as 236 tabelas do Livro de Regras num lugar só, por capítulo, com busca por qualquer palavra. Pedido da comunidade no Discord.','Compendium → Tables: all 236 Rulebook tables in one place, by chapter, searchable by any word. Requested by the community on Discord.'],
   ['22 personagens prontos, um por Caminho: em Minhas fichas → Personagem pronto. Cada um vem com nome, conceito, arquétipo e os pontos já distribuídos.','22 ready-made characters, one per Pathway: My sheets → Ready-made character. Each comes with a name, a concept, an archetype and points already spent.'],

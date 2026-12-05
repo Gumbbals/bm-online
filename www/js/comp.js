@@ -107,23 +107,33 @@ async function archetypes(box){bev('arch');const s=t().comp;const {S}=await core
  box.innerHTML=`<p class="sub">${esc(s.archSub)}</p><div class="tw"><table class="t"><tr>${s.archT.map(x=>`<th style="text-align:left">${esc(x)}</th>`).join('')}</tr>${A.map(a=>`<tr><td style="text-align:left;font-family:var(--disp);color:var(--gold2);white-space:nowrap">${esc(L==='pt'?a.pt:a.en)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_d:a.en_d)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_t:a.en_t)}</td></tr>`).join('')}</table></div>`;
 }
 
-function roller(box){const s=t().comp;let dif=6;
+// Rolador avulso (#/compendio/rolador, também em #/rolar): lembra a última parada, guarda as 50 últimas rolagens no aparelho
+// e sorteia com crypto.getRandomValues. Contagem igual à da ficha (Livro de Regras, Cap. 2).
+const RX=()=>L==='pt'?{why:'Motivo (opcional)',whyPh:'ex.: arrombar a porta',again:'Repetir a última',free:'Dados comuns (para as tabelas dos livros)',clear:'Limpar histórico'}:{why:'Reason (optional)',whyPh:'e.g. force the door',again:'Repeat last roll',free:'Plain dice (for the books’ tables)',clear:'Clear history'};
+export const d10s=n=>{const a=new Uint32Array(Math.max(0,n));crypto.getRandomValues(a);return Array.from(a,x=>1+x%10)};
+function roller(box){const s=t().comp,rx=RX();const st=LS.get('bm-roll',{pool:5,meta:2,esp:0,det:0,dif:6,why:''});let dif=st.dif||6;
+ if(!hist.length)hist.push(...LS.get('bm-roll-h',[]));
  box.innerHTML=`<p class="sub">${esc(s.rolSub)}</p><div class="side s340"><form class="panel" id="rf">
-  <label class="f">${esc(s.pool)}<input type="number" id="pool" min="1" max="30" value="5"></label><div class="f" style="font-family:var(--disp);font-size:var(--bm-fs-2xs);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px">${esc(s.dif)}<div class="chips" id="difs" style="margin-top:6px"></div></div>
-  <label class="f">${esc(s.meta)}<input type="number" id="meta" min="1" max="20" value="2"></label><label class="f">${esc(s.espS)}<input type="number" id="esp" min="0" max="3" value="0"></label><label class="f">${esc(s.det)}<input type="number" id="det" min="0" max="10" value="0"></label>
-  <button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form><div><div class="panel" id="res"><p class="empty">${esc(s.empty)}</p></div><div class="panel" style="margin-top:16px"><h3>${esc(s.hist)}</h3><div class="feed" id="hi"></div></div></div></div>`;
+  <label class="f">${esc(s.pool)}<input type="number" inputmode="numeric" id="pool" min="1" max="30" value="${+st.pool||5}"></label><div class="f" style="font-family:var(--disp);font-size:var(--bm-fs-2xs);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px">${esc(s.dif)}<div class="chips" id="difs" style="margin-top:6px"></div></div>
+  <label class="f">${esc(s.meta)}<input type="number" inputmode="numeric" id="meta" min="1" max="20" value="${+st.meta||2}"></label><label class="f">${esc(s.espS)}<input type="number" inputmode="numeric" id="esp" min="0" max="3" value="${+st.esp||0}"></label><label class="f">${esc(s.det)}<input type="number" inputmode="numeric" id="det" min="0" max="10" value="${+st.det||0}"></label>
+  <label class="f">${esc(rx.why)}<input type="text" id="why" maxlength="80" value="${esc(st.why||'')}" placeholder="${esc(rx.whyPh)}"></label>
+  <button class="btn" type="submit" style="width:100%">${esc(s.go)}</button><button class="btn ghost" type="button" id="again" style="width:100%;margin-top:8px" ${hist.length?'':'disabled'}>${esc(rx.again)}</button>
+  <p class="f" style="margin:14px 0 6px">${esc(rx.free)}</p><div class="chips" id="free">${[4,6,8,10,12,20,100].map(n=>`<button type="button" class="chip" data-f="${n}">1d${n}</button>`).join('')}</div><p id="freeo" aria-live="polite" style="font-family:var(--disp);min-height:1.4em;margin:6px 0 0"></p></form><div><div class="panel" id="res"><p class="empty">${esc(s.empty)}</p></div><div class="panel" style="margin-top:16px"><h3>${esc(s.hist)}</h3><div class="feed" id="hi"></div></div></div></div>`;
  const difs=()=>{$('#difs',box).innerHTML=[3,4,5,6,7,8,9,10].map(d=>`<button type="button" class="chip" data-d="${d}" aria-pressed="${d===dif}">${d}</button>`).join('')};difs();
  const hh=()=>{$('#hi',box).innerHTML=hist.length?hist.slice(0,12).map(h=>`<div>${esc(h)}</div>`).join('')+`<button class="btn ghost sm" type="button" id="hcp" style="margin-top:10px">${esc(L==='pt'?'Copiar última rolagem para o Discord':'Copy last roll for Discord')}</button>`:`<p class="empty">—</p>`;const hb=$('#hcp',box);if(hb)hb.onclick=async()=>toast(await copy('🎲 **'+hist[0]+'**')?s.copied:t().copyFail)};hh();
- box.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dif=+b.dataset.d;difs()}});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dif=+b.dataset.d;difs()}
+  const f=e.target.closest('[data-f]');if(f){const m=+f.dataset.f,a=new Uint32Array(1);crypto.getRandomValues(a);$('#freeo',box).textContent=`1d${m}: ${1+a[0]%m}`}});
+ $('#again',box).onclick=()=>{const l=LS.get('bm-roll',null);if(!l)return;$('#pool',box).value=l.pool;$('#meta',box).value=l.meta;$('#esp',box).value=l.esp;$('#det',box).value=l.det;$('#why',box).value=l.why||'';dif=l.dif;difs();$('#rf',box).requestSubmit()};
  $('#rf',box).onsubmit=e=>{e.preventDefault();const n=Math.max(1,Math.min(30,+$('#pool',box).value||1)),meta=Math.max(1,+$('#meta',box).value||1),sp=Math.max(0,Math.min(3,+$('#esp',box).value||0)),det=Math.max(0,+$('#det',box).value||0);
-  const fd=Math.max(3,dif-sp);const r=Array.from({length:n},()=>1+Math.floor(Math.random()*10));let hits=0,ones=0,tens=0;for(const d of r){if(d>=fd)hits++;if(d===10&&fd<10)tens++;if(d===1)ones++}
+  const why=$('#why',box).value.trim();LS.set('bm-roll',{pool:n,meta,esp:sp,det,dif,why});$('#again',box).disabled=false;
+  const fd=Math.max(3,dif-sp);const r=d10s(n);let hits=0,ones=0,tens=0;for(const d of r){if(d>=fd)hits++;if(d===10&&fd<10)tens++;if(d===1)ones++}
   const net=hits+tens-ones+det;const G=s.grades;let g,cls;
   if(hits===0&&ones>0&&det===0){g=G.cat;cls='bad'}else if(net>meta){g=G.perf;cls='good'}else if(net===meta){g=G.com;cls='good'}else if(meta>1&&net===meta-1){g=G.par;cls=''}else if(net>=1){g=G.fal;cls='bad'}else{g=G.zero;cls='bad'}
   $('#res',box).innerHTML=`<div class="dice">${r.map(d=>`<span class="die ${d===1?'one':d===10&&fd<10?'crit':d>=fd?'hit':''}">${d}</span>`).join('')}</div><div class="verdict ${cls}">${esc(g)}</div><p style="margin:6px 0 0">${esc(s.net)}: <b>${net}</b> / ${meta} · ${esc(s.difFinal)} ${fd}${det?` · +${det} Det.`:''}</p>${g===G.cat?`<p class="sub sm">${esc(s.catNote)}</p>`:''}`;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const res=$('#res',box);res.classList.remove('settled');const ds=[...res.querySelectorAll('.die')];
    ds.forEach((el,i)=>{const fin=el.textContent,cls=el.className;el.className='die roll';el.style.setProperty('--k',i);let n=0;const tm=setInterval(()=>{el.textContent=1+Math.floor(Math.random()*10);if(++n>7+i%4){clearInterval(tm);el.textContent=fin;el.className=cls+' land'}},55)});
    setTimeout(()=>{res.classList.add('settled');if(cls==='bad'&&g===G.cat)res.classList.add('shake')},55*(12+ds.length%4))}
-  hist.unshift(`${n}d10 · ${fd} → ${net}/${meta} · ${g}`);hh();bev('roll',{cata:g===G.cat,succ:net})};
+  hist.unshift(`${why?why+' · ':''}${n}d10 · ${fd} → ${net}/${meta} · ${g}`);hist.length=Math.min(hist.length,50);LS.set('bm-roll-h',hist);hh();bev('roll',{cata:g===G.cat,succ:net})};
 }
 
 async function generator(box){const s=t().comp;const GE=await gerador();let grau=3,last='';
@@ -149,10 +159,14 @@ async function screen(box){bev('shield');const s=t().escudo;const {S}=await core
  const cond=S.COND.map(([f,n,p,r])=>`<tr><td>${f===5?'5+':f}</td><td><b>${esc(tr(n))}</b></td><td>${p?'−'+p+'d':'—'}</td><td>${esc(r?tr(r):'—')}</td></tr>`);
  const two=(arr,h)=>arr.map(([n,d],i)=>`<tr><td><b>${esc(tr(n))}</b></td><td>${esc(tr(d))}</td></tr>`);
  const exh=S.EXH.map((d,i)=>`<tr><td><b>${i}</b></td><td>${esc(tr(d))}</td></tr>`);
- box.innerHTML=`<p class="sub">${esc(s.sub)}</p><p class="sub sm">${esc(x.drag)} <button class="btn ghost sm" type="button" id="scr0">${esc(x.reset)}</button></p><div class="screen" id="scr">${T(s.cond,cond,s.condT)}${T(s.phys,two(S.PHYS))}${T(s.bands,two(S.BANDS))}${T(s.rungs,two(S.RUNGS))}${T(s.exh,exh,[s.lvl,''])}</div>`;
+ // Tabelas do próprio Livro de Regras que a mesa mais consulta (dificuldade, graus, dano, descanso, moeda...), com o capítulo citado.
+ let book='';try{const R=await fetch('data/tables-'+(L==='pt'?'pt':'en')+'.json').then(r=>r.json());const ix=L==='pt'?0:1;
+  const W=[['Definindo a dificuldade','Setting the difficulty'],['Modificadores','Modifiers'],['Graus de resultado','Degrees of result'],['Definindo a meta de sucessos','Setting the success target'],['Tipos de dano','Damage types'],['Descanso','Rest'],['A moeda','Currency'],['Espiritualidade e Integridade por Sequência','Spirituality and Integrity per Sequence']];
+  book=W.map(w=>{const x=R.find(y=>y.t===w[ix]);if(!x)return '';const cap=(L==='pt'?'Livro de Regras, Cap. ':'Rulebook, Ch. ')+x.c;return T(x.t,x.r.slice(1).map(r=>`<tr>${r.map((v,i)=>`<td>${i?esc(v):`<b>${esc(v)}</b>`}</td>`).join('')}</tr>`),x.r[0]).replace('</h3>',`</h3><small class="muted">${esc(cap)}</small>`)}).join('')}catch(e){}
+ box.innerHTML=`<p class="sub">${esc(s.sub)}</p><p class="sub sm">${esc(x.drag)} <button class="btn ghost sm" type="button" id="scr0">${esc(x.reset)}</button></p><div class="screen" id="scr">${T(s.cond,cond,s.condT)}${T(s.phys,two(S.PHYS))}${T(s.bands,two(S.BANDS))}${T(s.rungs,two(S.RUNGS))}${T(s.exh,exh,[s.lvl,''])}${book}</div>`;
  const sc=$('#scr',box),def=[...sc.children].map(e=>e.dataset.k);const keep=()=>LS.set('bm-scr',[...sc.children].map(e=>e.dataset.k));
  const apply=o=>o.forEach(k=>{const e=sc.querySelector(`[data-k="${k}"]`);if(e)sc.appendChild(e)});
- {const o=LS.get('bm-scr',null);if(Array.isArray(o)&&o.length===def.length&&o.every(k=>def.includes(k)))apply(o)}
+ {const o=LS.get('bm-scr',null);if(Array.isArray(o)&&o.length){apply(o.filter(k=>def.includes(k)));def.filter(k=>!o.includes(k)).forEach(k=>sc.appendChild(sc.querySelector(`[data-k="${k}"]`)))}}
  $('#scr0',box).onclick=()=>{apply(def);keep()};
  sc.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const p2=b.closest('.scp'),d=+b.dataset.mv;if(d<0&&p2.previousElementSibling)sc.insertBefore(p2,p2.previousElementSibling);else if(d>0&&p2.nextElementSibling)sc.insertBefore(p2.nextElementSibling,p2);else return;keep();b.focus()});
  let drag=null;sc.addEventListener('dragstart',e=>{drag=e.target.closest('.scp');if(drag){drag.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag.dataset.k)}catch(_){}}});

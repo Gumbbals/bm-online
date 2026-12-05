@@ -1,7 +1,7 @@
 // B&M Online: rede primeiro; a cópia local só entra sem conexão. Nunca serve versão velha com rede disponível.
-// bm-v22: pré-cache do essencial na instalação, para o site e a ficha abrirem offline.
-const C='bm-v22';
-const PRE=['./', 'index.html', 'ficha.html', 'manifest.webmanifest', 'favicon.svg', 'img/icon-192.png', 'css/tokens.css', 'css/site.css', 'css/ficha-fonts.css', 'config.js', 'convite.js', 'data/sheet.json', 'data/pt.json', 'data/sym.json', 'data/cam/idx.json', 'data/i18n.json', 'js/ficha-data.js', 'js/app.js', 'js/camp.js', 'js/comp.js', 'js/eng.js', 'js/move.js', 'js/pregen.js', 'js/sess.js', 'js/soc.js', 'js/store.js', 'js/tr.js', 'js/util.js', 'js/x.js', 'fonts/Cinzel-400.woff2', 'fonts/Cinzel-600.woff2', 'fonts/Cinzel-700.woff2', 'fonts/EBGaramond-400.woff2', 'fonts/EBGaramond-600.woff2', 'fonts/EBGaramond-It-400.woff2'];
+// bm-v23: pré-cache do essencial na instalação, para o site e a ficha abrirem offline.
+const C='bm-v23';
+const PRE=['./', 'index.html', 'ficha.html', 'manifest.webmanifest', 'favicon.svg', 'img/icon-192.png', 'css/tokens.css', 'css/site.css', 'css/ficha-fonts.css', 'config.js', 'convite.js', 'data/sheet.json', 'data/pt.json', 'data/sym.json', 'data/cam/idx.json', 'data/i18n-ui.json', 'data/i18n-long.json', 'js/ficha-data.js', 'js/app.js', 'js/camp.js', 'js/comp.js', 'js/eng.js', 'js/more.js', 'js/move.js', 'js/pregen.js', 'js/sess.js', 'js/soc.js', 'js/store.js', 'js/tr.js', 'js/util.js', 'js/x.js', 'fonts/Cinzel-400.woff2', 'fonts/Cinzel-600.woff2', 'fonts/Cinzel-700.woff2', 'fonts/EBGaramond-400.woff2', 'fonts/EBGaramond-600.woff2', 'fonts/EBGaramond-It-400.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
