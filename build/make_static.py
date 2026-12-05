@@ -16,14 +16,14 @@ T={'pt':dict(lang='pt-BR',dir='caminhos',idxT='Os 22 Caminhos Beyonder',idxD='To
    lead=lambda p:f"{p['pt']}: as dez Sequências, da 9 à 0, com as habilidades que cada poção concede em Beyonders & Mysteries.",
    desc=lambda p,s9:f"{p['pt']} em Beyonders & Mysteries: Sequências da 9 ({s9}) à 0, Espiritualidade, Integridade e todas as habilidades de cada poção.",
    title=lambda p:f"{p['pt']}: Sequências e habilidades · B&M Online",open='Abrir no compêndio interativo',create='Criar um personagem deste Caminho',
-   other='Read in English',home='Início',comp='Compêndio',all='Todos os Caminhos',note='Textos de regras adaptados do livro de Beyonders & Mysteries. Lord of the Mysteries é obra de Cuttlefish That Loves Diving.',
+   other='Read in English',prt='Imprimir este Caminho',home='Início',comp='Compêndio',all='Todos os Caminhos',note='Textos de regras adaptados do livro de Beyonders & Mysteries. Lord of the Mysteries é obra de Cuttlefish That Loves Diving.',
    new='Nova',enh='Aprimorada',abil=lambda n:f"{n} habilidades"),
  'en':dict(lang='en',dir='en/pathways',idxT='The 22 Beyonder Pathways',idxD='Every Sequence, from 9 to 0, with the abilities of each potion across the 22 Pathways of Beyonders & Mysteries, the Lord of the Mysteries TTRPG.',
    seq='Sequence',spi='Spirituality',integ='Integrity',prof='Profile',prim='Primary attribute',sec='Secondary attribute',vol='Volume',
    lead=lambda p:f"The {p['en']}: all ten Sequences, from 9 to 0, with the abilities each potion grants in Beyonders & Mysteries.",
    desc=lambda p,s9:f"The {p['en']} in Beyonders & Mysteries: Sequences 9 ({s9}) to 0, Spirituality, Integrity and every ability of each potion.",
    title=lambda p:f"{p['en']}: Sequences and abilities · B&M Online",open='Open in the interactive compendium',create='Create a character on this Pathway',
-   other='Ler em português',home='Home',comp='Compendium',all='All Pathways',note='Rules text adapted from the Beyonders & Mysteries book. Lord of the Mysteries is a work by Cuttlefish That Loves Diving.',
+   other='Ler em português',prt='Print this Pathway',home='Home',comp='Compendium',all='All Pathways',note='Rules text adapted from the Beyonders & Mysteries book. Lord of the Mysteries is a work by Cuttlefish That Loves Diving.',
    new='New',enh='Enhanced',abil=lambda n:f"{n} abilities")}
 def url(L,k=None):return f"{BASE}/{T[L]['dir']}/"+(f"{slug(k)}/" if k else '')
 def head(L,title,desc,canon,alt,img=None):
@@ -57,6 +57,7 @@ def head(L,title,desc,canon,alt,img=None):
 <style>.st{{padding-block:28px 60px}}.st .crumb{{font-size:14px;color:var(--soft);margin-bottom:14px}}.st .crumb a{{color:var(--soft)}}.st h1{{margin:.1em 0 .3em}}
 .st .meta{{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);margin:10px 0 18px}}.st .seqh{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line2)}}
 .st .ab{{margin:14px 0}}.st .ab h3{{font-size:17px;margin:0 0 4px}}.st .ab .ty{{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}}.st .ab p{{margin:0;max-width:72ch}}
+@media print{{header,footer,.ctas,.toc,.crumb,#toast,.skip{{display:none!important}}html,body{{background:#fff!important;color:#000!important}}.st{{padding:0}}.st .ab{{break-inside:avoid}}.st h2,.st h3{{color:#000;break-after:avoid}}.st .seqh{{break-before:page;border:0}}.st .ab .ty{{color:#555}}.st .meta{{color:#333}}.st .hero2 img{{width:120px}}a{{color:#000;text-decoration:none}}}}
 .st .hero2{{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:center}}.st .hero2 img{{width:180px;height:auto;border-radius:10px}}
 @media(max-width:640px){{.st .hero2{{grid-template-columns:1fr}}.st .hero2 img{{width:140px}}}}
 .st .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}}.st .grid a{{display:block;padding:14px 16px;border:1px solid var(--line2);border-radius:10px;color:var(--ink);text-decoration:none}}.st .grid a:hover{{border-color:var(--gold)}}.st .grid small{{display:block;color:var(--soft)}}
@@ -81,9 +82,9 @@ def page(L,i):
   h+=f"""<nav class="crumb" aria-label="breadcrumb"><a href="/">B&amp;M Online</a> › <a href="/{t['dir']}/">{e(t['all'])}</a> › {e(name)}</nav>
 <div class="hero2"><div><div class="kick">{e(t['vol'])} {'I' if p['vol']=='v1' else 'II'}</div><h1>{e(name)}</h1><p class="lead">{e(t['lead'](p))}</p>
 <div class="meta"><span>{e(t['prof'])}: <b>{e(p['perfil'] if L=='pt' else p['perfil_en'])}</b></span><span>{e(t['prim'])}: <b>{e(p['prim'] if L=='pt' else p['prim_en'])}</b></span><span>{e(t['sec'])}: <b>{e(p['sec'] if L=='pt' else p['sec_en'])}</b></span></div>
-<div class="ctas"><a class="btn" href="/#/compendio/caminhos/{e(k)}">{e(t['open'])}</a><a class="btn ghost" href="/#/criar">{e(t['create'])}</a><a class="btn ghost" href="{url('en' if L=='pt' else 'pt',k)}" hreflang="{'en' if L=='pt' else 'pt-BR'}" lang="{'en' if L=='pt' else 'pt-BR'}">{e(t['other'])}</a></div>
+<div class="ctas"><a class="btn" href="/#/compendio/caminhos/{e(k)}">{e(t['open'])}</a><a class="btn ghost" href="/#/criar">{e(t['create'])}</a><a class="btn ghost" href="{url('en' if L=='pt' else 'pt',k)}" hreflang="{'en' if L=='pt' else 'pt-BR'}" lang="{'en' if L=='pt' else 'pt-BR'}">{e(t['other'])}</a><button class="btn ghost" type="button" onclick="print()">{e(t['prt'])}</button></div>
 <ul class="toc">{''.join(f'<li><a href="#s{s["n"]}">{s["n"]} · {e(s["pt"] if L=="pt" else s["en"])}</a></li>' for s in seqs)}</ul></div>
-{f'<img src="/img/art/pw_{art}-320.webp" srcset="/img/art/pw_{art}-320.webp 320w, /img/art/pw_{art}-640.webp 640w" sizes="180px" width="320" height="320" alt="" loading="lazy">' if art else ''}</div>"""
+{f'<img src="/img/art/pw_{art}-320.webp" srcset="/img/art/pw_{art}-320.webp 320w, /img/art/pw_{art}-640.webp 640w" sizes="180px" width="320" height="451" alt="" loading="lazy">' if art else ''}</div>"""
   for s in seqs:
     sn=s['pt'] if L=='pt' else s['en']
     h+=f"""<section class="seqh" id="s{s['n']}" aria-labelledby="h{s['n']}"><h2 id="h{s['n']}">{e(t['seq'])} {s['n']}: {e(sn)}</h2>

@@ -489,16 +489,16 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 488,Notas de tradução quando o nome oficial em português e em inglês divergem (Vidente/Seer).,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,Nome da Sequência no outro idioma em cada Sequência
 489,"Habilidades com âncora própria na URL, para compartilhar um poder específico no Discord.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,Link próprio por habilidade (#/compendio/caminhos/<C>/<Seq>/<slug>) com botão de copiar
 490,"Páginas de Caminho renderizadas como HTML estático, boas para buscadores e rápidas, como /caminhos/ e /en/pathways/ já começaram.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Páginas estáticas /caminhos e /en/pathways
-491,Cada página estática com `hreflang` ligando PT e EN.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
-492,Dados estruturados simples (breadcrumb) nas páginas de Caminho.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
-493,Prévia de link (Open Graph) com o símbolo e o nome do Caminho.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
+491,Cada página estática com `hreflang` ligando PT e EN.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Páginas públicas com hreflang PT/EN
+492,Dados estruturados simples (breadcrumb) nas páginas de Caminho.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,BreadcrumbList nas páginas de Caminho
+493,Prévia de link (Open Graph) com o símbolo e o nome do Caminho.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Open Graph com imagem e título do Caminho
 494,"Sumário ""o que esse Caminho faz em uma frase"" para cada Sequência.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 495,"Marcar Sequências 2 a 0 como ""autoridades gerais"" quando o romance não dá números, como os Volumes fazem.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 496,"Lacunas canônicas listadas no fim do Caminho, sem inventar no lugar.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 497,Data da última revisão da página.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 498,"Botão ""Relatar erro"" por Caminho que abre o canal de erratas com o Caminho já citado.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,"Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho"
 499,Modo leitura com largura de texto confortável e sem distração.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
-500,Imprimir um Caminho inteiro em formato de livreto.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
+500,Imprimir um Caminho inteiro em formato de livreto.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v37),,Imprimir um Caminho inteiro em livreto (páginas públicas)
 501,"Capítulos do Livro de Regras como páginas navegáveis, com o mesmo número de tabela do PDF.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Compêndio → Tabelas
 502,"Tabelas do livro como tabelas HTML reais, não imagens.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Tabelas HTML reais
 503,Tabelas com cabeçalho fixo ao rolar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,

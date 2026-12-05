@@ -70,8 +70,12 @@ put('Feito (bm-v33)',[609],'Próxima sessão marcada pelo Mestre, mostrada no fu
 put('Feito (bm-v34)',[730],'Copiar o registro da mesa em texto para o Discord')
 put('Feito (bm-v35)',[3,854],'Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre')
 put('Feito (bm-v36)',[829],'Política diz que não há cookies de rastreio (por isso sem aviso), cita a cópia diária no navegador')
+put('Feito (bm-v37)',[500],'Imprimir um Caminho inteiro em livreto (páginas públicas)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 455:'Exportar o registro de rolagens (Copiar para o Discord, bm-v34)',
+ 463:'Rolador: dificuldade final com piso 3 no investimento de Espiritualidade (Math.max(3,dif-esp))',
+ 867:'Firebase Hosting entrega JSON, JS e CSS comprimidos (brotli/gzip) automaticamente',
  491:'Páginas públicas com hreflang PT/EN',492:'BreadcrumbList nas páginas de Caminho',493:'Open Graph com imagem e título do Caminho',
  827:'Sem medição de uso (regra do projeto; política de privacidade)',830:'Nenhum campo de idade ou data de nascimento',831:'E-mail nunca exibido (só o nome de exibição; política de privacidade)',856:'Tour de boas-vindas aparece uma vez (bm-tour-done)',
  811:'Layout testado a 360 px (equivale a zoom de 400% num monitor de 1440), sem rolagem lateral',813:'Campos com fonte de 1rem (16 px)',900:'Varredura e testes a 360 px de largura',

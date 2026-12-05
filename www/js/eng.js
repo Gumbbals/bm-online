@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T03:00',['Imprimir um Caminho inteiro','Print a whole Pathway'],[
+  ['As páginas públicas dos Caminhos (os 22, em PT e EN) ganharam "Imprimir este Caminho": papel branco, uma Sequência por página e nenhuma habilidade cortada ao meio.','The public Pathway pages (all 22, in PT and EN) now have "Print this Pathway": white paper, one Sequence per page and no ability split in half.']]],
  ['2026-12-07T01:00',['Privacidade mais clara e próxima sessão na lista','Clearer privacy page and next session in the list'],[
   ['Privacidade: explica a cópia diária das fichas (só no seu navegador) e por que não há aviso de cookies: o site não usa cookies de rastreio.','Privacy: explains the daily sheet backup (only in your browser) and why there is no cookie banner: the site uses no tracking cookies.'],
   ['Campanhas: a lista mostra a data da próxima sessão de cada mesa, no seu horário.','Campaigns: the list shows each table\'s next session date, in your own time.']]],

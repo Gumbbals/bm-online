@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 367,
-  "fail": 1
+  "pass": 374,
+  "fail": 0
  },
  "suites": [
   {
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 99
+   "s": 100
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 78
+   "s": 79
   },
   {
    "suite": "ganhos de atributo",
@@ -38,19 +38,19 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 18
+   "s": 19
   },
   {
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 23
   },
   {
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 13
+   "s": 14
   },
   {
    "suite": "distribuição sugerida",
@@ -62,7 +62,7 @@
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 29
+   "s": 30
   },
   {
    "suite": "campanha",
@@ -74,43 +74,43 @@
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 25
+   "s": 24
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 21
+   "s": 24
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 19
+   "s": 14
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 52
+   "s": 50
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 48
+   "s": 47
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 70
+   "s": 74
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 48
+   "s": 49
   },
   {
    "suite": "dados do site",
@@ -122,19 +122,19 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 31
+   "s": 30
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 15,
    "fail": 0,
-   "s": 33
+   "s": 36
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 25
+   "s": 21
   },
   {
    "suite": "busca no inventário",
@@ -152,22 +152,26 @@
    "suite": "aviso e Discord da campanha",
    "pass": 8,
    "fail": 0,
-   "s": 30
+   "s": 29
   },
   {
    "suite": "usos e cargas",
    "pass": 10,
    "fail": 0,
-   "s": 11
+   "s": 10
   },
   {
    "suite": "registro para o Discord",
-   "pass": 3,
-   "fail": 1,
-   "s": 26
+   "pass": 4,
+   "fail": 0,
+   "s": 13
+  },
+  {
+   "suite": "imprimir Caminho",
+   "pass": 6,
+   "fail": 0,
+   "s": 3
   }
  ],
- "falhas": [
-  "[registro para o Discord] FAIL em ordem, da mais antiga para a mais nova "
- ]
+ "falhas": []
 }

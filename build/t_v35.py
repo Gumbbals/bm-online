@@ -8,7 +8,7 @@ with sync_playwright() as p:
   pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
   pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'u_gm3',displayName:'Mestre',email:'g@t'}))")
   pg.goto(B+'index.html#/fichas');pg.wait_for_timeout(1500)
-  cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Mesa Log','');for(let i=0;i<60;i++)await s.addRoll(id,`Teste ${i}: 7 3 9 vs 6 → 2`,'Lane');return id})()")
+  cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Mesa Log','');for(let i=0;i<60;i++){await s.addRoll(id,`Teste ${i}: 7 3 9 vs 6 → 2`,'Lane');await new Promise(r=>setTimeout(r,3))}return id})()")
   pg.goto(B+'index.html#/campanha/'+cid);pg.wait_for_selector('#flog',timeout=15000);pg.wait_for_timeout(1500)
   pg.click('#flog')
   for _ in range(100):
