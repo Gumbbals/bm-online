@@ -2,6 +2,19 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v29 (2026-12-06)
+
+**Ficha**
+- Aba Jogo: card de sessão logo abaixo das rolagens rápidas (que seguem visíveis sem rolar no celular), com nota (`S.snote`, vai para o campo do Interlúdio e é limpa ao concluir), número da sessão e contador de rodadas (`S.rnd`, zera em "Novo combate" e no Interlúdio). Não imprime.
+- Diário: títulos novos no idioma da ficha (`sessT`, "Sessão N" / "Session N").
+- Equipamento: busca no inventário com mais de 12 itens (`#invq`).
+
+**Site**
+- Minhas fichas: ordenar por editadas por último, nome (com `localeCompare` do idioma) ou Sequência (`bm-lsort`).
+
+**Testes**
+- `build/t_v29.py`, `build/t_v30.py`.
+
 ## bm-v28 (2026-12-06)
 
 - `#/guia` e `#/guia/<pocao|perda|troca>` (more.js): intro curta + tabelas do Livro de Regras achadas por capítulo e título em inglês (não por posição). Link no início ("Novo no sistema?"), no rodapé e na busca. Rewrites do Hosting para `/faq` e `/guia`.

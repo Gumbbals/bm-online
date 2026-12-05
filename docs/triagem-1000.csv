@@ -148,7 +148,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 147,"Campo de notas do Mestre visível só para ele, quando a ficha está numa campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 148,Retrato com moldura no estilo do Caminho e o símbolo no canto.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 149,"Trocar o retrato por outro quando o personagem assume a Forma de Criatura Mítica, opcional.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-150,Contador de sessões jogadas pelo personagem.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+150,Contador de sessões jogadas pelo personagem.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
 151,"Inventário com peso e capacidade de carga calculada pela Força, como regra opcional.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,Carga e espaços pela Força + Vigor
 152,"Armas com dano, alcance, munição e tipo de dano (Contundente, Fatal, Agravado) prontos para o rolador.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,Armas com dano e tipo
 153,"Munição que desconta sozinha quando a arma é usada no rolador, com botão de recarregar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
@@ -167,7 +167,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 166,"Arrastar itens entre ""carregando"" e ""guardado"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 167,"Compartilhar um item com outro personagem da mesma campanha, com registro dos dois lados.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 168,"Item com campo de origem (""encontrado no porão da Rua Ironcross"") para o Diário puxar depois.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
-169,Busca dentro do inventário quando ele passa de 20 itens.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+169,Busca dentro do inventário quando ele passa de 20 itens.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v29),,Busca no inventário com mais de 12 itens
 170,"Ícones simples por tipo de item, sem imagens pesadas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 171,"Itens criados pelo jogador marcados como homebrew, para o Mestre aprovar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 172,Talismãs e amuletos com cargas e o teste de criação registrado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
@@ -258,7 +258,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 257,Cor de alerta quando Integridade cai abaixo da metade.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v24),,Integridade na metade ou menos com cor e etiqueta em texto
 258,"Ficha abre rolada para o topo, não onde parou outra ficha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Já feito,,Rota nova rola para o topo (scrollTo no render)
 259,"Remover campos que nenhum Caminho usa, para a ficha ficar menor.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
-260,"Nota fixa da sessão no topo da aba Jogo, apagada ao fim da sessão.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
+260,"Nota fixa da sessão no topo da aba Jogo, apagada ao fim da sessão.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
 261,"Painel de ataques rápidos com as armas equipadas e a parada já somada, um clique para rolar.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Rolagens rápidas
 262,"Paradas favoritas fixadas pelo jogador (até 8), no topo da aba Jogo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 263,"Caixas de Integridade clicáveis que marcam dano Contundente, Fatal e Agravado com o símbolo de cada um.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Caixas de Integridade B/L/A
@@ -269,7 +269,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 268,"Gasto de Espiritualidade descontado sozinho quando a habilidade é usada pelo rolador, com desfazer.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 269,"Iniciativa rolada pela ficha e enviada para a campanha, se houver uma.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 270,"Lista de condições ativas (Atordoado, Paralisado, Agarrado) com duração em rodadas e botão de remover.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Condições físicas e mentais
-271,Contador de rodadas local para quem joga sem campanha online.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+271,Contador de rodadas local para quem joga sem campanha online.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
 272,"Resistir com Determinação máxima efetiva com um botão próprio, já mostrando a parada.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Resistir com Determinação máxima efetiva
 273,"Determinação temporária separada da máxima, com barra própria.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Determinação temporária
 274,"Defesa e Esquiva calculadas e visíveis, sem precisar procurar na Construção.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
@@ -779,7 +779,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 778,"Números com o separador do idioma (1.000 em PT, 1,000 em EN).","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 779,"Datas por extenso no idioma (""5 de dezembro"" / ""December 5"").","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 780,"Ficha compartilhada abre no idioma de quem lê, não de quem escreveu.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-781,"Conteúdo criado pelo usuário (nomes, Diário) nunca traduzido.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+781,"Conteúdo criado pelo usuário (nomes, Diário) nunca traduzido.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v29),,Títulos do Diário nascem no idioma da ficha; conteúdo do jogador não é traduzido depois
 782,Indicar quando um texto do compêndio ainda não tem versão no outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 783,Atributo `lang` certo em cada página e em trechos de outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 784,URL com prefixo de idioma (`/en/`) para páginas públicas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
@@ -935,7 +935,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 934,"Textos dos botões com o verbo da ação (""Avançar de Sequência"", não ""OK"").","Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 935,Mesmo nome para a mesma ação em todas as telas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 936,Tooltips com atraso curto e que não cobrem o campo.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
-937,Listas longas com ordem alfabética e por Sequência.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
+937,Listas longas com ordem alfabética e por Sequência.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v29),,"Minhas fichas: ordenar por edição, nome ou Sequência"
 938,Rolagem suave só para âncoras internas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 939,Formulários que guardam o que foi digitado se der erro.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 940,Nenhum pop-up que abre sozinho.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Já feito,,Nenhum pop-up abre sozinho (regra do projeto)

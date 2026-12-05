@@ -387,6 +387,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T10:00',['Nota da sessão, rodadas e fichas em ordem','Session note, rounds and sorted sheets'],[
+  ['Aba Jogo: nota da sessão logo abaixo das rolagens rápidas, que o Interlúdio passa para o Diário, e um contador de rodadas para quem joga sem campanha online.','Play tab: a session note right below quick rolls, which the Interlude moves to the Journal, and a round counter for tables playing without an online campaign.'],
+  ['Minhas fichas: ordene por edição, nome ou Sequência; a escolha fica lembrada.','My sheets: sort by last edit, name or Sequence; your choice is remembered.'],
+  ['Equipamento: busca no inventário quando ele passa de 12 itens. Novas entradas do Diário nascem no idioma da ficha ("Sessão 3").','Gear: inventory search once it passes 12 items. New Journal entries are titled in the sheet language ("Session 3").']]],
  ['2026-12-06T07:00',['Guias com as tabelas do livro e "continuar lendo"','Guides with the book tables and "continue reading"'],[
   ['Guias: como funciona uma poção, como funciona a Perda de Controle e troca de caminho, cada um com as tabelas do Livro de Regras que regem o assunto.','Guides: how a potion works, how Loss of Control works and switching Pathways, each with the Rulebook tables that govern the topic.'],
   ['O início lembra o último Caminho e Sequência que você leu no compêndio.','The home page remembers the last Pathway and Sequence you read in the compendium.'],

@@ -210,3 +210,6 @@ header{overflow-x:clip}
 
 /* v24: Integridade na metade ou menos: cor de alerta e etiqueta em texto (não só cor) */
 .intlow{color:var(--bad)}.lowtag{font-family:var(--body);font-size:var(--bm-fs-sm);letter-spacing:0;text-transform:none;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+
+.sess .sessrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}.sess .sessnote{flex:1 1 320px;min-width:0}.sess .sessnote textarea{min-height:56px}.sess .sessrnd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sess .sessnote p{margin:4px 0 0}
+@media print{.sess{display:none}}

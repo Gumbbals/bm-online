@@ -320,6 +320,8 @@ function play(d){
  const pen0=Math.max(0,d.cond[2]-(allB&&d.cond[2]?1:0)),pen=woundPen(d),spiCur=S.spi??d.spiM;
  const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
  return `${qrCard(d)}
+ <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
+  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div></div>
  <div class="card span"><h2${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1} ${b||'empty'}">${b||''}</button>`).join('')}</div>
   <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
@@ -419,7 +421,7 @@ function render(){
   (d.warns.length?`<span class="chip bad" title="${esc(d.warns.join(' '))}">${d.warns.length} issue${d.warns.length>1?'s':''}</span>`:`<span class="chip ok">Sheet valid</span>`);
  if(v==='build'){$('#vbuild').innerHTML=build(d)+(d.warns.length?`<div class="card span"><h2>To fix</h2>${d.warns.map(w=>`<div class="warn">• ${esc(w)}</div>`).join('')}</div>`:'')}
  else if(v==='play')$('#vplay').innerHTML=play(d);
- else if(v==='gear')$('#vgear').innerHTML=gear(d);
+ else if(v==='gear'){$('#vgear').innerHTML=gear(d);invFilter()}
  else if(v==='journal'){$('#vjournal').innerHTML=journal();jrFilter()}
  else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
  else $('#vprint').innerHTML=printv(d);
@@ -565,7 +567,8 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
  <div class="card"><h2>Load · ${m.used} of ${m.load} slots</h2>
   <p class="sm">Base load is Strength + Stamina (${d.fin('Strength')+d.fin('Stamina')}). Containers add slots. Coins, rings and keys take 0 slots; pistols, daggers and potion vials 1; longswords and rifles 2.</p>
   <p class="${m.ov?'warn':'sm'}">${ovl}</p>
-  ${inv.map((x,i)=>{const lack=x.cs&&str<+x.ms;return `<div class="row" style="flex-wrap:wrap"><input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
+  ${inv.length>12?`<input type="search" id="invq" placeholder="Search the inventory" aria-label="Search the inventory" value="${esc(INVQ)}" class="u-mt8">`:''}
+  ${inv.map((x,i)=>{const lack=x.cs&&str<+x.ms;return `<div class="row invr" data-ii="${i}" style="flex-wrap:wrap"><input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
    <label class="sm u-m0">×<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" aria-label="How many"></label>
    <label class="sm u-m0">slots<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" aria-label="Slots"></label>
    ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<button data-del="inv:${i}" aria-label="Remove">×</button>
@@ -592,6 +595,8 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
 // Busca no Diário: filtra as entradas na tela (título e texto), sem mudar a ficha; a palavra fica até recarregar.
 let JRQ='';const jrFold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function jrFilter(){const q=jrFold(JRQ.trim());let n=0;document.querySelectorAll('.jre').forEach(el=>{const i=+el.dataset.jri,x=(S.jr||[])[i]||{};const hit=!q||jrFold(x.t+' '+x.x).includes(q);el.hidden=!hit;if(hit)n++});const no=document.getElementById('jrnone');if(no)no.hidden=!(q&&!n)}
+function sessT(n){let pt=false;try{pt=localStorage.getItem('bm-sheet-lang')==='pt'}catch(e){}return (pt?'Sessão ':'Session ')+n}
+let INVQ='';function invFilter(){const q=jrFold(INVQ.trim());document.querySelectorAll('.invr').forEach(el=>{const x=(S.inv||[])[+el.dataset.ii]||{};el.hidden=!!q&&!jrFold(x.n).includes(q)})}
 function journal(){const jr=S.jr||[],npc=S.npc||[];
  return `
  <div class="card span"><h2>Sessions</h2>
@@ -628,7 +633,7 @@ function interludeDlg(d){const m=M(d);
   <p class="sm">Transgression Points gained this session: <b>${S.tsess||0}</b> → −${10*(S.tsess||0)} digestion.${S.rung===1?' Instability lasted: +1 Transgression Point.':''}</p>
   <label for="i_xp">XP earned</label><input type="text" inputmode="numeric" id="i_xp" value="0">
   ${m.cv?`<label><input type="checkbox" id="i_cv" checked> Roll Convergence (Level ${m.cv}, difficulty ${Math.min(10,6+m.cv)})</label>`:'<p class="sm">Convergence Level 0: no roll.</p>'}
-  <label for="i_nt">Journal note</label><textarea id="i_nt" placeholder="What happened this session"></textarea>
+  <label for="i_nt">Journal note</label><textarea id="i_nt" placeholder="What happened this session">${esc(S.snote||'')}</textarea>
   <div class="u-flex u-mt10"><button class="pri" data-act="doint">Run the Interlude</button><button data-act="close">Cancel</button></div><div id="i_out"></div>`)}
 function runInterlude(d){const m0=M(d),out=[];
  if(S.rung===1){addTrans(1);out.push('Instability lasted: +1 Transgression Point.')}
@@ -638,7 +643,7 @@ function runInterlude(d){const m0=M(d),out=[];
  const xp=parseInt($('#i_xp').value)||0;if(xp){S.xp=(S.xp||0)+xp;out.push(`XP +${xp} (total ${S.xp}).`)}
  let cvh='';const m=M(d);if(m.cv&&$('#i_cv')?.checked){const r=rollQ(d.fin('Wisdom')+S.abil.Occult,Math.min(10,6+m.cv),'Convergence');cvh=r.html;
   out.push(r.s>0?'Convergence: nothing converges this time.':`Convergence failed: ${CVT.find(x=>m.cv<=x[0])[1]}`)}
- S.cvr=0;S.upk=0;S.auu=0;S.rev1=false;const nt=$('#i_nt').value.trim();S.jr=S.jr||[];S.jr.unshift({t:`Session ${S.sess||1}`,x:[nt,...out].filter(Boolean).join('\n')});S.sess=(S.sess||1)+1;
+ S.cvr=0;S.upk=0;S.auu=0;S.rev1=false;const nt=$('#i_nt').value.trim();S.snote='';S.rnd=0;S.jr=S.jr||[];S.jr.unshift({t:sessT(S.sess||1),x:[nt,...out].filter(Boolean).join('\n')});S.sess=(S.sess||1)+1;
  S.log.unshift('Interlude: '+out.join(' '));
  $('#ovc').innerHTML=`<h2>Interlude done</h2>${cvh}${out.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">Saved to the Journal. Big-gap rituals reset for the new week.</p><button class="pri" data-act="close">Close</button>`;render()}
 function rest(d,long){const sta=d.fin('Stamina');let n;S.supp=0;S.suppUsed=false;
@@ -937,6 +942,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(k.startsWith('dv:')){S.dv=S.dv||{};const f=k.slice(3);S.dv[f]=Math.max(0,Math.min(3,(+S.dv[f]||0)+d))}
   else if(k.startsWith('rt:')){S.rt=S.rt||{};const f=k.slice(3);S.rt[f]=Math.max(0,Math.min(f==='help'?30:6,(+S.rt[f]||0)+d))}
   else if(k==='sus'){S.sus=Math.max(0,Math.min(7,(S.sus||0)+d))}
+  else if(k==='rnd'){S.rnd=Math.max(0,Math.min(99,(S.rnd||0)+d))}
   else if(k.startsWith('ef:')){const f=k.slice(3),cap={sp:3,bd:5,rd:3,as:10}[f];S.ef=S.ef||{};S.ef[f]=Math.max(0,Math.min(cap,(+S.ef[f]||0)+d))}
   else if(k==='xs'||k==='xl'){S[k]=Math.min(4,Math.max(0,(S[k]||0)+d));S.dig=Math.min(S.dig,dgT())}
   else if(k==='hit')S._hit=Math.min(20,Math.max(1,(S._hit||1)+d));
@@ -992,10 +998,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='additem'){S.inv.push({n:'',q:1,s:1});render();return}
  if(act==='addcont'){const c=CONT[+$('#cont').value];S.inv.push({n:c[0],q:1,s:0,cs:c[1],ms:c[2]});render();return}
  if(act==='addart'){S.art.push({n:'',g:3,q:9,e:'',f:'',p:'',x:0});render();return}
- if(act==='addjr'){S.jr.unshift({t:'Session '+(S.sess||1),x:''});JRQ='';render();return}
+ if(act==='addjr'){S.jr.unshift({t:sessT(S.sess||1),x:''});JRQ='';render();return}
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
+ if(act==='rndz'){S.rnd=0;render();return}
  if(act==='interlude'){interludeDlg(d);return}
  if(act==='doint'){runInterlude(d);return}
  if(act==='srest'||act==='lrest'){rest(d,act==='lrest');return}
@@ -1165,6 +1172,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
  if(t.id==='jrq'){JRQ=t.value;jrFilter();return}
+ if(t.id==='invq'){INVQ=t.value;invFilter();return}
  if(t.id==='nm'){S.name=t.value;save();return}
  if(ds.tx){S[ds.tx]=t.value;save();return}
  if(ds.li){const [k,i,f]=ds.li.split(':');S[k][+i][f]=t.value;save();if(f==='c')clearTimeout(window._t),window._t=setTimeout(()=>{const d=D();$('#chips').querySelector('b').textContent=d.left},150);return}

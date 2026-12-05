@@ -57,6 +57,10 @@ put('Feito (bm-v27)',[199],'Impressão sem quebrar blocos nem deixar título soz
 put('Feito (bm-v27)',[581,582,584,795,981],'build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência')
 put('Feito (bm-v28)',[591,593,596],'#/guia: poção, Perda de Controle, troca de caminho, com as tabelas do livro')
 put('Feito (bm-v28)',[13,577],'Novo no sistema? Comece pelos guias; Continuar lendo o compêndio')
+put('Feito (bm-v29)',[260,271,150],'Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão')
+put('Feito (bm-v29)',[937],'Minhas fichas: ordenar por edição, nome ou Sequência')
+put('Feito (bm-v29)',[169],'Busca no inventário com mais de 12 itens')
+put('Feito (bm-v29)',[781],'Títulos do Diário nascem no idioma da ficha; conteúdo do jogador não é traduzido depois')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  639:'Painel mostra o degrau da Escada de cada ficha',899:'Tabelas com rolagem horizontal própria (.tw)',

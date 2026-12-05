@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 318,
-  "fail": 0
+  "pass": 335,
+  "fail": 2
  },
  "suites": [
   {
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 99
+   "s": 100
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 79
+   "s": 80
   },
   {
    "suite": "ganhos de atributo",
@@ -26,13 +26,13 @@
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 34
+   "s": 33
   },
   {
    "suite": "acessibilidade",
-   "pass": 19,
-   "fail": 0,
-   "s": 13
+   "pass": 17,
+   "fail": 2,
+   "s": 25
   },
   {
    "suite": "Firebase sob demanda",
@@ -44,7 +44,7 @@
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 23
+   "s": 22
   },
   {
    "suite": "estático e SEO",
@@ -56,13 +56,13 @@
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 59
+   "s": 60
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 29
+   "s": 30
   },
   {
    "suite": "campanha",
@@ -98,19 +98,19 @@
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 47
+   "s": 46
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 66
+   "s": 70
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 50
+   "s": 48
   },
   {
    "suite": "dados do site",
@@ -122,14 +122,29 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 32
+   "s": 29
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 13,
    "fail": 0,
    "s": 33
+  },
+  {
+   "suite": "sessão, rodadas e ordem",
+   "pass": 16,
+   "fail": 0,
+   "s": 20
+  },
+  {
+   "suite": "busca no inventário",
+   "pass": 3,
+   "fail": 0,
+   "s": 2
   }
  ],
- "falhas": []
+ "falhas": [
+  "[acessibilidade] FAIL en: chip visível sem rolar 847",
+  "[acessibilidade] FAIL pt: chip visível sem rolar 855"
+ ]
 }
