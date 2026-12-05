@@ -1,6 +1,8 @@
 // Tradutor EN→PT dos textos gerados pela ficha (mesmo motor da ficha)
 let ready=null;
-export function loadTr(){if(!ready)ready=fetch('data/i18n.json').then(r=>r.json()).then(PT=>{
+// Mesmos arquivos da ficha (i18n-ui + i18n-long), que ficam no pré-cache e funcionam sem internet
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+export function loadTr(){if(!ready)ready=Promise.all([getJ('data/i18n-ui.json'),getJ('data/i18n-long.json')]).then(([U,Lg])=>{const PT={...U,A:{...U.A,...Lg.A}};return PT}).then(PT=>{
 const N=PT.N,T=PT.T,B=PT.B,A=PT.A;
 const keys=Object.keys(N).sort((a,b)=>b.length-a.length);
 const RX=new RegExp('(?<![A-Za-z])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','g');
@@ -31,4 +33,4 @@ function seg(s){const ab=A[fnv(s)];if(ab)return ab;
  return null}
 function segTail(t){const m=t.match(/^(\W*)(.*?)(\W*)$/);if(!m||!m[2])return t;const r=seg(m[2]);return m[1]+(r??m[2])+m[3]}
 
-return tr});return ready}
+return tr});ready.catch(()=>{ready=null});return ready}

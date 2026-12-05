@@ -105,14 +105,23 @@ export async function tarot(el){const s=x();const {S,PT}=await core();
 }
 
 // ---------- busca (Ctrl+K) ----------
-let IDX=null;
-async function index(){if(IDX)return IDX;const [{S},C]=await Promise.all([core(),caminhos()]);const out=[];
- for(const c of C){const key=S.P.find(p=>c.en.startsWith(p[0]+' Pathway')||c.en===p[0]+' Pathway');const pk=key?key[0]:c.en.replace(' Pathway','');
-  out.push({t:'p',pt:c.pt,en:c.en,href:`#/compendio/caminhos/${encodeURIComponent(pk)}`,pk});
-  for(const q of c.seqs){out.push({t:'s',pt:`${q.pt} · ${c.pt}, Sequência ${q.n}`,en:`${q.en} · ${c.en}, Sequence ${q.n}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${q.n}`,pk,n:q.n});
-   for(const h of q.h)out.push({t:'a',pt:h[1],en:h[3],dpt:`${q.pt} · ${c.pt}`,den:`${q.en} · ${c.en}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}`,pk,n:q.n,txpt:h[2],txen:h[4]})}}
+let IDX=null,TXT=null;
+// Nomes vêm do índice leve data/busca.json (gerado no build); o texto das habilidades só é baixado se a busca precisar dele.
+async function index(){if(IDX)return IDX;const B=await fetch('data/busca.json').then(r=>{if(!r.ok)throw new Error('busca');return r.json()});const out=[];
+ const PN={};for(const [pk,pt,en] of B.p){PN[pk]=[pt,en];out.push({t:'p',pt,en,href:`#/compendio/caminhos/${encodeURIComponent(pk)}`,pk})}
+ const SN={};for(const [pk,n,pt,en] of B.s){const c=PN[pk]||[pk,pk];SN[pk+n]=[pt,en];out.push({t:'s',pt:`${pt} · ${c[0]}, Sequência ${n}`,en:`${en} · ${c[1]}, Sequence ${n}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${n}`,pk,n})}
+ for(const [pk,n,pt,en,sl] of B.a){const c=PN[pk]||[pk,pk],q=SN[pk+n]||['',''];out.push({t:'a',pt,en,dpt:`${q[0]} · ${c[0]}`,den:`${q[1]} · ${c[1]}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${n}/${sl}`,pk,n})}
  IDX=out;return out}
+// texto das habilidades, na mesma ordem do índice (caminhos.json), carregado sob demanda
+async function texts(){if(TXT)return TXT;const C=await caminhos();const t=[];for(const c of C)for(const q of c.seqs)for(const h of q.h)t.push([h[2],h[4]]);TXT=t;return t}
 const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+// mesmo slug das âncoras de habilidade do compêndio (comp.js)
+const slug=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+// destaca o termo buscado, ignorando acentos e maiúsculas
+function mk(text,v){text=String(text||'');if(!v)return esc(text);let f='',map=[];for(let i=0;i<text.length;i++){const c=fold(text[i]);for(let j=0;j<c.length;j++){f+=c[j];map.push(i)}}
+ const at=f.indexOf(v);if(at<0)return esc(text);const a=map[at],b=(map[at+v.length-1]??text.length-1)+1;return esc(text.slice(0,a))+'<mark>'+esc(text.slice(a,b))+'</mark>'+esc(text.slice(b))}
+// "seq 5 espelho", "sequência 5", "s5": filtra pela Sequência
+function seqQ(v){const m=v.match(/(?:^|\s)(?:sequencia|sequence|seq\.?|s)\s*(\d)(?=\s|$)/);return m?{n:+m[1],v:(v.slice(0,m.index)+' '+v.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim()}:{n:null,v}}
 const recentQ=()=>{try{return JSON.parse(localStorage.getItem('bm-cmdq')||'[]').slice(0,5)}catch(e){return []}};
 const saveQ=o=>{try{localStorage.setItem('bm-cmdq',JSON.stringify([o,...recentQ().filter(x=>x.q.toLowerCase()!==o.q.toLowerCase())].slice(0,5)))}catch(e){}};
 export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'search'}}));
@@ -120,22 +129,25 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
  d.innerHTML=`<div class="cmdk-box"><label class="sr" for="cmdq">${esc(s.cmdTitle)}</label><input id="cmdq" type="search" autocomplete="off" placeholder="${esc(s.cmdPh)}" role="combobox" aria-expanded="true" aria-controls="cmdl"><ul id="cmdl" role="listbox"></ul><p class="cmdk-hint">${esc(s.cmdHint)}</p></div>`;
  document.body.appendChild(d);const prev=document.activeElement;const q=$('#cmdq',d),ul=$('#cmdl',d);let items=[],sel=0;
  const close=()=>{d.remove();document.removeEventListener('keydown',key,true);prev&&prev.focus&&prev.focus()};
- function render(){ul.innerHTML=items.length?items.map((it,i)=>it.h?`<li class="cmdk-g" role="presentation">${esc(it.h)}</li>`:`<li role="option" id="co${i}" aria-selected="${i===sel}" data-i="${i}"><a href="${it.href}" tabindex="-1">${it.icon||''}<span><b>${esc(it.l)}</b>${it.d?`<small>${esc(it.d)}</small>`:''}</span></a></li>`).join(''):`<li class="cmdk-empty">${esc(s.cmdEmpty)}</li>`;
+ function render(){ul.innerHTML=items.length?items.map((it,i)=>it.h?`<li class="cmdk-g" role="presentation">${esc(it.h)}</li>`:`<li role="option" id="co${i}" aria-selected="${i===sel}" data-i="${i}"><a href="${it.href}" tabindex="-1">${it.icon||''}<span><b>${mk(it.l,it.mv)}</b>${it.d?`<small>${mk(it.d,it.mv)}</small>`:''}</span></a></li>`).join(''):`<li class="cmdk-empty">${esc(s.cmdEmpty)}</li>`;
   q.setAttribute('aria-activedescendant',items[sel]&&!items[sel].h?'co'+sel:'');const a=ul.querySelector('[aria-selected=true]');a&&a.scrollIntoView({block:'nearest'})}
  let stok=0;
- async function search(){const v=fold(q.value.trim());const pages=s.pages.filter(([h,l])=>!v||fold(l).includes(v)).map(([h,l])=>({l,href:'#/'+h}));
+ async function search(){const v0=fold(q.value.trim()),{n:sn,v:vs}=seqQ(v0),v=sn==null?v0:vs;const pages=sn!=null&&!v?[]:s.pages.filter(([h,l])=>!v||fold(l).includes(v)).map(([h,l])=>({l,href:'#/'+h}));
   let res=[];if(!v){const R=recentQ();if(R.length)res.push({h:L==='pt'?'Buscas recentes':'Recent searches'},...R.map(r=>({l:r.q,d:r.l,href:r.h})),{l:L==='pt'?'Limpar buscas recentes':'Clear recent searches',href:'#clearq'})}
   if(pages.length)res.push({h:s.cmdGo},...pages.slice(0,v?6:11));
   if(v.length>=2){const T=s.tasks.filter(([h,l,dd,kw])=>fold(l+' '+kw).includes(v)).map(([h,l,dd])=>({l,d:dd,href:'#/'+h}));if(T.length)res.push({h:s.cmdHow},...T.slice(0,4))}
   const tok=++stok;items=res.slice();sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render();
-  if(v.length>=2){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[];for(const it of I){const name=L==='pt'?it.pt:it.en;const hit=fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
+  if(v.length>=2||sn!=null){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[];for(const it of I){if(sn!=null&&(it.t==='p'||it.n!==sn))continue;const name=L==='pt'?it.pt:it.en;const hit=!v||fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
     if(it.t==='p'&&hit)P.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='s'&&hit)Q.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
-    else if(it.t==='a'&&A.length<12&&(hit||fold(L==='pt'?it.txpt:it.txen).includes(v)))A.push({l:name,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit});
+    else if(it.t==='a'&&v&&hit&&A.length<12)A.push({l:name,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit});
    }
+   if(v.length>=3&&A.length<8){const show=()=>{const r2=res.slice();if(P.length)r2.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)r2.push({h:s.cmdSeqs},...Q.slice(0,sn!=null&&!v?22:6));if(A.length)r2.push({h:s.cmdAbl},...A.slice(0,8));r2.push({h:L==='pt'?'Buscando no texto das habilidades…':'Searching ability text…'});r2.forEach(i=>{if(!i.h)i.mv=v});items=r2;sel=items.findIndex(i=>!i.h);render()};
+    if(!TXT)show();let X;try{X=await texts()}catch(e){X=null}if(tok!==stok)return;
+    if(X){let k=0;for(const it of I){if(it.t!=='a')continue;const tx=X[k++];if(A.length>=12)break;if(sn!=null&&it.n!==sn)continue;if(A.some(a=>a.href===it.href))continue;if(tx&&fold(L==='pt'?tx[0]:tx[1]).includes(v))A.push({l:L==='pt'?it.pt:it.en,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit:false})}}}
    A.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
-   if(P.length)res.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)res.push({h:s.cmdSeqs},...Q.slice(0,6));if(A.length)res.push({h:s.cmdAbl},...A.slice(0,8))}
-  items=res;sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render()}
+   if(P.length)res.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)res.push({h:s.cmdSeqs},...Q.slice(0,sn!=null&&!v?22:6));if(A.length)res.push({h:s.cmdAbl},...A.slice(0,8))}
+  res.forEach(i=>{if(!i.h&&v.length>=2)i.mv=v});items=res;sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render()}
  function go(i){const it=items[i];if(!it||it.h)return;if(it.href==='#clearq'){try{localStorage.removeItem('bm-cmdq')}catch(e){}search();q.focus();return}const qv=q.value.trim();if(qv.length>=2)saveQ({q:qv,l:it.l,h:it.href});close();location.hash=it.href.slice(1)}
  function key(e){if(e.key==='Escape'){e.preventDefault();close()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;let i=sel;do{i=(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length}while(items[i].h);sel=i;render()}

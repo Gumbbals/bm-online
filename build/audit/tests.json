@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 208,
+  "pass": 240,
   "fail": 0
  },
  "suites": [
@@ -8,13 +8,13 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 109
+   "s": 101
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 125
+   "s": 80
   },
   {
    "suite": "ganhos de atributo",
@@ -50,19 +50,19 @@
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 61
+   "s": 60
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 30
+   "s": 29
   },
   {
    "suite": "campanha",
@@ -80,25 +80,31 @@
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 21
+   "s": 24
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 50
+   "s": 49
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 49
+   "s": 47
+  },
+  {
+   "suite": "poção, busca e cópia de segurança",
+   "pass": 32,
+   "fail": 0,
+   "s": 74
   }
  ],
  "falhas": []

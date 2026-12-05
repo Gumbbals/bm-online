@@ -36,8 +36,16 @@ put('Feito (bm-v24)',[436],'Dados da ficha e do rolador com crypto.getRandomValu
 put('Feito (bm-v24)',[216,223,748,418,419],'Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)')
 put('Feito (bm-v24)',[57],'Aviso ao fechar com alteração na nuvem pendente')
 put('Feito (bm-v24)',[417,853,850],'Tela de erro com rota, versão e Discord')
+put('Feito (bm-v25)',[473,474,475,498],'Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho')
+put('Feito (bm-v25)',[476,477],'Compêndio: grupo do Caminho com vizinhos (links) e regra de Permutabilidade, citando o Cap. 6')
+put('Feito (bm-v25)',[488],'Nome da Sequência no outro idioma em cada Sequência')
+put('Feito (bm-v25)',[489],'Link próprio por habilidade (#/compendio/caminhos/<C>/<Seq>/<slug>) com botão de copiar')
+put('Feito (bm-v25)',[566,567,569,570],'Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro "seq N"')
+put('Feito (bm-v25)',[413,414,415],'Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio')
+put('Feito (bm-v25)',[256],'Nome do personagem no título da aba')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 255:'Datas pelo idioma (fmtDate com pt-BR / en-GB, mês por extenso)',258:'Rota nova rola para o topo (scrollTo no render)',799:'Foco visível :focus-visible 2 px',802:'Link pular para o conteúdo',870:'font-display:swap nas fontes',897:'Wake Lock no modo sessão (sess.js)',940:'Nenhum pop-up abre sozinho (regra do projeto)',
  6:'Ponto de novidade no rodapé (eng.newsUnseen)',15:'Rodapé com Discord, Drive, créditos, privacidade',16:'Menu com 5 itens',17:'aria-current com sublinhado dourado',21:'Botão ← Fichas na ficha',22:'Atalho / abre a busca (x.js)',25:'Busca sem acento (fold)',
  34:'#/novidades',35:'#/creditos',36:'#/sobre',38:'/discord/',46:'Idioma do navegador na 1ª visita',47:'setLang grava bm-lang e bm-sheet-lang',52:'Aviso "Levar para a nuvem" em Minhas fichas',56:'Sessão persistente do Firebase',58:'Open Graph na home',60:'Atalhos no manifest (bm-v22)',
  61:'Passos clicáveis na criação guiada',62:'Rascunho bm-wiz a cada passo',65:'Barra de orçamento da criação',68:'Passo Revisão',70:'Botão Duplicar ficha',77:'Atributos com −/+ e teto',80:'Habilidades agrupadas',89:'Patamar de poder com pontos',90:'Habilidades das Sequências anteriores',91:'Permutabilidade com a regra do grupo do Senhor dos Mistérios',

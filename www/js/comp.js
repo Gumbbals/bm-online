@@ -11,14 +11,35 @@ const pn=p=>L==='pt'?p.pt:p.en;
 const ATN={Strength:'Força',Dexterity:'Destreza',Stamina:'Vigor',Presence:'Presença',Manipulation:'Manipulação',Appearance:'Aparência',Perception:'Percepção',Intelligence:'Inteligência',Wisdom:'Sabedoria'};
 const acTxt=sq=>Object.entries(sq.ac||{}).map(([a,v])=>`${L==='pt'?ATN[a]:a} ${v}`).join(' · ');
 const hist=[];
-const X=()=>L==='pt'?{cards:'Cartas',fav:'Favoritas',favAdd:'Favoritar',favRm:'Tirar das favoritas',favNone:'Nenhuma habilidade favoritada ainda. Toque na estrela de uma habilidade para guardá-la aqui.',favLocal:'As favoritas ficam guardadas neste navegador.',
+const X=()=>L==='pt'?{cards:'Cartas',lnk:'Copiar link desta habilidade',lnkOk:'Link copiado. Cole no Discord para mostrar este poder.',fav:'Favoritas',favAdd:'Favoritar',favRm:'Tirar das favoritas',favNone:'Nenhuma habilidade favoritada ainda. Toque na estrela de uma habilidade para guardá-la aqui.',favLocal:'As favoritas ficam guardadas neste navegador.',
   cardsSub:'Os 22 Caminhos. Toque numa carta para virar.',flip:'Virar carta',back:'Voltar',open:'Abrir',from:'Começa como',to:'Termina como',abil:'habilidades',vlad:'A escada',vladSub:'Do topo (Sequência 0) à base (Sequência 9). Toque num degrau para abrir as habilidades.',seen:'já lida',
   up:'Mover para cima',down:'Mover para baixo',drag:'Arraste para reordenar os painéis. A ordem fica guardada neste navegador.',reset:'Restaurar ordem'}
- :{cards:'Cards',fav:'Favorites',favAdd:'Add to favorites',favRm:'Remove from favorites',favNone:'No favorite abilities yet. Tap the star on an ability to keep it here.',favLocal:'Favorites are kept in this browser.',
+ :{cards:'Cards',lnk:'Copy a link to this ability',lnkOk:'Link copied. Paste it on Discord to show this power.',fav:'Favorites',favAdd:'Add to favorites',favRm:'Remove from favorites',favNone:'No favorite abilities yet. Tap the star on an ability to keep it here.',favLocal:'Favorites are kept in this browser.',
   cardsSub:'The 22 Pathways. Tap a card to flip it.',flip:'Flip card',back:'Back',open:'Open',from:'Starts as',to:'Ends as',abil:'abilities',vlad:'The ladder',vladSub:'From the top (Sequence 0) to the base (Sequence 9). Tap a rung to open its abilities.',seen:'already read',
   up:'Move up',down:'Move down',drag:'Drag to reorder the panels. The order is kept in this browser.',reset:'Reset order'};
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LNK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z" fill="var(--f,none)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+// ---------- Poção e ritual da Sequência (fonte: data/fd.json, a mesma da ficha; Volumes I e II) ----------
+let _fd=null;const fdata=()=>_fd||(_fd=fetch('data/fd.json').then(r=>r.json()).catch(e=>{_fd=null;throw e}));
+async function potion(el,path,n,tok,nm=()=>null){if(!el)return;const me=path+'|'+n;el.dataset.pot=me;const stale=()=>!el.isConnected||el.dataset.pot!==me;let F;try{F=await fdata()}catch(e){return}if(stale())return;
+ const f=(F.F[path]||{})[n],r=(F.R[path]||{})[n],g=(F.G||[]).find(x=>x[2].includes(path));if(!f&&!r&&!g)return;
+ let tr=x=>x;if(L==='pt'){try{tr=await loadTr()}catch(e){}}if(stale())return;
+ el.querySelector('.grpn')?.remove();
+ if(g){const G=L==='pt'?{h:'Grupo do Caminho',others:'Caminhos vizinhos',alone:'Único Caminho do grupo: não há vizinho para trocar.',rule:st=>`Permutabilidade: da Sequência ${st} em diante, dá para trocar para um Caminho vizinho compatível, mantendo os poderes já ganhos (Livro de Regras, Cap. 6).`}
+   :{h:'Pathway group',others:'Neighboring Pathways',alone:'Only Pathway in its group: no neighbor to switch to.',rule:st=>`Permutability: from Sequence ${st} on, a Beyonder can switch to a compatible neighboring Pathway and keep the powers already gained (Rulebook, Ch. 6).`};
+  const st=g[2].includes('Fool')?3:4,nb=g[2].filter(k=>k!==path).map(k=>{const v=nm(k);return v==null?esc(k):`<a href="#/compendio/caminhos/${encodeURIComponent(k)}">${esc(v)}</a>`});
+  const gd=document.createElement('div');gd.className='grpn';
+  gd.innerHTML=`<h3>${esc(G.h)}</h3><p>${esc(tr(g[0]))} · ${esc(tr(g[1]))}</p>${nb.length?`<p><span class="muted sm">${esc(G.others)}:</span> ${nb.join(', ')}</p><p class="sub sm">${esc(G.rule(st))}</p>`:`<p class="sub sm">${esc(G.alone)}</p>`}`;
+  el.appendChild(gd)}
+ if(!f&&!r){el.querySelector('.potn')?.remove();return}
+ const P=L==='pt'?{h:'Poção e avanço',sp:'Fórmula, ingredientes e ritual ficam fechados para quem prefere descobrir em jogo.',act:'Método de atuação',noact:'A obra não dá regra de atuação: atue o papel que o nome descreve (Livro de Regras, Cap. 4).',m:'Ingredientes principais',sup:'Ingredientes suplementares',rit:'Ritual de avanço',src:'Volumes I e II, fórmula de cada Sequência. Ingredientes e rituais seguem a obra.',rep:'Relatar erro deste Caminho'}
+  :{h:'Potion and advancement',sp:'Formula, ingredients and ritual stay closed for anyone who would rather discover them in play.',act:'Acting method',noact:'The canon gives no acting rule: act out the role its name describes (Rulebook, Ch. 4).',m:'Main ingredients',sup:'Supplementary ingredients',rit:'Advancement ritual',src:'Volumes I and II, each Sequence’s formula. Ingredients and rituals follow the novels.',rep:'Report an error in this Pathway'};
+ const list=v=>v.split('; ').map(x=>esc(tr(x))).join('; ');const row=(dt,dd)=>`<div class="full"><dt>${esc(dt)}</dt><dd>${dd}</dd></div>`;
+ el.querySelector('.potn')?.remove();const d=document.createElement('details');d.className='potn';
+ d.innerHTML=`<summary><b>${esc(P.h)}</b></summary><p class="sub sm">${esc(P.sp)}</p><dl>${f&&f.a?row(P.act,f.a==='—'?esc(P.noact):esc(tr(f.a))):''}${f&&f.m?row(P.m,list(f.m)):''}${f&&f.s?row(P.sup,list(f.s)):''}${r?row(P.rit,esc(tr(r))):''}</dl>
+  <p class="sub sm">${esc(P.src)} <a href="discord/" data-discord>${esc(P.rep)}</a></p>`;el.appendChild(d)}
 
 // ---------- Tabelas: todas as tabelas do Livro de Regras, por capítulo, com busca ----------
 const TB=()=>L==='pt'?{tab:'Tabelas',sub:'Todas as tabelas do Livro de Regras num lugar só, na ordem dos capítulos. Busque por qualquer palavra de dentro da tabela.',q:'Buscar nas tabelas (ex.: dificuldade, dano, Recursos)…',all:'Todos os capítulos',ch:'Cap.',book:'Livro de Regras',n:(a,b)=>`${a} de ${b} tabelas`,none:'Nenhuma tabela com esse termo.',open:'Abrir todas',close:'Fechar todas'}
@@ -43,16 +64,16 @@ async function tables(box,arg){const x=TB();bev('tables');
  if(arg&&/^\d+$/.test(arg))cs.value=arg;draw();
 }
 
-export async function viewCompendium(el,[tab='caminhos',arg,arg2],c){const s=t().comp;
+export async function viewCompendium(el,[tab='caminhos',arg,arg2,arg3],c){const s=t().comp;
  const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
  el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
  const box=$('#cb',el);
  const f=({tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
- try{await f(box,arg,c,arg2)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}
+ try{await f(box,arg,c,arg2,arg3)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}
 }
 
 const nH=q=>q.h?q.h.length:q.nh[1];
-async function explorer(box,arg,c,a2){const s=t().comp;let D=(await caminhosIdx()).slice(),all=false,dn=0;const {S}=await core();
+async function explorer(box,arg,c,a2,a3){const s=t().comp;const slug=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);let want=a3?slug(decodeURIComponent(a3)):'';let D=(await caminhosIdx()).slice(),all=false,dn=0;const {S}=await core();
  const full=async i=>{if(!all&&!D[i].seqs[0].h)D[i]=await caminho(i)};
  let cur=Math.max(0,S.P.findIndex(p=>p[0]===arg)),seq=/^\d$/.test(a2||'')?+a2:9,filt='all';let favs=new Set(LS.get('bm-fav',[]));const x=X();const fk=(p,sq,h)=>S.P[D.indexOf(p)][0]+'|'+sq.n+'|'+h[3];
  box.innerHTML=`<div class="row" style="margin-bottom:12px"><select id="ps" style="width:auto;max-width:100%" aria-label="${esc(s.tabs.caminhos)}"></select><div class="chips" id="sq" role="group" aria-label="${esc(s.seq)}"></div></div>
@@ -60,25 +81,27 @@ async function explorer(box,arg,c,a2){const s=t().comp;let D=(await caminhosIdx(
   <div class="side s300"><aside class="summary" id="sum"></aside><div style="min-width:0"><h2 class="sr">${esc(s.hab)}</h2><div id="cards"></div></div></div>`;
  const ps=$('#ps',box);ps.innerHTML=['v1','v2'].map(v=>`<optgroup label="Volume ${v==='v1'?'I':'II'}">${D.map((p,i)=>p.vol===v?`<option value="${i}">${esc(pn(p))}</option>`:'').join('')}</optgroup>`).join('');ps.value=cur;
  const hl=(x,q)=>{const e=esc(x);if(!q)return e;return e.replace(new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')};
- const card=(h,p,sq,q,where)=>{const enh=h[0]===1;const k=fk(p,sq,h),on=favs.has(k);return `<article class="acard ${enh?'enh':''}"><button class="fav" type="button" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${esc(on?x.favRm:x.favAdd)}" title="${esc(on?x.favRm:x.favAdd)}">${STAR}</button><div class="ty">${enh?s.tyE:s.tyN}</div><h3>${hl(L==='pt'?h[1]:h[3],q)}</h3><p>${hl(L==='pt'?h[2]:h[4],q)}</p>${where?`<div class="where">${esc(pn(p))} · ${s.seq} ${sq.n}: ${esc(L==='pt'?sq.pt:sq.en)}</div>`:''}</article>`};
+ const card=(h,p,sq,q,where)=>{const enh=h[0]===1;const k=fk(p,sq,h),on=favs.has(k);const sl=slug(h[3]),url=`#/compendio/caminhos/${encodeURIComponent(S.P[D.indexOf(p)][0])}/${sq.n}/${sl}`;return `<article class="acard ${enh?'enh':''}"${where?'':` id="h-${sl}"`}><button class="lnk" type="button" data-lnk="${esc(url)}" aria-label="${esc(x.lnk)}" title="${esc(x.lnk)}">${LNK}</button><button class="fav" type="button" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${esc(on?x.favRm:x.favAdd)}" title="${esc(on?x.favRm:x.favAdd)}">${STAR}</button><div class="ty">${enh?s.tyE:s.tyN}</div><h3>${hl(L==='pt'?h[1]:h[3],q)}</h3><p>${hl(L==='pt'?h[2]:h[4],q)}</p>${where?`<div class="where">${esc(pn(p))} · ${s.seq} ${sq.n}: ${esc(L==='pt'?sq.pt:sq.en)}</div>`:''}</article>`};
  async function draw(){const tok=++dn;const q0=$('#q',box).value.trim();
   try{if(!all&&(filt==='fav'||q0.length>=2)){$('#cards',box).innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;D=await caminhos();all=true}await full(cur)}catch(e){if(tok===dn)$('#cards',box).innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}
   if(tok!==dn)return;const p=D[cur],sq=p.seqs.find(x=>x.n===seq),[tp,ts,tg]=tetos(p,seq);markRead(S.P[cur][0],seq);
   $('#sq',box).innerHTML=Array.from({length:10},(_,i)=>9-i).map(n=>`<button class="chip" type="button" data-s="${n}" aria-pressed="${n===seq}" title="${esc(s.seq)} ${n}">${n}</button>`).join('');
   box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
   const ne=sq.h.filter(h=>h[0]===1).length;
-  $('#sum',box).innerHTML=`${pathArt(S.P[cur][0],{cls:'pw-art',sizes:'190px',alt:''})}<div style="width:64px;height:64px;color:var(--gold);margin-bottom:8px">${sym(S.P[cur][0])}</div><div class="kick">${esc(pn(p))} · ${esc(s.seq)} ${sq.n}</div><div class="sn">${esc(L==='pt'?sq.pt:sq.en)}</div>
+  $('#sum',box).innerHTML=`${pathArt(S.P[cur][0],{cls:'pw-art',sizes:'190px',alt:''})}<div style="width:64px;height:64px;color:var(--gold);margin-bottom:8px">${sym(S.P[cur][0])}</div><div class="kick">${esc(pn(p))} · ${esc(s.seq)} ${sq.n}</div><div class="sn">${esc(L==='pt'?sq.pt:sq.en)}</div><div class="muted sm" lang="${L==='pt'?'en':'pt-BR'}">${esc(L==='pt'?'EN: '+sq.en:'PT: '+sq.pt)}</div>
    <dl><div><dt>${esc(s.esp)}</dt><dd>${sq.esp}</dd></div><div><dt>${esc(s.int)}</dt><dd>${sq.int}</dd></div><div><dt>${esc(s.prim)} · ${esc(s.teto)}</dt><dd>${esc(L==='pt'?p.prim:p.prim_en)} ${tp}</dd></div><div><dt>${esc(s.sec)} · ${esc(s.teto)}</dt><dd>${esc(L==='pt'?p.sec:p.sec_en)} ${ts}</dd></div>
    <div><dt>${esc(s.oth)}</dt><dd>${esc(s.teto)} ${tg}</dd></div><div><dt>${esc(s.perfil)}</dt><dd>${esc(L==='pt'?p.perfil:p.perfil_en)}</dd></div>${acTxt(sq)?`<div class="full"><dt>${esc(s.acl)}</dt><dd>${esc(acTxt(sq))}</dd></div>`:''}<div class="full"><dt>${esc(s.hab)}</dt><dd>${ne} ${esc(s.enh.toLowerCase())} · ${sq.h.length-ne} ${esc(s.nw.toLowerCase())}</dd></div></dl><p class="sub sm" style="margin-top:10px">${esc(s.note)}</p>`;
+  potion($('#sum',box),S.P[cur][0],sq.n,dn,k=>{const i=S.P.findIndex(q=>q[0]===k);return i<0?null:pn(D[i])});
   const q=$('#q',box).value.trim();let h='';
   if(filt==='fav'){const out=[];D.forEach(pp=>pp.seqs.forEach(ss=>ss.h.forEach(h2=>{if(favs.has(fk(pp,ss,h2)))out.push(card(h2,pp,ss,'',true))})));h=out.length?`<p class="sub">${esc(x.favLocal)}</p>`+out.join(''):`<p class="empty">${esc(x.favNone)}</p>`}
   else if(q.length>=2){const ql=q.toLowerCase();let n=0;const out=[];D.forEach(pp=>pp.seqs.forEach(ss=>ss.h.forEach(x=>{if(filt==='new'&&x[0]!==0||filt==='enh'&&x[0]!==1)return;if(((L==='pt'?x[1]+' '+x[2]:x[3]+' '+x[4])).toLowerCase().includes(ql)){n++;if(out.length<80)out.push(card(x,pp,ss,q,true))}})));
    h=`<p class="sub">${esc(s.results(n))}${n>80?' · 80':''}</p>`+(out.join('')||`<p class="empty">${esc(s.none)}</p>`)}
   else h=sq.h.filter(x=>filt==='all'||(filt==='new'?x[0]===0:x[0]===1)).map(x=>card(x,p,sq,'',false)).join('');
-  $('#cards',box).innerHTML=h}
+  $('#cards',box).innerHTML=h;
+  if(want){const el2=document.getElementById('h-'+want);want='';if(el2){el2.classList.add('hit');el2.scrollIntoView({block:'center'});el2.setAttribute('tabindex','-1');el2.focus({preventScroll:true})}}}
  ps.onchange=()=>{cur=+ps.value;seq=9;$('#q',box).value='';history.replaceState(null,'','#/compendio/caminhos/'+encodeURIComponent(S.P[cur][0]));draw()};
  $('#q',box).oninput=draw;
- box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fav){const k=b.dataset.fav;if(favs.has(k))favs.delete(k);else{favs.add(k);bev('fav')}LS.set('bm-fav',[...favs]);if(filt==='fav')draw();else{const on=favs.has(k);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?x.favRm:x.favAdd);b.title=on?x.favRm:x.favAdd}return}if(b.dataset.s!==undefined){seq=+b.dataset.s;if(filt==='fav')filt='all';$('#q',box).value='';draw()}if(b.dataset.f){filt=b.dataset.f;draw()}});
+ box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lnk){const u=location.origin+location.pathname+b.dataset.lnk;toast(await copy(u)?x.lnkOk:u);return}if(b.dataset.fav){const k=b.dataset.fav;if(favs.has(k))favs.delete(k);else{favs.add(k);bev('fav')}LS.set('bm-fav',[...favs]);if(filt==='fav')draw();else{const on=favs.has(k);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?x.favRm:x.favAdd);b.title=on?x.favRm:x.favAdd}return}if(b.dataset.s!==undefined){seq=+b.dataset.s;if(filt==='fav')filt='all';$('#q',box).value='';draw()}if(b.dataset.f){filt=b.dataset.f;draw()}});
  await draw();
 }
 

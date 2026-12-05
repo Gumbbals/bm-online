@@ -70,16 +70,42 @@ async function version(el){const s=T();let v='?',sz='?';
   <table class="t lt"><tbody><tr><th scope="row">${esc(s.vV)}</th><td><code>${esc(v)}</code></td></tr><tr><th scope="row">${esc(s.vC)}</th><td>${esc(sz)}</td></tr><tr><th scope="row">${esc(s.vL)}</th><td>${esc((loc/1024).toFixed(0))} KB</td></tr><tr><th scope="row">${esc(s.vN)}</th><td>${navigator.onLine?esc(s.on):esc(s.off)}</td></tr></tbody></table>
   <p><a class="btn ghost" href="#/novidades">${esc(s.eNews)}</a> <a class="btn ghost" href="#/erratas">${esc(s.eT)}</a></p></article>`}
 
+// ---------- cópia de segurança diária das fichas deste aparelho (IndexedDB, guarda 7 dias) ----------
+// Só as fichas locais (as da conta já ficam na nuvem). Guarda o estado da primeira visita do dia, para desfazer um erro feito hoje. Restaurar sempre cria fichas novas; nunca substitui nenhuma.
+const BK_DB='bm-backup',BK_ST='days',BK_KEEP=7,SKEY='bm-site-sheets';
+function bkdb(){return new Promise((res,rej)=>{if(!('indexedDB' in self))return rej(new Error('sem IndexedDB'));const r=indexedDB.open(BK_DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(BK_ST,{keyPath:'day'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+const tx=(db,mode,fn)=>new Promise((res,rej)=>{const t=db.transaction(BK_ST,mode),st=t.objectStore(BK_ST);let out;Promise.resolve(fn(st)).then(v=>out=v);t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)});
+const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+export async function autoBackup(){try{if(LS.get('bm-bk-day','')===today())return false;const raw=localStorage.getItem(SKEY);if(!raw)return false;const all=JSON.parse(raw);const live=Object.fromEntries(Object.entries(all).filter(([,o])=>o&&!o.trashed));if(!Object.keys(live).length)return false;
+  const db=await bkdb();const day=today();
+  await tx(db,'readwrite',async st=>{if(await req(st.get(day)))return;st.put({day,at:Date.now(),n:Object.keys(live).length,sheets:live});const keys=(await req(st.getAllKeys())).sort();for(const k of keys.slice(0,Math.max(0,keys.length-BK_KEEP)))st.delete(k)});
+  db.close();LS.set('bm-bk-day',today());return true}catch(e){console.warn('backup',e);return false}}
+export async function listBackups(){try{const db=await bkdb();const all=await tx(db,'readonly',st=>req(st.getAll()));db.close();return all.map(b=>({day:b.day,at:b.at,n:b.n})).sort((a,b)=>b.day.localeCompare(a.day))}catch(e){return []}}
+export async function getBackup(day){const db=await bkdb();const b=await tx(db,'readonly',st=>req(st.get(day)));db.close();return b}
+// tamanho usado pelas fichas no armazenamento do navegador (localStorage costuma ter ~5 MB)
+export function storageUse(){try{const raw=localStorage.getItem(SKEY)||'';return {bytes:raw.length*2,limit:5*1024*1024}}catch(e){return {bytes:0,limit:5*1024*1024}}}
+export async function backupPanel(el,createSheet,done){if(!el)return;const s=T();const B=await listBackups();
+ const u=storageUse(),pct=Math.round(u.bytes/u.limit*100);
+ const warn=pct>=80?`<div class="notice bad" role="status">${esc(s.bkFull(pct))}</div>`:'';
+ if(!B.length&&!warn){el.innerHTML='';return}
+ const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(L==='pt'?'pt-BR':'en-GB',{day:'numeric',month:'short'})}catch(e){return d}};
+ el.innerHTML=warn+(B.length?`<details class="panel bk"><summary><b>${esc(s.bkT)}</b> <span class="muted sm">· ${B.length}</span></summary><p class="sub sm">${esc(s.bkSub)}</p>
+  ${B.map(b=>`<div class="row bkrow"><span class="sp">${esc(fd(b.day))} · ${esc(s.bkN(b.n))}</span><button class="btn ghost sm" type="button" data-bk="${esc(b.day)}">${esc(s.bkGo)}</button></div>`).join('')}</details>`:'');
+ el.onclick=async e=>{const b=e.target.closest('[data-bk]');if(!b)return;b.disabled=true;try{const bk=await getBackup(b.dataset.bk);let n=0;
+   for(const o of Object.values((bk&&bk.sheets)||{})){const d=Object.assign({},o.data||{});delete d._id;const nm=(o.name||d.name||s.unnamed)+s.bkSuf(fd(bk.day));d.name=nm;await createSheet({name:nm,path:o.path||d.path||'Fool',seq:o.seq??null,seqName:o.seqName||'',tier:o.tier||d.tier||'',sum:o.sum||{}},d);n++}
+   toast(s.bkDone(n));done&&done()}catch(x){console.error(x);toast(t().sheet.err);b.disabled=false}}}
+
 export const routes={rolar:goto('#/compendio/rolador'),referencia:goto('#/compendio/escudo'),glossario:glossary,faq,erratas:errata,versao:version};
 
-const PT={now:'agora mesmo',min:m=>`há ${m} min`,hour:h=>`há ${h} h`,day:d=>d===1?'ontem':`há ${d} dias`,unnamed:'Sem nome',seq:n=>`Sequência ${n}`,
+const PT={bkT:'Cópias de segurança deste aparelho',bkSub:'Uma cópia por dia das fichas guardadas neste navegador, dos últimos 7 dias. Restaurar cria fichas novas, com a data no nome; nenhuma ficha atual é substituída.',bkN:n=>n===1?'1 ficha':`${n} fichas`,bkGo:'Restaurar como cópias',bkSuf:d=>` (cópia de ${d})`,bkDone:n=>n===1?'1 ficha restaurada como cópia.':`${n} fichas restauradas como cópias.`,bkFull:p=>`As fichas já ocupam cerca de ${p}% do espaço que este navegador dá ao site. Exporte todas para um arquivo ou envie para a sua conta antes que ele encha.`,now:'agora mesmo',min:m=>`há ${m} min`,hour:h=>`há ${h} h`,day:d=>d===1?'ontem':`há ${d} dias`,unnamed:'Sem nome',seq:n=>`Sequência ${n}`,
  contK:'Bem-vindo de volta',contT:'Continue de onde parou',wizT:'Sua criação está esperando',contB:n=>`Abrir ${n}`,wizN:(a,b)=>`Você parou no passo ${a} de ${b} da criação guiada.`,wizB:'Continuar a criação',
  refK:'Consulta',none:'Nada por aqui ainda.',
  gT:'Glossário PT↔EN',gSub:'Os termos oficiais do sistema e da tradução, nos dois idiomas. Os nomes vêm do mesmo dicionário que traduz a ficha.',gQ:'Buscar em português ou inglês',gPh:'ex.: Seer, Vidente, Flaw',gNone:'Nenhum termo encontrado.',gN:n=>`${n} ${n===1?'termo':'termos'}`,
  fT:'Perguntas frequentes',fSub:'As dúvidas que mais aparecem no Discord, respondidas como o autor respondeu lá.',fMore:'Não achou a resposta? Pergunte no fórum de dúvidas do Discord.',fBooks:'Livros em PDF',
  eT:'Erratas',eSub:'As correções dos livros, na mesma ordem do canal de Erratas do Discord. O que já está nos PDFs e o que vem na próxima revisão.',eDisc:'Canal no Discord',eNews:'Novidades do site',ePlan:'Planejada',eDone:'Já nos PDFs',
  vT:'Versão do site',vV:'Versão publicada',vC:'Espaço usado no aparelho',vL:'Dados do B&M neste navegador',vN:'Conexão',on:'online',off:'sem internet'};
-const EN={now:'just now',min:m=>`${m} min ago`,hour:h=>`${h} h ago`,day:d=>d===1?'yesterday':`${d} days ago`,unnamed:'Unnamed',seq:n=>`Sequence ${n}`,
+const EN={bkT:'Backups on this device',bkSub:'One copy a day of the sheets kept in this browser, for the last 7 days. Restoring creates new sheets with the date in the name; no current sheet is replaced.',bkN:n=>n===1?'1 sheet':`${n} sheets`,bkGo:'Restore as copies',bkSuf:d=>` (copy from ${d})`,bkDone:n=>n===1?'1 sheet restored as a copy.':`${n} sheets restored as copies.`,bkFull:p=>`Sheets already use about ${p}% of the space this browser gives the site. Export them all to a file or send them to your account before it fills up.`,now:'just now',min:m=>`${m} min ago`,hour:h=>`${h} h ago`,day:d=>d===1?'yesterday':`${d} days ago`,unnamed:'Unnamed',seq:n=>`Sequence ${n}`,
  contK:'Welcome back',contT:'Pick up where you left off',wizT:'Your character is waiting',contB:n=>`Open ${n}`,wizN:(a,b)=>`You stopped at step ${a} of ${b} of guided creation.`,wizB:'Continue creating',
  refK:'Reference',none:'Nothing here yet.',
  gT:'PT↔EN glossary',gSub:'The official terms of the system and the translation, in both languages. Names come from the same dictionary that translates the sheet.',gQ:'Search in Portuguese or English',gPh:'e.g. Seer, Vidente, Flaw',gNone:'No terms found.',gN:n=>`${n} ${n===1?'term':'terms'}`,

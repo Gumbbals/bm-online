@@ -2,6 +2,28 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v25 (2026-12-05)
+
+**Compêndio**
+- Página do Caminho: poção da Sequência (método de atuação, ingredientes principais e suplementares, traduzidos item a item em PT) ou ritual de avanço, de `data/fd.json` (mesma fonte da ficha, Volumes I e II), num bloco fechado por padrão (spoiler). Link "Relatar erro deste Caminho".
+- Grupo do Caminho com os vizinhos (links) e a Permutabilidade (Seq. 4; grupo do Senhor dos Mistérios, Seq. 3), a partir da tabela `GRP` da ficha exportada em `fd.json`.
+- Nome da Sequência no outro idioma.
+- Link por habilidade: `#/compendio/caminhos/<Caminho>/<Seq>/<slug>` rola até o card e o destaca; botão de copiar link.
+- O tradutor do compêndio usa `i18n-ui.json` + `i18n-long.json` (em pré-cache), não o `i18n.json` inteiro: funciona sem internet.
+
+**Busca (Ctrl K)**
+- Índice leve `data/busca.json` (177 KB, gerado por `build/make_search.py`) no lugar do `caminhos.json` (2,6 MB). O texto das habilidades só é baixado se a busca precisar dele.
+- Termo destacado nos resultados; "seq 5", "sequência 5" e "s5" filtram pela Sequência; resultados de habilidade levam direto ao card.
+
+**Fichas**
+- Cópia de segurança diária das fichas deste aparelho (IndexedDB `bm-backup`, 7 dias, estado da primeira visita do dia). Restaurar cria cópias com a data no nome.
+- Aviso quando as fichas passam de 80% do espaço estimado do navegador.
+- Nome do personagem no título da aba.
+
+**Testes**
+- `build/audit/cloud.py`: o teste de conflito espera as duas abas montarem a ficha (corrige a falha intermitente do CI na v23).
+- `build/t_v25.py`.
+
 ## bm-v24 (2026-12-05)
 
 **Ficha**

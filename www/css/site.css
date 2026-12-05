@@ -615,3 +615,12 @@ body.has-movebar{padding-bottom:132px}
 .err-e{margin:0 0 16px}.err-e h2{margin:.2em 0 .4em}.err-e ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
 @media (max-width:720px){.contin{grid-template-columns:1fr}}
 .faq{display:grid;gap:10px}.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.faq details p{margin:8px 0 0}
+.potn{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.potn summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.grpn{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.grpn h3{margin:0 0 6px}.grpn p{margin:4px 0}
+.acard .lnk{position:absolute;top:6px;right:48px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--soft);cursor:pointer}
+.acard .lnk:hover,.acard .lnk:focus-visible{color:var(--gold2)}
+.acard.hit{outline:2px solid var(--gold);outline-offset:2px}
+.acard[id]{scroll-margin-top:90px}
+.acard h3,.acard .ty{padding-right:88px}
+#cmdl mark{background:none;color:var(--gold);font-weight:inherit;text-decoration:underline;text-underline-offset:3px}
+.bk{margin:0 0 18px}.bkrow{border-top:1px solid var(--line);padding:8px 0}
