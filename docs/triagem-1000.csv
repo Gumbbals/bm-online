@@ -1,7 +1,7 @@
 Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 1,"Botão ""Continuar de onde parei"" que abre a última ficha editada, lida de `bm-site-sheets`, sem precisar de login.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,"Início: bloco ""Continue de onde parou"" (js/more.js, bm-recent, bm-wiz)"
 2,"Card ""Sua próxima sessão"" para quem está numa campanha com data marcada, mostrando dia e hora no fuso do jogador.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
-3,"Três portas claras no topo: Criar personagem, Abrir ficha, Sou Mestre. Nada mais acima da dobra.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
+3,"Três portas claras no topo: Criar personagem, Abrir ficha, Sou Mestre. Nada mais acima da dobra.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v35),,"Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre"
 4,"Uma frase de apresentação do jogo para quem nunca leu LotM, com link para ""O que é um Beyonder"" no compêndio.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
 5,"Contador discreto de versão dos livros (""Livro de Regras 1.1 · Vol. IV"") que leva às Erratas.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
 6,"Faixa de novidade que some depois de lida (guardada em `localStorage`), em vez de banner fixo.","Início, navegação e estrutura (1–60)",Página inicial,Já feito,,Ponto de novidade no rodapé (eng.newsUnseen)
@@ -825,11 +825,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 824,Declaração de acessibilidade com o que ainda não está bom.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 825,Canal para relatar problema de acessibilidade.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 826,Sem rastreadores de terceiros.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,Sem rastreadores
-827,"Medição de uso, se houver, anônima, sem cookies e com opção de recusar.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
+827,"Medição de uso, se houver, anônima, sem cookies e com opção de recusar.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,Sem medição de uso (regra do projeto; política de privacidade)
 828,"Política de privacidade curta e clara sobre Firebase, dados de ficha e Discord.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,#/privacidade
-829,"Banner de cookies desnecessário, porque o site não usa cookies de rastreio; dizer isso na política.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
-830,"Dados de menores de idade: não pedir idade, nem data de nascimento.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
-831,E-mail nunca exibido para o Mestre ou outros jogadores.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
+829,"Banner de cookies desnecessário, porque o site não usa cookies de rastreio; dizer isso na política.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Feito (bm-v36),,"Política diz que não há cookies de rastreio (por isso sem aviso), cita a cópia diária no navegador"
+830,"Dados de menores de idade: não pedir idade, nem data de nascimento.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,Nenhum campo de idade ou data de nascimento
+831,E-mail nunca exibido para o Mestre ou outros jogadores.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,E-mail nunca exibido (só o nome de exibição; política de privacidade)
 832,"Diário privado criptografado no envio, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer · G (protótipo para o dono aprovar),7,Criptografia do Diário: custo G
 833,"Apagar dados da campanha quando o Mestre exclui, com aviso aos jogadores.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
 834,Logs de erro sem dados pessoais.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Feito (bm-v26),,"Reportar erro com versão, navegador, tela, Caminho e últimos erros, sem dados pessoais"
@@ -852,9 +852,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 851,"Status do site (Firebase fora do ar) numa linha no topo, quando acontecer.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 852,"Página ""Tenho uma ficha no domínio antigo"" com passo a passo.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"
 853,Contato pelo Discord indicado em toda tela de erro.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"Tela de erro com rota, versão e Discord"
-854,Ajuda para Mestres numa página própria.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+854,Ajuda para Mestres numa página própria.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v35),,"Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre"
 855,Exemplo de campanha pronta para o Mestre testar o painel.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
-856,Dicas que aparecem uma vez e não voltam.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+856,Dicas que aparecem uma vez e não voltam.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Já feito,,Tour de boas-vindas aparece uma vez (bm-tour-done)
 857,Desligar todas as dicas de uma vez.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 858,Glossário acessível de qualquer tela por atalho.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 859,Explicar o que cada ícone faz ao passar o mouse.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,

@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v35 (2026-12-06)
+
+- Início: terceiro botão "Sou Mestre" (`#/campanhas`) e o link para os guias também no herói pré-renderizado (`prerender_hero.py` lê `cta3` e `guide` de `util.js`). Antes, o link da v28 só aparecia quando o herói não vinha pré-renderizado.
+- `#/guia/mestre`: tabelas do Cap. 10 (O ciclo da sessão, Amarrando as fichas à trama, Conduzindo interlúdios, Recompensas e consequências, Fechando arcos).
+- `build/t_data.py` não confere `erratas.json` (que registra a própria troca de termo).
+
 ## bm-v34 (2026-12-06)
 
 - Campanha: botão "Copiar para o Discord" no registro da mesa (`feedText`): cabeçalho com campanha e data, rolagens da mais antiga para a mais nova (traduzidas em PT), cortando as mais antigas para ficar abaixo de 2.000 caracteres.

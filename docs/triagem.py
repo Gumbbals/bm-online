@@ -68,8 +68,11 @@ put('Feito (bm-v32)',[297,137,172],'Usos e cargas: contadores por cena/dia com r
 put('Feito (bm-v33)',[800],'Tabelas com rolagem lateral focáveis pelo teclado (axe scrollable-region-focusable)')
 put('Feito (bm-v33)',[609],'Próxima sessão marcada pelo Mestre, mostrada no fuso de cada jogador (campanha e ficha)')
 put('Feito (bm-v34)',[730],'Copiar o registro da mesa em texto para o Discord')
+put('Feito (bm-v35)',[3,854],'Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre')
+put('Feito (bm-v36)',[829],'Política diz que não há cookies de rastreio (por isso sem aviso), cita a cópia diária no navegador')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 827:'Sem medição de uso (regra do projeto; política de privacidade)',830:'Nenhum campo de idade ou data de nascimento',831:'E-mail nunca exibido (só o nome de exibição; política de privacidade)',856:'Tour de boas-vindas aparece uma vez (bm-tour-done)',
  811:'Layout testado a 360 px (equivale a zoom de 400% num monitor de 1440), sem rolagem lateral',813:'Campos com fonte de 1rem (16 px)',900:'Varredura e testes a 360 px de largura',
  797:'Varredura axe WCAG 2.2 AA (crawl.py): 0 violações de contraste em todas as rotas, 2 temas de idioma e 2 larguras',798:'Dourado sobre fundo escuro aprovado no axe (color-contrast)',804:'axe: todos os campos com rótulo (label)',807:'Ícones decorativos com aria-hidden; axe sem violações de imagem',808:'Símbolos de Caminho com o nome como rótulo (aria-label)',822:'axe: link-name sem violações',
  136:'Vantagens e Defeitos do livro mostram o efeito escrito na ficha (advRow)',

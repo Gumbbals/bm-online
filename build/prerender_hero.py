@@ -5,7 +5,7 @@ W=os.path.join(os.path.dirname(__file__),'..','www')
 u=open(os.path.join(W,'js','util.js'),encoding='utf8').read()
 def grab(start):
   i=u.index('home:{',start);o={}
-  for k in ['eyebrow','title','lead','cta1','cta2']:
+  for k in ['eyebrow','title','lead','cta1','cta2','cta3','guide']:
     m=re.compile(k+r":'((?:[^'\\]|\\.)*)'").search(u,i);o[k]=m.group(1).replace("\\'","'")
   return o,i
 pt,i=grab(0);en,_=grab(i+10)
@@ -22,7 +22,7 @@ SVG=SVG.replace('${ticks}',ticks).replace('${rom}',rom).replace('${ring}','')
 assert '${' not in SVG,SVG[:200]
 def hero(o):
   return (f'<div class="view in"><section class="hero"><div class="herot"><h1 data-title="B&amp;M Online"><span>{e(o["eyebrow"])}</span>{e(o["title"])}</h1><p class="lead">{e(o["lead"])}</p>'
-          f'<div class="row" style="margin-top:26px"><a class="btn lg" href="#/criar">{e(o["cta1"])}</a><a class="btn ghost lg" href="#/fichas">{e(o["cta2"])}</a></div></div><div class="ring">'+SVG+'</div></section></div>')
+          f'<div class="row" style="margin-top:26px"><a class="btn lg" href="#/criar">{e(o["cta1"])}</a><a class="btn ghost lg" href="#/fichas">{e(o["cta2"])}</a><a class="btn ghost lg" href="#/campanhas">{e(o["cta3"])}</a></div><p class="sm" style="margin-top:14px"><a href="#/guia">{e(o["guide"])}</a></p></div><div class="ring">'+SVG+'</div></section></div>')
 import json
 js=('<script>(function(){var h=location.hash;if(h&&h!=="#"&&h!=="#/")return;var L="en";try{var s=localStorage.getItem("bm-lang");'
     'L=s==="pt"||s==="en"?s:((navigator.language||"").toLowerCase().indexOf("pt")===0?"pt":"en")}catch(e){}'

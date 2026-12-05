@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 364,
-  "fail": 1
+  "pass": 367,
+  "fail": 0
  },
  "suites": [
   {
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 98
+   "s": 100
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 78
+   "s": 79
   },
   {
    "suite": "ganhos de atributo",
@@ -32,13 +32,13 @@
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 12
+   "s": 13
   },
   {
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 18
+   "s": 17
   },
   {
    "suite": "offline e atualização",
@@ -50,13 +50,13 @@
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 12
+   "s": 14
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 58
+   "s": 60
   },
   {
    "suite": "criação com vários caminhos",
@@ -80,19 +80,19 @@
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 25
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 13
+   "s": 14
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 48
+   "s": 50
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
@@ -104,7 +104,7 @@
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 68
+   "s": 72
   },
   {
    "suite": "arquivar, tabelas e relatório",
@@ -114,39 +114,39 @@
   },
   {
    "suite": "dados do site",
-   "pass": 10,
-   "fail": 1,
+   "pass": 11,
+   "fail": 0,
    "s": 0
   },
   {
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 31
+   "s": 30
   },
   {
    "suite": "guias e continuar lendo",
-   "pass": 13,
+   "pass": 15,
    "fail": 0,
-   "s": 28
+   "s": 38
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 23
+   "s": 20
   },
   {
    "suite": "busca no inventário",
    "pass": 3,
    "fail": 0,
-   "s": 3
+   "s": 2
   },
   {
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 21
+   "s": 23
   },
   {
    "suite": "aviso e Discord da campanha",
@@ -164,10 +164,8 @@
    "suite": "registro para o Discord",
    "pass": 4,
    "fail": 0,
-   "s": 12
+   "s": 13
   }
  ],
- "falhas": [
-  "[dados do site] FAIL sem \"selamento\" nos textos (o termo do sistema é \"selagem\") [('erratas.json', 2)]"
- ]
+ "falhas": []
 }

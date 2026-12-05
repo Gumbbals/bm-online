@@ -102,7 +102,7 @@ export const rerender=()=>render();
 // ---------- início ----------
 async function home(el){const s=t().home,h2=t().home2;
  const heroT=`<div class="herot"><h1 data-title="B&M Online"><span>${esc(s.eyebrow)}</span>${esc(s.title)}</h1><p class="lead">${esc(s.lead)}</p>
-  <div class="row" style="margin-top:26px"><a class="btn lg" href="#/criar">${esc(s.cta1)}</a><a class="btn ghost lg" href="#/fichas">${esc(s.cta2)}</a></div><p class="sm" style="margin-top:14px"><a href="#/guia">${esc(L==='pt'?'Novo no sistema? Comece pelos guias.':'New to the system? Start with the guides.')}</a></p></div>`;
+  <div class="row" style="margin-top:26px"><a class="btn lg" href="#/criar">${esc(s.cta1)}</a><a class="btn ghost lg" href="#/fichas">${esc(s.cta2)}</a><a class="btn ghost lg" href="#/campanhas">${esc(s.cta3)}</a></div><p class="sm" style="margin-top:14px"><a href="#/guia">${esc(s.guide)}</a></p></div>`;
  if(!$('.hero .herot',el))el.innerHTML=`<section class="hero">${heroT}<div class="ring"></div></section>`;
  let S;try{({S}=await core())}catch(e){el.insertAdjacentHTML('beforeend',`<p class="notice bad">${esc(t().loadErr)}</p>`);return}if(!el.isConnected)return;
  const names=S.P.map(p=>p[0]);const n=names.length;
