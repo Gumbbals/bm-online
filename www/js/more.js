@@ -40,7 +40,7 @@ async function glossary(el){const s=T();el.innerHTML=`<p class="empty"><span cla
  SYS.forEach(([en,pt])=>add(en,pt,'sys'));Object.entries(N).forEach(([en,pt])=>add(en,pt,/Pathway$/.test(en)?'path':'term'));
  el.innerHTML=`<div class="head"><div><div class="kick">${esc(s.refK)}</div><h1>${esc(s.gT)}</h1><p class="sub">${esc(s.gSub)}</p></div></div>
   <label class="fl" style="max-width:420px">${esc(s.gQ)} <input id="gq" type="search" placeholder="${esc(s.gPh)}" autocomplete="off"></label>
-  <p class="muted sm" id="gn" aria-live="polite"></p><div class="tblw"><table class="t lt gl"><thead><tr><th scope="col">${esc(L==='pt'?'Português':'Portuguese')}</th><th scope="col">${esc(L==='pt'?'Inglês':'English')}</th></tr></thead><tbody id="gb"></tbody></table></div>`;
+  <p class="muted sm" id="gn" aria-live="polite"></p><div class="tblw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}"><table class="t lt gl"><thead><tr><th scope="col">${esc(L==='pt'?'Português':'Portuguese')}</th><th scope="col">${esc(L==='pt'?'Inglês':'English')}</th></tr></thead><tbody id="gb"></tbody></table></div>`;
  const draw=()=>{const q=fold($('#gq',el).value.trim());const r=q?all.filter(x=>fold(x.pt).includes(q)||fold(x.en).includes(q)):all;
   $('#gb',el).innerHTML=r.map(x=>`<tr${x.grp==='sys'?' class="sysr"':''}><td lang="pt-BR">${esc(x.pt)}</td><td lang="en">${esc(x.en)}</td></tr>`).join('')||`<tr><td colspan="2" class="muted">${esc(s.gNone)}</td></tr>`;
   $('#gn',el).textContent=s.gN(r.length)};
@@ -112,7 +112,7 @@ async function guide(el,a){const k=(a&&a[0])||'',i=L==='pt'?0:1,s=T();
  const g=GUIDES[k];el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
  let D=[],E=[];try{[D,E]=await Promise.all([fetch('data/tables-'+(L==='pt'?'pt':'en')+'.json').then(r=>r.json()),fetch('data/tables-en.json').then(r=>r.json())])}catch(e){el.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}
  const find=(c,ti,nth=0)=>{let n=0;for(let j=0;j<E.length;j++)if(E[j].c===c&&E[j].t===ti){if(n===nth)return j;n++}return -1};
- const tbl=r=>`<div class="tw"><table class="t lt"><thead><tr>${r[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(row=>`<tr>${row.map((v,j)=>j===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const tbl=r=>`<div class="tw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}"><table class="t lt"><thead><tr>${r[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(row=>`<tr>${row.map((v,j)=>j===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const parts=g.tabs.map(([c,ti,nth])=>{const j=find(c,ti,nth||0);if(j<0)return '';const d=D[j];return `<section class="panel gsec"><h2>${esc(d.t||d.s)}</h2><p class="cite">${esc(s.gdBook)}, ${esc(s.gdCh)} ${d.c} · ${esc(d.s)}</p>${d.n?`<p class="sub sm">${esc(d.n)}</p>`:''}${tbl(d.r)}</section>`}).join('');
  el.innerHTML=`<div class="head"><div><div class="kick"><a href="#/guia">${esc(s.gdT)}</a></div><h1>${esc(g.t[i])}</h1><p class="sub">${esc(g.d[i])}</p></div></div>${parts}
   <p class="muted sm" style="margin-top:18px">${esc(s.gdMore)} <a href="#/compendio/tabelas">${esc(s.gdAll)}</a> · <a href="#/faq">FAQ</a></p>`}

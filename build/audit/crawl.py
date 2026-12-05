@@ -3,7 +3,7 @@ import asyncio,json,re,sys,os
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8790/'
 AXE=open(os.path.join(os.path.dirname(__file__),'node_modules/axe-core/axe.min.js')).read()
-SITE=['#/','#/criar','#/fichas','#/campanhas','#/compendio','#/compendio/caminhos','#/compendio/caminhos/fool','#/compendio/cartas','#/compendio/comparar','#/compendio/gerador','#/compendio/rolador','#/sobre','#/privacidade','#/creditos','#/perfil','#/conta','#/entrar']
+SITE=['#/','#/criar','#/fichas','#/campanhas','#/compendio','#/compendio/caminhos','#/compendio/caminhos/fool','#/compendio/cartas','#/compendio/comparar','#/compendio/gerador','#/compendio/rolador','#/sobre','#/privacidade','#/creditos','#/perfil','#/conta','#/entrar','#/faq','#/guia','#/guia/perda','#/glossario','#/erratas','#/versao','#/compendio/tabelas','#/compendio/escudo','#/novidades']
 FICHA=['build','play','gear','mystic','journal','print']
 SHEET={'name':'Audit','player':'P','who':'w','tier':'High Sequence','path':'Fool','det':8,'detT':8,'arch1':'Curious','perm':[{'from':'Fool','to':'Door','at':4,'ok':True,'c':True}],'log':['Roll: 1 2 3 vs 6 → 0 (Failure)']}
 EN_W=re.compile(r"\b(the|and|you|your|with|this|that|roll|rolls|sheet|pathway|Sequence|Spirituality|Integrity|Determination|damage|choose|from|for|is|are|not|no)\b")

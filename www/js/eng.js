@@ -340,7 +340,7 @@ export async function compare(box,arg){const s=e();const D=await caminhos();cons
   const num=(x,y)=>[x>y?'hi':'',y>x?'hi':''];
   const rows=[[r.name,Q.map(q=>esc(L==='pt'?q.pt:q.en)),['','']],[r.prof,P.map(p=>esc(L==='pt'?p.perfil:p.perfil_en)),['','']],[r.prim,P.map(p=>esc(L==='pt'?p.prim:p.prim_en)),['','']],[r.sec,P.map(p=>esc(L==='pt'?p.sec:p.sec_en)),['','']],
    [r.spi,Q.map(q=>q.esp),num(Q[0].esp,Q[1].esp)],[r.int,Q.map(q=>q.int),num(Q[0].int,Q[1].int)],[r.ab,Q.map(q=>q.h.length),num(Q[0].h.length,Q[1].h.length)],[r.tot,P.map(p=>tot(p,seq)),num(tot(P[0],seq),tot(P[1],seq))],[r.ac,Q.map(q=>esc(ac(q))),['','']],[r.auth,K.map(k=>esc(au(k))),['','']]];
-  $('#cmpt',box).innerHTML=`<div class="tblw"><table class="cmp"><thead><tr><td></td>${K.map(k=>`<th scope="col" style="--acc:var(--p-${ARTKEY[k]||'paragon'},var(--gold))"><span class="cs">${sym(k)}</span>${esc(pathName(k))}</th>`).join('')}</tr></thead>
+  $('#cmpt',box).innerHTML=`<div class="tblw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}"><table class="cmp"><thead><tr><td></td>${K.map(k=>`<th scope="col" style="--acc:var(--p-${ARTKEY[k]||'paragon'},var(--gold))"><span class="cs">${sym(k)}</span>${esc(pathName(k))}</th>`).join('')}</tr></thead>
    <tbody>${rows.map(([l,v,c2])=>`<tr><th scope="row">${esc(l)}</th><td class="${c2[0]}">${v[0]}</td><td class="${c2[1]}">${v[1]}</td></tr>`).join('')}</tbody>
    <tfoot><tr><td></td>${K.map(k=>`<td><a class="btn ghost sm" href="#/compendio/caminhos/${encodeURIComponent(k)}">${esc(s.cmpOpen)}</a></td>`).join('')}</tr></tfoot></table></div>`}
  draw();ev('cmp');
@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T19:00',['Próxima sessão no seu horário','Next session in your own time'],[
+  ['O Mestre marca a data da próxima sessão na campanha; cada jogador vê o dia e a hora no fuso do próprio aparelho, no topo da campanha e da ficha.','The GM sets the date of the next session in the campaign; each player sees the day and time in their own device\'s time zone, at the top of the campaign and of the sheet.']]],
  ['2026-12-06T17:00',['Usos e cargas na aba Jogo','Uses and charges on the Play tab'],[
   ['Conte usos por cena ou por dia, cargas de talismã e munição. "Nova cena" recarrega os de cena; o descanso recarrega também os de dia. A ficha só registra: a regra continua com a mesa.','Track uses per scene or per day, talisman charges and ammunition. "New scene" refills the per-scene ones; a rest also refills the per-day ones. The sheet only keeps count: the rule stays with the table.']]],
  ['2026-12-06T15:00',['Retrato do Paragon e aviso do Mestre','Paragon portrait and GM notice'],[

@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 358,
+  "pass": 361,
   "fail": 0
  },
  "suites": [
@@ -50,13 +50,13 @@
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 59
+   "s": 58
   },
   {
    "suite": "criação com vários caminhos",
@@ -80,7 +80,7 @@
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 24
+   "s": 23
   },
   {
    "suite": "tabelas do livro",
@@ -92,19 +92,19 @@
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 50
+   "s": 47
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 48
+   "s": 46
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 66
+   "s": 69
   },
   {
    "suite": "arquivar, tabelas e relatório",
@@ -122,19 +122,19 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 30
+   "s": 29
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 13,
    "fail": 0,
-   "s": 33
+   "s": 29
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 20
+   "s": 23
   },
   {
    "suite": "busca no inventário",
@@ -150,15 +150,15 @@
   },
   {
    "suite": "aviso e Discord da campanha",
-   "pass": 4,
+   "pass": 7,
    "fail": 0,
-   "s": 17
+   "s": 22
   },
   {
    "suite": "usos e cargas",
    "pass": 10,
    "fail": 0,
-   "s": 7
+   "s": 9
   }
  ],
  "falhas": []

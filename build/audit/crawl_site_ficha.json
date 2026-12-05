@@ -10,7 +10,7 @@
   },
   "tap": {
    "small": 0,
-   "tot": 67,
+   "tot": 74,
    "ex": []
   },
   "axe": [],
@@ -19,7 +19,7 @@
    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
   ],
   "title": "B&M Online",
-  "textlen": 3326
+  "textlen": 3433
  },
  {
   "kind": "site",
@@ -27,19 +27,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 752,
+   "culprits": [
+    "BUTTON. 441",
+    "BUTTON. 572",
+    "I. 476",
+    "BUTTON. 700",
+    "I. 607"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 43,
+   "tot": 50,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Criação guiada · B&M Online",
-  "textlen": 1278
+  "textlen": 1428
  },
  {
   "kind": "site",
@@ -51,17 +57,15 @@
    "culprits": []
   },
   "tap": {
-   "small": 1,
-   "tot": 27,
-   "ex": [
-    "A Entrar para salvar na nuvem 169x21"
-   ]
+   "small": 0,
+   "tot": 34,
+   "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Minhas fichas · B&M Online",
-  "textlen": 811
+  "textlen": 906
  },
  {
   "kind": "site",
@@ -74,14 +78,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 23,
+   "tot": 30,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Campanhas · B&M Online",
-  "textlen": 607
+  "textlen": 716
  },
  {
   "kind": "site",
@@ -89,19 +93,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 52,
+   "tot": 69,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5944
+  "textlen": 6091
  },
  {
   "kind": "site",
@@ -109,19 +119,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 52,
+   "tot": 69,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5917
+  "textlen": 6064
  },
  {
   "kind": "site",
@@ -129,19 +145,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 52,
+   "tot": 70,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5917
+  "textlen": 6346
  },
  {
   "kind": "site",
@@ -149,19 +171,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 96,
+   "tot": 104,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5185
+  "textlen": 5300
  },
  {
   "kind": "site",
@@ -169,19 +197,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 30,
+   "tot": 38,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 630
+  "textlen": 745
  },
  {
   "kind": "site",
@@ -189,19 +223,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 30,
+   "tot": 38,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 641
+  "textlen": 756
  },
  {
   "kind": "site",
@@ -209,19 +249,25 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 43,
+   "tot": 60,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 992
+  "textlen": 1196
  },
  {
   "kind": "site",
@@ -234,14 +280,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 22,
+   "tot": 29,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Sobre o B&M Online · B&M Online",
-  "textlen": 1020
+  "textlen": 1149
  },
  {
   "kind": "site",
@@ -254,14 +300,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 22,
+   "tot": 29,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Privacidade · B&M Online",
-  "textlen": 1500
+  "textlen": 1607
  },
  {
   "kind": "site",
@@ -274,14 +320,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 22,
+   "tot": 29,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Créditos das imagens · B&M Online",
-  "textlen": 1559
+  "textlen": 1866
  },
  {
   "kind": "site",
@@ -294,14 +340,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 49,
+   "tot": 56,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Perfil · B&M Online",
-  "textlen": 4825
+  "textlen": 4934
  },
  {
   "kind": "site",
@@ -314,14 +360,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 28,
+   "tot": 35,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Entrar · B&M Online",
-  "textlen": 610
+  "textlen": 715
  },
  {
   "kind": "site",
@@ -334,14 +380,243 @@
   },
   "tap": {
    "small": 0,
-   "tot": 28,
+   "tot": 35,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Entrar · B&M Online",
-  "textlen": 610
+  "textlen": 715
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/faq",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 41,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Perguntas frequentes · B&M Online",
+  "textlen": 1232
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 32,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Guias · B&M Online",
+  "textlen": 1227
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia/perda",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 30,
+   "ex": [
+    "A Guias 51x16"
+   ]
+  },
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     "section:nth-child(4) > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+     "section:nth-child(6) > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    ]
+   }
+  ],
+  "leak": [],
+  "errs": [],
+  "title": "Como funciona a Perda de Controle · B&M Online",
+  "textlen": 8394
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/glossario",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 29,
+   "culprits": [
+    "TABLE.t lt gl 389",
+    "THEAD. 389",
+    "TR. 389",
+    "TH. 389",
+    "TBODY. 389"
+   ]
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".tblw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    ]
+   }
+  ],
+  "leak": [],
+  "errs": [],
+  "title": "Glossário PT↔EN · B&M Online",
+  "textlen": 10137
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/erratas",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 31,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Erratas · B&M Online",
+  "textlen": 3264
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/versao",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Versão do site · B&M Online",
+  "textlen": 683
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/tabelas",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
+  },
+  "tap": {
+   "small": 0,
+   "tot": 277,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 11912
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/escudo",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 926,
+   "culprits": [
+    "A. 436",
+    "A. 576",
+    "A. 691",
+    "A. 924",
+    "A. 1159"
+   ]
+  },
+  "tap": {
+   "small": 0,
+   "tot": 65,
+   "ex": []
+  },
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 7,
+    "ex": [
+     "div[data-k=\"p8\"] > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+     "div[data-k=\"p11\"] > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    ]
+   }
+  ],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 6552
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/novidades",
+  "lang": "pt",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Novidades · B&M Online",
+  "textlen": 14081
  },
  {
   "kind": "ficha",
@@ -349,18 +624,12 @@
   "lang": "pt",
   "vw": 360,
   "ovf": {
-   "over": 13,
-   "culprits": [
-    "svg.[object SVGAnimatedString] 470",
-    "g.[object SVGAnimatedString] 461",
-    "line.[object SVGAnimatedString] 363",
-    "line.[object SVGAnimatedString] 374",
-    "line.[object SVGAnimatedString] 385"
-   ]
+   "over": 0,
+   "culprits": []
   },
   "tap": {
-   "small": 12,
-   "tot": 326,
+   "small": 15,
+   "tot": 329,
    "ex": [
     "A B&M Online 106x23",
     "LABEL Jogador 298x14",
@@ -374,7 +643,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 6316
+  "textlen": 7634
  },
  {
   "kind": "ficha",
@@ -386,14 +655,14 @@
    "culprits": []
   },
   "tap": {
-   "small": 51,
-   "tot": 181,
+   "small": 53,
+   "tot": 228,
    "ex": [
     "A B&M Online 106x23",
+    "LABEL Nota da sessão 298x14",
     "LABEL Rolar 298x14",
     "LABEL Sequência de quem conjura 298x14",
     "LABEL Sucessos líquidos de quem conj 298x14",
-    "INPUT  18x18",
     "INPUT  18x18"
    ]
   },
@@ -401,7 +670,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 15246
+  "textlen": 18907
  },
  {
   "kind": "ficha",
@@ -428,7 +697,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 2489
+  "textlen": 2527
  },
  {
   "kind": "ficha",
@@ -454,7 +723,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 2708
+  "textlen": 2714
  },
  {
   "kind": "ficha",
@@ -478,7 +747,7 @@
    "nav: Page.wait_for_function: Timeout 15000ms exceeded."
   ],
   "title": "Beyonder Character Sheet",
-  "textlen": 501
+  "textlen": 507
  },
  {
   "kind": "ficha",
@@ -500,7 +769,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 886
+  "textlen": 1099
  },
  {
   "kind": "discord",
@@ -535,7 +804,7 @@
   },
   "tap": {
    "small": 0,
-   "tot": 67,
+   "tot": 72,
    "ex": []
   },
   "axe": [],
@@ -544,7 +813,7 @@
    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
   ],
   "title": "B&M Online",
-  "textlen": 3230
+  "textlen": 3331
  },
  {
   "kind": "site",
@@ -552,19 +821,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 729,
+   "culprits": [
+    "BUTTON. 447",
+    "BUTTON. 579",
+    "I. 482",
+    "BUTTON. 712",
+    "I. 614"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 43,
+   "tot": 49,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Guided creation · B&M Online",
-  "textlen": 1241
+  "textlen": 1368
  },
  {
   "kind": "site",
@@ -577,7 +852,7 @@
   },
   "tap": {
    "small": 1,
-   "tot": 27,
+   "tot": 34,
    "ex": [
     "A Sign in to save to the cloud 163x21"
    ]
@@ -586,7 +861,7 @@
   "leak": [],
   "errs": [],
   "title": "My sheets · B&M Online",
-  "textlen": 763
+  "textlen": 864
  },
  {
   "kind": "site",
@@ -599,14 +874,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 23,
+   "tot": 29,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Campaigns · B&M Online",
-  "textlen": 563
+  "textlen": 655
  },
  {
   "kind": "site",
@@ -614,19 +889,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 52,
+   "tot": 69,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 5789
+  "textlen": 6186
  },
  {
   "kind": "site",
@@ -634,19 +915,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 52,
+   "tot": 69,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 5789
+  "textlen": 6186
  },
  {
   "kind": "site",
@@ -654,19 +941,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 52,
+   "tot": 69,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 5789
+  "textlen": 6186
  },
  {
   "kind": "site",
@@ -674,19 +967,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 96,
+   "tot": 103,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 4617
+  "textlen": 4704
  },
  {
   "kind": "site",
@@ -694,19 +993,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 30,
+   "tot": 37,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 592
+  "textlen": 679
  },
  {
   "kind": "site",
@@ -714,19 +1019,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 30,
+   "tot": 37,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 603
+  "textlen": 690
  },
  {
   "kind": "site",
@@ -734,19 +1045,25 @@
   "lang": "en",
   "vw": 360,
   "ovf": {
-   "over": 0,
-   "culprits": []
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
   },
   "tap": {
    "small": 0,
-   "tot": 43,
+   "tot": 59,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compendium · B&M Online",
-  "textlen": 932
+  "textlen": 1123
  },
  {
   "kind": "site",
@@ -759,14 +1076,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 22,
+   "tot": 28,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "About B&M Online · B&M Online",
-  "textlen": 990
+  "textlen": 1070
  },
  {
   "kind": "site",
@@ -779,14 +1096,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 22,
+   "tot": 28,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Privacy · B&M Online",
-  "textlen": 1398
+  "textlen": 1478
  },
  {
   "kind": "site",
@@ -799,14 +1116,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 22,
+   "tot": 28,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Image credits · B&M Online",
-  "textlen": 1423
+  "textlen": 1682
  },
  {
   "kind": "site",
@@ -819,14 +1136,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 49,
+   "tot": 55,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Profile · B&M Online",
-  "textlen": 4643
+  "textlen": 4765
  },
  {
   "kind": "site",
@@ -839,18 +1156,165 @@
   },
   "tap": {
    "small": 0,
-   "tot": 28,
+   "tot": 34,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Sign in · B&M Online",
-  "textlen": 577
+  "textlen": 657
  },
  {
   "kind": "site",
   "url": "/index.html#/entrar",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 34,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sign in · B&M Online",
+  "textlen": 657
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/faq",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 40,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Frequently asked questions · B&M Online",
+  "textlen": 1180
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 31,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Guides · B&M Online",
+  "textlen": 1152
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia/perda",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 29,
+   "ex": [
+    "A Guides 62x16"
+   ]
+  },
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     "section:nth-child(4) > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+     "section:nth-child(6) > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    ]
+   }
+  ],
+  "leak": [],
+  "errs": [],
+  "title": "How Loss of Control works · B&M Online",
+  "textlen": 8402
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/glossario",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 29,
+   "culprits": [
+    "TABLE.t lt gl 389",
+    "THEAD. 389",
+    "TR. 389",
+    "TH. 389",
+    "TBODY. 389"
+   ]
+  },
+  "tap": {
+   "small": 0,
+   "tot": 29,
+   "ex": []
+  },
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".tblw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    ]
+   }
+  ],
+  "leak": [],
+  "errs": [],
+  "title": "PT↔EN glossary · B&M Online",
+  "textlen": 10101
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/erratas",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 30,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Errata · B&M Online",
+  "textlen": 3212
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/versao",
   "lang": "en",
   "vw": 360,
   "ovf": {
@@ -865,8 +1329,90 @@
   "axe": [],
   "leak": [],
   "errs": [],
-  "title": "Sign in · B&M Online",
-  "textlen": 577
+  "title": "Site version · B&M Online",
+  "textlen": 614
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/tabelas",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
+  },
+  "tap": {
+   "small": 0,
+   "tot": 276,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 11696
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/escudo",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 879,
+   "culprits": [
+    "A. 412",
+    "A. 552",
+    "A. 695",
+    "A. 916",
+    "A. 1125"
+   ]
+  },
+  "tap": {
+   "small": 0,
+   "tot": 64,
+   "ex": []
+  },
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 8,
+    "ex": [
+     "div[data-k=\"p8\"] > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+     "div[data-k=\"p11\"] > .tw :: Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    ]
+   }
+  ],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 6264
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/novidades",
+  "lang": "en",
+  "vw": 360,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 28,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "What's new · B&M Online",
+  "textlen": 13635
  },
  {
   "kind": "ficha",
@@ -879,7 +1425,7 @@
   },
   "tap": {
    "small": 14,
-   "tot": 328,
+   "tot": 329,
    "ex": [
     "A B&M Online 109x12",
     "LABEL Power tier (the GM chooses) 298x14",
@@ -893,7 +1439,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 5956
+  "textlen": 6368
  },
  {
   "kind": "ficha",
@@ -905,14 +1451,14 @@
    "culprits": []
   },
   "tap": {
-   "small": 51,
-   "tot": 181,
+   "small": 52,
+   "tot": 187,
    "ex": [
     "A B&M Online 109x12",
+    "LABEL Session note 298x14",
     "LABEL Roll 298x14",
     "LABEL Caster's Sequence 298x14",
     "LABEL Caster's net successes 298x14",
-    "INPUT  18x18",
     "INPUT  18x18"
    ]
   },
@@ -920,7 +1466,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 14658
+  "textlen": 15401
  },
  {
   "kind": "ficha",
@@ -947,7 +1493,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 2268
+  "textlen": 2299
  },
  {
   "kind": "ficha",
@@ -1054,7 +1600,7 @@
   },
   "tap": {
    "small": 0,
-   "tot": 74,
+   "tot": 82,
    "ex": []
   },
   "axe": [],
@@ -1063,7 +1609,7 @@
    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
   ],
   "title": "B&M Online",
-  "textlen": 3394
+  "textlen": 3487
  },
  {
   "kind": "site",
@@ -1076,14 +1622,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 50,
+   "tot": 58,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Criação guiada · B&M Online",
-  "textlen": 1340
+  "textlen": 1492
  },
  {
   "kind": "site",
@@ -1095,17 +1641,15 @@
    "culprits": []
   },
   "tap": {
-   "small": 1,
-   "tot": 34,
-   "ex": [
-    "A Entrar para salvar na nuvem 169x21"
-   ]
+   "small": 0,
+   "tot": 42,
+   "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Minhas fichas · B&M Online",
-  "textlen": 873
+  "textlen": 970
  },
  {
   "kind": "site",
@@ -1118,14 +1662,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 30,
+   "tot": 38,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Campanhas · B&M Online",
-  "textlen": 669
+  "textlen": 780
  },
  {
   "kind": "site",
@@ -1138,14 +1682,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 59,
+   "tot": 77,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 6007
+  "textlen": 6156
  },
  {
   "kind": "site",
@@ -1158,14 +1702,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 59,
+   "tot": 77,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5980
+  "textlen": 6129
  },
  {
   "kind": "site",
@@ -1178,14 +1722,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 59,
+   "tot": 78,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5980
+  "textlen": 6411
  },
  {
   "kind": "site",
@@ -1198,14 +1742,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 103,
+   "tot": 112,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 5247
+  "textlen": 5364
  },
  {
   "kind": "site",
@@ -1218,14 +1762,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 37,
+   "tot": 46,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 693
+  "textlen": 810
  },
  {
   "kind": "site",
@@ -1238,14 +1782,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 37,
+   "tot": 46,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 704
+  "textlen": 821
  },
  {
   "kind": "site",
@@ -1258,14 +1802,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 50,
+   "tot": 68,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Compêndio · B&M Online",
-  "textlen": 1055
+  "textlen": 1283
  },
  {
   "kind": "site",
@@ -1278,14 +1822,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 29,
+   "tot": 37,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Sobre o B&M Online · B&M Online",
-  "textlen": 1083
+  "textlen": 1214
  },
  {
   "kind": "site",
@@ -1298,14 +1842,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 29,
+   "tot": 37,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Privacidade · B&M Online",
-  "textlen": 1563
+  "textlen": 1672
  },
  {
   "kind": "site",
@@ -1318,14 +1862,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 29,
+   "tot": 37,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Créditos das imagens · B&M Online",
-  "textlen": 1622
+  "textlen": 1931
  },
  {
   "kind": "site",
@@ -1338,14 +1882,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 56,
+   "tot": 64,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Perfil · B&M Online",
-  "textlen": 4888
+  "textlen": 4999
  },
  {
   "kind": "site",
@@ -1358,14 +1902,14 @@
   },
   "tap": {
    "small": 0,
-   "tot": 35,
+   "tot": 43,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Entrar · B&M Online",
-  "textlen": 672
+  "textlen": 779
  },
  {
   "kind": "site",
@@ -1378,14 +1922,196 @@
   },
   "tap": {
    "small": 0,
-   "tot": 35,
+   "tot": 43,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Entrar · B&M Online",
-  "textlen": 672
+  "textlen": 779
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/faq",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 49,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Perguntas frequentes · B&M Online",
+  "textlen": 1297
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 40,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Guias · B&M Online",
+  "textlen": 1292
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia/perda",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 38,
+   "ex": [
+    "A Guias 51x16"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Como funciona a Perda de Controle · B&M Online",
+  "textlen": 8459
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/glossario",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 38,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Glossário PT↔EN · B&M Online",
+  "textlen": 10201
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/erratas",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 39,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Erratas · B&M Online",
+  "textlen": 3328
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/versao",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Versão do site · B&M Online",
+  "textlen": 748
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/tabelas",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 285,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 11976
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/escudo",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 73,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compêndio · B&M Online",
+  "textlen": 6616
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/novidades",
+  "lang": "pt",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Novidades · B&M Online",
+  "textlen": 14349
  },
  {
   "kind": "ficha",
@@ -1397,8 +2123,8 @@
    "culprits": []
   },
   "tap": {
-   "small": 13,
-   "tot": 326,
+   "small": 16,
+   "tot": 329,
    "ex": [
     "A B&M Online 109x12",
     "LABEL Jogador 156x14",
@@ -1412,7 +2138,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 6371
+  "textlen": 7689
  },
  {
   "kind": "ficha",
@@ -1424,22 +2150,22 @@
    "culprits": []
   },
   "tap": {
-   "small": 48,
-   "tot": 181,
+   "small": 50,
+   "tot": 228,
    "ex": [
     "A B&M Online 109x12",
+    "LABEL Nota da sessão 732x14",
     "LABEL Rolar 156x14",
     "INPUT  18x18",
     "INPUT  18x18",
-    "INPUT Digestão 140x16",
-    "LABEL Atributo 156x14"
+    "INPUT Digestão 140x16"
    ]
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 15301
+  "textlen": 18962
  },
  {
   "kind": "ficha",
@@ -1466,7 +2192,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 2544
+  "textlen": 2582
  },
  {
   "kind": "ficha",
@@ -1492,7 +2218,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 2763
+  "textlen": 2769
  },
  {
   "kind": "ficha",
@@ -1516,7 +2242,7 @@
    "nav: Page.wait_for_function: Timeout 15000ms exceeded."
   ],
   "title": "Beyonder Character Sheet",
-  "textlen": 556
+  "textlen": 562
  },
  {
   "kind": "ficha",
@@ -1538,7 +2264,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 941
+  "textlen": 1154
  },
  {
   "kind": "discord",
@@ -1573,7 +2299,7 @@
   },
   "tap": {
    "small": 0,
-   "tot": 74,
+   "tot": 79,
    "ex": []
   },
   "axe": [],
@@ -1582,273 +2308,11 @@
    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
   ],
   "title": "B&M Online",
-  "textlen": 3313
+  "textlen": 3404
  },
  {
   "kind": "site",
   "url": "/index.html#/criar",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 50,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Guided creation · B&M Online",
-  "textlen": 1303
- },
- {
-  "kind": "site",
-  "url": "/index.html#/fichas",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 1,
-   "tot": 34,
-   "ex": [
-    "A Sign in to save to the cloud 163x21"
-   ]
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "My sheets · B&M Online",
-  "textlen": 825
- },
- {
-  "kind": "site",
-  "url": "/index.html#/campanhas",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 30,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Campaigns · B&M Online",
-  "textlen": 625
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 59,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 5852
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio/caminhos",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 59,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 5852
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio/caminhos/fool",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 59,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 5852
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio/cartas",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 103,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 4679
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio/comparar",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 37,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 655
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio/gerador",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 37,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 666
- },
- {
-  "kind": "site",
-  "url": "/index.html#/compendio/rolador",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 50,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Compendium · B&M Online",
-  "textlen": 995
- },
- {
-  "kind": "site",
-  "url": "/index.html#/sobre",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 29,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "About B&M Online · B&M Online",
-  "textlen": 1053
- },
- {
-  "kind": "site",
-  "url": "/index.html#/privacidade",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 29,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Privacy · B&M Online",
-  "textlen": 1461
- },
- {
-  "kind": "site",
-  "url": "/index.html#/creditos",
-  "lang": "en",
-  "vw": 1440,
-  "ovf": {
-   "over": 0,
-   "culprits": []
-  },
-  "tap": {
-   "small": 0,
-   "tot": 29,
-   "ex": []
-  },
-  "axe": [],
-  "leak": [],
-  "errs": [],
-  "title": "Image credits · B&M Online",
-  "textlen": 1486
- },
- {
-  "kind": "site",
-  "url": "/index.html#/perfil",
   "lang": "en",
   "vw": 1440,
   "ovf": {
@@ -1863,8 +2327,270 @@
   "axe": [],
   "leak": [],
   "errs": [],
+  "title": "Guided creation · B&M Online",
+  "textlen": 1431
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/fichas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 41,
+   "ex": [
+    "A Sign in to save to the cloud 163x21"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "My sheets · B&M Online",
+  "textlen": 927
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/campanhas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 36,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Campaigns · B&M Online",
+  "textlen": 718
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 76,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 6250
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 76,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 6250
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/caminhos/fool",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 76,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 6250
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/cartas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 110,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 4767
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/comparar",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 44,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 743
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/gerador",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 44,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 754
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/rolador",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 66,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 1187
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/sobre",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "About B&M Online · B&M Online",
+  "textlen": 1134
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/privacidade",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Privacy · B&M Online",
+  "textlen": 1542
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/creditos",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Image credits · B&M Online",
+  "textlen": 1746
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/perfil",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 62,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
   "title": "Profile · B&M Online",
-  "textlen": 4706
+  "textlen": 4829
  },
  {
   "kind": "site",
@@ -1877,18 +2603,140 @@
   },
   "tap": {
    "small": 0,
-   "tot": 35,
+   "tot": 41,
    "ex": []
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Sign in · B&M Online",
-  "textlen": 639
+  "textlen": 720
  },
  {
   "kind": "site",
   "url": "/index.html#/entrar",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 41,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Sign in · B&M Online",
+  "textlen": 720
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/faq",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 47,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Frequently asked questions · B&M Online",
+  "textlen": 1244
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 38,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Guides · B&M Online",
+  "textlen": 1216
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/guia/perda",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 1,
+   "tot": 36,
+   "ex": [
+    "A Guides 62x16"
+   ]
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "How Loss of Control works · B&M Online",
+  "textlen": 8466
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/glossario",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 36,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "PT↔EN glossary · B&M Online",
+  "textlen": 10164
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/erratas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 37,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Errata · B&M Online",
+  "textlen": 3275
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/versao",
   "lang": "en",
   "vw": 1440,
   "ovf": {
@@ -1903,8 +2751,68 @@
   "axe": [],
   "leak": [],
   "errs": [],
-  "title": "Sign in · B&M Online",
-  "textlen": 639
+  "title": "Site version · B&M Online",
+  "textlen": 678
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/tabelas",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 283,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 11759
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/compendio/escudo",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 71,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "Compendium · B&M Online",
+  "textlen": 6327
+ },
+ {
+  "kind": "site",
+  "url": "/index.html#/novidades",
+  "lang": "en",
+  "vw": 1440,
+  "ovf": {
+   "over": 0,
+   "culprits": []
+  },
+  "tap": {
+   "small": 0,
+   "tot": 35,
+   "ex": []
+  },
+  "axe": [],
+  "leak": [],
+  "errs": [],
+  "title": "What's new · B&M Online",
+  "textlen": 13694
  },
  {
   "kind": "ficha",
@@ -1917,7 +2825,7 @@
   },
   "tap": {
    "small": 14,
-   "tot": 328,
+   "tot": 329,
    "ex": [
     "A B&M Online 109x12",
     "LABEL Player 156x14",
@@ -1931,7 +2839,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 5996
+  "textlen": 6408
  },
  {
   "kind": "ficha",
@@ -1943,22 +2851,22 @@
    "culprits": []
   },
   "tap": {
-   "small": 50,
-   "tot": 181,
+   "small": 51,
+   "tot": 187,
    "ex": [
     "A B&M Online 109x12",
+    "LABEL Session note 743x14",
     "LABEL Roll 156x14",
     "LABEL Caster's Sequence 156x14",
     "INPUT  18x18",
-    "INPUT  18x18",
-    "INPUT Digestion 140x16"
+    "INPUT  18x18"
    ]
   },
   "axe": [],
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 14698
+  "textlen": 15441
  },
  {
   "kind": "ficha",
@@ -1985,7 +2893,7 @@
   "leak": [],
   "errs": [],
   "title": "Beyonder Character Sheet",
-  "textlen": 2308
+  "textlen": 2339
  },
  {
   "kind": "ficha",

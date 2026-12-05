@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v33 (2026-12-06)
+
+- Campanha: campo `next` (instante em ms, UTC) marcado pelo Mestre (`datetime-local`); `nextLine` mostra a data por extenso no fuso do aparelho de quem vê, no topo da campanha e da ficha vinculada. Some 3 h depois do horário.
+- Acessibilidade: as áreas de tabela com rolagem lateral (`.tw`, `.tblw`) recebem foco pelo teclado (`tabindex=0`, `role=region`, rótulo). Com isso, a varredura axe (WCAG 2.2 AA) dá 0 violações em todas as rotas, em PT e EN, a 360 e 1440 px.
+- `build/audit/crawl.py` cobre também `#/faq`, `#/guia`, `#/glossario`, `#/erratas`, `#/versao`, tabelas, escudo e novidades.
+
 ## bm-v32 (2026-12-06)
 
 - Ficha, aba Jogo: card "Usos e cargas" (`S.ctr`: nome, atual, máximo, recarga por cena/dia/nenhuma). "Nova cena" recarrega os de cena (registrado no log); `rest()` recarrega os de cena e, no descanso longo, também os de dia. Só contagem, sem aplicar regra.

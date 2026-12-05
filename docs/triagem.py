@@ -65,8 +65,12 @@ put('Feito (bm-v30)',[933,932],'Desfazer no aviso em vez de confirmação (arqui
 put('Feito (bm-v30)',[575,816],'Compêndio: tamanho do texto e espaçamento de linha ajustáveis')
 put('Feito (bm-v31)',[384,400],'Aviso do Mestre e link do canal no Discord no topo da campanha e da ficha vinculada')
 put('Feito (bm-v32)',[297,137,172],'Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso')
+put('Feito (bm-v33)',[800],'Tabelas com rolagem lateral focáveis pelo teclado (axe scrollable-region-focusable)')
+put('Feito (bm-v33)',[609],'Próxima sessão marcada pelo Mestre, mostrada no fuso de cada jogador (campanha e ficha)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 811:'Layout testado a 360 px (equivale a zoom de 400% num monitor de 1440), sem rolagem lateral',813:'Campos com fonte de 1rem (16 px)',900:'Varredura e testes a 360 px de largura',
+ 797:'Varredura axe WCAG 2.2 AA (crawl.py): 0 violações de contraste em todas as rotas, 2 temas de idioma e 2 larguras',798:'Dourado sobre fundo escuro aprovado no axe (color-contrast)',804:'axe: todos os campos com rótulo (label)',807:'Ícones decorativos com aria-hidden; axe sem violações de imagem',808:'Símbolos de Caminho com o nome como rótulo (aria-label)',822:'axe: link-name sem violações',
  136:'Vantagens e Defeitos do livro mostram o efeito escrito na ficha (advRow)',
  395:'Sair da campanha mantém a ficha (leaveCampaign só limpa campaign/gm)',757:'Campo v (SV) em cada ficha, com migrateRec',759:'Fila offline enviada ao voltar a rede (bm-v22)',764:'Exportar/Importar todas as fichas em arquivo, sem conta (bm-v24)',766:'Retrato reduzido e em WebP antes de salvar',769:'Aviso de fichas só no aparelho em Minhas fichas e na Conta',
  639:'Painel mostra o degrau da Escada de cada ficha',899:'Tabelas com rolagem horizontal própria (.tw)',

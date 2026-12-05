@@ -55,7 +55,7 @@ async function tables(box,arg){const x=TB();bev('tables');
  // Tabelas de sorteio (cabeçalho 1d10/D10): botão que rola e marca a linha. Faixas como "9–10", "1 a 2", "1 to 2".
  const die=r=>{return /^\s*1?d10\s*$/i.test(String(r[0][0]))?10:0};
  const rng=v=>{const m=String(v).match(/^\s*(\d+)(?:\s*(?:–|-|a|to)\s*(\d+))?\s*$/);return m?[+m[1],+(m[2]||m[1])]:null};
- const tbl=(r,i)=>{const dd=die(r);return `<div class="tw">${dd?`<div class="row tbroll"><button class="btn sm" type="button" data-troll="${i}">${esc(x.roll(dd))}</button><span class="sm" aria-live="polite" id="trr${i}"></span></div>`:''}<table class="t lt"><thead><tr>${r[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(row=>`<tr>${row.map((v,j)=>j===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+ const tbl=(r,i)=>{const dd=die(r);return `<div class="tw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}">${dd?`<div class="row tbroll"><button class="btn sm" type="button" data-troll="${i}">${esc(x.roll(dd))}</button><span class="sm" aria-live="polite" id="trr${i}"></span></div>`:''}<table class="t lt"><thead><tr>${r[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(row=>`<tr>${row.map((v,j)=>j===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
  const draw=()=>{const k=norm(q.value.trim()),cf=cs.value;let last=0,h='',n=0;
   D.forEach((d,i)=>{if(cf&&String(d.c)!==cf)return;if(k&&!k.split(/\s+/).every(w=>IDX[i].includes(w)))return;n++;
    if(d.c!==last){if(last)h+='</section>';h+=`<section class="tbch"><h3>${esc(x.ch)} ${d.c} · ${esc(d.cn)}</h3>`;last=d.c}
@@ -116,7 +116,7 @@ async function explorer(box,arg,c,a2,a3){const s=t().comp;const slug=v=>String(v
 }
 
 async function ladder(box){bev('ladder');const s=t().comp;const D=await caminhosIdx();const {S}=await core();let cur=0;
- const x=X();box.innerHTML=`<p class="sub">${esc(s.escSub)}</p><select id="ps" style="width:auto;max-width:100%;margin-bottom:12px" aria-label="${esc(s.tabs.caminhos)}"></select><div class="side s340 vlwrap"><section aria-labelledby="vlh"><h2 id="vlh" class="vlh">${esc(x.vlad)}</h2><p class="sub sm">${esc(x.vladSub)}</p><ol class="vlad" id="vl"></ol></section><div style="min-width:0"><div class="chart" id="ch"></div><div class="legend" id="lg"></div><div class="tw"><table class="t" id="tb"></table></div></div></div>`;
+ const x=X();box.innerHTML=`<p class="sub">${esc(s.escSub)}</p><select id="ps" style="width:auto;max-width:100%;margin-bottom:12px" aria-label="${esc(s.tabs.caminhos)}"></select><div class="side s340 vlwrap"><section aria-labelledby="vlh"><h2 id="vlh" class="vlh">${esc(x.vlad)}</h2><p class="sub sm">${esc(x.vladSub)}</p><ol class="vlad" id="vl"></ol></section><div style="min-width:0"><div class="chart" id="ch"></div><div class="legend" id="lg"></div><div class="tw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}"><table class="t" id="tb"></table></div></div></div>`;
  const ps=$('#ps',box);ps.innerHTML=D.map((p,i)=>`<option value="${i}">${esc(pn(p))}</option>`).join('');
  function draw(){const p=D[cur];const W=640,H=270,l=40,r=16,top=14,b=48;const xs=n=>l+(9-n)*(W-l-r)/9,ys=v=>top+(10-v)*(H-top-b)/10;
   const C={gold:'#cfa95e',blue:'#9aa3dc',soft:'#b3acc2',ok:'#9fd1ae',bad:'#e8776d',line:'rgba(235,229,214,.12)',faint:'#8d88a4'};
@@ -137,7 +137,7 @@ async function ladder(box){bev('ladder');const s=t().comp;const D=await caminhos
 }
 
 async function archetypes(box){bev('arch');const s=t().comp;const {S}=await core();const A=[...S.ARCHX].sort((a,b)=>(L==='pt'?a.pt:a.en).localeCompare(L==='pt'?b.pt:b.en,L));
- box.innerHTML=`<p class="sub">${esc(s.archSub)}</p><div class="tw"><table class="t"><tr>${s.archT.map(x=>`<th style="text-align:left">${esc(x)}</th>`).join('')}</tr>${A.map(a=>`<tr><td style="text-align:left;font-family:var(--disp);color:var(--gold2);white-space:nowrap">${esc(L==='pt'?a.pt:a.en)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_d:a.en_d)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_t:a.en_t)}</td></tr>`).join('')}</table></div>`;
+ box.innerHTML=`<p class="sub">${esc(s.archSub)}</p><div class="tw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}"><table class="t"><tr>${s.archT.map(x=>`<th style="text-align:left">${esc(x)}</th>`).join('')}</tr>${A.map(a=>`<tr><td style="text-align:left;font-family:var(--disp);color:var(--gold2);white-space:nowrap">${esc(L==='pt'?a.pt:a.en)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_d:a.en_d)}</td><td style="text-align:left">${esc(L==='pt'?a.pt_t:a.en_t)}</td></tr>`).join('')}</table></div>`;
 }
 
 // Rolador avulso (#/compendio/rolador, também em #/rolar): lembra a última parada, guarda as 50 últimas rolagens no aparelho
@@ -190,7 +190,7 @@ async function generator(box){const s=t().comp;const GE=await gerador();let grau
 
 async function screen(box){bev('shield');const s=t().escudo;const {S}=await core();let tr=x=>x;
  if(L==='pt'){try{tr=await loadTr()}catch(e){}}
- const x=X();let ti=0;const T=(h,rows,cols)=>{const k='p'+(ti++);return `<div class="panel scp" data-k="${k}" draggable="true"><div class="scph"><h3>${esc(h)}</h3><span class="scpb"><button type="button" class="mv" data-mv="-1" aria-label="${esc(x.up)}: ${esc(h)}" title="${esc(x.up)}">↑</button><button type="button" class="mv" data-mv="1" aria-label="${esc(x.down)}: ${esc(h)}" title="${esc(x.down)}">↓</button></span></div><div class="tw"><table class="t lt">${cols?`<tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:''}${rows.join('')}</table></div></div>`};
+ const x=X();let ti=0;const T=(h,rows,cols)=>{const k='p'+(ti++);return `<div class="panel scp" data-k="${k}" draggable="true"><div class="scph"><h3>${esc(h)}</h3><span class="scpb"><button type="button" class="mv" data-mv="-1" aria-label="${esc(x.up)}: ${esc(h)}" title="${esc(x.up)}">↑</button><button type="button" class="mv" data-mv="1" aria-label="${esc(x.down)}: ${esc(h)}" title="${esc(x.down)}">↓</button></span></div><div class="tw" tabindex="0" role="region" aria-label="${L==='pt'?'Tabela (role para os lados)':'Table (scroll sideways)'}"><table class="t lt">${cols?`<tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:''}${rows.join('')}</table></div></div>`};
  const cond=S.COND.map(([f,n,p,r])=>`<tr><td>${f===5?'5+':f}</td><td><b>${esc(tr(n))}</b></td><td>${p?'−'+p+'d':'—'}</td><td>${esc(r?tr(r):'—')}</td></tr>`);
  const two=(arr,h)=>arr.map(([n,d],i)=>`<tr><td><b>${esc(tr(n))}</b></td><td>${esc(tr(d))}</td></tr>`);
  const exh=S.EXH.map((d,i)=>`<tr><td><b>${i}</b></td><td>${esc(tr(d))}</td></tr>`);
