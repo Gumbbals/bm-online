@@ -260,7 +260,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 259,"Remover campos que nenhum Caminho usa, para a ficha ficar menor.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
 260,"Nota fixa da sessão no topo da aba Jogo, apagada ao fim da sessão.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
 261,"Painel de ataques rápidos com as armas equipadas e a parada já somada, um clique para rolar.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Rolagens rápidas
-262,"Paradas favoritas fixadas pelo jogador (até 8), no topo da aba Jogo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+262,"Paradas favoritas fixadas pelo jogador (até 8), no topo da aba Jogo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v43),,Rolagens rápidas fixas com ★ (até 8) no topo da aba Jogo
 263,"Caixas de Integridade clicáveis que marcam dano Contundente, Fatal e Agravado com o símbolo de cada um.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Caixas de Integridade B/L/A
 264,"Penalidade de ferimento aplicada sozinha nas rolagens, com o valor mostrado no botão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Penalidade de ferimento nas rolagens
 265,"Botão Suprimir Dor ligado à penalidade, com o custo e a duração descritos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Suprimir Dor
@@ -455,7 +455,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 454,"Mestre marca uma rolagem como ""anulada"" com motivo.",Rolador de dados (421–470),Integração,A fazer,2,
 455,Exportar o log de rolagens da sessão.,Rolador de dados (421–470),Integração,Já feito,,"Exportar o registro de rolagens (Copiar para o Discord, bm-v34)"
 456,"Estatística simples da sessão (média de sucessos), escondida por padrão.",Rolador de dados (421–470),Integração,A fazer,2,
-457,Atalhos de rolagem configuráveis por personagem.,Rolador de dados (421–470),Integração,A fazer,2,
+457,Atalhos de rolagem configuráveis por personagem.,Rolador de dados (421–470),Integração,Feito (bm-v43),,Rolagens rápidas fixas com ★ (até 8) no topo da aba Jogo
 458,Rolador funcionando sem login e sem internet.,Rolador de dados (421–470),Integração,Já feito,,Rolador sem login
 459,Rolador avulso numa rota própria (`/rolar`) para quem joga no papel.,Rolador de dados (421–470),Integração,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 460,Rolador avulso lembra a última parada usada.,Rolador de dados (421–470),Integração,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"

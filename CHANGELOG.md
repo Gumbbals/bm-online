@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v43 (2026-12-07)
+
+- Ficha, Rolagens rápidas: ★ fixa a parada (`S._qp`, até 8) no topo; `qrList` junta fixas + últimas sem repetir.
+- PT: traduções que faltavam no aviso de Conhecimento sem pontos e em "(untrained skill +1)".
+- `build/t_v44.py`.
+
 ## bm-v42 (2026-12-07)
 
 - `#/guia/ritual` (Cap. 6: Os seis passos, O alvo do ritual, Nomes honoríficos, Sacrifício, Suspender um ritual) e `#/guia/artefatos` (Lei da Indestrutibilidade; Cap. 7: itens místicos, origem, graus de perigo, Anatomia). Sete guias ao todo.

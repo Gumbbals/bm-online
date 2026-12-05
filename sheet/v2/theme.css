@@ -218,3 +218,5 @@ header{overflow-x:clip}
 .row.ctr>input.u-f1{flex:1 1 220px!important;min-width:0}
 
 .mil{margin:6px 0 0;padding-left:22px}.mil li{margin:4px 0}.mil li .sm{margin-left:8px}
+
+.qrrow .qrg{display:inline-flex;flex:1 1 auto;gap:2px}.qrrow .qrg>button:first-child{flex:1 1 auto}.qrrow .qpin{flex:0 0 44px;min-width:44px;padding:0}

@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T16:00',['Rolagens rápidas fixas','Pinned quick rolls'],[
+  ['Aba Jogo: a ★ ao lado de uma rolagem rápida deixa a parada fixa no topo (até 8); as outras continuam sendo as suas últimas rolagens.','Play tab: the ★ next to a quick roll keeps that pool pinned at the top (up to 8); the others are still your latest rolls.'],
+  ['Ficha em português: o aviso de Conhecimento sem pontos e a marca de perícia sem treino agora aparecem traduzidos.','Portuguese sheet: the no-points Knowledge warning and the untrained skill mark are now translated.']]],
  ['2026-12-07T14:00',['Guias de ritual e de Artefatos Selados','Ritual and Sealed Artifact guides'],[
   ['Dois guias novos com as tabelas do livro: "Como se faz um ritual" (os seis passos, alvo, nome honorífico, sacrifício, suspender) e "Características e Artefatos Selados" (origem, graus de perigo, Efeito, Defeito e Protocolo).','Two new guides with the book tables: "How to perform a ritual" (the six steps, target, honorific name, sacrifice, suspending) and "Characteristics and Sealed Artifacts" (origin, danger grades, Effect, Flaw and Protocol).']]],
  ['2026-12-07T12:00',['Guia de Sequências altas e ajuda em cada tela','High Sequences guide and help on each screen'],[

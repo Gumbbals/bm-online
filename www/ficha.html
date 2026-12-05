@@ -250,6 +250,8 @@ header{overflow-x:clip}
 .row.ctr>input.u-f1{flex:1 1 220px!important;min-width:0}
 
 .mil{margin:6px 0 0;padding-left:22px}.mil li{margin:4px 0}.mil li .sm{margin-left:8px}
+
+.qrrow .qrg{display:inline-flex;flex:1 1 auto;gap:2px}.qrrow .qrg>button:first-child{flex:1 1 auto}.qrrow .qpin{flex:0 0 44px;min-width:44px;padding:0}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -495,10 +497,11 @@ const spentAny=()=>Object.values(S.attr).some(v=>v>1)||Object.values(S.abil).som
 
 // ---------- quick rolls: one tap rolls a recent pool (Play tab, top) ----------
 const QR0=[{a:'Perception',b:'Investigation',d:6,t:1},{a:'Dexterity',b:'Athletics',d:6,t:1},{a:'Wisdom',b:'Occult',d:6,t:1}];
-const qrList=()=>S._qr&&S._qr.length?S._qr:QR0;
+const qSame=(x,y)=>x.a===y.a&&(x.b||'')===(y.b||'')&&+x.d===+y.d;
+const qrList=()=>{const P=S._qp||[],R=(S._qr&&S._qr.length?S._qr:QR0).filter(x=>!P.some(y=>qSame(x,y)));return [...P.map(x=>Object.assign({},x,{pin:1})),...R]};
 function qrCard(d){const q=qrList();
- return `<div class="card span qr"><h2>Quick rolls</h2><div class="qrrow">${q.map((x,i)=>`<button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
-  <p class="sm">One tap rolls the pool with your current conditions and penalties. Your last rolls replace these.</p><div id="qout" data-nolive></div></div>`}
+ return `<div class="card span qr"><h2>Quick rolls</h2><div class="qrrow">${q.map((x,i)=>`<span class="qrg"><button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button><button type="button" class="qpin" data-qp="${i}" aria-pressed="${x.pin?'true':'false'}" aria-label="${x.pin?'Unpin this roll':'Pin this roll'}" title="${x.pin?'Unpin this roll':'Pin this roll'}">${x.pin?'★':'☆'}</button></span>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
+  <p class="sm">One tap rolls the pool with your current conditions and penalties. Your last rolls replace these.</p><p class="sm">★ keeps a roll here for good (up to 8).</p><div id="qout" data-nolive></div></div>`}
 
 // Usos e cargas: contadores livres (cena, dia ou sem recarga). A Nova cena recarrega os de cena; o descanso, também os de dia.
 function ctrCard(){const C=S.ctr||[];const R={scene:'per scene',day:'per day',none:'no refill'};
@@ -1127,6 +1130,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.logcp!==undefined){const l=S.log[+ds.logcp];if(l)copyText(discLine(l));return}
  if(ds.act==='autobuild'){if(spentAny())overlay(`<h2>Replace the current points?</h2><p>The suggested build overwrites the attributes, abilities and backgrounds already filled in. Name, archetype, advantages and Determination stay as they are.</p><div class="u-flex u-mt10"><button class="pri" data-act="autobuild2">Replace</button><button data-act="close">Cancel</button></div>`);else autoBuild();return}
  if(ds.act==='autobuild2'){close();autoBuild();return}
+ if(ds.qp!==undefined){const x=qrList()[+ds.qp];if(!x)return;S._qp=S._qp||[];if(x.pin)S._qp=S._qp.filter(y=>!qSame(x,y));else if(S._qp.length<8)S._qp.push({a:x.a,b:x.b||'',d:+x.d,t:+(x.t||1)});render();return}
  if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.dot){const [k,n]=ds.dot.split(':');let v=+ds.v;const cur=S[k][n];if(v===cur)v--;S[k][n]=Math.max(+ds.min,v);fitDmg();render();return}
  if(ds.st){const k=ds.st,d=+ds.d;
