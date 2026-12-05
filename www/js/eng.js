@@ -49,7 +49,7 @@ const TX={pt:{
  cmpTab:'Comparar',cmpH:'Comparar dois Caminhos',cmpP:'Escolha dois Caminhos e uma Sequência para ver os números lado a lado.',cmpSeq:'Sequência',cmpRow:{name:'Título',prof:'Perfil',prim:'Atributo primário',sec:'Atributo secundário',spi:'Espiritualidade',int:'Integridade',ab:'Habilidades nesta Sequência',tot:'Habilidades até aqui',auth:'Autoridades',ac:'Tetos elevados por habilidades'},cmpOpen:'Abrir no Compêndio',
  cardBtn:'Cartão',cardT:'Cartão de personagem',cardDl:'Baixar imagem',cardCp:'Copiar imagem',cardCpOk:'Imagem copiada',cardCpNo:'Este navegador não copia imagens. Use Baixar imagem.',cardClose:'Fechar',cardSeq:(q,n)=>`Sequência ${q} · ${n}`,cardNo:'Sem poção',cardAlt:'Prévia do cartão',
  newsH:'Novidades',newsS:'O que mudou no B&M Online, da mais recente para a mais antiga.',newsNew:'novo',
- report:'Reportar erro',reportOk:'Detalhes copiados. Cole no fórum de erros do Discord.',reportTx:(r,l)=>`Página: ${r}\nIdioma: ${l}\nO que aconteceu: `,
+ report:'Reportar erro',reportOk:'Detalhes copiados. Cole no fórum de erros do Discord.',reportTx:(r,l,x)=>`Página: ${r}\nIdioma: ${l}\nVersão do site: ${x.v}\nNavegador: ${x.ua}\nTela: ${x.scr}${x.sh?`\nFicha: ${x.sh}`:''}${x.err?`\nÚltimos erros: ${x.err}`:''}\nO que aconteceu: `,
  attr:{Strength:'Força',Dexterity:'Destreza',Stamina:'Vigor',Presence:'Presença',Manipulation:'Manipulação',Appearance:'Aparência',Perception:'Percepção',Intelligence:'Inteligência',Wisdom:'Sabedoria'},
  levels:['Mundano','Recém-chegado à névoa','Leitor de presságios','Frequentador da Reunião','Guardião de segredos','Viajante acima da névoa','Erudito dos 22 Caminhos','Semideus da mesa','Anjo do Compêndio','Acima das Sequências'],
 },en:{
@@ -70,7 +70,7 @@ const TX={pt:{
  cmpTab:'Compare',cmpH:'Compare two Pathways',cmpP:'Pick two Pathways and a Sequence to see the numbers side by side.',cmpSeq:'Sequence',cmpRow:{name:'Title',prof:'Profile',prim:'Primary attribute',sec:'Secondary attribute',spi:'Spirituality',int:'Integrity',ab:'Abilities at this Sequence',tot:'Abilities so far',auth:'Authorities',ac:'Ceilings raised by abilities'},cmpOpen:'Open in the Compendium',
  cardBtn:'Card',cardT:'Character card',cardDl:'Download image',cardCp:'Copy image',cardCpOk:'Image copied',cardCpNo:'This browser cannot copy images. Use Download image.',cardClose:'Close',cardSeq:(q,n)=>`Sequence ${q} · ${n}`,cardNo:'No potion',cardAlt:'Card preview',
  newsH:'What\'s new',newsS:'What changed on B&M Online, newest first.',newsNew:'new',
- report:'Report a problem',reportOk:'Details copied. Paste them in the errors forum on Discord.',reportTx:(r,l)=>`Page: ${r}\nLanguage: ${l}\nWhat happened: `,
+ report:'Report a problem',reportOk:'Details copied. Paste them in the errors forum on Discord.',reportTx:(r,l,x)=>`Page: ${r}\nLanguage: ${l}\nSite version: ${x.v}\nBrowser: ${x.ua}\nScreen: ${x.scr}${x.sh?`\nSheet: ${x.sh}`:''}${x.err?`\nLast errors: ${x.err}`:''}\nWhat happened: `,
  attr:{},
  levels:['Mundane','Newcomer to the fog','Reader of omens','Gathering regular','Keeper of secrets','Traveler above the fog','Scholar of the 22 Pathways','Demigod of the table','Angel of the Compendium','Beyond the Sequences'],
 }};
@@ -387,6 +387,12 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T01:00',['Arquivar fichas, rolar nas tabelas e relatório de erro completo','Archive sheets, roll on tables and a fuller error report'],[
+  ['Minhas fichas: arquive personagens mortos ou aposentados sem apagar nada. Eles ficam em "Arquivadas" e entram no Exportar todas.','My sheets: archive dead or retired characters without deleting anything. They stay under "Archived" and are included in Export all.'],
+  ['Tabelas do livro com 1d10 ganharam um botão de rolar que marca a linha sorteada.','Book tables with a 1d10 column now have a roll button that highlights the result.'],
+  ['"Reportar erro" copia também a versão do site, o navegador, o tamanho da tela e os últimos erros da página, sem nenhum dado pessoal.','"Report a problem" now also copies the site version, browser, screen size and the page\'s last errors, with no personal data.'],
+  ['Ficha: as teclas 1 a 6 trocam de aba quando você não está digitando. A aba do navegador mostra o símbolo do Caminho.','Sheet: keys 1 to 6 switch tabs when you are not typing. The browser tab shows the Pathway symbol.'],
+  ['Rolador: animação mais curta e setas do teclado para mudar a dificuldade. Ficha compartilhada mostra quando foi atualizada.','Roller: shorter animation and arrow keys to change the difficulty. Shared sheets show when they were last updated.']]],
  ['2026-12-05T22:00',['Poção e ritual no compêndio, busca mais rápida e cópia de segurança diária','Potion and ritual in the compendium, faster search and daily backup'],[
   ['Compêndio: cada Sequência mostra a poção (método de atuação, ingredientes principais e suplementares) ou o ritual de avanço, fechados por padrão para quem não quer spoiler, e o grupo do Caminho com os vizinhos e a regra de Permutabilidade.','Compendium: each Sequence shows its potion (acting method, main and supplementary ingredients) or advancement ritual, closed by default for anyone avoiding spoilers, plus the Pathway group with its neighbors and the Permutability rule.'],
   ['Cada habilidade tem um link próprio: copie e cole no Discord para mostrar aquele poder.','Every ability has its own link: copy it and paste it on Discord to show that power.'],
@@ -501,5 +507,11 @@ export async function news(el){const s=e();const p=prof();const seen=p.news;cons
  p.news=NEWS[0][0];save();ev('news')}
 
 // ---------- reportar erro ----------
-export async function report(){const s=e();const r=location.hash||'#/';await copy(s.reportTx(r,L==='pt'?'PT-BR':'EN'));toast(s.reportOk);
+// Detalhes técnicos para o relatório: nada de nome, notas ou conta; só o que ajuda a reproduzir.
+async function reportInfo(r){let v='?';try{v=((await fetch('sw.js',{cache:'no-store'}).then(x=>x.text())).match(/bm-v\d+/)||['?'])[0]}catch(x){}
+ const ua=navigator.userAgent,br=(ua.match(/(Firefox|Edg|OPR|Chrome|Safari)\/[\d.]+/)||[ua.slice(0,40)])[0].replace('Edg','Edge'),os=/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iOS':/Windows/.test(ua)?'Windows':/Mac OS/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'';
+ let sh='';if(/^#\/ficha\//.test(r)){try{const rc=(JSON.parse(localStorage.getItem('bm-recent')||'[]')||[])[0];if(rc&&rc.path)sh=`${rc.path}${rc.seq!=null?' · Seq. '+rc.seq:''}`}catch(x){}}
+ const err=(self.__bmErr||[]).slice(-3).join(' | ');
+ return {v,ua:`${br}${os?' · '+os:''}`,scr:`${innerWidth}×${innerHeight} @${devicePixelRatio||1}x`,sh,err}}
+export async function report(){const s=e();const r=location.hash||'#/';await copy(s.reportTx(r,L==='pt'?'PT-BR':'EN',await reportInfo(r)));toast(s.reportOk);
  const url=L==='pt'?new URL('discord/',location.href.split('#')[0]).href:'https://discord.com/channels/'+LINKS.guild+'/1572062896391716884';setTimeout(()=>window.open(url,'_blank','noopener'),700)}

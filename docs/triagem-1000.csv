@@ -12,7 +12,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 11,"Mostrar no início as fichas recentes como cartões pequenos (nome, Caminho, Sequência), no máximo três.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,"Início: bloco ""Continue de onde parou"" (js/more.js, bm-recent, bm-wiz)"
 12,"Para quem tem rascunho de criação inacabado, um aviso ""Você parou no passo 4 de 9"".","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,"Início: bloco ""Continue de onde parou"" (js/more.js, bm-recent, bm-wiz)"
 13,"Link ""Novo no sistema? Comece aqui"" que abre um roteiro de 5 minutos: atributos, teste, Sequência, digestão.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
-14,Mostrar o símbolo do Caminho do último personagem como ícone da aba do navegador enquanto a ficha está aberta.,"Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
+14,Mostrar o símbolo do Caminho do último personagem como ícone da aba do navegador enquanto a ficha está aberta.,"Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v26),,Ícone da aba com o símbolo do Caminho da ficha aberta
 15,"Rodapé com links de Discord, Drive, Erratas, Créditos de arte e Política de privacidade, nas duas línguas.","Início, navegação e estrutura (1–60)",Página inicial,Já feito,,"Rodapé com Discord, Drive, créditos, privacidade"
 16,"Menu fixo com no máximo cinco itens: Início, Fichas, Campanhas, Compêndio, Conta.","Início, navegação e estrutura (1–60)",Navegação,Já feito,,Menu com 5 itens
 17,"Indicar no menu a rota atual com sublinhado dourado, não só por cor.","Início, navegação e estrutura (1–60)",Navegação,Já feito,,aria-current com sublinhado dourado
@@ -205,7 +205,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 204,"Remover da impressão o que estiver em branco (Diário vazio, inventário vazio).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 205,"Imprimir a ficha de várias personagens da campanha de uma vez, para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 206,"Cabeçalho fixo com nome, Caminho, Sequência, Espiritualidade e Integridade sempre à vista.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
-207,Abas com atalhos de teclado (1 a 6).,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
+207,Abas com atalhos de teclado (1 a 6).,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,Atalhos 1 a 6 nas abas da ficha
 208,"Salvar em segundo plano com indicador discreto ""salvo há 3 s"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
 209,"Desfazer e refazer na ficha inteira (Ctrl+Z), guardando as últimas 20 ações.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
 210,"Bloquear a ficha em modo leitura durante o jogo, para não mudar atributos sem querer.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
@@ -215,7 +215,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 214,"Recolher blocos que o jogador não usa (Diário, contatos).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 215,"Abrir duas fichas lado a lado no computador, útil para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 216,"Lista de fichas com filtro por campanha, Caminho e Sequência.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
-217,Arquivar personagens mortos ou aposentados sem apagar.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+217,Arquivar personagens mortos ou aposentados sem apagar.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,"Arquivar fichas sem apagar (store.archiveSheet), seção Arquivadas, exportar inclui"
 218,Lápide: personagem morto ganha uma página de memória com a última entrada do Diário.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 219,Lixeira de fichas apagadas por 30 dias.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Lixeira de 30 dias
 220,Duplicar ficha com novo nome.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Duplicar ficha
@@ -228,7 +228,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 227,Pré-visualização da ficha ao passar o mouse na lista.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 228,"Link de compartilhamento só de leitura, com opção de esconder Diário e notas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Ficha pública por link (/ver)
 229,Revogar link de compartilhamento.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
-230,Mostrar na ficha compartilhada a data da última atualização.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+230,Mostrar na ficha compartilhada a data da última atualização.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,Ficha pública com data da última atualização
 231,"Verificador de ficha que aponta valores fora da regra, com a regra citada.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 232,"Diferenciar ""fora da regra"" de ""homebrew aprovado pelo Mestre"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 233,Recalcular tudo ao mudar a versão dos livros (1.0 para 1.1) e mostrar o que a errata mudou na ficha.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
@@ -252,7 +252,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 251,"Campos numéricos com rolagem do mouse desativada, para não mudar valores sem querer.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
 252,Clique duplo em qualquer número da ficha abre a origem do cálculo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
 253,"Copiar uma parada pronta (""Percepção 3 + Investigação 2 = 5d"") para colar no Discord.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Já feito,,Copiar rolagem (copyd)
-254,"Tooltip de cada condição (Atordoado, Paralisado) com o efeito exato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,A fazer,4,
+254,"Tooltip de cada condição (Atordoado, Paralisado) com o efeito exato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Já feito,,Cada condição mostra o efeito ao lado (PHYS/MENT na ficha)
 255,"Datas no formato do idioma (dd/mm em PT, mm/dd em EN).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Já feito,,"Datas pelo idioma (fmtDate com pt-BR / en-GB, mês por extenso)"
 256,Nome do personagem no título da aba do navegador.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v25),,Nome do personagem no título da aba
 257,Cor de alerta quando Integridade cai abaixo da metade.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Pequenos confortos,Feito (bm-v24),,Integridade na metade ou menos com cor e etiqueta em texto
@@ -279,7 +279,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 278,Cobertura e distância como modificadores rápidos no rolador.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 279,"Modo ""turno"" que destaca o que o personagem pode fazer: ação, movimento, reação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 280,Reação gasta marcada até a próxima rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
-281,Lembrete de Falha Catastrófica explicando o que acontece na regra quando ela sai.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+281,Lembrete de Falha Catastrófica explicando o que acontece na regra quando ela sai.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Rolador explica a Falha Catastrófica (catNote)
 282,Contador de munição visível no ataque rápido.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 283,Dano causado calculado a partir dos sucessos e do tipo da arma.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 284,Mostrar só o que importa em combate quando o modo combate está ligado.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
@@ -410,7 +410,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 409,Medir o tempo até a ficha ficar interativa a cada deploy.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 410,"Remover do HTML da ficha o que é usado só no PT ou só no EN, carregando o idioma escolhido.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,Feito (bm-v23),,"i18n da ficha dividido: i18n-ui.json (242 KB) primeiro, textos longos depois; ficha PT abre em ~1,6 s (antes ~6 s)"
 411,"Se um cálculo falhar, mostrar o campo em branco com aviso, não quebrar a ficha toda.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
-412,"Botão ""Relatar erro nesta ficha"" que copia os dados da ficha e o erro para colar no Discord.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
+412,"Botão ""Relatar erro nesta ficha"" que copia os dados da ficha e o erro para colar no Discord.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v26),,"Reportar erro com versão, navegador, tela, Caminho e últimos erros, sem dados pessoais"
 413,Recuperar a última versão boa da ficha se a atual estiver corrompida.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v25),,"Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio"
 414,"Backup local diário automático das fichas, guardando 7 dias.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v25),,"Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio"
 415,Aviso quando o armazenamento local está quase cheio.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v25),,"Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio"
@@ -436,14 +436,14 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 435,"Campo opcional de motivo da rolagem (""arrombar a porta"").",Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 436,"Gerador de números aleatórios do navegador (`crypto.getRandomValues`), não `Math.random`.",Rolador de dados (421–470),Rolagem,Feito (bm-v24),,Dados da ficha e do rolador com crypto.getRandomValues
 437,"Rolagem livre de dados comuns (1d6, 1d10, 2d20) para tabelas dos livros.",Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
-438,"Rolar direto nas tabelas dos livros (olhar 1d10, Estranheza, ganchos) com o resultado escrito.",Rolador de dados (421–470),Rolagem,A fazer,2,
+438,"Rolar direto nas tabelas dos livros (olhar 1d10, Estranheza, ganchos) com o resultado escrito.",Rolador de dados (421–470),Rolagem,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
 439,Rolagem de iniciativa com o modificador da ficha.,Rolador de dados (421–470),Rolagem,A fazer,2,
 440,"Dano rolado separado do acerto, quando a regra pede.",Rolador de dados (421–470),Rolagem,A fazer,2,
-441,Animação de dados curta (até 400 ms) e desligável.,Rolador de dados (421–470),Apresentação,A fazer,2,
-442,Respeitar `prefers-reduced-motion` mostrando o resultado sem animação.,Rolador de dados (421–470),Apresentação,A fazer,2,
-443,"Som de dados opcional, desligado por padrão.",Rolador de dados (421–470),Apresentação,A fazer,2,
+441,Animação de dados curta (até 400 ms) e desligável.,Rolador de dados (421–470),Apresentação,Feito (bm-v26),,"Rolador: animação curta, setas na dificuldade, testes com dados fixos"
+442,Respeitar `prefers-reduced-motion` mostrando o resultado sem animação.,Rolador de dados (421–470),Apresentação,Já feito,,prefers-reduced-motion no rolador
+443,"Som de dados opcional, desligado por padrão.",Rolador de dados (421–470),Apresentação,Já feito,,Sem som (regra do projeto)
 444,"Resultado anunciado por `aria-live` para leitor de tela: ""4 sucessos, nenhum 1"".",Rolador de dados (421–470),Apresentação,Já feito,,aria-live nas rolagens (bm-v18)
-445,"Rolador acessível por teclado: Enter rola, setas mudam a dificuldade.",Rolador de dados (421–470),Apresentação,A fazer,2,
+445,"Rolador acessível por teclado: Enter rola, setas mudam a dificuldade.",Rolador de dados (421–470),Apresentação,Feito (bm-v26),,"Rolador: animação curta, setas na dificuldade, testes com dados fixos"
 446,Rolador em painel lateral no computador e em gaveta inferior no celular.,Rolador de dados (421–470),Apresentação,A fazer,2,
 447,"Resultado grande no centro e detalhes dos dados embaixo, recolhíveis.",Rolador de dados (421–470),Apresentação,A fazer,2,
 448,Copiar o resultado em texto formatado para o Discord.,Rolador de dados (421–470),Apresentação,Já feito,,Copiar para o Discord (copyd)
@@ -459,16 +459,16 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 458,Rolador funcionando sem login e sem internet.,Rolador de dados (421–470),Integração,Já feito,,Rolador sem login
 459,Rolador avulso numa rota própria (`/rolar`) para quem joga no papel.,Rolador de dados (421–470),Integração,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 460,Rolador avulso lembra a última parada usada.,Rolador de dados (421–470),Integração,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
-461,"Explicação curta de como se lê um teste, a um clique do rolador.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
-462,"Mostrar quando um 1 cancela um sucesso, se a regra do sistema prevê.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
+461,"Explicação curta de como se lê um teste, a um clique do rolador.",Rolador de dados (421–470),Regras do rolador,Já feito,,Rolador com motivo e explicação do resultado
+462,"Mostrar quando um 1 cancela um sucesso, se a regra do sistema prevê.",Rolador de dados (421–470),Regras do rolador,Já feito,,Dados 1 marcados no rolador
 463,Dificuldade mínima e máxima respeitando o piso 3 do investimento de Espiritualidade.,Rolador de dados (421–470),Regras do rolador,A fazer,2,
 464,"Penalidade de ferimento mostrada separada, para o jogador ver por que perdeu dados.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
-465,Parada nunca abaixo do mínimo da regra (sem parada negativa).,Rolador de dados (421–470),Regras do rolador,A fazer,2,
+465,Parada nunca abaixo do mínimo da regra (sem parada negativa).,Rolador de dados (421–470),Regras do rolador,Já feito,,Parada mínima 1 no rolador
 466,Avisar quando a dificuldade escolhida não bate com a padrão da Sequência da habilidade.,Rolador de dados (421–470),Regras do rolador,A fazer,2,
 467,"Modo ""regra de casa"" para mesas que mudam a contagem de 1.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
 468,"Resultado com o efeito da habilidade por número de sucessos, quando a rolagem veio de uma habilidade.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
 469,"Teste de Sequência rolado com os pontos de Sequência, separado das paradas de atributo.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
-470,"Testes unitários do rolador com sementes fixas para conferir sucessos, uns e Falha Catastrófica.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
+470,"Testes unitários do rolador com sementes fixas para conferir sucessos, uns e Falha Catastrófica.",Rolador de dados (421–470),Regras do rolador,Feito (bm-v26),,"Rolador: animação curta, setas na dificuldade, testes com dados fixos"
 471,"Escada de Sequências 9 a 0 no topo de cada Caminho, clicável, com o nome nos dois idiomas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Escada de Sequências no compêndio
 472,"Cada Sequência com Espiritualidade, Integridade e tetos numa linha.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 473,"Atuação de cada Sequência em destaque, antes das habilidades.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,"Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho"
@@ -770,7 +770,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 769,Aviso claro do que é guardado localmente e do que vai para a nuvem.,"Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 770,"Testes de migração com fichas reais antigas, cobrindo cada versão já publicada.","Contas, dados, idiomas e acessibilidade (741–860)",Dados e sincronização,A fazer,1,
 771,Trocar de idioma sem recarregar a página.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Troca de idioma sem recarregar
-772,Trocar o idioma mantendo a mesma rota e a mesma posição.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+772,Trocar o idioma mantendo a mesma rota e a mesma posição.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Trocar idioma mantém a rota
 773,Nenhuma palavra em inglês na interface PT: teste automático que procura strings sem tradução.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Teste t_ptscan.py
 774,Teste que procura chaves faltando no `pt_min.json`.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 775,"Revisão dos textos longos traduzidos por hash, com lista dos que ficaram sem tradução.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
@@ -783,7 +783,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 782,Indicar quando um texto do compêndio ainda não tem versão no outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 783,Atributo `lang` certo em cada página e em trechos de outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 784,URL com prefixo de idioma (`/en/`) para páginas públicas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-785,"Detecção de idioma só como sugestão, nunca redirecionamento forçado.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+785,"Detecção de idioma só como sugestão, nunca redirecionamento forçado.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,"Idioma do navegador só na 1ª visita, sem redirecionar"
 786,"Escolher idiomas diferentes para interface e para nomes de habilidade, para quem leu o romance em inglês.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 787,"Mostrar o nome oficial em inglês entre parênteses na interface PT, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 788,Glossário pesquisável nos dois sentidos.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
@@ -815,7 +815,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 814,Modo de alto contraste opcional.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 816,Espaçamento de linha ajustável no compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-817,Tabelas com cabeçalho marcado para leitor de tela.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+817,Tabelas com cabeçalho marcado para leitor de tela.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
 818,Erros de formulário anunciados e ligados ao campo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 819,"Tempo esgotado de sessão avisado antes, com opção de estender.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 820,Captcha nunca no caminho do jogador comum.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -832,7 +832,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 831,E-mail nunca exibido para o Mestre ou outros jogadores.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
 832,"Diário privado criptografado no envio, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer · G (protótipo para o dono aprovar),7,Criptografia do Diário: custo G
 833,"Apagar dados da campanha quando o Mestre exclui, com aviso aos jogadores.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
-834,Logs de erro sem dados pessoais.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
+834,Logs de erro sem dados pessoais.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Feito (bm-v26),,"Reportar erro com versão, navegador, tela, Caminho e últimos erros, sem dados pessoais"
 835,Link para relatar abuso em campanhas públicas.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
 836,"Notificações só do que importa: convite, sessão marcada, avanço aprovado.","Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
 837,"Central de notificações no site, sem e-mail por padrão.","Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,

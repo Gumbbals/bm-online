@@ -624,3 +624,5 @@ body.has-movebar{padding-bottom:132px}
 .acard h3,.acard .ty{padding-right:88px}
 #cmdl mark{background:none;color:var(--gold);font-weight:inherit;text-decoration:underline;text-underline-offset:3px}
 .bk{margin:0 0 18px}.bkrow{border-top:1px solid var(--line);padding:8px 0}
+.tbroll{margin:6px 0 8px;gap:10px;align-items:center}.lt tr.hitr>*{background:var(--panel2);box-shadow:inset 3px 0 0 var(--gold)}.lt tbody th{font-weight:600;text-align:left}
+.arch .grid{margin-top:12px}

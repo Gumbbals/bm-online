@@ -263,7 +263,7 @@ header{overflow-x:clip}
  </div>
 </header>
 <div class="strip"><div class="wrap">
-  <nav class="tabs"><a href="#build" id="tb">Build</a><a href="#play" id="tp">Play</a><a href="#gear" id="tg">Gear</a><a href="#mystic" id="tm">Mysticism</a><a href="#journal" id="tj">Journal</a><a href="#print" id="tq">Print</a></nav>
+  <nav class="tabs"><a href="#build" id="tb" aria-keyshortcuts="1">Build</a><a href="#play" id="tp" aria-keyshortcuts="2">Play</a><a href="#gear" id="tg" aria-keyshortcuts="3">Gear</a><a href="#mystic" id="tm" aria-keyshortcuts="4">Mysticism</a><a href="#journal" id="tj" aria-keyshortcuts="5">Journal</a><a href="#print" id="tq" aria-keyshortcuts="6">Print</a></nav>
   <span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
 </div></div>
 <script src="js/ficha-data.js" async onload="try{if(window.BM_decoSym)BM_decoSym();var e=document.getElementById('seal');if(e&&window.seal&&window.D)e.innerHTML=seal(D())}catch(x){}"></script>
@@ -1417,6 +1417,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(
  if(a==='save'&&PE&&PE.img){peClamp();S.ico=peOut(160,.86);S.pic=peFull();S.icp={x:PE.x/PEN,y:PE.y/PEN,z:PE.z};close();render()}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 addEventListener('hashchange',render);
+// Atalhos 1 a 6 trocam de aba quando o foco não está num campo de texto ou número
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const i='123456'.indexOf(e.key);if(i<0)return;const a=document.querySelectorAll('nav.tabs a')[i];if(a){e.preventDefault();location.hash=a.getAttribute('href')}});
 fitDmg();render();
 // ---- B&M Online bridge: active only when the sheet is embedded with ?embed=1 ----
 ;(function(){

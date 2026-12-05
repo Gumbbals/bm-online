@@ -2,6 +2,24 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v26 (2026-12-06)
+
+**Fichas**
+- Arquivar e desarquivar (`store.archiveSheet`, campo `archived`, local e nuvem, sem mexer em `rev` nem nos dados). Seção "Arquivadas" recolhida; Exportar todas inclui as arquivadas.
+- Ficha pública mostra a data da última atualização.
+- Ficha: atalhos 1 a 6 para as abas fora de campos de texto (`aria-keyshortcuts`).
+- Ícone da aba do navegador com o símbolo do Caminho da ficha aberta.
+
+**Compêndio e rolador**
+- Tabelas do livro com `thead`/`tbody`, `th scope="col"` e `th scope="row"`; tabelas de 1d10 (Anatomia de Artefato, Beyonders descontrolados) com botão de rolar que marca a linha.
+- Rolador: animação até ~350 ms, setas mudam a dificuldade, foco preservado; gerador usa `d10s` (crypto).
+
+**Suporte**
+- "Reportar erro" inclui versão (`bm-vN`), navegador e sistema, tela, Caminho da ficha aberta e os últimos 3 erros da página (`self.__bmErr`). Sem nome, notas ou conta.
+
+**Testes**
+- `build/t_v26.py`, com testes do rolador em dados fixos (10 vale 2 abaixo de 10, cada 1 tira um sucesso, Falha Catastrófica).
+
 ## bm-v25 (2026-12-05)
 
 **Compêndio**

@@ -43,8 +43,16 @@ put('Feito (bm-v25)',[489],'Link próprio por habilidade (#/compendio/caminhos/<
 put('Feito (bm-v25)',[566,567,569,570],'Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro "seq N"')
 put('Feito (bm-v25)',[413,414,415],'Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio')
 put('Feito (bm-v25)',[256],'Nome do personagem no título da aba')
+put('Feito (bm-v26)',[217],'Arquivar fichas sem apagar (store.archiveSheet), seção Arquivadas, exportar inclui')
+put('Feito (bm-v26)',[230],'Ficha pública com data da última atualização')
+put('Feito (bm-v26)',[207],'Atalhos 1 a 6 nas abas da ficha')
+put('Feito (bm-v26)',[14],'Ícone da aba com o símbolo do Caminho da ficha aberta')
+put('Feito (bm-v26)',[412,834],'Reportar erro com versão, navegador, tela, Caminho e últimos erros, sem dados pessoais')
+put('Feito (bm-v26)',[438,817],'Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas')
+put('Feito (bm-v26)',[441,445,470],'Rolador: animação curta, setas na dificuldade, testes com dados fixos')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 254:'Cada condição mostra o efeito ao lado (PHYS/MENT na ficha)',281:'Rolador explica a Falha Catastrófica (catNote)',442:'prefers-reduced-motion no rolador',443:'Sem som (regra do projeto)',461:'Rolador com motivo e explicação do resultado',462:'Dados 1 marcados no rolador',465:'Parada mínima 1 no rolador',772:'Trocar idioma mantém a rota',785:'Idioma do navegador só na 1ª visita, sem redirecionar',
  255:'Datas pelo idioma (fmtDate com pt-BR / en-GB, mês por extenso)',258:'Rota nova rola para o topo (scrollTo no render)',799:'Foco visível :focus-visible 2 px',802:'Link pular para o conteúdo',870:'font-display:swap nas fontes',897:'Wake Lock no modo sessão (sess.js)',940:'Nenhum pop-up abre sozinho (regra do projeto)',
  6:'Ponto de novidade no rodapé (eng.newsUnseen)',15:'Rodapé com Discord, Drive, créditos, privacidade',16:'Menu com 5 itens',17:'aria-current com sublinhado dourado',21:'Botão ← Fichas na ficha',22:'Atalho / abre a busca (x.js)',25:'Busca sem acento (fold)',
  34:'#/novidades',35:'#/creditos',36:'#/sobre',38:'/discord/',46:'Idioma do navegador na 1ª visita',47:'setLang grava bm-lang e bm-sheet-lang',52:'Aviso "Levar para a nuvem" em Minhas fichas',56:'Sessão persistente do Firebase',58:'Open Graph na home',60:'Atalhos no manifest (bm-v22)',

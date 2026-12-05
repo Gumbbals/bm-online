@@ -93,6 +93,11 @@ export async function deleteSheet(id){
  need();try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}
  await FB.updateDoc(FB.doc(db,'sheets',id),{trashed:now(),pub:false,show:false});
 }
+// Arquivar: some da lista principal, fica em "Arquivadas"; não mexe em rev nem nos dados.
+export async function archiveSheet(id,on){
+ if(isLocal(id)){const all=lread();if(!all[id])return;if(on)all[id]={...all[id],archived:now()};else{const {archived,...o}=all[id];all[id]=o}lwrite(all);return}
+ need();await FB.updateDoc(FB.doc(db,'sheets',id),{archived:on?now():FB.deleteField()});
+}
 export async function restoreSheet(id){
  if(isLocal(id)){const all=lread();if(all[id]){const {trashed,...o}=all[id];all[id]=o;lwrite(all)}return}
  need();await FB.updateDoc(FB.doc(db,'sheets',id),{trashed:FB.deleteField()});

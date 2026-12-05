@@ -42,8 +42,8 @@ async function potion(el,path,n,tok,nm=()=>null){if(!el)return;const me=path+'|'
   <p class="sub sm">${esc(P.src)} <a href="discord/" data-discord>${esc(P.rep)}</a></p>`;el.appendChild(d)}
 
 // ---------- Tabelas: todas as tabelas do Livro de Regras, por capítulo, com busca ----------
-const TB=()=>L==='pt'?{tab:'Tabelas',sub:'Todas as tabelas do Livro de Regras num lugar só, na ordem dos capítulos. Busque por qualquer palavra de dentro da tabela.',q:'Buscar nas tabelas (ex.: dificuldade, dano, Recursos)…',all:'Todos os capítulos',ch:'Cap.',book:'Livro de Regras',n:(a,b)=>`${a} de ${b} tabelas`,none:'Nenhuma tabela com esse termo.',open:'Abrir todas',close:'Fechar todas'}
- :{tab:'Tables',sub:'Every table in the Rulebook in one place, in chapter order. Search for any word inside a table.',q:'Search the tables (e.g. difficulty, damage, Resources)…',all:'All chapters',ch:'Ch.',book:'Rulebook',n:(a,b)=>`${a} of ${b} tables`,none:'No table matches that term.',open:'Open all',close:'Close all'};
+const TB=()=>L==='pt'?{tab:'Tabelas',roll:n=>`Rolar 1d${n}`,rolled:(n,t)=>`Saiu ${n}${t?': '+t:''}`,sub:'Todas as tabelas do Livro de Regras num lugar só, na ordem dos capítulos. Busque por qualquer palavra de dentro da tabela.',q:'Buscar nas tabelas (ex.: dificuldade, dano, Recursos)…',all:'Todos os capítulos',ch:'Cap.',book:'Livro de Regras',n:(a,b)=>`${a} de ${b} tabelas`,none:'Nenhuma tabela com esse termo.',open:'Abrir todas',close:'Fechar todas'}
+ :{tab:'Tables',roll:n=>`Roll 1d${n}`,rolled:(n,t)=>`Rolled ${n}${t?': '+t:''}`,sub:'Every table in the Rulebook in one place, in chapter order. Search for any word inside a table.',q:'Search the tables (e.g. difficulty, damage, Resources)…',all:'All chapters',ch:'Ch.',book:'Rulebook',n:(a,b)=>`${a} of ${b} tables`,none:'No table matches that term.',open:'Open all',close:'Close all'};
 const TBC={};
 async function tables(box,arg){const x=TB();bev('tables');
  const D=TBC[L]||(TBC[L]=await (await fetch('data/tables-'+(L==='pt'?'pt':'en')+'.json')).json());
@@ -52,13 +52,20 @@ async function tables(box,arg){const x=TB();bev('tables');
  const IDX=D.map(d=>norm([d.cn,d.s,d.t,d.n||'',...d.r.flat()].join(' ')));
  box.innerHTML=`<p class="sub">${esc(x.sub)}</p><div class="row tbf"><input type="search" id="tq" class="sp" placeholder="${esc(x.q)}" aria-label="${esc(x.q)}"><select id="tc" aria-label="${esc(x.all)}"><option value="">${esc(x.all)}</option>${chs.map(([n,cn])=>`<option value="${n}">${esc(x.ch)} ${n} · ${esc(cn)}</option>`).join('')}</select><button class="btn ghost sm" type="button" id="topen">${esc(x.open)}</button></div><p class="muted sm" id="tn" aria-live="polite"></p><div id="tl"></div>`;
  const tl=$('#tl',box),tn=$('#tn',box),q=$('#tq',box),cs=$('#tc',box);
- const tbl=r=>`<div class="tw"><table class="t lt"><tr>${r[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${r.slice(1).map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ // Tabelas de sorteio (cabeçalho 1d10/D10): botão que rola e marca a linha. Faixas como "9–10", "1 a 2", "1 to 2".
+ const die=r=>{return /^\s*1?d10\s*$/i.test(String(r[0][0]))?10:0};
+ const rng=v=>{const m=String(v).match(/^\s*(\d+)(?:\s*(?:–|-|a|to)\s*(\d+))?\s*$/);return m?[+m[1],+(m[2]||m[1])]:null};
+ const tbl=(r,i)=>{const dd=die(r);return `<div class="tw">${dd?`<div class="row tbroll"><button class="btn sm" type="button" data-troll="${i}">${esc(x.roll(dd))}</button><span class="sm" aria-live="polite" id="trr${i}"></span></div>`:''}<table class="t lt"><thead><tr>${r[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(row=>`<tr>${row.map((v,j)=>j===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
  const draw=()=>{const k=norm(q.value.trim()),cf=cs.value;let last=0,h='',n=0;
   D.forEach((d,i)=>{if(cf&&String(d.c)!==cf)return;if(k&&!k.split(/\s+/).every(w=>IDX[i].includes(w)))return;n++;
    if(d.c!==last){if(last)h+='</section>';h+=`<section class="tbch"><h3>${esc(x.ch)} ${d.c} · ${esc(d.cn)}</h3>`;last=d.c}
-   h+=`<details class="panel tbx" data-i="${i}" ${k?'open':''}><summary><b>${esc(d.t||d.s)}</b> <span class="muted sm">· ${esc(d.s)}</span></summary><p class="cite">${esc(x.book)}, ${esc(x.ch.toLowerCase())} ${d.c} · ${esc(d.s)}</p>${d.n?`<p class="sub sm">${esc(d.n)}</p>`:''}${k?tbl(d.r):''}</details>`});
+   h+=`<details class="panel tbx" data-i="${i}" ${k?'open':''}><summary><b>${esc(d.t||d.s)}</b> <span class="muted sm">· ${esc(d.s)}</span></summary><p class="cite">${esc(x.book)}, ${esc(x.ch.toLowerCase())} ${d.c} · ${esc(d.s)}</p>${d.n?`<p class="sub sm">${esc(d.n)}</p>`:''}${k?tbl(d.r,i):''}</details>`});
   if(last)h+='</section>';tl.innerHTML=n?h:`<p class="empty">${esc(x.none)}</p>`;tn.textContent=x.n(n,D.length)};
- tl.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open&&!d.querySelector('table'))d.insertAdjacentHTML('beforeend',tbl(D[+d.dataset.i].r))},true);
+ tl.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open&&!d.querySelector('table'))d.insertAdjacentHTML('beforeend',tbl(D[+d.dataset.i].r,+d.dataset.i))},true);
+ tl.addEventListener('click',e=>{const b=e.target.closest('[data-troll]');if(!b)return;const i=+b.dataset.troll,r=D[i].r,dd=die(r),n=d10s(1)[0];
+  const rows=[...b.closest('.tw').querySelectorAll('tbody tr')];rows.forEach(t=>t.classList.remove('hitr'));
+  const k=r.slice(1).findIndex(row=>{const g=rng(row[0]);return g&&n>=g[0]&&n<=g[1]});if(k>=0){rows[k].classList.add('hitr');rows[k].scrollIntoView({block:'nearest'})}
+  $('#trr'+i,box).textContent=x.rolled(n,k>=0?r[k+1].slice(1).join(' · '):'')});
  let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};cs.onchange=draw;
  $('#topen',box).onclick=e=>{const ds=[...tl.querySelectorAll('details')];const op=!ds.every(d=>d.open);ds.forEach(d=>d.open=op);e.currentTarget.textContent=op?x.close:x.open};
  if(arg&&/^\d+$/.test(arg))cs.value=arg;draw();
@@ -144,7 +151,9 @@ function roller(box){const s=t().comp,rx=RX();const st=LS.get('bm-roll',{pool:5,
   <p class="f" style="margin:14px 0 6px">${esc(rx.free)}</p><div class="chips" id="free">${[4,6,8,10,12,20,100].map(n=>`<button type="button" class="chip" data-f="${n}">1d${n}</button>`).join('')}</div><p id="freeo" aria-live="polite" style="font-family:var(--disp);min-height:1.4em;margin:6px 0 0"></p></form><div><div class="panel" id="res"><p class="empty">${esc(s.empty)}</p></div><div class="panel" style="margin-top:16px"><h3>${esc(s.hist)}</h3><div class="feed" id="hi"></div></div></div></div>`;
  const difs=()=>{$('#difs',box).innerHTML=[3,4,5,6,7,8,9,10].map(d=>`<button type="button" class="chip" data-d="${d}" aria-pressed="${d===dif}">${d}</button>`).join('')};difs();
  const hh=()=>{$('#hi',box).innerHTML=hist.length?hist.slice(0,12).map(h=>`<div>${esc(h)}</div>`).join('')+`<button class="btn ghost sm" type="button" id="hcp" style="margin-top:10px">${esc(L==='pt'?'Copiar última rolagem para o Discord':'Copy last roll for Discord')}</button>`:`<p class="empty">—</p>`;const hb=$('#hcp',box);if(hb)hb.onclick=async()=>toast(await copy('🎲 **'+hist[0]+'**')?s.copied:t().copyFail)};hh();
- box.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dif=+b.dataset.d;difs()}
+ // setas mudam a dificuldade quando o foco está nos botões de dificuldade
+ $('#difs',box).addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!k)return;e.preventDefault();dif=Math.max(3,Math.min(10,dif+k));difs();$(`#difs [data-d="${dif}"]`,box).focus()});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dif=+b.dataset.d;difs();$(`#difs [data-d="${dif}"]`,box).focus()}
   const f=e.target.closest('[data-f]');if(f){const m=+f.dataset.f,a=new Uint32Array(1);crypto.getRandomValues(a);$('#freeo',box).textContent=`1d${m}: ${1+a[0]%m}`}});
  $('#again',box).onclick=()=>{const l=LS.get('bm-roll',null);if(!l)return;$('#pool',box).value=l.pool;$('#meta',box).value=l.meta;$('#esp',box).value=l.esp;$('#det',box).value=l.det;$('#why',box).value=l.why||'';dif=l.dif;difs();$('#rf',box).requestSubmit()};
  $('#rf',box).onsubmit=e=>{e.preventDefault();const n=Math.max(1,Math.min(30,+$('#pool',box).value||1)),meta=Math.max(1,+$('#meta',box).value||1),sp=Math.max(0,Math.min(3,+$('#esp',box).value||0)),det=Math.max(0,+$('#det',box).value||0);
@@ -154,14 +163,14 @@ function roller(box){const s=t().comp,rx=RX();const st=LS.get('bm-roll',{pool:5,
   if(hits===0&&ones>0&&det===0){g=G.cat;cls='bad'}else if(net>meta){g=G.perf;cls='good'}else if(net===meta){g=G.com;cls='good'}else if(meta>1&&net===meta-1){g=G.par;cls=''}else if(net>=1){g=G.fal;cls='bad'}else{g=G.zero;cls='bad'}
   $('#res',box).innerHTML=`<div class="dice">${r.map(d=>`<span class="die ${d===1?'one':d===10&&fd<10?'crit':d>=fd?'hit':''}">${d}</span>`).join('')}</div><div class="verdict ${cls}">${esc(g)}</div><p style="margin:6px 0 0">${esc(s.net)}: <b>${net}</b> / ${meta} · ${esc(s.difFinal)} ${fd}${det?` · +${det} Det.`:''}</p>${g===G.cat?`<p class="sub sm">${esc(s.catNote)}</p>`:''}`;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const res=$('#res',box);res.classList.remove('settled');const ds=[...res.querySelectorAll('.die')];
-   ds.forEach((el,i)=>{const fin=el.textContent,cls=el.className;el.className='die roll';el.style.setProperty('--k',i);let n=0;const tm=setInterval(()=>{el.textContent=1+Math.floor(Math.random()*10);if(++n>7+i%4){clearInterval(tm);el.textContent=fin;el.className=cls+' land'}},55)});
-   setTimeout(()=>{res.classList.add('settled');if(cls==='bad'&&g===G.cat)res.classList.add('shake')},55*(12+ds.length%4))}
+   ds.forEach((el,i)=>{const fin=el.textContent,cls=el.className;el.className='die roll';el.style.setProperty('--k',i);let n=0;const tm=setInterval(()=>{el.textContent=1+Math.floor(Math.random()*10);if(++n>3+i%3){clearInterval(tm);el.textContent=fin;el.className=cls+' land'}},50)});
+   setTimeout(()=>{res.classList.add('settled');if(cls==='bad'&&g===G.cat)res.classList.add('shake')},360)}
   hist.unshift(`${why?why+' · ':''}${n}d10 · ${fd} → ${net}/${meta} · ${g}`);hist.length=Math.min(hist.length,50);LS.set('bm-roll-h',hist);hh();bev('roll',{cata:g===G.cat,succ:net})};
 }
 
 async function generator(box){const s=t().comp;const GE=await gerador();let grau=3,last='';
  box.innerHTML=`<p class="sub">${esc(s.gerSub)}</p><div class="row" style="margin-bottom:14px"><span class="kick">${esc(s.grau)}</span><span class="chips" id="gr"></span><label class="row sm"><input type="checkbox" id="amp"> ${esc(s.amp)}</label><button class="btn" id="gen" type="button">${esc(s.gen)}</button><button class="btn ghost" id="cp" type="button">${esc(s.copy)}</button></div><div class="panel out" id="art"></div>`;
- const d10=()=>1+Math.floor(Math.random()*10);
+ const d10=()=>d10s(1)[0];
  const gb=()=>{$('#gr',box).innerHTML=[3,2,1,0].map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${g===grau}">${g}</button>`).join('')};
  function gen(){const G=GE[L];const col=grau>=2?2:3;
   let r=d10();let row=G.def_.rows.slice(1).find(x=>x[0]===String(r)||(r>=9&&/9/.test(x[0])));let flaw=`${row[1]}: ${row[col]}`,roll=`1d10 = ${r}`;
