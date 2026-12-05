@@ -633,3 +633,4 @@ body.has-movebar{padding-bottom:132px}
 .cnote{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
 .pcards .pgrp{grid-column:1/-1;font-family:var(--disp);font-size:var(--bm-fs-2xs);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .wiki .wlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}.wiki .wtx p{margin:0 0 10px;white-space:normal;overflow-wrap:anywhere}.wiki h3{margin:10px 0 8px}
+.help{min-width:44px;font-weight:700}

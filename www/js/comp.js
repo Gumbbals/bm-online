@@ -73,7 +73,7 @@ async function tables(box,arg){const x=TB();bev('tables');
 
 export async function viewCompendium(el,[tab='caminhos',arg,arg2,arg3],c){const s=t().comp;
  const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
- el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
+ el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div><a class="btn ghost sm help" href="#/guia" aria-label="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}" title="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}">?</a></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
  const box=$('#cb',el);
  const f=({tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
  try{await f(box,arg,c,arg2,arg3)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}

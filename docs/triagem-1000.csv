@@ -595,7 +595,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 594,"Página ""Como se faz um ritual"" com um exemplo completo.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
 595,"Página ""Características Beyonder e Artefatos"" ligando os Volumes I e III.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
 596,"Página ""Troca de caminho"" com a regra de Permutabilidade e as exceções.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v28),,"#/guia: poção, Perda de Controle, troca de caminho, com as tabelas do livro"
-597,"Página ""Sequências altas na mesa"" com conselhos de escala de poder.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
+597,"Página ""Sequências altas na mesa"" com conselhos de escala de poder.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v41),,"Guia Sequências altas na mesa, com as tabelas do livro"
 598,Página de inspirações de campanha por época e lugar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
 599,"Página de PNJs canônicos com o que o grupo pode saber deles, sem spoiler por padrão.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
 600,"Interruptor de spoilers: esconde nomes e fatos de depois do volume que o jogador escolheu (LotM vol. 1 a 8, CoI).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
@@ -844,7 +844,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 843,Limite de uma notificação por evento.,"Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
 844,Nunca notificar durante a madrugada do fuso do jogador.,"Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
 845,Página para configurar tudo isso em um lugar.,"Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
-846,"Botão de ajuda contextual em cada tela, abrindo a regra ou o guia daquela tela.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+846,"Botão de ajuda contextual em cada tela, abrindo a regra ou o guia daquela tela.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v41),,"Botão de ajuda contextual no Compêndio, Minhas fichas e campanha"
 847,"Guia em vídeo curto (até 2 minutos) da criação guiada, hospedado fora do site.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Descartado,,"Vídeo precisa ser gravado pelo dono, fora do site"
 848,"Tour opcional da ficha na primeira abertura, com 5 passos.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 849,"FAQ de problemas comuns (ficha sumiu, sincronização, domínio antigo).","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"

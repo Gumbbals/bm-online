@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v41 (2026-12-07)
+
+- `#/guia/altas`: Escalas de alcance (Cap. 4), Ativação, duração e reversão, Autoridades, Escopo da Autoridade por Sequência (Cap. 5), Campanhas longas de ascensão (Cap. 10).
+- Ajuda contextual (`a.help`): Compêndio → guias; Minhas fichas → FAQ "Minha ficha sumiu"; campanha → guia Para o Mestre.
+- `build/t_v42.py`.
+
 ## bm-v40 (2026-12-07)
 
 - Ficha: `S.mil` registra cada poção (Sequência, Caminho, sessão, data); card "Marcos" no topo do Diário. O retrato salvo antes da poção não tem o marco, então "Desfazer" o remove.

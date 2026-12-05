@@ -2,7 +2,7 @@
  {
   "flow": "criação guiada: cria a ficha",
   "pass": true,
-  "info": "http://127.0.0.1:8790/index.html#/ficha/Lmxazrue4vkat07"
+  "info": "http://127.0.0.1:8790/index.html#/ficha/Lmxb0chgbhghh0n"
  },
  {
   "flow": "ficha: beber a próxima poção",
@@ -47,7 +47,7 @@
  {
   "flow": "offline: site abre sem rede",
   "pass": true,
-  "info": "447"
+  "info": "449"
  },
  {
   "flow": "i18n: trocar idioma não perde dados",

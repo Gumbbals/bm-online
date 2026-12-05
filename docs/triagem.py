@@ -75,6 +75,8 @@ put('Feito (bm-v38)',[85,92],'Criação: Caminhos por grupo e vizinhos com a reg
 put('Feito (bm-v38)',[878],'Orçamento de peso por arquivo no teste de dados')
 put('Feito (bm-v39)',[664],'Wiki da mesa com páginas ligadas por [[Título]] (lugares, pessoas, fatos)')
 put('Feito (bm-v40)',[123,187],'Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário')
+put('Feito (bm-v41)',[597],'Guia Sequências altas na mesa, com as tabelas do livro')
+put('Feito (bm-v41)',[846],'Botão de ajuda contextual no Compêndio, Minhas fichas e campanha')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  78:'Criação mostra Perfil, atributo primário e secundário do Caminho',88:'Passo da Sequência mostra as habilidades antes de confirmar',

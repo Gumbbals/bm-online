@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T12:00',['Guia de Sequências altas e ajuda em cada tela','High Sequences guide and help on each screen'],[
+  ['Novo guia "Sequências altas na mesa": alcance dos poderes, Forma Mítica, Autoridades e campanhas de ascensão, com as tabelas do livro.','New "High Sequences at the table" guide: reach of powers, Mythical Form, Authorities and ascension campaigns, with the book tables.'],
+  ['Um botão "?" no topo do Compêndio, de Minhas fichas e da campanha leva direto à ajuda daquela tela.','A "?" button at the top of the Compendium, My sheets and the campaign leads straight to that screen\'s help.']]],
  ['2026-12-07T10:00',['Marcos do personagem','Character milestones'],[
   ['Cada poção bebida fica registrada no Diário: Sequência, Caminho, sessão e data. Desfazer a poção apaga o marco junto.','Every potion you drink is recorded in the Journal: Sequence, Pathway, session and date. Undoing the potion removes the milestone too.']]],
  ['2026-12-07T08:00',['Wiki da mesa','Table wiki'],[

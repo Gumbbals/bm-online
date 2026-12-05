@@ -50,7 +50,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   e=>{console.warn(e);el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`});
  c.addClean(unC);
  function layout(){
-  el.innerHTML=`<div class="head"><div><a class="btn ghost sm" href="#/campanhas">← ${esc(sc.title)}</a><div class="kick" style="margin-top:14px" id="role"></div><h1 id="cn"></h1><p class="sub" id="cd"></p></div><div class="row" style="align-items:flex-end"><div id="codebox"></div>${sess.button()}</div></div>
+  el.innerHTML=`<div class="head"><div><a class="btn ghost sm" href="#/campanhas">← ${esc(sc.title)}</a><div class="kick" style="margin-top:14px" id="role"></div><h1 id="cn"></h1><p class="sub" id="cd"></p></div><div class="row" style="align-items:flex-end"><a class="btn ghost sm help" href="#/guia/mestre" aria-label="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}" title="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}">?</a><div id="codebox"></div>${sess.button()}</div></div>
   <div id="cnote"></div>
   <div class="side"><div>
    ${gm()?`<h2 style="margin-bottom:12px">${esc(s.sheets)}</h2><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
