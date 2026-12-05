@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T14:00',['Guias de ritual e de Artefatos Selados','Ritual and Sealed Artifact guides'],[
+  ['Dois guias novos com as tabelas do livro: "Como se faz um ritual" (os seis passos, alvo, nome honorífico, sacrifício, suspender) e "Características e Artefatos Selados" (origem, graus de perigo, Efeito, Defeito e Protocolo).','Two new guides with the book tables: "How to perform a ritual" (the six steps, target, honorific name, sacrifice, suspending) and "Characteristics and Sealed Artifacts" (origin, danger grades, Effect, Flaw and Protocol).']]],
  ['2026-12-07T12:00',['Guia de Sequências altas e ajuda em cada tela','High Sequences guide and help on each screen'],[
   ['Novo guia "Sequências altas na mesa": alcance dos poderes, Forma Mítica, Autoridades e campanhas de ascensão, com as tabelas do livro.','New "High Sequences at the table" guide: reach of powers, Mythical Form, Authorities and ascension campaigns, with the book tables.'],
   ['Um botão "?" no topo do Compêndio, de Minhas fichas e da campanha leva direto à ajuda daquela tela.','A "?" button at the top of the Compendium, My sheets and the campaign leads straight to that screen\'s help.']]],

@@ -77,6 +77,7 @@ put('Feito (bm-v39)',[664],'Wiki da mesa com páginas ligadas por [[Título]] (l
 put('Feito (bm-v40)',[123,187],'Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário')
 put('Feito (bm-v41)',[597],'Guia Sequências altas na mesa, com as tabelas do livro')
 put('Feito (bm-v41)',[846],'Botão de ajuda contextual no Compêndio, Minhas fichas e campanha')
+put('Feito (bm-v42)',[594,595],'Guias de ritual e de Características e Artefatos Selados, com as tabelas do livro')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  78:'Criação mostra Perfil, atributo primário e secundário do Caminho',88:'Passo da Sequência mostra as habilidades antes de confirmar',

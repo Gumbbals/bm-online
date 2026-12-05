@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 401,
+  "pass": 405,
   "fail": 0
  },
  "suites": [
@@ -8,19 +8,19 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 99
+   "s": 103
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 79
+   "s": 81
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 21
+   "s": 22
   },
   {
    "suite": "carregamento",
@@ -56,7 +56,7 @@
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 60
+   "s": 61
   },
   {
    "suite": "criação com vários caminhos",
@@ -80,37 +80,37 @@
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 21
+   "s": 25
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 18
+   "s": 15
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 51
+   "s": 53
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 46
+   "s": 50
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 71
+   "s": 72
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 51
+   "s": 52
   },
   {
    "suite": "dados do site",
@@ -126,45 +126,45 @@
   },
   {
    "suite": "guias e continuar lendo",
-   "pass": 17,
+   "pass": 21,
    "fail": 0,
-   "s": 36
+   "s": 47
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 22
+   "s": 21
   },
   {
    "suite": "busca no inventário",
    "pass": 3,
    "fail": 0,
-   "s": 3
+   "s": 2
   },
   {
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 23
+   "s": 25
   },
   {
    "suite": "aviso e Discord da campanha",
    "pass": 8,
    "fail": 0,
-   "s": 35
+   "s": 32
   },
   {
    "suite": "usos e cargas",
    "pass": 10,
    "fail": 0,
-   "s": 8
+   "s": 10
   },
   {
    "suite": "registro para o Discord",
    "pass": 4,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "imprimir Caminho",
@@ -176,7 +176,7 @@
    "suite": "Caminhos por grupo",
    "pass": 9,
    "fail": 0,
-   "s": 17
+   "s": 19
   },
   {
    "suite": "wiki da mesa",
@@ -194,7 +194,7 @@
    "suite": "ajuda contextual",
    "pass": 4,
    "fail": 0,
-   "s": 4
+   "s": 5
   }
  ],
  "falhas": []

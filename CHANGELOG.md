@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v42 (2026-12-07)
+
+- `#/guia/ritual` (Cap. 6: Os seis passos, O alvo do ritual, Nomes honoríficos, Sacrifício, Suspender um ritual) e `#/guia/artefatos` (Lei da Indestrutibilidade; Cap. 7: itens místicos, origem, graus de perigo, Anatomia). Sete guias ao todo.
+
 ## bm-v41 (2026-12-07)
 
 - `#/guia/altas`: Escalas de alcance (Cap. 4), Ativação, duração e reversão, Autoridades, Escopo da Autoridade por Sequência (Cap. 5), Campanhas longas de ascensão (Cap. 10).

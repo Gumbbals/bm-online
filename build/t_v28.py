@@ -7,8 +7,8 @@ with sync_playwright() as p:
   for lang in ['pt','en']:
     pg=b.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.setItem('bm-lang','{lang}');localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1')")
-    pg.goto(B+'index.html#/guia');pg.wait_for_selector('.gcard',timeout=15000);ok(pg.locator('.gcard').count()==5,f'[{lang}] cinco guias')
-    for k,n in [('pocao',4),('perda',6),('mestre',5),('altas',5),('troca',1)]:
+    pg.goto(B+'index.html#/guia');pg.wait_for_selector('.gcard',timeout=15000);ok(pg.locator('.gcard').count()==7,f'[{lang}] sete guias')
+    for k,n in [('pocao',4),('perda',6),('mestre',5),('altas',5),('ritual',5),('artefatos',6),('troca',1)]:
       pg.goto(B+'index.html#/guia/'+k);pg.wait_for_selector('.gsec',timeout=15000)
       ok(pg.locator('.gsec').count()==n and pg.locator('.gsec table').count()==n,f'[{lang}] guia {k}: {n} tabelas do livro',pg.locator('.gsec').count())
     ok(('Sequência 3' in pg.locator('.head').text_content()) or ('Sequence 3' in pg.locator('.head').text_content()),f'[{lang}] troca de caminho cita a exceção do Senhor dos Mistérios')
