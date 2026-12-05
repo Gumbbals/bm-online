@@ -73,6 +73,7 @@ put('Feito (bm-v36)',[829],'Política diz que não há cookies de rastreio (por 
 put('Feito (bm-v37)',[500],'Imprimir um Caminho inteiro em livreto (páginas públicas)')
 put('Feito (bm-v38)',[85,92],'Criação: Caminhos por grupo e vizinhos com a regra de troca')
 put('Feito (bm-v38)',[878],'Orçamento de peso por arquivo no teste de dados')
+put('Feito (bm-v39)',[664],'Wiki da mesa com páginas ligadas por [[Título]] (lugares, pessoas, fatos)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  78:'Criação mostra Perfil, atributo primário e secundário do Caminho',88:'Passo da Sequência mostra as habilidades antes de confirmar',

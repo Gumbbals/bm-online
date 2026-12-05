@@ -46,7 +46,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
  el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
  let C=null,first=true,sheets=[],rolls=[],mySheets=null,SE=null,fresh=new Set();
  const gm=()=>C&&C.gm===u.uid;
- const unC=c.store.watchCampaign(id,x=>{C=x;if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();members();cards()}},
+ const unC=c.store.watchCampaign(id,x=>{C=x;if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();members();cards();wiki()}},
   e=>{console.warn(e);el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`});
  c.addClean(unC);
  function layout(){
@@ -55,6 +55,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   <div class="side"><div>
    ${gm()?`<h2 style="margin-bottom:12px">${esc(s.sheets)}</h2><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
+   <div class="panel wiki" style="margin-top:22px" id="wiki"></div>
    <div class="panel" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.feed)}</h3><button class="btn ghost sm" type="button" id="flog">${esc(L==='pt'?'Copiar para o Discord':'Copy for Discord')}</button></div><div class="feed" id="feed"></div></div>
   </div><div style="display:grid;gap:18px">
    <form class="panel" id="qr"><h3>${esc(s.roll)}</h3><label class="f">${esc(s.label)}<input type="text" id="ql" maxlength="80"></label><div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">${esc(s.pool)}<input type="number" id="qp" min="1" max="30" value="5"></label><label class="f" style="flex:1">${esc(s.dif)}<input type="number" id="qd" min="3" max="10" value="6"></label><label class="f" style="flex:1">${esc(s.goal)}<input type="number" id="qg" min="1" max="20" value="1"></label></div><div id="qo"></div><button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form>
@@ -63,7 +64,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
    ${gm()?`<div class="panel"><h3>${esc(s.notes)}</h3><textarea id="nt"></textarea><p class="status" id="nts"></p></div>`:''}
    <div class="panel"><div id="danger"></div></div>
   </div></div>`;
-  head();members();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
+  head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getNotes(id).then(v=>{const n=$('#nt',el);if(!n)return;n.value=v;let tm;n.oninput=()=>{clearTimeout(tm);$('#nts',el).textContent='…';tm=setTimeout(async()=>{await c.store.setNotes(id,n.value);$('#nts',el).textContent=s.notesSaved},900)}}).catch(e=>console.warn(e))}
   if(gm()){let tm;const save=()=>{clearTimeout(tm);$('#cns',el).textContent='…';tm=setTimeout(async()=>{const lk=$('#clk',el).value.trim();if(lk&&!okLink(lk)){$('#cns',el).textContent=CN().bad;return}
@@ -96,6 +97,30 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   box.addEventListener('input',e=>{const x=e.target;if(x.dataset.f===undefined)return;const it=TH.list[+x.dataset.i];if(!it)return;it[x.dataset.f]=x.type==='number'?(x.value===''?'':+x.value):x.value;if(x.dataset.f==='m'){it.d=Math.min(it.d||0,+x.value||0)}save()});
   box.addEventListener('change',e=>{if(e.target.dataset.f==='m')draw()});
   draw()}
+ // ---------- wiki da mesa ----------
+ let wsel=null,wedit=null;
+ const WK=()=>L==='pt'?{h:'Wiki da mesa',sub:'Lugares, pessoas e fatos da campanha. Todos da mesa leem; só o Mestre escreve. Use [[Título]] para ligar páginas.',none:'Nenhuma página ainda.',add:'Nova página',edit:'Editar',del:'Apagar página',delQ:'Apagar esta página?',yes:'Apagar',no:'Cancelar',save:'Salvar',cancel:'Cancelar',t:'Título',x:'Texto',back:'Todas as páginas',miss:'(página ainda não escrita)',full:'Limite de 40 páginas.',saved:'Página salva.'}
+  :{h:'Table wiki',sub:'Places, people and facts of the campaign. Everyone at the table reads; only the GM writes. Use [[Title]] to link pages.',none:'No pages yet.',add:'New page',edit:'Edit',del:'Delete page',delQ:'Delete this page?',yes:'Delete',no:'Cancel',save:'Save',cancel:'Cancel',t:'Title',x:'Text',back:'All pages',miss:'(page not written yet)',full:'Limit of 40 pages.',saved:'Page saved.'};
+ const pages=()=>Array.isArray(C&&C.wiki)?C.wiki:[];
+ const wtext=x=>esc(x||'').split(/\n{2,}/).map(par=>`<p>${par.replace(/\n/g,'<br>').replace(/\[\[([^\]\n]{1,80})\]\]/g,(m,ti)=>{const pg=pages().find(q=>q.t.toLowerCase()===ti.toLowerCase());return pg?`<button type="button" class="link" data-wp="${esc(pg.id)}">${ti}</button>`:`<span class="muted">${ti} ${esc(WK().miss)}</span>`})}</p>`).join('');
+ function wiki(force){const box=$('#wiki',el);if(!box)return;const f=box.querySelector('#wf');if(!force&&f&&f.contains(document.activeElement))return;const w=WK(),P=pages();
+  if(wedit){box.innerHTML=`<h3>${esc(w.h)}</h3><form id="wf"><label class="f">${esc(w.t)}<input type="text" id="wt" maxlength="80" required value="${esc(wedit.t||'')}"></label><label class="f">${esc(w.x)}<textarea id="wx" maxlength="4000" rows="10">${esc(wedit.x||'')}</textarea></label><div class="row"><button class="btn sm" type="submit">${esc(w.save)}</button><button class="btn ghost sm" type="button" id="wc">${esc(w.cancel)}</button></div></form>`;return}
+  const cur=P.find(q=>q.id===wsel);
+  if(cur){box.innerHTML=`<div class="row" style="justify-content:space-between"><button type="button" class="link" id="wb">← ${esc(w.back)}</button>${gm()?`<span class="row"><button class="btn ghost sm" type="button" id="we">${esc(w.edit)}</button><button class="btn bad sm" type="button" id="wd">${esc(w.del)}</button></span>`:''}</div><h3>${esc(cur.t)}</h3><div class="wtx">${wtext(cur.x)}</div>`;return}
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(w.h)}</h3>${gm()?`<button class="btn ghost sm" type="button" id="wn">${esc(w.add)}</button>`:''}</div><p class="sub sm">${esc(w.sub)}</p>${P.length?`<ul class="wlist">${[...P].sort((a,b)=>a.t.localeCompare(b.t,L==='pt'?'pt-BR':'en')).map(q=>`<li><button type="button" class="link" data-wp="${esc(q.id)}">${esc(q.t)}</button></li>`).join('')}</ul>`:`<p class="empty">${esc(w.none)}</p>`}`}
+ async function wsave(list){try{await c.store.updateCampaign(id,{wiki:list});return true}catch(e){console.warn(e);toast(t().sheet.err);return false}}
+ el.addEventListener('click',async e=>{const b=e.target.closest('#wiki button');if(!b)return;const w=WK();
+  if(b.dataset.wp){wsel=b.dataset.wp;wedit=null;wiki(true);return}
+  if(b.id==='wb'){wsel=null;wiki(true);return}
+  if(b.id==='wn'){if(pages().length>=40){toast(w.full);return}wedit={id:'',t:'',x:''};wiki(true);$('#wt',el).focus();return}
+  if(b.id==='we'){const cur=pages().find(q=>q.id===wsel);if(cur){wedit={...cur};wiki(true);$('#wx',el).focus()}return}
+  if(b.id==='wc'){wedit=null;wiki(true);return}
+  if(b.id==='wd'){const box=b.parentElement;box.innerHTML=`<span class="sm" style="color:var(--bad)">${esc(w.delQ)}</span><button class="btn bad sm" type="button" id="wdy">${esc(w.yes)}</button><button class="btn ghost sm" type="button" id="wdn">${esc(w.no)}</button>`;return}
+  if(b.id==='wdn'){wiki(true);return}
+  if(b.id==='wdy'){const list=pages().filter(q=>q.id!==wsel);if(await wsave(list)){wsel=null;C={...C,wiki:list};wiki()}return}});
+ el.addEventListener('submit',async e=>{if(e.target.id!=='wf')return;e.preventDefault();const tt=$('#wt',el).value.trim().slice(0,80),xx=$('#wx',el).value.slice(0,4000);if(!tt)return;
+  const P=pages();const pid=wedit.id||Math.random().toString(36).slice(2,10);const pg={id:pid,t:tt,x:xx,at:Date.now()};const list=wedit.id?P.map(q=>q.id===pid?pg:q):[...P,pg].slice(0,40);
+  if(await wsave(list)){wedit=null;wsel=pid;C={...C,wiki:list};wiki(true);toast(WK().saved)}});
  function head(){const nb=$('#cnote',el);if(nb)nb.innerHTML=campNote(C);
   const no=$('#cno',el),lk=$('#clk',el),nx=$('#cnx',el);if(no&&document.activeElement!==no)no.value=C.notice||'';if(nx&&document.activeElement!==nx)nx.value=C.next?toLocalInput(C.next):'';if(lk&&document.activeElement!==lk)lk.value=C.link||'';
   $('#cn',el).textContent=C.name;$('#cd',el).textContent=C.desc||'';$('#role',el).textContent=gm()?sc.gm:`${sc.player} · ${sc.gm}: ${C.gmName||''}`;

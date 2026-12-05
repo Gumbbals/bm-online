@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 384,
+  "pass": 388,
   "fail": 0
  },
  "suites": [
@@ -8,25 +8,25 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 99
+   "s": 103
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 78
+   "s": 80
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 21
+   "s": 22
   },
   {
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 34
+   "s": 35
   },
   {
    "suite": "acessibilidade",
@@ -38,19 +38,19 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 17
+   "s": 18
   },
   {
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 23
   },
   {
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 14
+   "s": 15
   },
   {
    "suite": "distribuição sugerida",
@@ -62,19 +62,19 @@
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 29
+   "s": 30
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 20
+   "s": 22
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 24
   },
   {
    "suite": "personagens prontos",
@@ -86,25 +86,25 @@
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 13
+   "s": 14
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 49
+   "s": 52
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 47
+   "s": 50
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 71
+   "s": 76
   },
   {
    "suite": "arquivar, tabelas e relatório",
@@ -128,13 +128,13 @@
    "suite": "guias e continuar lendo",
    "pass": 15,
    "fail": 0,
-   "s": 37
+   "s": 32
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 21
+   "s": 23
   },
   {
    "suite": "busca no inventário",
@@ -146,13 +146,13 @@
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 24
+   "s": 23
   },
   {
    "suite": "aviso e Discord da campanha",
    "pass": 8,
    "fail": 0,
-   "s": 32
+   "s": 29
   },
   {
    "suite": "usos e cargas",
@@ -177,6 +177,12 @@
    "pass": 9,
    "fail": 0,
    "s": 16
+  },
+  {
+   "suite": "wiki da mesa",
+   "pass": 4,
+   "fail": 0,
+   "s": 17
   }
  ],
  "falhas": []

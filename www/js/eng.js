@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T08:00',['Wiki da mesa','Table wiki'],[
+  ['Campanha: o Mestre escreve páginas sobre lugares, pessoas e fatos, e todos da mesa leem. [[Título]] liga uma página à outra.','Campaign: the GM writes pages about places, people and facts, and everyone at the table reads them. [[Title]] links one page to another.']]],
  ['2026-12-07T05:00',['Caminhos por grupo na criação','Pathways by group in creation'],[
   ['Criação guiada: os 22 Caminhos aparecem nos 9 grupos, com o título do Grande Antigo de cada um; o Caminho escolhido mostra os vizinhos e a partir de que Sequência dá para trocar.','Guided creation: the 22 Pathways appear in their 9 groups, with each group\'s Great Old One title; the chosen Pathway shows its neighbors and from which Sequence a switch is possible.']]],
  ['2026-12-07T03:00',['Imprimir um Caminho inteiro','Print a whole Pathway'],[
