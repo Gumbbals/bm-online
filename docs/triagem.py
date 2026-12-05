@@ -71,8 +71,11 @@ put('Feito (bm-v34)',[730],'Copiar o registro da mesa em texto para o Discord')
 put('Feito (bm-v35)',[3,854],'Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre')
 put('Feito (bm-v36)',[829],'Política diz que não há cookies de rastreio (por isso sem aviso), cita a cópia diária no navegador')
 put('Feito (bm-v37)',[500],'Imprimir um Caminho inteiro em livreto (páginas públicas)')
+put('Feito (bm-v38)',[85,92],'Criação: Caminhos por grupo e vizinhos com a regra de troca')
+put('Feito (bm-v38)',[878],'Orçamento de peso por arquivo no teste de dados')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 78:'Criação mostra Perfil, atributo primário e secundário do Caminho',88:'Passo da Sequência mostra as habilidades antes de confirmar',
  455:'Exportar o registro de rolagens (Copiar para o Discord, bm-v34)',
  463:'Rolador: dificuldade final com piso 3 no investimento de Espiritualidade (Math.max(3,dif-esp))',
  867:'Firebase Hosting entrega JSON, JS e CSS comprimidos (brotli/gzip) automaticamente',
@@ -105,8 +108,15 @@ for n,e in JF.items():
 D={119:'Mede tempo por passo: conta como rastreio; restrição "nenhum rastreador"',222:'Ler campos de PDF exige pdf.js (~400 KB) só para importar',847:'Vídeo precisa ser gravado pelo dono, fora do site',964:'App Check usa reCAPTCHA de terceiros; conflita com "sem captcha" e "sem rastreador"',
    996:'Organização da comunidade, não é código',999:'Processo do dono (revisão trimestral)',1000:'Regra de triagem, aplicada a todos os itens',948:'Evento da comunidade, organizado no Discord',949:'Agenda da comunidade, organizada no Discord'}
 for n,e in D.items():S[n]=('Descartado',e)
-G={451:'Precisa de servidor (Worker) com o webhook; protótipo antes',941:'Precisa de servidor (Worker)',945:'Precisa de servidor (Worker)',963:'Depende do 941',687:'Bot do Discord',688:'Bot do Discord',838:'Bot do Discord',610:'Bot do Discord',671:'Mesa ao vivo: custo G',664:'Wiki da campanha: custo G',711:'Mundo compartilhado entre mesas: custo G',832:'Criptografia do Diário: custo G'}
-for n,e in G.items():S[n]=('A fazer · G (protótipo para o dono aprovar)',e)
+# Itens G: decididos em 05/12/2026 (ver docs/decisoes-G.md)
+GD={945:('Já feito','Regra mantida: nenhum webhook no navegador'),451:('Descartado','Substituído por Copiar para o Discord (bm-v34), sem segredo nem servidor'),
+ 941:('Descartado','Fórum de erros do Discord é o fluxo; formulário aberto traria spam ao canal'),963:('Descartado','Depende do 941'),
+ 610:('Descartado','Substituído pela próxima sessão no fuso de cada jogador (bm-v33) e pelos Eventos do Discord'),838:('Descartado','Exige bot e token; Eventos do Discord cobrem'),
+ 687:('Descartado','Exige hospedagem e token; reavaliar se a comunidade pedir'),688:('Descartado','Exige bot; o link público da ficha já mostra o resumo'),
+ 671:('Descartado','Campanha já acompanha as fichas ao vivo dentro da cota gratuita'),711:('Descartado','Custo alto e novas regras de acesso entre campanhas'),
+ 832:('Descartado','Risco de perder o Diário com senha esquecida (regra de nunca perder dado)')}
+for n,v in GD.items():S[n]=v
+
 os.makedirs(os.path.dirname(OUT),exist_ok=True)
 with open(OUT,'w',newline='',encoding='utf8') as f:
   w=csv.writer(f);w.writerow(['Nº','Item (resumo)','Área','Subárea','Estado','Onda','Evidência / motivo'])

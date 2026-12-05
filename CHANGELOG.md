@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v38 (2026-12-07)
+
+- Criação guiada, passo Caminho: cartões em 9 grupos (`fd.json` G, carregado sem travar o passo); vizinhos e Permutabilidade (Seq. 4; grupo do Tolo, Seq. 3) no painel do Caminho escolhido.
+- `build/t_data.py`: orçamento de peso por arquivo (falha se algum passar do limite).
+- Decisões dos 12 itens "G" registradas em `docs/decisoes-G.md`.
+- `build/t_v39.py`.
+
 ## bm-v37 (2026-12-07)
 
 - Páginas estáticas dos Caminhos (`make_static.py`): botão de imprimir; `@media print` com fundo branco, sem cabeçalho, rodapé, índice e atalhos, uma Sequência por página e habilidades sem quebra. Arte com `height=451` (proporção real, sem pulo de layout).

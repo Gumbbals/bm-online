@@ -281,6 +281,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
 const WKEY='bm-wiz';
 // Pontos gratuitos de criação (7/5/3 de atributos, 13/8/5 de habilidades e os de antecedentes) ainda não distribuídos.
 const freePts=i=>{const sum=o=>Object.values(o||{}).reduce((t,x)=>t+Math.max(0,(x.allot||0)-(x.used||0)),0);return {a:sum(i&&i.ag),b:sum(i&&i.ab),g:Math.max(0,((i&&i.bgT)||0)-((i&&i.bgTot)||0))}};
+let _FD=null;
 async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
  let W;try{W=JSON.parse(localStorage.getItem(WKEY)||'null')}catch(e){}
  const want=args[0]&&S.P.some(x=>x[0]===args[0])?args[0]:null;
@@ -313,8 +314,16 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
    <div class="two"><label class="f">${esc(s.name)}<input type="text" data-tx="name" value="${esc(d.name||'')}" maxlength="80"></label><label class="f">${esc(s.player)}<input type="text" data-tx="player" value="${esc(d.player||'')}" maxlength="60"></label></div>
    <label class="f">${esc(s.who)}<input type="text" data-tx="who" value="${esc(d.who||'')}"></label><label class="f">${esc(s.want)}<input type="text" data-tx="want" value="${esc(d.want||'')}"></label><label class="f">${esc(s.stops)}<input type="text" data-tx="stops" value="${esc(d.stops||'')}"></label></div>`}
   if(st===1){const p=S.P.find(x=>x[0]===d.path)||S.P[0];
-   h=`<div class="panel"><h2>${esc(s.pathH)}</h2><p class="sub">${esc(s.pathSub)}</p><div class="pcards">${S.P.map(x=>`<button type="button" class="pcard" data-path="${esc(x[0])}" aria-pressed="${d.path===x[0]}" aria-label="${esc(pathName(x[0]))}">${pathArt(x[0],{sizes:'(max-width:600px) 30vw, 140px'})||`<span class="tc-noart">${sym(x[0])}</span>`}<span class="nm">${esc(N(x[0]))}</span></button>`).join('')}</div></div>
-   <div class="panel" style="margin-top:16px"><div class="sc"><div class="sy">${sym(p[0])}</div><div><h3>${esc(pathName(p[0]))}</h3><div class="meta">${esc(s.prof)}: ${esc(N(p[1]))} · ${esc(s.pri)}: ${esc(N(p[2]))} · ${esc(s.sec)}: ${esc(N(p[3]))}</div><div class="meta">${esc(s.sig)}: ${esc(N(p[4]))}, ${esc(N(p[5]))}</div></div></div></div>`}
+   // grupos de Caminhos (mesma tabela da ficha, em data/fd.json); sem o arquivo, a lista segue na ordem de sempre
+   // sem esperar: se os grupos ainda não chegaram, desenha na ordem de sempre e redesenha quando chegarem
+   let G=_FD&&_FD.G||null;if(!_FD){_FD=fetch('data/fd.json').then(r=>r.json()).then(x=>{_FD=x;if(W.step===1&&el.isConnected)draw()}).catch(()=>{_FD=null})}
+   const order=G?G.flatMap(g=>g[2].map(k=>[k,g])):S.P.map(x=>[x[0],null]);const byK=Object.fromEntries(S.P.map(x=>[x[0],x]));
+   const pc=x=>`<button type="button" class="pcard" data-path="${esc(x[0])}" aria-pressed="${d.path===x[0]}" aria-label="${esc(pathName(x[0]))}">${pathArt(x[0],{sizes:'(max-width:600px) 30vw, 140px'})||`<span class="tc-noart">${sym(x[0])}</span>`}<span class="nm">${esc(N(x[0]))}</span></button>`;
+   let prev=null;const cards=order.filter(([k])=>byK[k]).map(([k,g])=>{const hd=g&&g!==prev?`<div class="pgrp">${esc(N(g[0]))} · ${esc(N(g[1]))}</div>`:'';prev=g;return hd+pc(byK[k])}).join('');
+   const gp=G&&G.find(g=>g[2].includes(p[0])),nb=gp?gp[2].filter(k=>k!==p[0]):[];
+   const nbl=gp?`<div class="meta">${nb.length?`${esc(L==='pt'?'Vizinhos':'Neighbors')}: ${esc(nb.map(k=>N(k)).join(', '))}. ${esc(L==='pt'?`Troca a partir da Sequência ${p[0]==='Fool'||gp[2].includes('Fool')?3:4} (Permutabilidade, Cap. 6).`:`Switch from Sequence ${gp[2].includes('Fool')?3:4} on (Permutability, Ch. 6).`)}`:esc(L==='pt'?'Único Caminho do grupo: sem vizinho para trocar.':'Only Pathway in its group: no neighbor to switch to.')}</div>`:'';
+   h=`<div class="panel"><h2>${esc(s.pathH)}</h2><p class="sub">${esc(s.pathSub)}</p><div class="pcards">${cards}</div></div>
+   <div class="panel" style="margin-top:16px"><div class="sc"><div class="sy">${sym(p[0])}</div><div><h3>${esc(pathName(p[0]))}</h3><div class="meta">${esc(s.prof)}: ${esc(N(p[1]))} · ${esc(s.pri)}: ${esc(N(p[2]))} · ${esc(s.sec)}: ${esc(N(p[3]))}</div><div class="meta">${esc(s.sig)}: ${esc(N(p[4]))}, ${esc(N(p[5]))}</div>${nbl}</div></div></div>`}
   if(st===2){const tr=T(d.tier);
    if(!tr.sp)h=`<div class="panel"><h2>${esc(s.seqH)}</h2><p class="notice">${esc(s.mund)}</p></div>`;
    else{const maxB=tr.cap-tr.sp,cur=Math.min(d.buy||0,maxB);const seqOf=b=>10-(tr.sp+b);

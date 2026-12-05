@@ -76,21 +76,21 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 75,"Campo de igreja ou fé (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinaria…) que alimenta ganchos no Diário.",Criação guiada (61–120),Conceito,A fazer,4,
 76,"Gerador de nome por região, usando listas de nomes reais do período, opcional.",Criação guiada (61–120),Conceito,A fazer,4,
 77,Distribuição de atributos com botões + e − e o teto de cada atributo escrito ao lado.,Criação guiada (61–120),Atributos e Habilidades,Já feito,,Atributos com −/+ e teto
-78,"Destacar o atributo primário e o secundário do Caminho escolhido, para o jogador entender por que o teto é maior.",Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
+78,"Destacar o atributo primário e o secundário do Caminho escolhido, para o jogador entender por que o teto é maior.",Criação guiada (61–120),Atributos e Habilidades,Já feito,,"Criação mostra Perfil, atributo primário e secundário do Caminho"
 79,Aviso suave quando o jogador põe pontos num atributo que o Caminho não usa em nenhum teste das primeiras Sequências.,Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
 80,"Habilidades agrupadas em Talentos, Perícias e Conhecimentos, com a descrição de uma linha de cada.",Criação guiada (61–120),Atributos e Habilidades,Já feito,,Habilidades agrupadas
 81,"Mostrar quais Habilidades aparecem nos testes das Sequências 9 a 7 do Caminho escolhido (""o Vidente usa Misticismo e Ocultismo"").",Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
 82,"Trava de Misticismo, Ocultismo e Cosmologia aplicada como no Livro de Regras, com o motivo no tooltip.",Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
 83,"Botão ""Desfazer"" no passo de atributos, porque é onde mais se erra.",Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
 84,"Mostrar as paradas mais comuns já somadas (Percepção + Investigação, Destreza + Esquiva) enquanto o jogador distribui.",Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
-85,"Escolher o Caminho por grupo (Senhor dos Mistérios, Deus Todo-Poderoso, Pai Eterno…) com o símbolo de cada um.",Criação guiada (61–120),Caminho e Sequência,A fazer,4,
+85,"Escolher o Caminho por grupo (Senhor dos Mistérios, Deus Todo-Poderoso, Pai Eterno…) com o símbolo de cada um.",Criação guiada (61–120),Caminho e Sequência,Feito (bm-v38),,Criação: Caminhos por grupo e vizinhos com a regra de troca
 86,"Cartão de cada Caminho com três linhas: o que faz, como se atua, que tipo de jogador gosta dele.",Criação guiada (61–120),Caminho e Sequência,A fazer,4,
 87,"Filtro ""Caminhos para iniciantes"", marcando os de mecânica mais simples na Sequência 9.",Criação guiada (61–120),Caminho e Sequência,A fazer,4,
-88,Pré-visualizar as habilidades da Sequência escolhida antes de confirmar.,Criação guiada (61–120),Caminho e Sequência,A fazer,4,
+88,Pré-visualizar as habilidades da Sequência escolhida antes de confirmar.,Criação guiada (61–120),Caminho e Sequência,Já feito,,Passo da Sequência mostra as habilidades antes de confirmar
 89,"Escolher a Sequência inicial com o custo de cada uma visível, quando a campanha permite começar acima da 9.",Criação guiada (61–120),Caminho e Sequência,Já feito,,Patamar de poder com pontos
 90,"Ao escolher Sequência acima da 9, aplicar automaticamente as habilidades e aprimoramentos das anteriores.",Criação guiada (61–120),Caminho e Sequência,Já feito,,Habilidades das Sequências anteriores
 91,"Permutabilidade na criação com a regra do grupo do Senhor dos Mistérios (Tolo, Porta, Erro só a partir da Sequência 3) já validada.",Criação guiada (61–120),Caminho e Sequência,Já feito,,Permutabilidade com a regra do grupo do Senhor dos Mistérios
-92,"Mostrar os Caminhos vizinhos do escolhido, com o risco de cada troca explicado em uma linha.",Criação guiada (61–120),Caminho e Sequência,A fazer,4,
+92,"Mostrar os Caminhos vizinhos do escolhido, com o risco de cada troca explicado em uma linha.",Criação guiada (61–120),Caminho e Sequência,Feito (bm-v38),,Criação: Caminhos por grupo e vizinhos com a regra de troca
 93,Avisar o custo de Determinação máxima e Pontos de Transgressão quando o jogador monta um personagem que já trocou de caminho.,Criação guiada (61–120),Caminho e Sequência,A fazer,4,
 94,"Opção de Caminho não padrão (Volume IV) atrás de um interruptor ""Conteúdo avançado"", desligado por padrão.",Criação guiada (61–120),Caminho e Sequência,A fazer,4,
 95,Vantagem Dádiva Não Padrão com o custo de 2 pontos por Sequência calculado ao lado.,Criação guiada (61–120),Caminho e Sequência,A fazer,4,
@@ -449,11 +449,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 448,Copiar o resultado em texto formatado para o Discord.,Rolador de dados (421–470),Apresentação,Já feito,,Copiar para o Discord (copyd)
 449,Marcar a rolagem com o símbolo do Caminho quando é uma habilidade.,Rolador de dados (421–470),Apresentação,A fazer,2,
 450,"Mostrar a parada como fórmula legível: ""Manipulação 4 + Lábia 3 + 1d (Vantagem) = 8d, dif. 6"".",Rolador de dados (421–470),Apresentação,A fazer,2,
-451,"Enviar a rolagem para um canal do Discord por webhook da campanha, configurado pelo Mestre no servidor (sem token no cliente).",Rolador de dados (421–470),Integração,A fazer · G (protótipo para o dono aprovar),2,Precisa de servidor (Worker) com o webhook; protótipo antes
+451,"Enviar a rolagem para um canal do Discord por webhook da campanha, configurado pelo Mestre no servidor (sem token no cliente).",Rolador de dados (421–470),Integração,Descartado,,"Substituído por Copiar para o Discord (bm-v34), sem segredo nem servidor"
 452,"Log de rolagens da campanha visível a todos, com filtro por jogador.",Rolador de dados (421–470),Integração,Já feito,,Log de rolagens da campanha
 453,Rolagens secretas aparecem no log só para o Mestre.,Rolador de dados (421–470),Integração,A fazer,2,
 454,"Mestre marca uma rolagem como ""anulada"" com motivo.",Rolador de dados (421–470),Integração,A fazer,2,
-455,Exportar o log de rolagens da sessão.,Rolador de dados (421–470),Integração,A fazer,2,
+455,Exportar o log de rolagens da sessão.,Rolador de dados (421–470),Integração,Já feito,,"Exportar o registro de rolagens (Copiar para o Discord, bm-v34)"
 456,"Estatística simples da sessão (média de sucessos), escondida por padrão.",Rolador de dados (421–470),Integração,A fazer,2,
 457,Atalhos de rolagem configuráveis por personagem.,Rolador de dados (421–470),Integração,A fazer,2,
 458,Rolador funcionando sem login e sem internet.,Rolador de dados (421–470),Integração,Já feito,,Rolador sem login
@@ -461,7 +461,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 460,Rolador avulso lembra a última parada usada.,Rolador de dados (421–470),Integração,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 461,"Explicação curta de como se lê um teste, a um clique do rolador.",Rolador de dados (421–470),Regras do rolador,Já feito,,Rolador com motivo e explicação do resultado
 462,"Mostrar quando um 1 cancela um sucesso, se a regra do sistema prevê.",Rolador de dados (421–470),Regras do rolador,Já feito,,Dados 1 marcados no rolador
-463,Dificuldade mínima e máxima respeitando o piso 3 do investimento de Espiritualidade.,Rolador de dados (421–470),Regras do rolador,A fazer,2,
+463,Dificuldade mínima e máxima respeitando o piso 3 do investimento de Espiritualidade.,Rolador de dados (421–470),Regras do rolador,Já feito,,"Rolador: dificuldade final com piso 3 no investimento de Espiritualidade (Math.max(3,dif-esp))"
 464,"Penalidade de ferimento mostrada separada, para o jogador ver por que perdeu dados.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
 465,Parada nunca abaixo do mínimo da regra (sem parada negativa).,Rolador de dados (421–470),Regras do rolador,Já feito,,Parada mínima 1 no rolador
 466,Avisar quando a dificuldade escolhida não bate com a padrão da Sequência da habilidade.,Rolador de dados (421–470),Regras do rolador,A fazer,2,
@@ -608,7 +608,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 607,"Copiar uma campanha como modelo, sem os jogadores.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 608,Campanha one-shot com fichas prontas que os jogadores escolhem ao entrar.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 609,Calendário da campanha com próxima sessão e fuso horário de cada jogador.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Feito (bm-v33),,"Próxima sessão marcada pelo Mestre, mostrada no fuso de cada jogador (campanha e ficha)"
-610,"Lembrete de sessão pelo Discord, configurado pelo Mestre, sem e-mail obrigatório.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer · G (protótipo para o dono aprovar),6,Bot do Discord
+610,"Lembrete de sessão pelo Discord, configurado pelo Mestre, sem e-mail obrigatório.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Descartado,,Substituído pela próxima sessão no fuso de cada jogador (bm-v33) e pelos Eventos do Discord
 611,"Página pública opcional da campanha para recrutar jogadores, com link para o Discord.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 612,"Arquivar campanha encerrada, mantendo fichas e diário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 613,"Co-Mestre com as mesmas permissões, para mesas com dois narradores.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
@@ -662,14 +662,14 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 661,Fios soltos: ganchos plantados que ainda não voltaram.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 662,Artefatos da campanha com quem está com cada um.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 663,Dívidas e favores entre personagens e NPCs.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
-664,"Wiki da campanha simples, com páginas linkáveis entre si.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer · G (protótipo para o dono aprovar),6,Wiki da campanha: custo G
+664,"Wiki da campanha simples, com páginas linkáveis entre si.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 665,Páginas da wiki visíveis só para o Mestre até serem reveladas.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 666,"Diário compartilhado da mesa, escrito por qualquer jogador.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 667,"Votação rápida entre jogadores (próximo destino), opcional.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 668,Galeria de imagens da campanha com créditos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 669,"Exportar a campanha inteira (wiki, NPCs, diário) num arquivo.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 670,Importar campanha exportada por outro Mestre.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
-671,"Sincronização em tempo real pelo Firestore só dos campos que mudam em jogo (Integridade, Espiritualidade, condições).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer · G (protótipo para o dono aprovar),6,Mesa ao vivo: custo G
+671,"Sincronização em tempo real pelo Firestore só dos campos que mudam em jogo (Integridade, Espiritualidade, condições).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Campanha já acompanha as fichas ao vivo dentro da cota gratuita
 672,Indicador de quem está online na campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 673,"Log da sessão com rolagens e eventos, em ordem.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 674,Reações simples no log (marcar uma rolagem como memorável).,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
@@ -685,8 +685,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 684,"Leitura e escrita do Firestore limitadas por sessão, para não estourar a cota gratuita.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 685,"Escutar só a campanha aberta, não todas as do usuário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 686,"Desligar a sincronização ao vivo e usar só salvamento normal, para quem joga no Discord.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-687,Integração com bot do Discord para rolar pelo chat e registrar no site.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer · G (protótipo para o dono aprovar),6,Bot do Discord
-688,Comando no Discord que mostra a ficha resumida de um personagem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer · G (protótipo para o dono aprovar),6,Bot do Discord
+687,Integração com bot do Discord para rolar pelo chat e registrar no site.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Exige hospedagem e token; reavaliar se a comunidade pedir
+688,Comando no Discord que mostra a ficha resumida de um personagem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Exige bot; o link público da ficha já mostra o resumo
 689,"Ver a sessão como espectador (só leitura), para streams.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 690,"Sobreposição de iniciativa para OBS, com fundo transparente.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 691,Linhas e véus da campanha numa página que todos veem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
@@ -709,7 +709,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 708,Mestre agenda a revelação de um handout para o começo da próxima sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 709,Recapitulação da última sessão mostrada para todos ao abrir a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 710,Notificação discreta quando a campanha tem novidade.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
-711,"Mundo compartilhado entre várias mesas, com eventos que valem para todas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer · G (protótipo para o dono aprovar),6,Mundo compartilhado entre mesas: custo G
+711,"Mundo compartilhado entre várias mesas, com eventos que valem para todas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,Descartado,,Custo alto e novas regras de acesso entre campanhas
 712,"Personagem que joga em mais de uma mesa do mesmo mundo, com um único histórico.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
 713,Calendário do mundo com a data de cada mesa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
 714,Facções do mundo com reputação por personagem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
@@ -830,13 +830,13 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 829,"Banner de cookies desnecessário, porque o site não usa cookies de rastreio; dizer isso na política.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Feito (bm-v36),,"Política diz que não há cookies de rastreio (por isso sem aviso), cita a cópia diária no navegador"
 830,"Dados de menores de idade: não pedir idade, nem data de nascimento.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,Nenhum campo de idade ou data de nascimento
 831,E-mail nunca exibido para o Mestre ou outros jogadores.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,E-mail nunca exibido (só o nome de exibição; política de privacidade)
-832,"Diário privado criptografado no envio, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer · G (protótipo para o dono aprovar),7,Criptografia do Diário: custo G
+832,"Diário privado criptografado no envio, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Descartado,,Risco de perder o Diário com senha esquecida (regra de nunca perder dado)
 833,"Apagar dados da campanha quando o Mestre exclui, com aviso aos jogadores.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
 834,Logs de erro sem dados pessoais.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Feito (bm-v26),,"Reportar erro com versão, navegador, tela, Caminho e últimos erros, sem dados pessoais"
 835,Link para relatar abuso em campanhas públicas.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,A fazer,7,
 836,"Notificações só do que importa: convite, sessão marcada, avanço aprovado.","Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
 837,"Central de notificações no site, sem e-mail por padrão.","Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
-838,"Notificação pelo Discord opcional, via bot.","Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer · G (protótipo para o dono aprovar),7,Bot do Discord
+838,"Notificação pelo Discord opcional, via bot.","Contas, dados, idiomas e acessibilidade (741–860)",Notificações,Descartado,,Exige bot e token; Eventos do Discord cobrem
 839,Push do navegador só se a pessoa pedir.,"Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
 840,Silenciar uma campanha inteira.,"Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
 841,Resumo semanal opcional das campanhas.,"Contas, dados, idiomas e acessibilidade (741–860)",Notificações,A fazer,7,
@@ -865,7 +865,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 864,"Dividir `data/caminhos.json` (~2,5 MB) em um arquivo por Caminho.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,data/cam/ por Caminho
 865,"Dividir `data/i18n.json` (~1,4 MB) por idioma e por área.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Feito (bm-v23),,"i18n da ficha dividido: i18n-ui.json (242 KB) primeiro, textos longos depois; ficha PT abre em ~1,6 s (antes ~6 s)"
 866,`sym.json` (~200 KB) trocado por um sprite SVG só com os símbolos usados na tela.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
-867,Compressão Brotli dos JSON no Firebase Hosting.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
+867,Compressão Brotli dos JSON no Firebase Hosting.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,"Firebase Hosting entrega JSON, JS e CSS comprimidos (brotli/gzip) automaticamente"
 868,Cache longo com nome de arquivo por hash e cache curto no HTML.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 869,`preload` só da fonte do título e do CSS crítico.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,preload de fontes
 870,`font-display: swap` em todas as fontes.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,font-display:swap nas fontes
@@ -876,7 +876,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 875,Código do painel do Mestre fora do pacote do jogador.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 876,"CLS abaixo de 0,1, com espaço reservado para banners e imagens.","Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 877,INP abaixo de 200 ms ao marcar dano e rolar.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
-878,"Orçamento de peso por rota verificado no build, falhando se passar.","Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
+878,"Orçamento de peso por rota verificado no build, falhando se passar.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Feito (bm-v38),,Orçamento de peso por arquivo no teste de dados
 879,"Medição de desempenho real (Web Vitals) anônima, sem rastreador de terceiros.","Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 880,Remover CSS não usado de `site.css` (~55 KB).,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 881,"Service Worker com cache da ficha e dos Caminhos do personagem aberto, para jogar sem internet.","Desempenho, offline, mobile e visual (861–940)",Offline e PWA,Já feito,,Service Worker com pré-cache
@@ -939,11 +939,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 938,Rolagem suave só para âncoras internas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 939,Formulários que guardam o que foi digitado se der erro.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 940,Nenhum pop-up que abre sozinho.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Já feito,,Nenhum pop-up abre sozinho (regra do projeto)
-941,"Erratas enviadas pelo site caem no canal de Erratas do Discord com Caminho, página e versão.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer · G (protótipo para o dono aprovar),8,Precisa de servidor (Worker)
+941,"Erratas enviadas pelo site caem no canal de Erratas do Discord com Caminho, página e versão.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,Descartado,,Fórum de erros do Discord é o fluxo; formulário aberto traria spam ao canal
 942,Crédito automático ao autor do relato quando a errata sai na nova versão.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer,8,
 943,"Galeria de personagens públicos da comunidade, só com quem escolheu mostrar.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,Já feito,,#/comunidade
 944,"Campanhas abertas recrutando jogadores numa lista, com idioma e horário.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer,8,
-945,"Webhooks do Discord chamados só por um servidor (o Cloudflare Worker), nunca pelo navegador.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer · G (protótipo para o dono aprovar),8,Precisa de servidor (Worker)
+945,"Webhooks do Discord chamados só por um servidor (o Cloudflare Worker), nunca pelo navegador.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,Já feito,,Regra mantida: nenhum webhook no navegador
 946,"Anúncios do site espelhando os do webhook ""The Fool"", em EN e PT-BR.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer,8,
 947,"Contador de membros do Discord na página /discord, atualizado pelo widget.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,Já feito,,Contador do Discord
 948,"Desafio mensal de criação (""um Beyonder de Intis"") com as fichas expostas.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,Descartado,,"Evento da comunidade, organizado no Discord"
@@ -961,7 +961,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 960,Content Security Policy restringindo scripts ao próprio domínio e ao Firebase.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,Content-Security-Policy
 961,"Sanitizar todo texto do usuário (Diário, nomes) antes de exibir, contra XSS.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,esc() em todo texto
 962,Fichas compartilhadas sem expor IDs internos de usuário.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer,1,
-963,"Limite de envios de formulário por usuário, contra spam no canal de erratas.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer · G (protótipo para o dono aprovar),1,Depende do 941
+963,"Limite de envios de formulário por usuário, contra spam no canal de erratas.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Descartado,,Depende do 941
 964,App Check do Firebase para dificultar uso da API por terceiros.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Descartado,,"App Check usa reCAPTCHA de terceiros; conflita com ""sem captcha"" e ""sem rastreador"""
 965,"Regras do Firestore testadas no emulador, com casos de ataque (ler ficha alheia).","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,build/rules_test no emulador
 966,Validação de tamanho e tipo no servidor para uploads.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer,1,

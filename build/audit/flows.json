@@ -2,7 +2,7 @@
  {
   "flow": "criação guiada: cria a ficha",
   "pass": true,
-  "info": "http://127.0.0.1:8790/index.html#/ficha/Lmxaxvwsn0lputh"
+  "info": "http://127.0.0.1:8790/index.html#/ficha/Lmxayitlwy9m79s"
  },
  {
   "flow": "ficha: beber a próxima poção",
@@ -12,7 +12,7 @@
  {
   "flow": "ficha: rolagem comum",
   "pass": true,
-  "info": "4\n0 sucessos · Falha\nForça · dificuldade 6 · precisa de 1. O Narrador tem a pala"
+  "info": "2\n0 sucessos · Falha\nForça · dificuldade 6 · precisa de 1. O Narrador tem a pala"
  },
  {
   "flow": "ficha: exportar e importar sem perda",

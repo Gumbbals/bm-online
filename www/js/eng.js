@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T05:00',['Caminhos por grupo na criação','Pathways by group in creation'],[
+  ['Criação guiada: os 22 Caminhos aparecem nos 9 grupos, com o título do Grande Antigo de cada um; o Caminho escolhido mostra os vizinhos e a partir de que Sequência dá para trocar.','Guided creation: the 22 Pathways appear in their 9 groups, with each group\'s Great Old One title; the chosen Pathway shows its neighbors and from which Sequence a switch is possible.']]],
  ['2026-12-07T03:00',['Imprimir um Caminho inteiro','Print a whole Pathway'],[
   ['As páginas públicas dos Caminhos (os 22, em PT e EN) ganharam "Imprimir este Caminho": papel branco, uma Sequência por página e nenhuma habilidade cortada ao meio.','The public Pathway pages (all 22, in PT and EN) now have "Print this Pathway": white paper, one Sequence per page and no ability split in half.']]],
  ['2026-12-07T01:00',['Privacidade mais clara e próxima sessão na lista','Clearer privacy page and next session in the list'],[
