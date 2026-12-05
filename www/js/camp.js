@@ -55,7 +55,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   <div class="side"><div>
    ${gm()?`<h2 style="margin-bottom:12px">${esc(s.sheets)}</h2><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
-   <div class="panel" style="margin-top:22px"><h3>${esc(s.feed)}</h3><div class="feed" id="feed"></div></div>
+   <div class="panel" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.feed)}</h3><button class="btn ghost sm" type="button" id="flog">${esc(L==='pt'?'Copiar para o Discord':'Copy for Discord')}</button></div><div class="feed" id="feed"></div></div>
   </div><div style="display:grid;gap:18px">
    <form class="panel" id="qr"><h3>${esc(s.roll)}</h3><label class="f">${esc(s.label)}<input type="text" id="ql" maxlength="80"></label><div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">${esc(s.pool)}<input type="number" id="qp" min="1" max="30" value="5"></label><label class="f" style="flex:1">${esc(s.dif)}<input type="number" id="qd" min="3" max="10" value="6"></label><label class="f" style="flex:1">${esc(s.goal)}<input type="number" id="qg" min="1" max="20" value="1"></label></div><div id="qo"></div><button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form>
    <div class="panel"><h3>${esc(s.members)}</h3><div id="mem"></div></div>
@@ -72,6 +72,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   if(gm())threats();
   else mine();
   c.addClean(c.store.watchRolls(id,x=>{rolls=x;fresh=SE?SE.rolls(x):new Set();feed()}));feed();
+  $('#flog',el).onclick=async()=>{if(!rolls.length){toast(s.noFeed);return}const tx=await feedText();toast(await copy(tx)?(L==='pt'?'Registro copiado. Cole no canal da campanha.':'Log copied. Paste it in the campaign channel.'):t().copyFail)};
   $('#qr',el).onsubmit=async e=>{e.preventDefault();const p=Math.max(1,Math.min(30,+$('#qp',el).value||1)),d=Math.max(3,Math.min(10,+$('#qd',el).value||6)),g=Math.max(1,+$('#qg',el).value||1);const lab=$('#ql',el).value.trim();
    const q=quickRoll(p,d,g);sess.dice();$('#qo',el).innerHTML=`<div class="dice">${q.r.map(x=>`<span class="die ${x===1?'one':x===10&&d<10?'crit':x>=d?'hit':''}">${x}</span>`).join('')}</div><p class="verdict ${q.net>=g?'good':'bad'}" style="font-size:var(--bm-fs-base)">${esc(q.grade)} · ${q.net}/${g}</p>`;
    try{await c.store.addRoll(id,`${lab?lab+': ':''}${q.r.join(' ')} vs ${d} → ${q.net}/${g} · ${q.grade}`,gm()?s.gmBy:'')}catch(x){console.warn(x)}};
@@ -112,6 +113,10 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
    if(v){await c.store.attachSheet(v,{id,gm:C.gm});mySheets.find(x=>x.id===v).campaign=id}toast(s.attached);mine()}catch(x){console.error(x);toast(t().sheet.err)}}}
  function feed(){const box=$('#feed',el);if(!box)return;box.innerHTML=rolls.length?rolls.map(r=>`<div class="${fresh.has(r.id)?'new':''}"><small>${esc(fmtDate(r.at))} · ${esc(r.name||'')}${r.char?' · '+esc(r.char):''}</small><span class="trw">${esc(r.text)}</span>${rxRow(r,u.uid)}</div>`).join(''):`<p class="empty">${esc(s.noFeed)}</p>`;
   if(L==='pt')loadTr().then(tr=>box.querySelectorAll('.trw').forEach(x=>{x.textContent=tr(x.textContent)})).catch(()=>{})}
+ // Registro em texto: cabeçalho com a campanha e a data, rolagens em ordem; corta as mais antigas para caber numa mensagem do Discord.
+ async function feedText(){let tr=x=>x;if(L==='pt'){try{tr=await loadTr()}catch(e){}}
+  const head=`**${C?C.name:''}** · ${new Date().toLocaleDateString(L==='pt'?'pt-BR':'en-GB')}\n`;const lines=[...rolls].reverse().map(r=>`🎲 **${r.char||r.name||''}**: ${tr(r.text||'')}`);
+  let out=[],n=head.length;for(let i=lines.length-1;i>=0;i--){if(n+lines[i].length+1>1950)break;out.unshift(lines[i]);n+=lines[i].length+1}return head+out.join('\n')}
  function danger(){const d=$('#danger',el);const del=gm();d.innerHTML=`<button class="btn bad" id="dz" type="button" style="width:100%">${esc(del?s.del:s.leave)}</button>`;
   $('#dz',el).onclick=()=>{d.innerHTML=`<p style="color:var(--bad)">${esc(del?s.delQ:s.leaveQ)}</p><div class="row"><button class="btn bad sm" id="dy" type="button">${esc(t().sheets.yes.replace(/,.*/,''))}</button><button class="btn ghost sm" id="dn" type="button">${esc(t().sheets.no)}</button></div>`;
    $('#dn',el).onclick=danger;$('#dy',el).onclick=async()=>{try{if(del)await c.store.deleteCampaign(C);else await c.store.leaveCampaign(id);location.hash='#/campanhas'}catch(x){console.error(x);toast(t().sheet.err)}}}}

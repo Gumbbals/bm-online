@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v34 (2026-12-06)
+
+- Campanha: botão "Copiar para o Discord" no registro da mesa (`feedText`): cabeçalho com campanha e data, rolagens da mais antiga para a mais nova (traduzidas em PT), cortando as mais antigas para ficar abaixo de 2.000 caracteres.
+- `data/erratas.json`: item planejado para os Volumes I e II em PT ("selamento" → "selagem").
+- `build/t_v35.py`.
+
 ## bm-v33 (2026-12-06)
 
 - Campanha: campo `next` (instante em ms, UTC) marcado pelo Mestre (`datetime-local`); `nextLine` mostra a data por extenso no fuso do aparelho de quem vê, no topo da campanha e da ficha vinculada. Some 3 h depois do horário.

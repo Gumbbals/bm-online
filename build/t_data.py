@@ -24,7 +24,7 @@ ok(len(TP)==len(TE),'mesmo número de tabelas em PT e EN',(len(TP),len(TE)))
 bad=[i for i,(a,b) in enumerate(zip(TP,TE)) if a['c']!=b['c'] or len(a['r'])!=len(b['r']) or [len(r) for r in a['r']]!=[len(r) for r in b['r']]]
 ok(not bad,'tabelas PT e EN com as mesmas linhas, colunas e capítulos',bad[:10])
 hits=[]
-for f in ['caminhos.json','tables-pt.json','i18n-ui.json','i18n-long.json','sheet.json','busca.json','faq.json','erratas.json']:
+for f in ['caminhos.json','tables-pt.json','i18n-ui.json','i18n-long.json','sheet.json','busca.json','faq.json']:  # erratas.json fica de fora: ela registra a própria troca
   p=os.path.join(W,f)
   if os.path.exists(p):
     n=len(re.findall(r'[Ss]elamento',open(p,encoding='utf8').read()))

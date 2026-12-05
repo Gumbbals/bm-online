@@ -1,39 +1,103 @@
 [
- {"d":"2026-12-05","st":"plan","pt":{"t":"Planejado para a próxima revisão","i":[
-  "Volume I · Caminho do Tolo, Seq. 8 · Palhaço: Intuição de Perigo Imediato vira o aprimoramento Pressentimento de Perigo (aprimorado) e substitui a versão da Seq. 9. Relato de Kajmil.",
-  "Livro de Regras · Tabela 6.12: a coluna passa a se chamar \"Grande Antigo (título que dá nome ao grupo)\", com nota. No site já está assim. Relato de Dante.",
-  "Livro de Regras · Acomodar uma Sefirah: meta de 30 sucessos, um teste por sessão ou grande momento da história, +1d por Âncora dedicada viva, e a Falha Catastrófica corta pela metade o acumulado. Relato de P0komon1.",
-  "Livro de Regras · Vantagens: o bônus da vantagem de frieza (EN: Cold) passa para Sabedoria, o atributo da cogitação. Relato de Nyarlathotep.",
-  "Regra provisória: quando o quadro \"Atributos e tetos\" não bater com o texto da Sequência, use a regra de classificação e a de resolução de conflitos. Relato de ARoyalidiot."]},
-  "en":{"t":"Planned for the next revision","i":[
-  "Volume I · Fool Pathway, Seq. 8 · Clown: Immediate Danger Intuition becomes the enhancement Danger Premonition (enhanced) and replaces the Seq. 9 version. Reported by Kajmil.",
-  "Rulebook · Table 6.12: the column becomes \"Great Old One (title that names the group)\", with a note. Already live on the website. Reported by Dante.",
-  "Rulebook · Accommodating a Sefirah: 30 successes, one roll per session or major story beat, +1d per dedicated Anchor still alive, and a Catastrophic Failure halves the accumulated successes. Reported by P0komon1.",
-  "Rulebook · Advantages: Cold's bonus moves to Wisdom, the attribute cogitation uses. Reported by Nyarlathotep.",
-  "English edition: ability wording switches from he/him to they/them, except where the Pathway forces a gender. Reported by Kajmil.",
-  "Interim ruling: when an \"Attributes and caps\" box doesn't match the Sequence text, use the classification rule and the rule for resolving conflicts. Reported by ARoyalidiot."]}},
- {"d":"2026-12-05","st":"done","pt":{"t":"Já nos PDFs (arquivos de 20 e 21/11)","i":[
-  "Livro de Regras, Cap. 7 + Volume III, Cap. 3: a faixa de uso e a contaminação seguem a Sequência dos efeitos do artefato; o Grau mede o perigo. O quadro de faixa de uso mudou em 17 fichas. Relato de andou.",
-  "Livro de Regras 1.2 · Tabela dos Grandes Antigos: Escuridão Eterna, Deusa da Origem, Chave da Luz e A Anarquia no lugar de lugares e vontades ligados à Sefirah. Relato de Nyarlathotep.",
-  "Volume I · Caminho da Escuridão, Seq. 1 · Cavaleiro da Desgraça: o teto de três vale só para os Anjos de Sequência 1. Relato de Dante."]},
-  "en":{"t":"Already in the PDFs (files of Nov 20–21)","i":[
-  "Rulebook, Ch. 7 + Volume III, Ch. 3: the usage tier and contamination follow the Sequence of the artifact's effects; the Grade measures danger. The Usage tier box changed on 17 sheets. Reported by andou.",
-  "Rulebook 1.2 · Great Old Ones table: Eternal Darkness, Goddess of Origin, Key of Light and The Anarchy replace places and wills tied to the Sefirah. Reported by Nyarlathotep.",
-  "Volume I · Darkness Pathway, Seq. 1 · Knight of Misfortune: the cap of three applies only to Sequence 1 Angels. Reported by Dante."]}},
- {"d":"2026-11-19","st":"done","pt":{"t":"Livro de Regras e Volume I","i":[
-  "Antecedente Espiritualidade (Cap. 3): na criação, até 5 níveis comprados; a Sequência dá o próprio valor; vale sempre o maior, sem somar.",
-  "Atendente dos Mistérios (Volume I, Seq. 1): a cidade de marionetes é o ritual da Sequência 1; o da Sequência 0 é enganar o tempo, a história ou o destino uma vez."]},
-  "en":{"t":"Rulebook and Volume I","i":[
-  "Spirituality background (Ch. 3): up to 5 purchased levels at creation; the Sequence gives its own value; the higher one applies, never the sum.",
-  "Attendant of Mysteries (Volume I, Seq. 1): the marionette town is the Sequence 1 ritual; the Sequence 0 ritual is fooling time, history or fate once."]}},
- {"d":"2026-11-18","st":"done","pt":{"t":"Rituais de avanço na Sequência errada","i":["Volumes I e II: rituais de avanço que estavam atribuídos à Sequência errada (entre eles Alquimista do Paragon, Viajante e Andarilho) foram movidos para a Sequência certa."]},
-  "en":{"t":"Advancement rituals in the wrong Sequence","i":["Volumes I and II: advancement rituals assigned to the wrong Sequence (among them the Paragon's Alchemist, Traveler and Wanderer) moved to the right Sequence."]}},
- {"d":"2026-11-17","st":"done","pt":{"t":"Valores de Espiritualidade e Integridade","i":[
-  "Volume II: valores de Espiritualidade no texto de Sequências do Acorrentado, do Imperador Negro e do Abismo ajustados ao perfil do Caminho (vale a Tabela 4.5).",
-  "A condição Espancado, que não existe nas regras, foi trocada por Aleijado.",
-  "Quadros \"Atributos e tetos\" passam a repetir o aumento completo de atributos descrito na Sequência."]},
-  "en":{"t":"Spirituality and Integrity values","i":[
-  "Volume II: Spirituality values in the Sequence text of the Chained, Black Emperor and Abyss Pathways now match the Pathway profile (Table 4.5 prevails).",
-  "The Beaten condition, which doesn't exist in the rules, was replaced by Crippled.",
-  "\"Attributes and caps\" boxes now repeat the full attribute increase described in the Sequence."]}}
+ {
+  "d": "2026-12-05",
+  "st": "plan",
+  "pt": {
+   "t": "Planejado para a próxima revisão",
+   "i": [
+    "Volume I · Caminho do Tolo, Seq. 8 · Palhaço: Intuição de Perigo Imediato vira o aprimoramento Pressentimento de Perigo (aprimorado) e substitui a versão da Seq. 9. Relato de Kajmil.",
+    "Livro de Regras · Tabela 6.12: a coluna passa a se chamar \"Grande Antigo (título que dá nome ao grupo)\", com nota. No site já está assim. Relato de Dante.",
+    "Livro de Regras · Acomodar uma Sefirah: meta de 30 sucessos, um teste por sessão ou grande momento da história, +1d por Âncora dedicada viva, e a Falha Catastrófica corta pela metade o acumulado. Relato de P0komon1.",
+    "Livro de Regras · Vantagens: o bônus da vantagem de frieza (EN: Cold) passa para Sabedoria, o atributo da cogitação. Relato de Nyarlathotep.",
+    "Regra provisória: quando o quadro \"Atributos e tetos\" não bater com o texto da Sequência, use a regra de classificação e a de resolução de conflitos. Relato de ARoyalidiot.",
+    "Volumes I e II (PT) · o termo \"selamento\" passa a \"selagem\", o termo oficial do sistema, com a concordância ajustada (\"a selagem\", \"selagens místicas\"). No site já está assim."
+   ]
+  },
+  "en": {
+   "t": "Planned for the next revision",
+   "i": [
+    "Volume I · Fool Pathway, Seq. 8 · Clown: Immediate Danger Intuition becomes the enhancement Danger Premonition (enhanced) and replaces the Seq. 9 version. Reported by Kajmil.",
+    "Rulebook · Table 6.12: the column becomes \"Great Old One (title that names the group)\", with a note. Already live on the website. Reported by Dante.",
+    "Rulebook · Accommodating a Sefirah: 30 successes, one roll per session or major story beat, +1d per dedicated Anchor still alive, and a Catastrophic Failure halves the accumulated successes. Reported by P0komon1.",
+    "Rulebook · Advantages: Cold's bonus moves to Wisdom, the attribute cogitation uses. Reported by Nyarlathotep.",
+    "English edition: ability wording switches from he/him to they/them, except where the Pathway forces a gender. Reported by Kajmil.",
+    "Interim ruling: when an \"Attributes and caps\" box doesn't match the Sequence text, use the classification rule and the rule for resolving conflicts. Reported by ARoyalidiot.",
+    "Volumes I and II (PT edition) · the term \"selamento\" becomes \"selagem\", the system's official term, with agreement adjusted. The site already uses it. The English edition (\"sealing\") does not change."
+   ]
+  }
+ },
+ {
+  "d": "2026-12-05",
+  "st": "done",
+  "pt": {
+   "t": "Já nos PDFs (arquivos de 20 e 21/11)",
+   "i": [
+    "Livro de Regras, Cap. 7 + Volume III, Cap. 3: a faixa de uso e a contaminação seguem a Sequência dos efeitos do artefato; o Grau mede o perigo. O quadro de faixa de uso mudou em 17 fichas. Relato de andou.",
+    "Livro de Regras 1.2 · Tabela dos Grandes Antigos: Escuridão Eterna, Deusa da Origem, Chave da Luz e A Anarquia no lugar de lugares e vontades ligados à Sefirah. Relato de Nyarlathotep.",
+    "Volume I · Caminho da Escuridão, Seq. 1 · Cavaleiro da Desgraça: o teto de três vale só para os Anjos de Sequência 1. Relato de Dante."
+   ]
+  },
+  "en": {
+   "t": "Already in the PDFs (files of Nov 20–21)",
+   "i": [
+    "Rulebook, Ch. 7 + Volume III, Ch. 3: the usage tier and contamination follow the Sequence of the artifact's effects; the Grade measures danger. The Usage tier box changed on 17 sheets. Reported by andou.",
+    "Rulebook 1.2 · Great Old Ones table: Eternal Darkness, Goddess of Origin, Key of Light and The Anarchy replace places and wills tied to the Sefirah. Reported by Nyarlathotep.",
+    "Volume I · Darkness Pathway, Seq. 1 · Knight of Misfortune: the cap of three applies only to Sequence 1 Angels. Reported by Dante."
+   ]
+  }
+ },
+ {
+  "d": "2026-11-19",
+  "st": "done",
+  "pt": {
+   "t": "Livro de Regras e Volume I",
+   "i": [
+    "Antecedente Espiritualidade (Cap. 3): na criação, até 5 níveis comprados; a Sequência dá o próprio valor; vale sempre o maior, sem somar.",
+    "Atendente dos Mistérios (Volume I, Seq. 1): a cidade de marionetes é o ritual da Sequência 1; o da Sequência 0 é enganar o tempo, a história ou o destino uma vez."
+   ]
+  },
+  "en": {
+   "t": "Rulebook and Volume I",
+   "i": [
+    "Spirituality background (Ch. 3): up to 5 purchased levels at creation; the Sequence gives its own value; the higher one applies, never the sum.",
+    "Attendant of Mysteries (Volume I, Seq. 1): the marionette town is the Sequence 1 ritual; the Sequence 0 ritual is fooling time, history or fate once."
+   ]
+  }
+ },
+ {
+  "d": "2026-11-18",
+  "st": "done",
+  "pt": {
+   "t": "Rituais de avanço na Sequência errada",
+   "i": [
+    "Volumes I e II: rituais de avanço que estavam atribuídos à Sequência errada (entre eles Alquimista do Paragon, Viajante e Andarilho) foram movidos para a Sequência certa."
+   ]
+  },
+  "en": {
+   "t": "Advancement rituals in the wrong Sequence",
+   "i": [
+    "Volumes I and II: advancement rituals assigned to the wrong Sequence (among them the Paragon's Alchemist, Traveler and Wanderer) moved to the right Sequence."
+   ]
+  }
+ },
+ {
+  "d": "2026-11-17",
+  "st": "done",
+  "pt": {
+   "t": "Valores de Espiritualidade e Integridade",
+   "i": [
+    "Volume II: valores de Espiritualidade no texto de Sequências do Acorrentado, do Imperador Negro e do Abismo ajustados ao perfil do Caminho (vale a Tabela 4.5).",
+    "A condição Espancado, que não existe nas regras, foi trocada por Aleijado.",
+    "Quadros \"Atributos e tetos\" passam a repetir o aumento completo de atributos descrito na Sequência."
+   ]
+  },
+  "en": {
+   "t": "Spirituality and Integrity values",
+   "i": [
+    "Volume II: Spirituality values in the Sequence text of the Chained, Black Emperor and Abyss Pathways now match the Pathway profile (Table 4.5 prevails).",
+    "The Beaten condition, which doesn't exist in the rules, was replaced by Crippled.",
+    "\"Attributes and caps\" boxes now repeat the full attribute increase described in the Sequence."
+   ]
+  }
+ }
 ]

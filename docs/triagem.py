@@ -67,6 +67,7 @@ put('Feito (bm-v31)',[384,400],'Aviso do Mestre e link do canal no Discord no to
 put('Feito (bm-v32)',[297,137,172],'Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso')
 put('Feito (bm-v33)',[800],'Tabelas com rolagem lateral focáveis pelo teclado (axe scrollable-region-focusable)')
 put('Feito (bm-v33)',[609],'Próxima sessão marcada pelo Mestre, mostrada no fuso de cada jogador (campanha e ficha)')
+put('Feito (bm-v34)',[730],'Copiar o registro da mesa em texto para o Discord')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  811:'Layout testado a 360 px (equivale a zoom de 400% num monitor de 1440), sem rolagem lateral',813:'Campos com fonte de 1rem (16 px)',900:'Varredura e testes a 360 px de largura',

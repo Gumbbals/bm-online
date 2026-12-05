@@ -728,7 +728,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 727,Sessão de teste para o Mestre treinar o painel sem afetar a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 728,Desfazer ações do Mestre no painel.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 729,Registro de quem mudou o quê na campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
-730,Exportar o log da sessão em texto para postar no Discord.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
+730,Exportar o log da sessão em texto para postar no Discord.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v34),,Copiar o registro da mesa em texto para o Discord
 731,Carregar NPCs e wiki só quando o Mestre abre a aba.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
 732,Paginação no log de sessões antigas.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
 733,Imagens da campanha com limite de tamanho e conversão para WebP no envio.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
@@ -809,9 +809,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 808,Símbolos de Caminho com o nome do Caminho como texto alternativo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Símbolos de Caminho com o nome como rótulo (aria-label)
 809,Respeitar `prefers-reduced-motion` em todo o site.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,prefers-reduced-motion
 810,Alvos de toque com pelo menos 44 px no celular.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Alvos de 44 px
-811,Zoom de 200% sem quebrar a ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+811,Zoom de 200% sem quebrar a ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,"Layout testado a 360 px (equivale a zoom de 400% num monitor de 1440), sem rolagem lateral"
 812,"Não usar só cor para indicar dano, sucesso ou erro.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v24),,Integridade na metade ou menos com cor e etiqueta em texto
-813,"Fonte com tamanho mínimo de 16 px em campos, para o iPhone não dar zoom sozinho.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+813,"Fonte com tamanho mínimo de 16 px em campos, para o iPhone não dar zoom sozinho.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Campos com fonte de 1rem (16 px)
 814,Modo de alto contraste opcional.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 816,Espaçamento de linha ajustável no compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v30),,Compêndio: tamanho do texto e espaçamento de linha ajustáveis
@@ -898,7 +898,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 897,"Tela não apaga durante a sessão, se o jogador ligar (Wake Lock).","Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Wake Lock no modo sessão (sess.js)
 898,Vibração curta opcional ao rolar.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 899,"Tabelas do compêndio com rolagem horizontal própria, sem rolar a página.","Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Tabelas com rolagem horizontal própria (.tw)
-900,Testar em iPhone SE (375 px) e Android de 360 px.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+900,Testar em iPhone SE (375 px) e Android de 360 px.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Varredura e testes a 360 px de largura
 901,Modo paisagem do tablet com duas colunas.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 902,Campos de texto que não ficam atrás do teclado virtual.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 903,"Barra de rolagem de índice nas listas longas (Caminhos, Artefatos).","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,

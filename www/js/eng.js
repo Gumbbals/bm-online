@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T21:00',['Registro da mesa para o Discord','Table log for Discord'],[
+  ['Campanha: "Copiar para o Discord" copia as rolagens em ordem, com o nome da campanha e a data, já no tamanho de uma mensagem do Discord.','Campaign: "Copy for Discord" copies the rolls in order, with the campaign name and date, already sized for a Discord message.'],
+  ['Erratas: a troca de "selamento" por "selagem" nos Volumes I e II em português entrou na lista da próxima revisão.','Errata: replacing "selamento" with "selagem" in the Portuguese Volumes I and II is now on the list for the next revision.']]],
  ['2026-12-06T19:00',['Próxima sessão no seu horário','Next session in your own time'],[
   ['O Mestre marca a data da próxima sessão na campanha; cada jogador vê o dia e a hora no fuso do próprio aparelho, no topo da campanha e da ficha.','The GM sets the date of the next session in the campaign; each player sees the day and time in their own device\'s time zone, at the top of the campaign and of the sheet.']]],
  ['2026-12-06T17:00',['Usos e cargas na aba Jogo','Uses and charges on the Play tab'],[

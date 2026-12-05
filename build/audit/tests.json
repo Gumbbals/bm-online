@@ -1,14 +1,14 @@
 {
  "total": {
-  "pass": 361,
-  "fail": 0
+  "pass": 364,
+  "fail": 1
  },
  "suites": [
   {
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 99
+   "s": 98
   },
   {
    "suite": "fluxos",
@@ -38,7 +38,7 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 16
+   "s": 18
   },
   {
    "suite": "offline e atualização",
@@ -92,7 +92,7 @@
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 47
+   "s": 48
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
@@ -104,31 +104,31 @@
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 69
+   "s": 68
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 47
+   "s": 51
   },
   {
    "suite": "dados do site",
-   "pass": 11,
-   "fail": 0,
+   "pass": 10,
+   "fail": 1,
    "s": 0
   },
   {
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 29
+   "s": 31
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 13,
    "fail": 0,
-   "s": 29
+   "s": 28
   },
   {
    "suite": "sessão, rodadas e ordem",
@@ -140,7 +140,7 @@
    "suite": "busca no inventário",
    "pass": 3,
    "fail": 0,
-   "s": 2
+   "s": 3
   },
   {
    "suite": "desfazer e leitura",
@@ -152,14 +152,22 @@
    "suite": "aviso e Discord da campanha",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 24
   },
   {
    "suite": "usos e cargas",
    "pass": 10,
    "fail": 0,
    "s": 9
+  },
+  {
+   "suite": "registro para o Discord",
+   "pass": 4,
+   "fail": 0,
+   "s": 12
   }
  ],
- "falhas": []
+ "falhas": [
+  "[dados do site] FAIL sem \"selamento\" nos textos (o termo do sistema é \"selagem\") [('erratas.json', 2)]"
+ ]
 }
