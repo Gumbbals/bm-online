@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 78,
+  "pass": 123,
   "fail": 0
  },
  "suites": [
@@ -8,7 +8,7 @@
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 11
+   "s": 12
   },
   {
    "suite": "não regredir",
@@ -23,10 +23,10 @@
    "s": 3
   },
   {
-   "suite": "acessibilidade e roteiro",
-   "pass": 10,
+   "suite": "Novidades, faixa e traduções",
+   "pass": 24,
    "fail": 0,
-   "s": 6
+   "s": 7
   },
   {
    "suite": "títulos e origem",
@@ -41,10 +41,34 @@
    "s": 4
   },
   {
-   "suite": "cabeçalho, papel e CLS",
-   "pass": 19,
+   "suite": "Diário automático",
+   "pass": 9,
    "fail": 0,
-   "s": 24
+   "s": 12
+  },
+  {
+   "suite": "enquetes da mesa",
+   "pass": 12,
+   "fail": 0,
+   "s": 19
+  },
+  {
+   "suite": "atributos com dez pontos",
+   "pass": 11,
+   "fail": 0,
+   "s": 3
+  },
+  {
+   "suite": "dados de bônus por situação",
+   "pass": 10,
+   "fail": 0,
+   "s": 13
+  },
+  {
+   "suite": "pedido de rolagem",
+   "pass": 8,
+   "fail": 0,
+   "s": 40
   }
  ],
  "falhas": []

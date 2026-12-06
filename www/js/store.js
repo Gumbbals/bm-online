@@ -162,6 +162,8 @@ export async function updateCampaign(id,patch){need();await FB.updateDoc(FB.doc(
 export async function deleteCampaign(c){
  need();const b=FB.writeBatch(db);b.delete(FB.doc(db,'codes',c.code));b.delete(FB.doc(db,'campaigns',c.id));b.delete(FB.doc(db,'users',U.uid,'camps',c.id));await b.commit();
 }
+// Enquete (itens 667 e 701): um documento do registro com até 5 opções; o voto usa a chave rx do próprio membro, já permitida pela regra.
+export async function addPoll(campId,q,opts){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:'',kind:'poll',opts:opts.slice(0,5).map(x=>String(x).slice(0,80)),text:String(q).slice(0,300),at:FB.serverTimestamp()})}
 export async function addRoll(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:char||'',text:String(text).slice(0,600),at:FB.serverTimestamp()})}
 export function watchRolls(campId,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'rolls'),FB.orderBy('at','desc'),FB.limit(60)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
 export async function getNotes(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','notes'));return d.exists()?d.data().text||'':''}

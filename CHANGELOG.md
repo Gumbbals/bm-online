@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v85 (2026-12-06)
+
+- Campanha: enquetes entre jogadores (`store.addPoll`, documento `rolls` com `kind:'poll'`, voto pela reação do próprio jogador) para data da próxima sessão e próximo destino (667, 701).
+- Campanha: pedido de rolagem do Mestre (`req` no documento da campanha) para um ou todos, com parada sugerida; o botão na mesa ao vivo abre a ficha embutida e rola por `bmRoll` (`build/bridge.js`) (389, 621).
+- Ficha, Construção: atributos com dez pontos (`attrDots`), bônus de Sequência e teto marcados na barra, pontos acima do máximo de criação desativados (122); no celular o subtítulo dos cartões vai para a linha de baixo.
+- Ficha: dados de bônus por situação (`bonuses`): “+Nd on/to <nomes> rolls/tests” lido do texto das habilidades já obtidas, em todos os Caminhos e trechos de Permutabilidade, só quando todos os nomes são atributos ou habilidades válidos; selo “+Nd” com explicação ao passar o mouse ou focar (frase traduzida em PT), fixa no rodapé no celular. Corrige a falta de `ablNeed` (os textos das habilidades carregam sob demanda).
+- `build/t_v113.py`, `t_v114.py`, `t_v115.py`, `t_v116.py`.
+
 ## bm-v84 (2026-12-06)
 
 - Ficha, aba Imprimir: cartões das habilidades da Sequência atual (`S._pcards`, `.pcard` 63 × 88 mm na impressão, texto a 9 pt e altura que cresce para não cortar) e “Só os cartões” (`S._ponly`) (195, 196).

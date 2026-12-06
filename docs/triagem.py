@@ -167,6 +167,9 @@ put('Feito (bm-v81)',[814,815,858],'Alto contraste, fonte de leitura fácil (Atk
 put('Feito (bm-v82)',[177],'Diário com entradas automáticas no avanço de Sequência e na descida da Escada, no idioma da ficha (t_v111.py).')
 put('Feito (bm-v83)',[374,375,777],'Prévia das próximas Sequências com nomes das habilidades novas e aprimoradas (t_v111.py).')
 put('Feito (bm-v84)',[195,196],'Cartões de habilidade da Sequência atual em tamanho de baralho, com opção de imprimir só eles (t_v112.py).')
+put('Feito (bm-v85)',[667,701],'Enquetes entre jogadores na campanha, com voto pela reação de cada um (t_v113.py).')
+put('Feito (bm-v85)',[389,621],'Pedido de rolagem do Mestre para um ou todos, com parada sugerida; o jogador rola pela própria ficha (t_v114.py).')
+put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

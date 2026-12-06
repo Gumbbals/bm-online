@@ -306,6 +306,21 @@ header{overflow-x:clip}
 .pch{display:flex;justify-content:space-between;gap:6px;align-items:start}.pch .tag{flex-shrink:0}.pct{font-size:var(--bm-fs-sm);line-height:1.4;overflow:hidden}
 @media print{.pcards{display:flex;flex-wrap:wrap;gap:3mm}.pcard{width:63mm;min-height:88mm;height:auto;border:.3mm solid #000;border-radius:2mm;padding:3mm;break-inside:avoid;page-break-inside:avoid}.pct{font-size:9pt;line-height:1.25;overflow:visible}.pch b{font-size:10pt}.pcs{font-size:9pt}
  .ponly>.pv{display:none!important}.pcardsw{break-before:page}.ponly .pcardsw{break-before:auto}}
+/* Atributos com dez pontos (vão até 10) */
+.dots.d10{gap:0;flex-wrap:nowrap}.dots.d10 button{width:20px}.dots.d10 i{width:12px;height:12px}
+.dots.d10 i.b{background:rgba(var(--bm-gold-rgb),.35);border-color:var(--gold-hi,#e6c88a)}
+.dots.d10 button:disabled{cursor:default}.dots.d10 button:nth-child(5){margin-right:5px}
+@media (max-width:420px){.dots.d10 button{width:17px}.dots.d10 i{width:11px;height:11px}}
+/* Celular: o subtítulo do cartão desce para a linha de baixo em vez de virar uma coluna estreita */
+@media (max-width:600px){.card h2{flex-wrap:wrap}.card h2>.sm{order:3;flex-basis:100%;letter-spacing:.04em}}
+/* Bônus por situação ao lado do nome, com explicação ao passar o mouse ou tocar */
+.bons{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.bonb{position:relative;min-height:0;padding:0 5px;height:20px;font:600 11px/18px var(--body,serif);border:1px solid var(--gold);border-radius:999px;background:rgba(var(--bm-gold-rgb),.12);color:var(--gold);cursor:help}
+.btip{display:none;position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:min(300px,80vw);padding:10px 12px;background:var(--bm-panel2,#1d1e2e);color:var(--ink);border:1px solid var(--gold);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);text-align:left;font-weight:400;font-size:var(--bm-fs-sm);line-height:1.45;white-space:normal}
+.btip>*{display:block}.btip .bts{margin:6px 0;font-style:italic}
+.bonb:hover .btip,.bonb:focus .btip,.bonb:focus-within .btip{display:block}
+@media (max-width:600px){.btip{position:fixed;left:12px;right:12px;top:auto;bottom:16px;width:auto}}
+@media print{.bons{display:none}}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -394,6 +409,25 @@ const GRP=[['Sefirah Castle','Lord of Mysteries',['Fool','Door','Error']],['Chao
 const grpOf=p=>GRP.find(g=>g[2].includes(p))||GRP[0];
 const origin=()=>(S.perm&&S.perm.length)?S.perm[0].from:S.path;
 const owned=()=>{const o=[];(S.perm||[]).forEach(x=>{if(!o.includes(x.from))o.push(x.from)});if(!o.includes(S.path))o.push(S.path);return o};
+// Dados de bônus por situação (“+1d em Atletismo…”), tirados do texto das habilidades que o personagem já tem, em todos os Caminhos.
+// Só entra o que o texto diz de forma explícita: “+Nd on/to <nomes> roll/test”, com todos os nomes válidos; o resto fica de fora.
+const BNAMES=new Set([...Object.values(ATTR).flat(),...Object.values(ABIL).flat()]);
+function bonuses(d){const out={};if(d.seq===null)return out;
+ segs(d.seq).forEach(g=>{ablNeed(g.p);const A=ABL[g.p]||{};for(let q=g.top;q>=g.bot;q--)(A[q]||[]).forEach(ab=>{const t=String(ab[3]||'');const rx=/\+(\d+)d (?:on|to) ([^.;:]*?) (?:rolls?|tests?)\b/g;let m,k=0;
+  while((m=rx.exec(t))){k++;const parts=m[2].replace(/^(?:all|any|every) /i,'').split(/,? (?:and|or) |, /).map(x=>x.trim()).filter(Boolean);
+   if(!parts.length||!parts.every(x=>BNAMES.has(x)))continue;
+   const st=t.lastIndexOf('. ',m.index)+1,en=t.indexOf('.',m.index+m[0].length);const sent=t.slice(st,en<0?t.length:en+1).trim();
+   parts.forEach(x=>{(out[x]=out[x]||[]).push({n:+m[1],src:ab[1],p:g.p,q,sent,k,full:t})})}})});
+ return out}
+// Frase do bônus no idioma da ficha: em PT, pega a frase da tradução que tem o mesmo k-ésimo “+Nd”; se não bater, mostra só a fonte.
+function bonusTip(b){let s=b.sent;try{const pt0=localStorage.getItem('bm-sheet-lang')==='pt';
+ // a tradução chega depois do primeiro desenho: redesenha uma vez quando ela estiver pronta
+ if(pt0&&!window.BM_tr&&!bonusTip.w){bonusTip.w=1;let n=0;const iv=setInterval(()=>{if(window.BM_tr||++n>50){clearInterval(iv);if(window.BM_tr)render()}},200)}
+ if(pt0&&window.BM_tr){const pt=window.BM_tr(b.full);if(pt&&pt!==b.full){const hits=[...pt.matchAll(/\+\d+d\b/g)];const h=hits[b.k-1];
+  if(h&&h[0]===`+${b.n}d`){const st=pt.lastIndexOf('. ',h.index)+1,en=pt.indexOf('.',h.index);s=pt.slice(st,en<0?pt.length:en+1).trim()}else s=''}}}catch(e){}
+ return s}
+const bonusH=(BN,x)=>{const L=BN[x];if(!L||!L.length)return '';const sh=L.slice(0,3);
+ return `<span class="bons">${sh.map((b,i)=>{const tip=bonusTip(b);return `<button type="button" class="bonb" data-bon="${esc(x)}:${i}" aria-label="+${b.n}d: ${esc(b.src)}, Sequence ${b.q}. ${esc(tip)}"><span aria-hidden="true">+${b.n}d</span><span class="btip" role="tooltip"><span><b>${esc(b.src)}</b> · Sequence ${b.q}</span>${tip?`<span class="bts" data-noi18n>${esc(tip)}</span>`:''}<span class="sm">Only when the situation in the text applies; add it in the roller with “Bonus dice”.</span></span></button>`}).join('')}${L.length>3?`<span class="sm">+${L.length-3}</span>`:''}</span>`};
 function segs(seq){const L=[];let top=9;(S.perm||[]).forEach(x=>{L.push({p:x.from,top,bot:x.dr?x.at+1:x.at});top=x.at});L.push({p:S.path,top,bot:seq});return L}
 const route=()=>[...(S.perm||[]).map(x=>x.from),S.path].map(esc).join(' → ');
 // Permutabilidade: da Sequência 4 em diante; o grupo do Senhor dos Mistérios (Tolo, Porta, Erro) só a partir da Sequência 3.
@@ -482,15 +516,18 @@ function build(d){
  const pathOpts=P.map(p=>`<option ${p[0]===S.path?'selected':''}>${p[0]}</option>`).join('');
  const archOpts=v=>'<option value="">—</option>'+ARCH.map(a=>`<option ${a[0]===v?'selected':''}>${a[0]}</option>`).join('');
  const trig=v=>{const a=ARCH.find(x=>x[0]===v);return a?`<div class="sm">Trigger: ${esc(a[1])}</div>`:''};
- const capA=a=>S.giftA===a?6:5;
+ const capA=a=>S.giftA===a?6:5;const BN=bonuses(d);
+ // Atributos vão até 10: dez pontos — cheios = pontos de criação, dourados vazados = Sequência, habilidades e extra,
+ // vazios = espaço até o teto atual, tracejados = acima do teto. Clicar só mexe nos pontos de criação (até 5, ou 6 no Dom).
+ const attrDots=a=>{const base=S.attr[a]||0,fin=d.fin(a),ce=d.ceil(a),cap=capA(a);return `<span class="dots d10" role="group" aria-label="${a} ${fin} / ${ce}">${Array.from({length:10},(_,i)=>{const v=i+1,cls=i<base?'f':i<fin?'b':i>=ce?'x':'';return `<button data-dot="attr:${a}" data-v="${v}" data-min="1" ${v>cap?'disabled':''} aria-label="${a} ${v}"><i class="${cls}"></i></button>`}).join('')}</span>`};
  const attrCard=Object.entries(ATTR).map(([g,list])=>{const r=d.ag[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const role=a===d.pri?'<span class="tag">Primary</span>':a===d.sec?'<span class="tag">Secondary</span>':'';
-   return `<div class="row"><span class="n">${a} ${role}</span>${dots('attr:'+a,S.attr[a],capA(a),1)}</div>
+   return `<div class="row"><span class="n">${a} ${role}${bonusH(BN,a)}</span>${attrDots(a)}</div>
    <div class="row sm"><span class="n">Sequence +${d.inc(a)}${d.efx(a)?` · <span title="${esc(d.efxOn.filter(e=>e.a===a).map(e=>e.src+' (Seq. '+e.q+')').join(', '))}">abilities +${d.efx(a)}</span>`:''} · extra ${step('ex:'+a,+S.ex[a]||0)}</span><span class="v">= <b style="color:var(--ink);font-size:var(--bm-fs-base)">${d.fin(a)}</b> / ${d.ceil(a)}</span></div>`}).join('')}</div>`}).join('');
  const abilCard=Object.entries(ABIL).map(([g,list])=>{const r=d.bg[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const sig=d.sig.includes(a)?` <span class="tag" title="Signature ability">${d.sigRed?'−'+d.sigRed+' diff':'Signature'}</span>`:'';
    const lim=DANGER.includes(a)?dLim(d.seq,a):5;
-   return `<div class="row"><span class="n">${a}${sig}</span>${dots('abil:'+a,S.abil[a],5,0,lim)}</div>`}).join('')}</div>`}).join('');
+   return `<div class="row"><span class="n">${a}${sig}${bonusH(BN,a)}</span>${dots('abil:'+a,S.abil[a],5,0,lim)}</div>`}).join('')}</div>`}).join('');
  const CATN={phys:'Physical',soc:'Social',ment:'Mental',sup:'Supernatural'};
  const rng=it=>it.min===it.max?String(it.min):it.min+'–'+it.max;
  const advRow=(k,x,i)=>{const it=x.id?ADV.find(a=>a.en===x.id):null;const bad=it&&(isNaN(+x.c)||+x.c<it.min||+x.c>it.max);const gi=Math.max(0,+x.g||0);
@@ -1676,6 +1713,10 @@ fitDmg();render();
    render();lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
+  // Pedido de rolagem do Mestre (itens 389 e 621): abre o rolador com a parada pedida e rola
+  if(m.bmRoll&&typeof m.bmRoll==='object'){const q=m.bmRoll;if(location.hash!=='#play')location.hash='#play';render();
+   setTimeout(()=>{const set=(id,v)=>{const x=document.getElementById(id);if(x&&v!=null&&[...x.options].some(o=>o.value===String(v))){x.value=String(v);x.dispatchEvent(new Event('change',{bubbles:true}))}};
+    set('ra',q.a);set('rb',q.ab||'');set('rd',q.d);setTimeout(()=>{const b=document.querySelector('[data-act="roll"]');if(b){b.scrollIntoView({block:'center'});b.click()}},60)},60)}
   if(m.bmGet)post({state:JSON.parse(JSON.stringify(S)),info:info()});
  });
  const st=document.createElement('style');st.textContent=`.bm-wiz header,.bm-wiz .strip,.bm-wiz .foot,.bm-wiz #bmbg{display:none!important}.bm-wiz main{padding-top:12px}.bm-embed #langbtn,.bm-embed .nosite{display:none!important}.bm-wait main{opacity:.55;transition:opacity .2s}`;document.head.appendChild(st);

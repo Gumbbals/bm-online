@@ -120,7 +120,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 119,"Contagem simples de tempo médio por passo, só para o projeto saber onde as pessoas travam (anônimo, opcional).",Criação guiada (61–120),Detalhes que evitam erro,Descartado,,"Mede tempo por passo: conta como rastreio; restrição ""nenhum rastreador"""
 120,"Tela final com ""Compartilhar ficha"" e ""Enviar ao Mestre"" lado a lado.",Criação guiada (61–120),Detalhes que evitam erro,Feito (bm-v71),,"Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py)."
 121,"Mostrar ao lado de cada atributo de onde vem cada ponto: base, Sequência, Vantagem, item.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Card ""Ganhos de atributo das habilidades"""
-122,"Teto do atributo desenhado como uma marca na própria barra de pontos, não só como número.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+122,"Teto do atributo desenhado como uma marca na própria barra de pontos, não só como número.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v85),,"Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py)."
 123,Histórico de avanço: cada Sequência alcançada com a data e a sessão em que aconteceu.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
 124,"Botão ""Avançar de Sequência"" que mostra antes o que muda (habilidades, Espiritualidade, Integridade, tetos) e pede confirmação.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 125,"Desfazer o último avanço dentro de 24 horas, para corrigir clique errado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
@@ -387,7 +387,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 386,"Mostrar aliados da mesa com Integridade resumida, se a campanha permitir.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 387,Iniciativa da campanha visível na ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v75),,"Campanha: cena atual, regras da casa com selo, música por link externo e documento revelado na hora certa, na campanha e na ficha (t_v105.py)."
 388,"Bloquear edição de atributos durante a sessão, se o Mestre ligar.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
-389,"Pedido de rolagem do Mestre (""todos, Percepção + Prontidão"") abre na ficha de cada jogador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+389,"Pedido de rolagem do Mestre (""todos, Percepção + Prontidão"") abre na ficha de cada jogador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v85),,"Pedido de rolagem do Mestre para um ou todos, com parada sugerida; o jogador rola pela própria ficha (t_v114.py)."
 390,Rolagem secreta enviada só ao Mestre.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 391,Itens entregues pelo Mestre caem direto no inventário.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 392,Pistas entregues pelo Mestre caem no Diário.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
@@ -619,7 +619,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 618,Adicionar NPCs e ameaças à iniciativa a partir das fichas de ameaça dos Volumes.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 619,Aplicar dano ou condição a vários alvos de uma vez.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v79),,"Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py)."
 620,Contador de rodadas com efeitos que expiram sozinhos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v79),,"Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py)."
-621,Pedir rolagem a um ou a todos os jogadores com parada sugerida.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+621,Pedir rolagem a um ou a todos os jogadores com parada sugerida.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v85),,"Pedido de rolagem do Mestre para um ou todos, com parada sugerida; o jogador rola pela própria ficha (t_v114.py)."
 622,Rolagem secreta do Mestre com resultado só para ele.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 623,Notas da sessão do Mestre com marcador de tempo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v52),,Notas do Mestre com marcador de hora
 624,"Lista de cenas planejadas com estado (pronta, jogada, pulada).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v78),,"Planejamento do Mestre: dez listas privadas com busca, estados, tags, aparições e soma de Transgressão (t_v107.py)."
@@ -665,7 +665,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 664,"Wiki da campanha simples, com páginas linkáveis entre si.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,Feito (bm-v39),,"Wiki da mesa com páginas ligadas por [[Título]] (lugares, pessoas, fatos)"
 665,Páginas da wiki visíveis só para o Mestre até serem reveladas.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 666,"Diário compartilhado da mesa, escrito por qualquer jogador.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
-667,"Votação rápida entre jogadores (próximo destino), opcional.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
+667,"Votação rápida entre jogadores (próximo destino), opcional.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,Feito (bm-v85),,"Enquetes entre jogadores na campanha, com voto pela reação de cada um (t_v113.py)."
 668,Galeria de imagens da campanha com créditos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 669,"Exportar a campanha inteira (wiki, NPCs, diário) num arquivo.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 670,Importar campanha exportada por outro Mestre.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
@@ -699,7 +699,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 698,"Opção de Mestre esconder o degrau da Escada do próprio jogador, para mesas de horror que pedirem.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 699,Registro privado de consentimento do jogador para conteúdo pesado.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 700,Página de recursos de segurança de mesa com links externos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,Feito (bm-v47),,"Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)"
-701,Enquete de data da próxima sessão entre os jogadores.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
+701,Enquete de data da próxima sessão entre os jogadores.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,Feito (bm-v85),,"Enquetes entre jogadores na campanha, com voto pela reação de cada um (t_v113.py)."
 702,Lista de presença por sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,Feito (bm-v53),,Presença por sessão no painel do Mestre
 703,"Jogadores enviam perguntas ao Mestre entre sessões, num canal da campanha.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 704,"Ações de interlúdio (comprar, pesquisar, treinar) enviadas por formulário e aprovadas pelo Mestre.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,

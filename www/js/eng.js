@@ -388,6 +388,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T17:57',['Bônus de dados à vista, enquetes e pedido de rolagem','Bonus dice at a glance, polls and roll requests'],[
+  ['Na ficha, os atributos agora vão até 10 pontos na barra, com o bônus da Sequência e o teto marcados.','On the sheet, attributes now show up to 10 dots on the bar, with the Sequence bonus and the ceiling marked.'],
+  ['Quando uma habilidade dá dados extras em certas situações (“+1d em testes de Atletismo”), aparece um “+1d” ao lado do atributo ou da habilidade. Passe o mouse ou toque para ver de onde vem e quando vale. Funciona em todos os Caminhos.','When an ability grants extra dice in certain situations (“+1d on Athletics rolls”), a “+1d” appears next to the attribute or ability. Hover or tap it to see where it comes from and when it applies. Works on every pathway.'],
+  ['Na campanha, o Mestre pode abrir enquetes (data da próxima sessão, próximo destino) e pedir uma rolagem a todos; cada jogador rola direto pela própria ficha.','In campaigns, the GM can open polls (next session date, next destination) and ask everyone for a roll; each player rolls straight from their own sheet.']]],
  ['2026-12-06T17:17',['Cartões de habilidade para imprimir','Printable ability cards'],[
   ['Na aba Imprimir, “Cartões de habilidade” acrescenta um cartão por habilidade da Sequência atual, no tamanho de uma carta de baralho, para recortar e levar à mesa. “Só os cartões” imprime apenas eles.','On the Print tab, “Ability cards” adds one card per ability of the current Sequence, the size of a playing card, to cut out and bring to the table. “Only the cards” prints just those.']]],
  ['2026-12-06T17:03',['O que vem nas próximas Sequências','What comes in the next Sequences'],[

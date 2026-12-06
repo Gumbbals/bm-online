@@ -267,7 +267,9 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
   ${!o.local&&!ro?`<button class="btn ghost sm" type="button" id="pub" aria-pressed="${o.pub?'true':'false'}">${esc(o.pub?eng.e().pubStop:eng.e().pubBtn)}</button><button class="btn ghost sm" type="button" id="shw" aria-pressed="${o.pub&&o.show?'true':'false'}" ${o.pub?'':'hidden'}>${esc(o.pub&&o.show?soc.tx().showStop:soc.tx().showBtn)}</button>`:''}
   <span class="status" id="st" data-k="${ro?'':o.local?'local':'saved'}">${ro?'':esc(o.local?s.local:s.saved)}</span></div>
   ${ro?`<div class="notice">${esc(s.ro)}</div>`:''}<div id="cnb"></div><div id="fb"></div>`;
- if(!o.local&&o.campaign&&store.cloud()){import('./camp.js').then(m=>{try{addClean(store.watchCampaign(o.campaign,C=>{m.rememberNext(o.campaign,C);const b=$('#cnb',el);if(b)b.innerHTML=m.campNote(C,o.name)},()=>{}))}catch(e){}}).catch(()=>{})}
+ if(!o.local&&o.campaign&&store.cloud()){Promise.all([import('./camp.js'),core().catch(()=>null)]).then(([m])=>{let CC=null;try{addClean(store.watchCampaign(o.campaign,C=>{CC=C;m.rememberNext(o.campaign,C);const b=$('#cnb',el);if(b)b.innerHTML=m.campNote(C,o.name)},()=>{}))}catch(e){}
+  // “Rolar na minha ficha”: manda o pedido do Mestre para o rolador da ficha aberta
+  const b=$('#cnb',el);if(b)b.addEventListener('click',e=>{if(e.target.closest('[data-rqroll]')&&CC&&CC.req&&window._bmSheet)window._bmSheet.send({bmRoll:CC.req})})}).catch(()=>{})}
  const st=$('#st',el);let timer=null,pending=null,curCamp=o.campaign||null,rev=o.rev??0,held=null;
  const okSt=()=>{qDel(id);st.className='status ok';st.dataset.k=o.local?'local':'saved';st.textContent=o.local?s.local:s.saved};
  const showConflict=()=>{if($('#cf',el))return;const box=document.createElement('div');box.className='notice bad';box.id='cf';box.setAttribute('role','alert');
@@ -292,7 +294,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
   {const b=$('#ntsh',el);if(b)b.onclick=()=>{const pb=$('#pub',el);if(pb){pb.scrollIntoView({block:'center'});pb.focus();pb.classList.add('pulse');setTimeout(()=>pb.classList.remove('pulse'),1600)}}}}
  const sh=mountSheet($('#fb',el),{data:o.data||{},tab:isNew?'play':'build',onState:(state,info)=>{if(ro)return;if(info&&info.ico&&hadIco===false){eng.ev('pic')}hadIco=!!(info&&info.ico);$('#nmh',el).textContent=state.name||t().sheets.unnamed;if(el.isConnected)document.title=(state.name||t().sheets.unnamed)+' · B&M Online';pending={meta:metaOf(info,state),data:state};clearTimeout(timer);timer=setTimeout(flush,1200)},
   onRoll:(text,ch)=>{if(!ro&&curCamp&&store.user())store.addRoll(curCamp,text,ch).catch(e=>console.warn(e))}});
- addClean(()=>{sh.destroy();clearTimeout(timer);flush()});
+ window._bmSheet=sh;addClean(()=>{sh.destroy();clearTimeout(timer);flush()});
  const cp=$('#cp',el);if(cp)cp.onchange=async()=>{const c=camps.find(x=>x.id===cp.value)||null;try{await store.attachSheet(id,c);curCamp=c?c.id:null;toast(c?t().camp.attached:'✓')}catch(e){console.error(e);toast(s.err)}};
  const unload=()=>flush();addEventListener('pagehide',unload);addClean(()=>removeEventListener('pagehide',unload));
  const bu=e=>{if(pending&&!o.local){flush();e.preventDefault();e.returnValue=''}};addEventListener('beforeunload',bu);addClean(()=>removeEventListener('beforeunload',bu));

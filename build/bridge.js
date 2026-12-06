@@ -27,6 +27,10 @@
    render();lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
+  // Pedido de rolagem do Mestre (itens 389 e 621): abre o rolador com a parada pedida e rola
+  if(m.bmRoll&&typeof m.bmRoll==='object'){const q=m.bmRoll;if(location.hash!=='#play')location.hash='#play';render();
+   setTimeout(()=>{const set=(id,v)=>{const x=document.getElementById(id);if(x&&v!=null&&[...x.options].some(o=>o.value===String(v))){x.value=String(v);x.dispatchEvent(new Event('change',{bubbles:true}))}};
+    set('ra',q.a);set('rb',q.ab||'');set('rd',q.d);setTimeout(()=>{const b=document.querySelector('[data-act="roll"]');if(b){b.scrollIntoView({block:'center'});b.click()}},60)},60)}
   if(m.bmGet)post({state:JSON.parse(JSON.stringify(S)),info:info()});
  });
  const st=document.createElement('style');st.textContent=`.bm-wiz header,.bm-wiz .strip,.bm-wiz .foot,.bm-wiz #bmbg{display:none!important}.bm-wiz main{padding-top:12px}.bm-embed #langbtn,.bm-embed .nosite{display:none!important}.bm-wait main{opacity:.55;transition:opacity .2s}`;document.head.appendChild(st);

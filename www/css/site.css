@@ -681,3 +681,7 @@ html.hc{--night:#000;--deep:#000;--panel:#07070b;--panel2:#0e0e15;--ink:#fff;--s
 html.hc body{background:#000}html.hc a{text-decoration:underline}html.hc :focus-visible{outline:3px solid #ffd27a!important;outline-offset:2px}
 html.hc .btn,html.hc button{border-color:rgba(255,255,255,.7)}
 html.easyf{--body:"Atkinson Hyperlegible",Verdana,sans-serif}html.easyf body,html.easyf .prose,html.easyf .acard{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.01em}
+/* Enquetes no registro da mesa */
+.pform{margin:8px 0;display:grid;gap:6px}.poll{display:grid;gap:6px}.popts{display:grid;gap:6px}
+.popt{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:inherit;cursor:pointer;overflow:hidden;min-height:40px}
+.popt[aria-pressed=true]{border-color:var(--gold)}.popt>span{position:relative;z-index:1}.pbar{position:absolute!important;left:0;top:0;bottom:0;background:var(--gold-d);z-index:0!important}
