@@ -772,8 +772,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 771,Trocar de idioma sem recarregar a página.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Troca de idioma sem recarregar
 772,Trocar o idioma mantendo a mesma rota e a mesma posição.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Trocar idioma mantém a rota
 773,Nenhuma palavra em inglês na interface PT: teste automático que procura strings sem tradução.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,Teste t_ptscan.py
-774,Teste que procura chaves faltando no `pt_min.json`.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-775,"Revisão dos textos longos traduzidos por hash, com lista dos que ficaram sem tradução.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+774,Teste que procura chaves faltando no `pt_min.json`.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v44),,build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas
+775,"Revisão dos textos longos traduzidos por hash, com lista dos que ficaram sem tradução.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v44),,build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas
 776,"Nomes oficiais dos termos nos dois idiomas, vindos do glossário, e nunca traduzidos à mão em cada tela.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
 777,"Plural correto (""1 sucesso"", ""2 sucessos"") nas duas línguas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 778,"Números com o separador do idioma (1.000 em PT, 1,000 em EN).","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,

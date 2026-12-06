@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v44 (2026-12-07)
+
+- `build/scan_pt.js`: procura frases em inglês da ficha sem tradução (T, B, A ou N, inteiras ou por frase). 29 traduções novas em `pt_min.json` (ritual, Escada da Perda de Controle com o nome do degrau, cura de dano Agravado, condições, códigos). Criação guiada: os grupos de Caminhos (`fd.json`) são baixados ao abrir a criação, sem redesenhar o passo no meio de um clique (falha intermitente do teste de fluxos). Restam 2 prefixos montados em tempo de execução ("Drank the potion:"), que o tradutor resolve frase a frase.
+
 ## bm-v43 (2026-12-07)
 
 - Ficha, Rolagens rápidas: ★ fixa a parada (`S._qp`, até 8) no topo; `qrList` junta fixas + últimas sem repetir.

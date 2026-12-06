@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T18:00',['Ficha em português mais completa','A more complete Portuguese sheet'],[
+  ['Uma varredura achou 29 frases da ficha que apareciam em inglês na versão em português (ritual, Escada, cura, condições, códigos). Todas traduzidas.','A scan found 29 sheet phrases that showed in English on the Portuguese version (ritual, Ladder, healing, conditions, codes). All translated.']]],
  ['2026-12-07T16:00',['Rolagens rápidas fixas','Pinned quick rolls'],[
   ['Aba Jogo: a ★ ao lado de uma rolagem rápida deixa a parada fixa no topo (até 8); as outras continuam sendo as suas últimas rolagens.','Play tab: the ★ next to a quick roll keeps that pool pinned at the top (up to 8); the others are still your latest rolls.'],
   ['Ficha em português: o aviso de Conhecimento sem pontos e a marca de perícia sem treino agora aparecem traduzidos.','Portuguese sheet: the no-points Knowledge warning and the untrained skill mark are now translated.']]],

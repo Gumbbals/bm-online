@@ -283,6 +283,7 @@ const WKEY='bm-wiz';
 const freePts=i=>{const sum=o=>Object.values(o||{}).reduce((t,x)=>t+Math.max(0,(x.allot||0)-(x.used||0)),0);return {a:sum(i&&i.ag),b:sum(i&&i.ab),g:Math.max(0,((i&&i.bgT)||0)-((i&&i.bgTot)||0))}};
 let _FD=null;
 async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
+ if(!_FD)_FD=fetch('data/fd.json').then(r=>r.json()).then(x=>{_FD=x;return x}).catch(()=>{_FD=null});
  let W;try{W=JSON.parse(localStorage.getItem(WKEY)||'null')}catch(e){}
  const want=args[0]&&S.P.some(x=>x[0]===args[0])?args[0]:null;
  if(!W||!W.d||want)W={step:want?1:0,d:{tier:'Low Sequence',path:want||'Fool',buy:0,det:1,detT:1}};
@@ -316,7 +317,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
   if(st===1){const p=S.P.find(x=>x[0]===d.path)||S.P[0];
    // grupos de Caminhos (mesma tabela da ficha, em data/fd.json); sem o arquivo, a lista segue na ordem de sempre
    // sem esperar: se os grupos ainda não chegaram, desenha na ordem de sempre e redesenha quando chegarem
-   let G=_FD&&_FD.G||null;if(!_FD){_FD=fetch('data/fd.json').then(r=>r.json()).then(x=>{_FD=x;if(W.step===1&&el.isConnected)draw()}).catch(()=>{_FD=null})}
+   let G=_FD&&_FD.G||null;if(!G&&_FD&&_FD.then&&!_FD._w){_FD._w=1;_FD.then(()=>{if(W.step===1&&el.isConnected&&_FD&&_FD.G)draw()})}
    const order=G?G.flatMap(g=>g[2].map(k=>[k,g])):S.P.map(x=>[x[0],null]);const byK=Object.fromEntries(S.P.map(x=>[x[0],x]));
    const pc=x=>`<button type="button" class="pcard" data-path="${esc(x[0])}" aria-pressed="${d.path===x[0]}" aria-label="${esc(pathName(x[0]))}">${pathArt(x[0],{sizes:'(max-width:600px) 30vw, 140px'})||`<span class="tc-noart">${sym(x[0])}</span>`}<span class="nm">${esc(N(x[0]))}</span></button>`;
    let prev=null;const cards=order.filter(([k])=>byK[k]).map(([k,g])=>{const hd=g&&g!==prev?`<div class="pgrp">${esc(N(g[0]))} · ${esc(N(g[1]))}</div>`:'';prev=g;return hd+pc(byK[k])}).join('');
