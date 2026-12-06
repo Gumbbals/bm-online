@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 427,
+  "pass": 429,
   "fail": 0
  },
  "suites": [
@@ -8,25 +8,25 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 98
+   "s": 104
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 79
+   "s": 80
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 21
+   "s": 22
   },
   {
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 35
+   "s": 36
   },
   {
    "suite": "acessibilidade",
@@ -44,73 +44,73 @@
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 24
+   "s": 22
   },
   {
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 15
+   "s": 13
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 62
+   "s": 59
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 31
+   "s": 29
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 21
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 26
+   "s": 23
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 22
+   "s": 25
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 18
+   "s": 14
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 56
+   "s": 51
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 53
+   "s": 47
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 78
+   "s": 71
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 52
+   "s": 50
   },
   {
    "suite": "dados do site",
@@ -128,13 +128,13 @@
    "suite": "guias e continuar lendo",
    "pass": 27,
    "fail": 0,
-   "s": 51
+   "s": 52
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 21
+   "s": 20
   },
   {
    "suite": "busca no inventário",
@@ -152,7 +152,7 @@
    "suite": "aviso e Discord da campanha",
    "pass": 8,
    "fail": 0,
-   "s": 27
+   "s": 28
   },
   {
    "suite": "usos e cargas",
@@ -176,43 +176,49 @@
    "suite": "Caminhos por grupo",
    "pass": 9,
    "fail": 0,
-   "s": 11
+   "s": 14
   },
   {
    "suite": "wiki da mesa",
    "pass": 4,
    "fail": 0,
-   "s": 19
+   "s": 17
   },
   {
    "suite": "marcos do personagem",
    "pass": 7,
    "fail": 0,
-   "s": 12
+   "s": 11
   },
   {
    "suite": "ajuda contextual",
    "pass": 4,
    "fail": 0,
-   "s": 5
+   "s": 4
   },
   {
    "suite": "rolagens fixas",
    "pass": 7,
    "fail": 0,
-   "s": 8
+   "s": 11
   },
   {
    "suite": "pessoas e organizações",
    "pass": 6,
    "fail": 0,
-   "s": 7
+   "s": 6
   },
   {
    "suite": "itens guardados",
    "pass": 3,
    "fail": 0,
-   "s": 4
+   "s": 3
+  },
+  {
+   "suite": "ameaça do Caminho",
+   "pass": 2,
+   "fail": 0,
+   "s": 8
   }
  ],
  "falhas": []

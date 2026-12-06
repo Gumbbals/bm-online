@@ -83,6 +83,7 @@ put('Feito (bm-v44)',[774,775],'build/scan_pt.js lista frases da ficha sem tradu
 put('Feito (bm-v45)',[140,646],'Diário: relação de cada pessoa e bloco de Organizações com cargo e relação')
 put('Feito (bm-v46)',[165],'Itens guardados em outro lugar, fora da carga')
 put('Feito (bm-v47)',[598,700],'Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)')
+put('Feito (bm-v48)',[642],'Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade; sem paradas sugeridas)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',

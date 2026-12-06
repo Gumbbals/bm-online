@@ -1,4 +1,4 @@
-import {base,$,esc,L,t,N,pathName,sym,toast,copy,fmtDate} from './util.js';
+import {base,$,esc,L,t,N,pathName,sym,toast,copy,fmtDate,caminhosIdx} from './util.js';
 import {emptyState} from './x.js';
 import {loadTr} from './tr.js';
 import * as sess from './sess.js';
@@ -86,9 +86,15 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
    <span class="hp" title="${esc(ts.dmg)} / ${esc(ts.integ)}"><button type="button" data-hp="-1" data-i="${i}" aria-label="−">−</button><b>${x.d||0}/${x.m||8}</b><button type="button" data-hp="1" data-i="${i}" aria-label="+">+</button></span>
    <input type="number" data-f="m" data-i="${i}" value="${x.m||8}" aria-label="${esc(ts.integ)}" class="ini" title="${esc(ts.integ)}"><button type="button" class="x" data-rm="${i}" aria-label="${esc(ts.del)}">×</button>
    <input type="text" data-f="o" data-i="${i}" value="${esc(x.o||'')}" placeholder="${esc(ts.note)}" class="note"></div>`).join('')}</div>`:`<p class="empty">${esc(ts.empty)}</p>`)+
-   `<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-tadd>${esc(ts.add)}</button>${L2.length?`<button class="btn ghost sm" type="button" data-tsort>${esc(ts.sort)}</button><button class="btn ghost sm" type="button" data-tnext>${esc(ts.turn)}</button><span class="muted sm">${esc(ts.round)} ${TH.round}</span>`:''}</div>`};
+   `<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-tadd>${esc(ts.add)}</button><button class="btn ghost sm" type="button" data-tpath aria-expanded="false">${esc(L==='pt'?'Do Caminho…':'From a Pathway…')}</button>${L2.length?`<button class="btn ghost sm" type="button" data-tsort>${esc(ts.sort)}</button><button class="btn ghost sm" type="button" data-tnext>${esc(ts.turn)}</button><span class="muted sm">${esc(ts.round)} ${TH.round}</span>`:''}</div>`};
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.tadd!==undefined){TH.list.push({n:'',ini:'',m:8,d:0,o:''})}
+   else if(b.dataset.tpath!==undefined){const f=box.querySelector('.tpf');if(f){f.remove();b.setAttribute('aria-expanded','false');return}b.setAttribute('aria-expanded','true');
+    caminhosIdx().then(C=>{if(box.querySelector('.tpf'))return;const d=document.createElement('div');d.className='tpf row';
+     d.innerHTML=`<select class="tpp" aria-label="${esc(L==='pt'?'Caminho':'Pathway')}">${C.map((c,i)=>`<option value="${i}">${esc(L==='pt'?c.pt:c.en)}</option>`).join('')}</select><select class="tps" aria-label="${esc(L==='pt'?'Sequência':'Sequence')}">${[9,8,7,6,5,4,3,2,1,0].map(n=>`<option value="${n}">${esc((L==='pt'?'Sequência ':'Sequence ')+n)}</option>`).join('')}</select><button class="btn sm" type="button" data-tpgo>${esc(L==='pt'?'Adicionar':'Add')}</button>`;
+     box.appendChild(d);d._C=C}).catch(()=>toast(t().loadErr));return}
+   else if(b.dataset.tpgo!==undefined){const f=box.querySelector('.tpf'),C=f._C,c=C[+f.querySelector('.tpp').value],q=c.seqs.find(x=>x.n===+f.querySelector('.tps').value);if(!q)return;
+    TH.list.push({n:`${L==='pt'?q.pt:q.en} (${L==='pt'?c.pt:c.en})`,ini:'',m:+q.int||8,d:0,o:`${L==='pt'?'Sequência':'Sequence'} ${q.n} · ${L==='pt'?'Espiritualidade':'Spirituality'} ${q.esp}`})}
    else if(b.dataset.tsort!==undefined){TH.list.sort((a,b2)=>(+b2.ini||0)-(+a.ini||0));TH.turn=0}
    else if(b.dataset.tnext!==undefined){TH.turn++;if(TH.turn>=TH.list.length){TH.turn=0;TH.round++}}
    else if(b.dataset.rm!==undefined){TH.list.splice(+b.dataset.rm,1);TH.turn=Math.min(TH.turn,Math.max(0,TH.list.length-1))}

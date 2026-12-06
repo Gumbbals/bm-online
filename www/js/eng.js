@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T02:00',['Ameaça a partir de um Caminho','Threat from a Pathway'],[
+  ['Painel do Mestre: "Do Caminho…" adiciona uma ameaça com o nome da Sequência escolhida, a Integridade e a Espiritualidade dela, prontas para ajustar.','GM panel: "From a Pathway…" adds a threat with the chosen Sequence\'s name, Integrity and Spirituality, ready to adjust.']]],
  ['2026-12-08T00:00',['Mais três guias','Three more guides'],[
   ['Guias novos com as tabelas do livro: "Mundo e facções", "Montando ameaças" e "Segurança de mesa", este com link para o TTRPG Safety Toolkit. Agora são dez.','New guides with the book tables: "The world and its factions", "Building threats" and "Table safety", the last with a link to the TTRPG Safety Toolkit. There are ten now.']]],
  ['2026-12-07T22:00',['Itens guardados fora da carga','Stored items outside the load'],[

@@ -615,7 +615,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 614,"Permissões por jogador: ver fichas dos outros, editar a própria durante a sessão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 615,"Excluir campanha com confirmação digitando o nome, e os jogadores mantêm as fichas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 616,"Visão de mesa com todos os personagens: Integridade, Espiritualidade, condições, degrau da Escada.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Campanha acompanha as fichas ao vivo
-617,"Rastreador de iniciativa com ordem, rodada atual e quem já agiu.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+617,"Rastreador de iniciativa com ordem, rodada atual e quem já agiu.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,"Painel de ameaças com iniciativa, ordenar, vez atual e rodada"
 618,Adicionar NPCs e ameaças à iniciativa a partir das fichas de ameaça dos Volumes.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 619,Aplicar dano ou condição a vários alvos de uma vez.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 620,Contador de rodadas com efeitos que expiram sozinhos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
@@ -640,7 +640,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 639,Mostrar quem está perto do Descontrole Absoluto.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Painel mostra o degrau da Escada de cada ficha
 640,Painel funciona num segundo monitor sem barras de navegação.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 641,Fichas de ameaça dos Volumes importadas com um clique para a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
-642,"Criador de NPC rápido: Caminho, Sequência e papel, com paradas sugeridas pela régua de dificuldade.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
+642,"Criador de NPC rápido: Caminho, Sequência e papel, com paradas sugeridas pela régua de dificuldade.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,Feito (bm-v48),,"Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade)"
 643,"NPCs com comportamento em uma linha, como as fichas dos Volumes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 644,Biblioteca de NPCs da campanha com busca e tags.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 645,NPC recorrente com histórico de aparições.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,

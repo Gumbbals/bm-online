@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v48 (2026-12-08)
+
+- Campanha, painel de ameaças: "Do Caminho…" (Caminho + Sequência, de `cam/idx.json`) cria a ameaça com nome da Sequência, Integridade como máximo e a Espiritualidade na nota.
+- `build/t_v48.py`.
+
 ## bm-v47 (2026-12-08)
 
 - Guias `mundo` (premissa, palcos, facções, patamar de poder), `ameacas` (método de blocos, arquétipos, descontrolados, criaturas grandes, calibrar dificuldade, ameaças sem combate, fraquezas) e `seguranca` (tabela do Cap. 10 + link externo ao TTRPG Safety Toolkit; campo `ext` no guia).
