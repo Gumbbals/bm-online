@@ -387,6 +387,11 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T06:00',['Mesa mais fácil de conduzir','Running the table, made easier'],[
+  ['Painel do Mestre: busca por personagem, NPC (ameaças) ou página da wiki, e modo compacto que mostra só nomes e Integridade.','GM panel: search by character, NPC (threats) or wiki page, and a compact mode that shows only names and Integrity.'],
+  ['Início: "Sua próxima sessão" com dia e hora no seu fuso, para quem está numa campanha com data marcada.','Home: "Your next session" with day and time in your time zone, for players in a campaign with a date set.'],
+  ['Campanhas encerradas podem ser arquivadas pelo Mestre e reabertas depois; fichas, wiki e notas ficam guardadas.','The GM can archive a finished campaign and reopen it later; sheets, wiki and notes stay saved.'],
+  ['Ao terminar a criação guiada, a ficha abre na aba Jogo com uma dica de como rolar.','After guided creation, the sheet opens on the Play tab with a tip on how to roll.']]],
  ['2026-12-08T04:00',['Nota do Mestre em cada personagem','GM note on each character'],[
   ['Painel do Mestre: cada ficha da mesa tem um campo de nota rápida ("devendo resposta sobre o pacto") que só o Mestre vê.','GM panel: each sheet at the table has a quick note field ("owes an answer about the pact") that only the GM sees.']]],
  ['2026-12-08T02:00',['Ameaça a partir de um Caminho','Threat from a Pathway'],[

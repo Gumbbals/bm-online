@@ -85,6 +85,11 @@ put('Feito (bm-v46)',[165],'Itens guardados em outro lugar, fora da carga')
 put('Feito (bm-v47)',[598,700],'Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)')
 put('Feito (bm-v48)',[642],'Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade; sem paradas sugeridas)')
 put('Feito (bm-v49)',[726],'Nota rápida do Mestre presa a cada personagem (só o Mestre vê)')
+put('Feito (bm-v50)',[721],'Busca no painel do Mestre filtra fichas, ameaças (NPCs) e páginas da wiki (lugares), por título e texto')
+put('Feito (bm-v50)',[724],'Modo compacto do painel: só nomes e Integridade, lembrado no aparelho')
+put('Feito (bm-v50)',[2],'Linha "Sua próxima sessão" no início, no fuso do aparelho, sem carregar o Firebase')
+put('Feito (bm-v50)',[612],'Arquivar e reabrir campanha; fichas, wiki e notas mantidas')
+put('Feito (bm-v50)',[69],'Ficha nova abre na aba Jogo com dica de rolar')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',

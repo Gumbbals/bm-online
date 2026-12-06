@@ -1,6 +1,6 @@
 Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 1,"Botão ""Continuar de onde parei"" que abre a última ficha editada, lida de `bm-site-sheets`, sem precisar de login.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,"Início: bloco ""Continue de onde parou"" (js/more.js, bm-recent, bm-wiz)"
-2,"Card ""Sua próxima sessão"" para quem está numa campanha com data marcada, mostrando dia e hora no fuso do jogador.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
+2,"Card ""Sua próxima sessão"" para quem está numa campanha com data marcada, mostrando dia e hora no fuso do jogador.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v50),,"Linha ""Sua próxima sessão"" no início, no fuso do aparelho, sem carregar o Firebase"
 3,"Três portas claras no topo: Criar personagem, Abrir ficha, Sou Mestre. Nada mais acima da dobra.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v35),,"Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre"
 4,"Uma frase de apresentação do jogo para quem nunca leu LotM, com link para ""O que é um Beyonder"" no compêndio.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
 5,"Contador discreto de versão dos livros (""Livro de Regras 1.1 · Vol. IV"") que leva às Erratas.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
@@ -67,7 +67,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 66,"Bloquear o botão Próximo só quando há erro de regra, e dizer qual (""faltam 2 pontos em Habilidades"").",Criação guiada (61–120),Fluxo,A fazer,4,
 67,"Permitir pular passos opcionais (Vantagens, Defeitos) com um aviso de que ficam em branco.",Criação guiada (61–120),Fluxo,A fazer,4,
 68,"Passo de Revisão com tudo numa tela e um link ""editar"" ao lado de cada bloco.",Criação guiada (61–120),Fluxo,Já feito,,Passo Revisão
-69,"Ao terminar, abrir a ficha na aba Jogo com uma dica: ""Clique num atributo para rolar"".",Criação guiada (61–120),Fluxo,A fazer,4,
+69,"Ao terminar, abrir a ficha na aba Jogo com uma dica: ""Clique num atributo para rolar"".",Criação guiada (61–120),Fluxo,Feito (bm-v50),,Ficha nova abre na aba Jogo com dica de rolar
 70,"Botão ""Duplicar como base"" para criar outro personagem do mesmo Caminho sem refazer tudo.",Criação guiada (61–120),Fluxo,Já feito,,Botão Duplicar ficha
 71,"Campo de conceito com exemplos tirados da obra (""detetive de Tingen"", ""marinheiro de Bayam"").",Criação guiada (61–120),Conceito,A fazer,4,
 72,"Lista de nacionalidades e regiões do mundo de LotM (Loen, Intis, Feynapotter, Lenburg, Ilhas do Mar de Sonia) com uma linha de contexto cada.",Criação guiada (61–120),Conceito,A fazer,4,
@@ -610,7 +610,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 609,Calendário da campanha com próxima sessão e fuso horário de cada jogador.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Feito (bm-v33),,"Próxima sessão marcada pelo Mestre, mostrada no fuso de cada jogador (campanha e ficha)"
 610,"Lembrete de sessão pelo Discord, configurado pelo Mestre, sem e-mail obrigatório.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Descartado,,Substituído pela próxima sessão no fuso de cada jogador (bm-v33) e pelos Eventos do Discord
 611,"Página pública opcional da campanha para recrutar jogadores, com link para o Discord.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
-612,"Arquivar campanha encerrada, mantendo fichas e diário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
+612,"Arquivar campanha encerrada, mantendo fichas e diário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Feito (bm-v50),,"Arquivar e reabrir campanha; fichas, wiki e notas mantidas"
 613,"Co-Mestre com as mesmas permissões, para mesas com dois narradores.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 614,"Permissões por jogador: ver fichas dos outros, editar a própria durante a sessão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 615,"Excluir campanha com confirmação digitando o nome, e os jogadores mantêm as fichas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
@@ -719,10 +719,10 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 718,"Registro de mortes do mundo, visível a todos.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
 719,Mapa de onde estão os personagens no mundo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
 720,Mestre convidado numa mesa específica do mundo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
-721,"Busca no painel por personagem, NPC ou lugar.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
+721,"Busca no painel por personagem, NPC ou lugar.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v50),,"Busca no painel do Mestre filtra fichas, ameaças (NPCs) e páginas da wiki (lugares), por título e texto"
 722,"Atalhos de teclado para dano, condição e próximo turno.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 723,Painel responsivo para Mestre que narra pelo tablet.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
-724,Modo compacto que mostra só nomes e Integridade.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
+724,Modo compacto que mostra só nomes e Integridade.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v50),,"Modo compacto do painel: só nomes e Integridade, lembrado no aparelho"
 725,Cores por jogador consistentes no log e na iniciativa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 726,"Notas rápidas presas a um personagem (""devendo resposta sobre o pacto"").","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v49),,Nota rápida do Mestre presa a cada personagem (só o Mestre vê)
 727,Sessão de teste para o Mestre treinar o painel sem afetar a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,

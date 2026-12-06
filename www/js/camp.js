@@ -1,4 +1,4 @@
-import {base,$,esc,L,t,N,pathName,sym,toast,copy,fmtDate,caminhosIdx} from './util.js';
+import {base,$,$$,esc,L,t,N,pathName,sym,toast,copy,fmtDate,caminhosIdx} from './util.js';
 import {emptyState} from './x.js';
 import {loadTr} from './tr.js';
 import * as sess from './sess.js';
@@ -10,12 +10,14 @@ function gate(el,c){const s=t().camps;
 
 export async function viewCampaigns(el,_,c){const s=t().camps;const inv=(_&&_[0])||'';if(inv){try{sessionStorage.setItem('bm-inv',inv)}catch(e){}}if(!gate(el,c))return;
  let list=[];try{list=await c.store.myCampaigns()}catch(e){console.error(e)}
+ list.forEach(x=>rememberNext(x.id,x));
+ const cardC=x=>`<a class="panel sc" href="#/campanha/${encodeURIComponent(x.id)}"><div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z M12 6v14"/></svg></div><div style="min-width:0"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.role==='gm'?s.gm:s.player+' · '+s.gm+': '+(x.gmName||''))}</div><div class="meta">${Object.keys(x.members||{}).length} ${esc(t().camp.members.toLowerCase())}</div>${nextLine(x)?`<div class="meta nxt">${nextLine(x)}</div>`:''}</div></a>`;const act=list.filter(x=>!x.archived),arc=list.filter(x=>x.archived);
  el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div>
  <div class="two" style="margin-bottom:24px">
   <form class="panel" id="fc"><h3>${esc(s.create)}</h3><label class="f">${esc(s.cname)}<input type="text" id="cn" maxlength="80" required></label><label class="f">${esc(s.cdesc)}<input type="text" id="cd" maxlength="300"></label><button class="btn" type="submit">${esc(s.create)}</button></form>
   <form class="panel" id="fj"><h3>${esc(s.join)}</h3><label class="f">${esc(s.code)}<input type="text" id="jc" maxlength="12" autocapitalize="characters" autocomplete="off" style="letter-spacing:.25em;text-transform:uppercase"></label><p class="err" id="je"></p><button class="btn ghost" type="submit">${esc(s.joinGo)}</button></form>
  </div>
- <div class="grid">${list.length?list.map(x=>`<a class="panel sc" href="#/campanha/${encodeURIComponent(x.id)}"><div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z M12 6v14"/></svg></div><div style="min-width:0"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.role==='gm'?s.gm:s.player+' · '+s.gm+': '+(x.gmName||''))}</div><div class="meta">${Object.keys(x.members||{}).length} ${esc(t().camp.members.toLowerCase())}</div>${nextLine(x)?`<div class="meta nxt">${nextLine(x)}</div>`:''}</div></a>`).join(''):emptyState('camps')}</div>`;
+ <div class="grid">${act.length?act.map(cardC).join(''):emptyState('camps')}</div>${arc.length?`<details class="arcd"><summary>${esc(AR().l(arc.length))}</summary><div class="grid">${arc.map(cardC).join('')}</div></details>`:''}`;
  {let iv='';try{iv=sessionStorage.getItem('bm-inv')||''}catch(e){}if(iv){$('#jc',el).value=iv;try{sessionStorage.removeItem('bm-inv')}catch(e){}setTimeout(()=>{if(el.isConnected)$('#fj',el).requestSubmit()},50)}}
  $('#fc',el).onsubmit=async e=>{e.preventDefault();const n=$('#cn',el).value.trim();if(!n)return;const b=e.submitter;if(b)b.disabled=true;
   try{const id=await c.store.createCampaign(n,$('#cd',el).value.trim());dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'camp'}}));location.hash='#/campanha/'+id}catch(x){console.error(x);toast(t().sheet.err);if(b)b.disabled=false}};
@@ -33,12 +35,18 @@ function quickRoll(pool,dif,goal){const r=Array.from({length:pool},()=>1+Math.fl
  return {r,net,grade}}
 
 // Aviso do Mestre e link do Discord da campanha (também usados na ficha vinculada)
+const AR=()=>L==='pt'?{a:'Arquivar campanha',u:'Reabrir campanha',n:'Campanha arquivada. Fichas, wiki, notas e rolagens continuam guardadas; o Mestre pode reabrir quando quiser.',l:n=>`Arquivadas (${n})`,ok:'Campanha arquivada.',uo:'Campanha reaberta.'}
+ :{a:'Archive campaign',u:'Reopen campaign',n:'Archived campaign. Sheets, wiki, notes and rolls stay saved; the GM can reopen it at any time.',l:n=>`Archived (${n})`,ok:'Campaign archived.',uo:'Campaign reopened.'};
 const CN=()=>L==='pt'?{nx:'Próxima sessão (data e hora no seu fuso)',nxt:'Próxima sessão',nxtz:'no horário deste aparelho',h:'Aviso e canal da mesa',nl:'Aviso para os jogadores (aparece no topo da campanha e das fichas)',nph:'ex.: Sessão de sexta começa 18h; tragam a ficha atualizada.',ll:'Link do canal da campanha no Discord',ok:'Salvo.',bad:'Use um link do Discord (https://discord.com/… ou https://discord.gg/…).',from:'Aviso do Mestre',open:'Abrir o canal da campanha no Discord'}
  :{nx:'Next session (date and time in your time zone)',nxt:'Next session',nxtz:'in this device\'s time',h:'Table notice and channel',nl:'Notice for the players (shown at the top of the campaign and of their sheets)',nph:'e.g. Friday\'s session starts at 6 pm; bring your sheet up to date.',ll:'Campaign channel link on Discord',ok:'Saved.',bad:'Use a Discord link (https://discord.com/… or https://discord.gg/…).',from:'Notice from the GM',open:'Open the campaign channel on Discord'};
 export const okLink=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/^(www\.)?(discord\.com|discord\.gg|discordapp\.com)$/.test(x.hostname)}catch(e){return false}};
 const toLocalInput=ms=>{const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`};
 export function nextLine(C){const t=+(C&&C.next);if(!t||t<Date.now()-3*36e5)return '';let f='';try{f=new Date(t).toLocaleString(L==='pt'?'pt-BR':'en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
  return `<b>${esc(CN().nxt)}:</b> <time datetime="${new Date(t).toISOString()}">${esc(f)}</time> <span class="muted sm">(${esc(CN().nxtz)})</span>`}
+// Próxima sessão guardada no aparelho (bm-next), para o início mostrar sem carregar o Firebase.
+export function rememberNext(id,C){if(!id)return;let m={};try{m=JSON.parse(localStorage.getItem('bm-next')||'{}')||{}}catch(e){}
+ const t=+(C&&C.next);if(C&&t>Date.now()-3*36e5)m[id]={n:String(C.name||'').slice(0,80),t};else delete m[id];
+ try{localStorage.setItem('bm-next',JSON.stringify(m))}catch(e){}}
 export function campNote(C){if(!C)return '';const n=(C.notice||'').trim(),l=okLink(C.link||'')?C.link:'',nx=nextLine(C);if(!n&&!l&&!nx)return '';
  if(nx&&!n&&!l)return `<div class="notice cnote">${nx}</div>`;
  return `<div class="notice cnote">${nx?`<span>${nx}</span>`:''}${n?`<span><b>${esc(CN().from)}:</b> ${esc(n)}</span>`:''}${l?` <a class="btn ghost sm" href="${esc(l)}" target="_blank" rel="noopener">${esc(CN().open)}</a>`:''}</div>`}
@@ -46,14 +54,14 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
  el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
  let C=null,first=true,sheets=[],rolls=[],mySheets=null,SE=null,fresh=new Set();
  const gm=()=>C&&C.gm===u.uid;
- const unC=c.store.watchCampaign(id,x=>{C=x;if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();members();cards();wiki()}},
+ const unC=c.store.watchCampaign(id,x=>{C=x;rememberNext(id,C);if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();members();cards();wiki()}},
   e=>{console.warn(e);el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`});
  c.addClean(unC);
  function layout(){
   el.innerHTML=`<div class="head"><div><a class="btn ghost sm" href="#/campanhas">← ${esc(sc.title)}</a><div class="kick" style="margin-top:14px" id="role"></div><h1 id="cn"></h1><p class="sub" id="cd"></p></div><div class="row" style="align-items:flex-end"><a class="btn ghost sm help" href="#/guia/mestre" aria-label="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}" title="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}">?</a><div id="codebox"></div>${sess.button()}</div></div>
   <div id="cnote"></div>
   <div class="side"><div>
-   ${gm()?`<h2 style="margin-bottom:12px">${esc(s.sheets)}</h2><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
+   ${gm()?`<div class="row cardh"><h2 style="margin:0 auto 0 0">${esc(s.sheets)}</h2><input type="search" id="cq" placeholder="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}" aria-label="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}"><button class="btn ghost sm" type="button" id="ccmp" aria-pressed="false">${esc(L==='pt'?'Compacto':'Compact')}</button></div><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
    <div class="panel wiki" style="margin-top:22px" id="wiki"></div>
    <div class="panel" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.feed)}</h3><button class="btn ghost sm" type="button" id="flog">${esc(L==='pt'?'Copiar para o Discord':'Copy for Discord')}</button></div><div class="feed" id="feed"></div></div>
@@ -67,6 +75,12 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getPNotes(id).then(m=>{PN=m||{};cards()}).catch(e=>console.warn(e));
+   const cq=$('#cq',el),cc=$('#ccmp',el),fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   const filt=()=>{const q=fold(cq.value.trim());$$('#cards > .panel',el).forEach(p=>{p.hidden=!!q&&!fold(p.textContent+' '+(p.querySelector('.pn')||{}).value).includes(q)});
+    $$('#thr .th',el).forEach(r=>{r.hidden=!!q&&!fold([...r.querySelectorAll('input[type=text],textarea')].map(i=>i.value).join(' ')).includes(q)});
+    $$('.wlist li',el).forEach(li=>{const b=li.querySelector('[data-wp]');const pg=b&&pages().find(x=>x.id===b.dataset.wp);li.hidden=!!q&&!fold(pg?pg.t+' '+(pg.x||''):li.textContent).includes(q)})};cq.oninput=filt;cardsHook=filt;
+   let cmp=false;try{cmp=localStorage.getItem('bm-gmcmp')==='1'}catch(e){}
+   const setC=()=>{$('#cards',el).classList.toggle('compact',cmp);cc.setAttribute('aria-pressed',String(cmp))};setC();cc.onclick=()=>{cmp=!cmp;try{localStorage.setItem('bm-gmcmp',cmp?'1':'0')}catch(e){}setC()};
    $('#cards',el).addEventListener('input',e=>{const i=e.target.closest('.pn');if(!i)return;PN[i.dataset.pn]=i.value.slice(0,140);clearTimeout(pnT);pnT=setTimeout(()=>c.store.setPNotes(id,PN).catch(x=>console.warn(x)),900)});
    c.store.getNotes(id).then(v=>{const n=$('#nt',el);if(!n)return;n.value=v;let tm;n.oninput=()=>{clearTimeout(tm);$('#nts',el).textContent='…';tm=setTimeout(async()=>{await c.store.setNotes(id,n.value);$('#nts',el).textContent=s.notesSaved},900)}}).catch(e=>console.warn(e))}
   if(gm()){let tm;const save=()=>{clearTimeout(tm);$('#cns',el).textContent='…';tm=setTimeout(async()=>{const lk=$('#clk',el).value.trim();if(lk&&!okLink(lk)){$('#cns',el).textContent=CN().bad;return}
@@ -88,7 +102,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
    <span class="hp" title="${esc(ts.dmg)} / ${esc(ts.integ)}"><button type="button" data-hp="-1" data-i="${i}" aria-label="−">−</button><b>${x.d||0}/${x.m||8}</b><button type="button" data-hp="1" data-i="${i}" aria-label="+">+</button></span>
    <input type="number" data-f="m" data-i="${i}" value="${x.m||8}" aria-label="${esc(ts.integ)}" class="ini" title="${esc(ts.integ)}"><button type="button" class="x" data-rm="${i}" aria-label="${esc(ts.del)}">×</button>
    <input type="text" data-f="o" data-i="${i}" value="${esc(x.o||'')}" placeholder="${esc(ts.note)}" class="note"></div>`).join('')}</div>`:`<p class="empty">${esc(ts.empty)}</p>`)+
-   `<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-tadd>${esc(ts.add)}</button><button class="btn ghost sm" type="button" data-tpath aria-expanded="false">${esc(L==='pt'?'Do Caminho…':'From a Pathway…')}</button>${L2.length?`<button class="btn ghost sm" type="button" data-tsort>${esc(ts.sort)}</button><button class="btn ghost sm" type="button" data-tnext>${esc(ts.turn)}</button><span class="muted sm">${esc(ts.round)} ${TH.round}</span>`:''}</div>`};
+   `<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-tadd>${esc(ts.add)}</button><button class="btn ghost sm" type="button" data-tpath aria-expanded="false">${esc(L==='pt'?'Do Caminho…':'From a Pathway…')}</button>${L2.length?`<button class="btn ghost sm" type="button" data-tsort>${esc(ts.sort)}</button><button class="btn ghost sm" type="button" data-tnext>${esc(ts.turn)}</button><span class="muted sm">${esc(ts.round)} ${TH.round}</span>`:''}</div>`;if(cardsHook)cardsHook()};
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.tadd!==undefined){TH.list.push({n:'',ini:'',m:8,d:0,o:''})}
    else if(b.dataset.tpath!==undefined){const f=box.querySelector('.tpf');if(f){f.remove();b.setAttribute('aria-expanded','false');return}b.setAttribute('aria-expanded','true');
@@ -115,7 +129,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   if(wedit){box.innerHTML=`<h3>${esc(w.h)}</h3><form id="wf"><label class="f">${esc(w.t)}<input type="text" id="wt" maxlength="80" required value="${esc(wedit.t||'')}"></label><label class="f">${esc(w.x)}<textarea id="wx" maxlength="4000" rows="10">${esc(wedit.x||'')}</textarea></label><div class="row"><button class="btn sm" type="submit">${esc(w.save)}</button><button class="btn ghost sm" type="button" id="wc">${esc(w.cancel)}</button></div></form>`;return}
   const cur=P.find(q=>q.id===wsel);
   if(cur){box.innerHTML=`<div class="row" style="justify-content:space-between"><button type="button" class="link" id="wb">← ${esc(w.back)}</button>${gm()?`<span class="row"><button class="btn ghost sm" type="button" id="we">${esc(w.edit)}</button><button class="btn bad sm" type="button" id="wd">${esc(w.del)}</button></span>`:''}</div><h3>${esc(cur.t)}</h3><div class="wtx">${wtext(cur.x)}</div>`;return}
-  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(w.h)}</h3>${gm()?`<button class="btn ghost sm" type="button" id="wn">${esc(w.add)}</button>`:''}</div><p class="sub sm">${esc(w.sub)}</p>${P.length?`<ul class="wlist">${[...P].sort((a,b)=>a.t.localeCompare(b.t,L==='pt'?'pt-BR':'en')).map(q=>`<li><button type="button" class="link" data-wp="${esc(q.id)}">${esc(q.t)}</button></li>`).join('')}</ul>`:`<p class="empty">${esc(w.none)}</p>`}`}
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(w.h)}</h3>${gm()?`<button class="btn ghost sm" type="button" id="wn">${esc(w.add)}</button>`:''}</div><p class="sub sm">${esc(w.sub)}</p>${P.length?`<ul class="wlist">${[...P].sort((a,b)=>a.t.localeCompare(b.t,L==='pt'?'pt-BR':'en')).map(q=>`<li><button type="button" class="link" data-wp="${esc(q.id)}">${esc(q.t)}</button></li>`).join('')}</ul>`:`<p class="empty">${esc(w.none)}</p>`}`;if(cardsHook)cardsHook()}
  async function wsave(list){try{await c.store.updateCampaign(id,{wiki:list});return true}catch(e){console.warn(e);toast(t().sheet.err);return false}}
  el.addEventListener('click',async e=>{const b=e.target.closest('#wiki button');if(!b)return;const w=WK();
   if(b.dataset.wp){wsel=b.dataset.wp;wedit=null;wiki(true);return}
@@ -129,16 +143,16 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
  el.addEventListener('submit',async e=>{if(e.target.id!=='wf')return;e.preventDefault();const tt=$('#wt',el).value.trim().slice(0,80),xx=$('#wx',el).value.slice(0,4000);if(!tt)return;
   const P=pages();const pid=wedit.id||Math.random().toString(36).slice(2,10);const pg={id:pid,t:tt,x:xx,at:Date.now()};const list=wedit.id?P.map(q=>q.id===pid?pg:q):[...P,pg].slice(0,40);
   if(await wsave(list)){wedit=null;wsel=pid;C={...C,wiki:list};wiki(true);toast(WK().saved)}});
- function head(){const nb=$('#cnote',el);if(nb)nb.innerHTML=campNote(C);
+ function head(){const nb=$('#cnote',el);if(nb)nb.innerHTML=(C&&C.archived?`<p class="notice carc">${esc(AR().n)}</p>`:'')+campNote(C);
   const no=$('#cno',el),lk=$('#clk',el),nx=$('#cnx',el);if(no&&document.activeElement!==no)no.value=C.notice||'';if(nx&&document.activeElement!==nx)nx.value=C.next?toLocalInput(C.next):'';if(lk&&document.activeElement!==lk)lk.value=C.link||'';
   $('#cn',el).textContent=C.name;$('#cd',el).textContent=C.desc||'';$('#role',el).textContent=gm()?sc.gm:`${sc.player} · ${sc.gm}: ${C.gmName||''}`;
   $('#codebox',el).innerHTML=gm()?`<div><div class="kick">${esc(s.code)}</div><div class="row" style="margin-top:6px"><span class="code">${esc(C.code)}</span><button class="btn ghost sm" id="cc" type="button">${esc(s.copy)}</button><button class="btn ghost sm" id="ccl" type="button">${esc(L==='pt'?'Copiar link de convite':'Copy invite link')}</button></div></div>`:'';{const b=$('#ccl',el);if(b)b.onclick=async()=>{await copy(base()+'#/campanhas/'+encodeURIComponent(C.code));toast(L==='pt'?'Link de convite copiado':'Invite link copied')}}
   const cc=$('#cc',el);if(cc)cc.onclick=async()=>{if(await copy(C.code))toast(s.copied);else toast(t().copyFail)}}
  function members(){const m=Object.entries(C.members||{});const box=$('#mem',el);if(!box)return;
   box.innerHTML=`<div class="mem"><span>${esc(C.gmName||'')} <span class="badge">${esc(sc.gm)}</span></span></div>`+(m.length?m.map(([k,v])=>`<div class="mem"><span>${esc(v.name||'?')}${k===u.uid?` <span class="muted sm">(${esc(s.you)})</span>`:''}</span>${gm()?`<button class="btn bad sm" data-kick="${esc(k)}" type="button">${esc(s.kick)}</button>`:''}</div>`).join(''):`<p class="empty">${esc(s.noMembers)}</p>`)}
- let PN={},pnT;
+ let PN={},pnT,cardsHook=null;
  function cards(){const box=$('#cards',el);if(!box)return;if(box.contains(document.activeElement)&&document.activeElement.classList.contains('pn'))return;const mem=C.members||{};const list=sheets.filter(x=>mem[x.owner]);
-  box.innerHTML=list.length?list.map(x=>`<div class="panel"><a class="sc" href="#/ficha/${encodeURIComponent(x.id)}"><div class="sy${x.ico?' pic':''}">${x.ico&&/^data:image\/(webp|jpeg|png);base64,/.test(x.ico)?`<img src="${x.ico}" alt="" width="56" height="56">`:sym(x.path||'Fool')}</div><div style="min-width:0"><h3>${esc(x.name||t().sheets.unnamed)}</h3><div class="meta">${esc((mem[x.owner]||{}).name||x.ownerName||'')}</div><div class="meta">${esc(pathName(x.path||'Fool'))}${x.seq!==null&&x.seq!==undefined?' · '+esc(N(x.seqName||''))+' · '+x.seq:''}</div>${x.sum&&x.sum.cond?`<span class="badge">${esc(N(x.sum.cond))}</span>`:''}${x.sum&&x.sum.rung?` <span class="badge" style="color:var(--bad)">${esc(s.rung)} ${x.sum.rung}</span>`:''}</div></a>${statBox(x.sum)}<input type="text" class="pn" data-pn="${esc(x.id)}" maxlength="140" value="${esc(PN[x.id]||'')}" placeholder="${esc(L==='pt'?'Nota do Mestre (só você vê)':'GM note (only you see it)')}" aria-label="${esc(L==='pt'?'Nota do Mestre sobre este personagem':'GM note about this character')}"></div>`).join(''):`<p class="empty">${esc(s.noSheets)}</p>`}
+  box.innerHTML=list.length?list.map(x=>`<div class="panel"><a class="sc" href="#/ficha/${encodeURIComponent(x.id)}"><div class="sy${x.ico?' pic':''}">${x.ico&&/^data:image\/(webp|jpeg|png);base64,/.test(x.ico)?`<img src="${x.ico}" alt="" width="56" height="56">`:sym(x.path||'Fool')}</div><div style="min-width:0"><h3>${esc(x.name||t().sheets.unnamed)}</h3><div class="meta">${esc((mem[x.owner]||{}).name||x.ownerName||'')}</div><div class="meta">${esc(pathName(x.path||'Fool'))}${x.seq!==null&&x.seq!==undefined?' · '+esc(N(x.seqName||''))+' · '+x.seq:''}</div>${x.sum&&x.sum.cond?`<span class="badge">${esc(N(x.sum.cond))}</span>`:''}${x.sum&&x.sum.rung?` <span class="badge" style="color:var(--bad)">${esc(s.rung)} ${x.sum.rung}</span>`:''}</div></a>${statBox(x.sum)}<input type="text" class="pn" data-pn="${esc(x.id)}" maxlength="140" value="${esc(PN[x.id]||'')}" placeholder="${esc(L==='pt'?'Nota do Mestre (só você vê)':'GM note (only you see it)')}" aria-label="${esc(L==='pt'?'Nota do Mestre sobre este personagem':'GM note about this character')}"></div>`).join(''):`<p class="empty">${esc(s.noSheets)}</p>`;if(cardsHook)cardsHook()}
  async function mine(){const box=$('#mine',el);if(!box)return;if(!mySheets){try{mySheets=(await c.store.listSheets()).filter(x=>!x.local)}catch(e){mySheets=[]}}
   if(!mySheets.length){box.innerHTML=`<p class="empty">${esc(s.noCloud)}</p><a class="btn sm" href="#/criar">${esc(t().nav.create)}</a>`;return}
   const cur=mySheets.find(x=>x.campaign===id);
@@ -151,7 +165,8 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
  async function feedText(){let tr=x=>x;if(L==='pt'){try{tr=await loadTr()}catch(e){}}
   const head=`**${C?C.name:''}** · ${new Date().toLocaleDateString(L==='pt'?'pt-BR':'en-GB')}\n`;const lines=[...rolls].reverse().map(r=>`🎲 **${r.char||r.name||''}**: ${tr(r.text||'')}`);
   let out=[],n=head.length;for(let i=lines.length-1;i>=0;i--){if(n+lines[i].length+1>1950)break;out.unshift(lines[i]);n+=lines[i].length+1}return head+out.join('\n')}
- function danger(){const d=$('#danger',el);const del=gm();d.innerHTML=`<button class="btn bad" id="dz" type="button" style="width:100%">${esc(del?s.del:s.leave)}</button>`;
+ function danger(){const d=$('#danger',el);const del=gm();d.innerHTML=`${del?`<button class="btn ghost" id="darc" type="button" style="width:100%;margin-bottom:8px">${esc(C&&C.archived?AR().u:AR().a)}</button>`:''}<button class="btn bad" id="dz" type="button" style="width:100%">${esc(del?s.del:s.leave)}</button>`;
+  const da=$('#darc',el);if(da)da.onclick=async()=>{const on=!(C&&C.archived);da.disabled=true;try{await c.store.updateCampaign(id,{archived:on});C.archived=on;toast(on?AR().ok:AR().uo);head();danger()}catch(x){console.error(x);toast(t().sheet.err);da.disabled=false}};
   $('#dz',el).onclick=()=>{d.innerHTML=`<p style="color:var(--bad)">${esc(del?s.delQ:s.leaveQ)}</p><div class="row"><button class="btn bad sm" id="dy" type="button">${esc(t().sheets.yes.replace(/,.*/,''))}</button><button class="btn ghost sm" id="dn" type="button">${esc(t().sheets.no)}</button></div>`;
    $('#dn',el).onclick=danger;$('#dy',el).onclick=async()=>{try{if(del)await c.store.deleteCampaign(C);else await c.store.leaveCampaign(id);location.hash='#/campanhas'}catch(x){console.error(x);toast(t().sheet.err)}}}}
  el.addEventListener('click',async e=>{const x=e.target.closest('[data-rx]');if(x){const r=rolls.find(q=>q.id===x.dataset.roll);if(!r)return;const cur=(r.rx||{})[u.uid];try{await c.store.reactRoll(id,r.id,cur===x.dataset.rx?null:x.dataset.rx)}catch(er){console.warn(er)}return}const b=e.target.closest('[data-kick]');if(b&&gm()){try{await c.store.kick(id,b.dataset.kick)}catch(x){console.error(x)}}});

@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v50 (2026-12-08)
+
+- Campanha, painel do Mestre: busca (`#cq`) que filtra as fichas da mesa, as ameaças e as páginas da wiki (título e texto), reaplicada a cada redesenho (`cardsHook`); modo compacto (`#ccmp`, lembrado em `bm-gmcmp`) que esconde detalhes, barras extras e notas.
+- Início: linha "Sua próxima sessão" lida de `bm-next` no aparelho (gravado pela lista de campanhas, pela página da campanha e pela ficha numa campanha), sem carregar o Firebase no início.
+- Campanha: o Mestre arquiva e reabre (`archived:true`, permitido pela regra atual: o Mestre muda tudo menos `code`); arquivadas ficam num bloco "Arquivadas (n)" na lista; nada é apagado.
+- Criação guiada: a ficha nova abre na aba Jogo (`tab:'play'` na ponte) com uma dica dispensável, só na primeira abertura (`sessionStorage bm-new`).
+- `build/t_v50.py` a `build/t_v53.py`.
+
 ## bm-v49 (2026-12-08)
 
 - Campanha: nota do Mestre por personagem (`store.getPNotes/setPNotes`, documento `campaigns/{c}/gm/pnotes`, já restrito ao Mestre pela regra `gm/{doc}`), salva 0,9 s depois de digitar; o painel não redesenha o campo enquanto ele está em uso.

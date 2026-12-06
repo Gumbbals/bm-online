@@ -635,3 +635,5 @@ body.has-movebar{padding-bottom:132px}
 .wiki .wlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}.wiki .wtx p{margin:0 0 10px;white-space:normal;overflow-wrap:anywhere}.wiki h3{margin:10px 0 8px}
 .help{min-width:44px;font-weight:700}
 #cards .pn{margin-top:8px;font-size:var(--bm-fs-sm)}
+.cardh{gap:8px;margin-bottom:12px;flex-wrap:wrap}.cardh input{max-width:220px}#cards.compact .meta,#cards.compact .badge,#cards.compact .bars>div:not(:first-child),#cards.compact .pn{display:none}#cards.compact .panel{padding:10px 12px}
+.arcd{margin-top:18px}.arcd>summary{cursor:pointer;color:var(--muted);margin-bottom:10px}

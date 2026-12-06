@@ -249,7 +249,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
   ${!o.local&&!ro?`<button class="btn ghost sm" type="button" id="pub" aria-pressed="${o.pub?'true':'false'}">${esc(o.pub?eng.e().pubStop:eng.e().pubBtn)}</button><button class="btn ghost sm" type="button" id="shw" aria-pressed="${o.pub&&o.show?'true':'false'}" ${o.pub?'':'hidden'}>${esc(o.pub&&o.show?soc.tx().showStop:soc.tx().showBtn)}</button>`:''}
   <span class="status" id="st" data-k="${ro?'':o.local?'local':'saved'}">${ro?'':esc(o.local?s.local:s.saved)}</span></div>
   ${ro?`<div class="notice">${esc(s.ro)}</div>`:''}<div id="cnb"></div><div id="fb"></div>`;
- if(!o.local&&o.campaign&&store.cloud()){import('./camp.js').then(m=>{try{addClean(store.watchCampaign(o.campaign,C=>{const b=$('#cnb',el);if(b)b.innerHTML=m.campNote(C)},()=>{}))}catch(e){}}).catch(()=>{})}
+ if(!o.local&&o.campaign&&store.cloud()){import('./camp.js').then(m=>{try{addClean(store.watchCampaign(o.campaign,C=>{m.rememberNext(o.campaign,C);const b=$('#cnb',el);if(b)b.innerHTML=m.campNote(C)},()=>{}))}catch(e){}}).catch(()=>{})}
  const st=$('#st',el);let timer=null,pending=null,curCamp=o.campaign||null,rev=o.rev??0,held=null;
  const okSt=()=>{qDel(id);st.className='status ok';st.dataset.k=o.local?'local':'saved';st.textContent=o.local?s.local:s.saved};
  const showConflict=()=>{if($('#cf',el))return;const box=document.createElement('div');box.className='notice bad';box.id='cf';box.setAttribute('role','alert');
@@ -269,7 +269,9 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
  let hadIco=!!((o.data||{}).ico),shown=!!(o.pub&&o.show),lastMeta={name:o.name,path:o.path,seq:o.seq,seqName:o.seqName,ico:o.ico};
  {const sb=$('#shw',el);if(sb)sb.onclick=async()=>{const on=!shown;sb.disabled=true;try{await store.setShow(id,on?lastMeta:null);shown=on;sb.setAttribute('aria-pressed',on?'true':'false');sb.textContent=on?soc.tx().showStop:soc.tx().showBtn;toast(on?soc.tx().showOn:soc.tx().showOff);if(on)eng.ev('show')}catch(x){console.error(x);toast(soc.tx().showFail)}sb.disabled=false}}
  {const pb=$('#pub',el);if(pb)pb.onclick=async()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.disabled=true;try{await store.setPublic(id,on);pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?eng.e().pubStop:eng.e().pubBtn;{const sb=$('#shw',el);if(sb){sb.hidden=!on;if(!on){shown=false;sb.setAttribute('aria-pressed','false');sb.textContent=soc.tx().showBtn}}}if(on){await copy(new URL('ver/?f='+encodeURIComponent(id),base()).href);toast(eng.e().pubOn)}else toast(eng.e().pubOff)}catch(x){console.error(x);toast(eng.e().pubFail)}pb.disabled=false}}
- const sh=mountSheet($('#fb',el),{data:o.data||{},onState:(state,info)=>{if(ro)return;if(info&&info.ico&&hadIco===false){eng.ev('pic')}hadIco=!!(info&&info.ico);$('#nmh',el).textContent=state.name||t().sheets.unnamed;if(el.isConnected)document.title=(state.name||t().sheets.unnamed)+' · B&M Online';pending={meta:metaOf(info,state),data:state};clearTimeout(timer);timer=setTimeout(flush,1200)},
+ let isNew=false;try{if(sessionStorage.getItem('bm-new')===id){sessionStorage.removeItem('bm-new');isNew=!ro}}catch(e){}
+ if(isNew){const fb=$('#fb',el);fb.insertAdjacentHTML('beforebegin',`<p class="notice newtip" role="status">${esc(L==='pt'?'Personagem criado. Na aba Jogo, clique num atributo ou numa habilidade para rolar; o resultado aparece logo abaixo.':'Character created. On the Play tab, click an attribute or a skill to roll; the result shows right below.')} <button class="btn ghost sm" type="button" id="ntx">${esc(L==='pt'?'Entendi':'Got it')}</button></p>`);$('#ntx',el).onclick=()=>$('.newtip',el)?.remove()}
+ const sh=mountSheet($('#fb',el),{data:o.data||{},tab:isNew?'play':'build',onState:(state,info)=>{if(ro)return;if(info&&info.ico&&hadIco===false){eng.ev('pic')}hadIco=!!(info&&info.ico);$('#nmh',el).textContent=state.name||t().sheets.unnamed;if(el.isConnected)document.title=(state.name||t().sheets.unnamed)+' · B&M Online';pending={meta:metaOf(info,state),data:state};clearTimeout(timer);timer=setTimeout(flush,1200)},
   onRoll:(text,ch)=>{if(!ro&&curCamp&&store.user())store.addRoll(curCamp,text,ch).catch(e=>console.warn(e))}});
  addClean(()=>{sh.destroy();clearTimeout(timer);flush()});
  const cp=$('#cp',el);if(cp)cp.onchange=async()=>{const c=camps.find(x=>x.id===cp.value)||null;try{await store.attachSheet(id,c);curCamp=c?c.id:null;toast(c?t().camp.attached:'✓')}catch(e){console.error(e);toast(s.err)}};
@@ -350,7 +352,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
   body.innerHTML=h;
   $('#wn',el).innerHTML=`<button class="btn ghost" id="pv" type="button" ${st===0?'disabled':''}>← ${esc(s.prev)}</button>${st<7?`<button class="btn" id="nx" type="button">${esc(s.next)} →</button>`:''}`;
   const fin=$('#fin',el);if(fin)fin.onclick=async()=>{fin.disabled=true;sh.send({bmGet:1});await new Promise(r=>setTimeout(r,300));
-   const meta=metaOf(info||{},W.d);try{const id=await store.createSheet(meta,W.d);eng.ev('sheet');eng.ev('wiz');try{localStorage.removeItem(WKEY)}catch(e){}location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){console.error(e);fin.disabled=false;toast(t().sheet.err)}};
+   const meta=metaOf(info||{},W.d);try{const id=await store.createSheet(meta,W.d);eng.ev('sheet');eng.ev('wiz');try{localStorage.removeItem(WKEY);sessionStorage.setItem('bm-new',id)}catch(e){}location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){console.error(e);fin.disabled=false;toast(t().sheet.err)}};
  }
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=W.d;
   if(b.id==='issb'){openIss=!openIss;bud();return}

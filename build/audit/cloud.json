@@ -47,7 +47,7 @@
  {
   "flow": "nuvem: criar ficha na nuvem",
   "pass": true,
-  "info": "mxb5ic6p0ii8a36"
+  "info": "mxb66dos0nkwawh"
  },
  {
   "flow": "conflito na nuvem: avisa e não apaga",
@@ -72,7 +72,7 @@
  {
   "flow": "lixeira na nuvem: excluir marca trashed e tira o link público",
   "pass": true,
-  "info": "1796519860596"
+  "info": "1796520983774"
  },
  {
   "flow": "lixeira na nuvem: restaurar",
