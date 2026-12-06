@@ -163,6 +163,8 @@ export function watchRolls(campId,cb){need();return FB.onSnapshot(FB.query(FB.co
 export async function getNotes(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','notes'));return d.exists()?d.data().text||'':''}
 export async function setNotes(campId,text){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','notes'),{text})}
 export async function getPlayerSheet(id){return getSheet(id)}
+export async function getPNotes(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','pnotes'));return d.exists()?(d.data().m||{}):{}}
+export async function setPNotes(campId,m){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','pnotes'),{m})}
 export async function getThreats(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','threats'));return d.exists()?(d.data()):{list:[],turn:0,round:1}}
 export async function setThreats(campId,v){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','threats'),v)}
 

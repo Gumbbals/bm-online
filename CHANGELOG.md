@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v49 (2026-12-08)
+
+- Campanha: nota do Mestre por personagem (`store.getPNotes/setPNotes`, documento `campaigns/{c}/gm/pnotes`, já restrito ao Mestre pela regra `gm/{doc}`), salva 0,9 s depois de digitar; o painel não redesenha o campo enquanto ele está em uso.
+- `build/t_v49.py`.
+
 ## bm-v48 (2026-12-08)
 
 - Campanha, painel de ameaças: "Do Caminho…" (Caminho + Sequência, de `cam/idx.json`) cria a ameaça com nome da Sequência, Integridade como máximo e a Espiritualidade na nota.

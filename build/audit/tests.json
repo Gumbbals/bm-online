@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 429,
+  "pass": 432,
   "fail": 0
  },
  "suites": [
@@ -8,37 +8,37 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 104
+   "s": 96
   },
   {
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 80
+   "s": 78
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 22
+   "s": 20
   },
   {
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 36
+   "s": 33
   },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 18
+   "s": 16
   },
   {
    "suite": "offline e atualização",
@@ -50,67 +50,67 @@
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 59
+   "s": 58
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 29
+   "s": 28
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 21
+   "s": 20
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 22
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 25
+   "s": 23
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 51
+   "s": 47
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 47
+   "s": 45
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 71
+   "s": 63
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 50
+   "s": 51
   },
   {
    "suite": "dados do site",
@@ -122,13 +122,13 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 30
+   "s": 28
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 27,
    "fail": 0,
-   "s": 52
+   "s": 50
   },
   {
    "suite": "sessão, rodadas e ordem",
@@ -146,7 +146,7 @@
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 21
   },
   {
    "suite": "aviso e Discord da campanha",
@@ -164,7 +164,7 @@
    "suite": "registro para o Discord",
    "pass": 4,
    "fail": 0,
-   "s": 12
+   "s": 11
   },
   {
    "suite": "imprimir Caminho",
@@ -200,7 +200,7 @@
    "suite": "rolagens fixas",
    "pass": 7,
    "fail": 0,
-   "s": 11
+   "s": 8
   },
   {
    "suite": "pessoas e organizações",
@@ -218,7 +218,13 @@
    "suite": "ameaça do Caminho",
    "pass": 2,
    "fail": 0,
-   "s": 8
+   "s": 12
+  },
+  {
+   "suite": "nota do Mestre",
+   "pass": 3,
+   "fail": 0,
+   "s": 20
   }
  ],
  "falhas": []

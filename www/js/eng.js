@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T04:00',['Nota do Mestre em cada personagem','GM note on each character'],[
+  ['Painel do Mestre: cada ficha da mesa tem um campo de nota rápida ("devendo resposta sobre o pacto") que só o Mestre vê.','GM panel: each sheet at the table has a quick note field ("owes an answer about the pact") that only the GM sees.']]],
  ['2026-12-08T02:00',['Ameaça a partir de um Caminho','Threat from a Pathway'],[
   ['Painel do Mestre: "Do Caminho…" adiciona uma ameaça com o nome da Sequência escolhida, a Integridade e a Espiritualidade dela, prontas para ajustar.','GM panel: "From a Pathway…" adds a threat with the chosen Sequence\'s name, Integrity and Spirituality, ready to adjust.']]],
  ['2026-12-08T00:00',['Mais três guias','Three more guides'],[

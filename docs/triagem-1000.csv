@@ -640,7 +640,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 639,Mostrar quem está perto do Descontrole Absoluto.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Painel mostra o degrau da Escada de cada ficha
 640,Painel funciona num segundo monitor sem barras de navegação.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 641,Fichas de ameaça dos Volumes importadas com um clique para a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
-642,"Criador de NPC rápido: Caminho, Sequência e papel, com paradas sugeridas pela régua de dificuldade.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,Feito (bm-v48),,"Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade)"
+642,"Criador de NPC rápido: Caminho, Sequência e papel, com paradas sugeridas pela régua de dificuldade.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,Feito (bm-v48),,"Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade; sem paradas sugeridas)"
 643,"NPCs com comportamento em uma linha, como as fichas dos Volumes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 644,Biblioteca de NPCs da campanha com busca e tags.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 645,NPC recorrente com histórico de aparições.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
@@ -724,7 +724,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 723,Painel responsivo para Mestre que narra pelo tablet.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 724,Modo compacto que mostra só nomes e Integridade.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 725,Cores por jogador consistentes no log e na iniciativa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
-726,"Notas rápidas presas a um personagem (""devendo resposta sobre o pacto"").","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
+726,"Notas rápidas presas a um personagem (""devendo resposta sobre o pacto"").","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v49),,Nota rápida do Mestre presa a cada personagem (só o Mestre vê)
 727,Sessão de teste para o Mestre treinar o painel sem afetar a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 728,Desfazer ações do Mestre no painel.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 729,Registro de quem mudou o quê na campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,

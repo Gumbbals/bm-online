@@ -84,6 +84,7 @@ put('Feito (bm-v45)',[140,646],'Diário: relação de cada pessoa e bloco de Org
 put('Feito (bm-v46)',[165],'Itens guardados em outro lugar, fora da carga')
 put('Feito (bm-v47)',[598,700],'Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)')
 put('Feito (bm-v48)',[642],'Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade; sem paradas sugeridas)')
+put('Feito (bm-v49)',[726],'Nota rápida do Mestre presa a cada personagem (só o Mestre vê)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
