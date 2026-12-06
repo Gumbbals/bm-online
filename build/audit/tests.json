@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 421,
+  "pass": 427,
   "fail": 0
  },
  "suites": [
@@ -8,7 +8,7 @@
    "suite": "nuvem",
    "pass": 17,
    "fail": 0,
-   "s": 99
+   "s": 98
   },
   {
    "suite": "fluxos",
@@ -26,7 +26,7 @@
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 33
+   "s": 35
   },
   {
    "suite": "acessibilidade",
@@ -38,79 +38,79 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 17
+   "s": 18
   },
   {
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 23
+   "s": 24
   },
   {
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 14
+   "s": 15
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 60
+   "s": 62
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 30
+   "s": 31
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 21
+   "s": 22
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 26
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 24
+   "s": 22
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 13
+   "s": 18
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 52
+   "s": 56
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 46
+   "s": 53
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 74
+   "s": 78
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 45
+   "s": 52
   },
   {
    "suite": "dados do site",
@@ -122,49 +122,49 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 33
+   "s": 30
   },
   {
    "suite": "guias e continuar lendo",
-   "pass": 21,
+   "pass": 27,
    "fail": 0,
-   "s": 48
+   "s": 51
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 22
+   "s": 21
   },
   {
    "suite": "busca no inventário",
    "pass": 3,
    "fail": 0,
-   "s": 3
+   "s": 2
   },
   {
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 24
+   "s": 22
   },
   {
    "suite": "aviso e Discord da campanha",
    "pass": 8,
    "fail": 0,
-   "s": 34
+   "s": 27
   },
   {
    "suite": "usos e cargas",
    "pass": 10,
    "fail": 0,
-   "s": 11
+   "s": 10
   },
   {
    "suite": "registro para o Discord",
    "pass": 4,
    "fail": 0,
-   "s": 14
+   "s": 12
   },
   {
    "suite": "imprimir Caminho",
@@ -176,13 +176,13 @@
    "suite": "Caminhos por grupo",
    "pass": 9,
    "fail": 0,
-   "s": 18
+   "s": 11
   },
   {
    "suite": "wiki da mesa",
    "pass": 4,
    "fail": 0,
-   "s": 18
+   "s": 19
   },
   {
    "suite": "marcos do personagem",
@@ -194,7 +194,7 @@
    "suite": "ajuda contextual",
    "pass": 4,
    "fail": 0,
-   "s": 4
+   "s": 5
   },
   {
    "suite": "rolagens fixas",
@@ -212,7 +212,7 @@
    "suite": "itens guardados",
    "pass": 3,
    "fail": 0,
-   "s": 3
+   "s": 4
   }
  ],
  "falhas": []

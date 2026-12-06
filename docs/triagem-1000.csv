@@ -502,13 +502,13 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 501,"Capítulos do Livro de Regras como páginas navegáveis, com o mesmo número de tabela do PDF.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Compêndio → Tabelas
 502,"Tabelas do livro como tabelas HTML reais, não imagens.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Tabelas HTML reais
 503,Tabelas com cabeçalho fixo ao rolar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
-504,Busca dentro do capítulo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
+504,Busca dentro do capítulo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Tabelas do livro com busca e filtro por capítulo
 505,"Regras citadas por outras páginas com link de volta (""usado em: Forma Mítica"").","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 506,"Exemplos de mesa em caixas próprias, recolhíveis.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 507,Erratas aplicadas marcadas no texto com a versão.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Feito (bm-v23),,#/erratas (data/erratas.json)
 508,"Ver o texto antes da errata, para quem joga com o PDF antigo.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 509,"Folha de referência rápida em uma tela: dificuldades, dano, Escada, condições.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
-510,"Calculadora de dificuldade (Sequência do efeito, investimento, modificadores).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
+510,"Calculadora de dificuldade (Sequência do efeito, investimento, modificadores).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,"Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)"
 511,"Página das Nove Sefirot com a coluna ""Grande Antigo (título que dá nome ao grupo)"" corrigida, como já está no site.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Coluna Grande Antigo corrigida
 512,Página das Divindades Exteriores com o 1d10 do olhar e o que cada uma quer.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 513,Página de Grandes Antigos e do Ritual de Acomodação com a regra atual e a opção sandbox.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
@@ -596,7 +596,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 595,"Página ""Características Beyonder e Artefatos"" ligando os Volumes I e III.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v42),,"Guias de ritual e de Características e Artefatos Selados, com as tabelas do livro"
 596,"Página ""Troca de caminho"" com a regra de Permutabilidade e as exceções.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v28),,"#/guia: poção, Perda de Controle, troca de caminho, com as tabelas do livro"
 597,"Página ""Sequências altas na mesa"" com conselhos de escala de poder.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v41),,"Guia Sequências altas na mesa, com as tabelas do livro"
-598,Página de inspirações de campanha por época e lugar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
+598,Página de inspirações de campanha por época e lugar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v47),,"Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)"
 599,"Página de PNJs canônicos com o que o grupo pode saber deles, sem spoiler por padrão.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
 600,"Interruptor de spoilers: esconde nomes e fatos de depois do volume que o jogador escolheu (LotM vol. 1 a 8, CoI).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
 601,"Configuração inicial em uma tela: nome, Sequência inicial, Caminhos permitidos, livros usados, idioma.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
@@ -698,7 +698,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 697,"Possessão de personagem de jogador limitada a uma cena quando a regra do homebrew exigir, com aviso ao Mestre.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 698,"Opção de Mestre esconder o degrau da Escada do próprio jogador, para mesas de horror que pedirem.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 699,Registro privado de consentimento do jogador para conteúdo pesado.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
-700,Página de recursos de segurança de mesa com links externos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
+700,Página de recursos de segurança de mesa com links externos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,Feito (bm-v47),,"Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)"
 701,Enquete de data da próxima sessão entre os jogadores.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 702,Lista de presença por sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 703,"Jogadores enviam perguntas ao Mestre entre sessões, num canal da campanha.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,

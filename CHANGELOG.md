@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v47 (2026-12-08)
+
+- Guias `mundo` (premissa, palcos, facções, patamar de poder), `ameacas` (método de blocos, arquétipos, descontrolados, criaturas grandes, calibrar dificuldade, ameaças sem combate, fraquezas) e `seguranca` (tabela do Cap. 10 + link externo ao TTRPG Safety Toolkit; campo `ext` no guia).
+
 ## bm-v46 (2026-12-07)
 
 - Ficha, Equipamento: `inv[i].w` ("Com o personagem" / "Guardado em outro lugar"); itens guardados ficam fora da carga, dos espaços extras de recipiente e do aviso de Força mínima.

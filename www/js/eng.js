@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T00:00',['Mais três guias','Three more guides'],[
+  ['Guias novos com as tabelas do livro: "Mundo e facções", "Montando ameaças" e "Segurança de mesa", este com link para o TTRPG Safety Toolkit. Agora são dez.','New guides with the book tables: "The world and its factions", "Building threats" and "Table safety", the last with a link to the TTRPG Safety Toolkit. There are ten now.']]],
  ['2026-12-07T22:00',['Itens guardados fora da carga','Stored items outside the load'],[
   ['Equipamento: marque um item como "Guardado em outro lugar" (casa, banco, cofre). Ele continua na lista e deixa de contar na carga.','Gear: mark an item as "Stored elsewhere" (home, bank, safe). It stays on the list and no longer counts toward the load.']]],
  ['2026-12-07T20:00',['Pessoas e organizações no Diário','People and organizations in the Journal'],[

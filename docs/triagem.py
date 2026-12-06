@@ -82,8 +82,10 @@ put('Feito (bm-v43)',[262,457],'Rolagens rápidas fixas com ★ (até 8) no topo
 put('Feito (bm-v44)',[774,775],'build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas')
 put('Feito (bm-v45)',[140,646],'Diário: relação de cada pessoa e bloco de Organizações com cargo e relação')
 put('Feito (bm-v46)',[165],'Itens guardados em outro lugar, fora da carga')
+put('Feito (bm-v47)',[598,700],'Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',
  405:'Envio para a nuvem agrupado 1,2 s depois da última alteração',407:'Só a aba aberta é montada; Imprimir só é desenhada quando aberta',
  78:'Criação mostra Perfil, atributo primário e secundário do Caminho',88:'Passo da Sequência mostra as habilidades antes de confirmar',
