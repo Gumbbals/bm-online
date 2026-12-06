@@ -372,8 +372,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 371,"Texto completo da habilidade como no Volume, com o nome do capítulo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Já feito,,"Ficha: habilidades com o texto dos Volumes I e II, agrupadas por Sequência"
 372,Exemplo de uso de cada habilidade quando o Volume traz um.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 373,"Ligações entre habilidades (""aprimora a Visão Espiritual da Sequência 9"").","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
-374,"Mostrar o que a habilidade vira nas Sequências seguintes, como prévia.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
-375,Lista do que o personagem ainda não pode usar e em que Sequência libera.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
+374,"Mostrar o que a habilidade vira nas Sequências seguintes, como prévia.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Feito (bm-v83),,Prévia das próximas Sequências com nomes das habilidades novas e aprimoradas (t_v111.py).
+375,Lista do que o personagem ainda não pode usar e em que Sequência libera.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Feito (bm-v83),,Prévia das próximas Sequências com nomes das habilidades novas e aprimoradas (t_v111.py).
 376,"Comparar a habilidade com a de outro Caminho parecido, como os Volumes fazem.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 377,"Nota de cânone curta (""no romance, Klein usa isso em Tingen"") quando o Volume traz.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 378,"Separar habilidade canônica de adaptação do sistema com selo, como pede o projeto.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
@@ -775,7 +775,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 774,Teste que procura chaves faltando no `pt_min.json`.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v44),,build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas
 775,"Revisão dos textos longos traduzidos por hash, com lista dos que ficaram sem tradução.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v44),,build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas
 776,"Nomes oficiais dos termos nos dois idiomas, vindos do glossário, e nunca traduzidos à mão em cada tela.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
-777,"Plural correto (""1 sucesso"", ""2 sucessos"") nas duas línguas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+777,"Plural correto (""1 sucesso"", ""2 sucessos"") nas duas línguas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v83),,Prévia das próximas Sequências com nomes das habilidades novas e aprimoradas (t_v111.py).
 778,"Números com o separador do idioma (1.000 em PT, 1,000 em EN).","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 779,"Datas por extenso no idioma (""5 de dezembro"" / ""December 5"").","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v56),,Datas com o mês por extenso no idioma da tela
 780,"Ficha compartilhada abre no idioma de quem lê, não de quem escreveu.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,

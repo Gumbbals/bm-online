@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 82,
+  "pass": 54,
   "fail": 0
  },
  "suites": [
+  {
+   "suite": "dica da ficha nova",
+   "pass": 7,
+   "fail": 0,
+   "s": 9
+  },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
    "s": 11
-  },
-  {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 12
   },
   {
    "suite": "impressão 9 pt",
@@ -23,16 +23,16 @@
    "s": 3
   },
   {
-   "suite": "números grandes e avanço",
-   "pass": 9,
-   "fail": 0,
-   "s": 6
-  },
-  {
-   "suite": "estatística e vibração",
-   "pass": 9,
+   "suite": "equipar",
+   "pass": 4,
    "fail": 0,
    "s": 4
+  },
+  {
+   "suite": "não regredir",
+   "pass": 9,
+   "fail": 0,
+   "s": 12
   },
   {
    "suite": "títulos e origem",
@@ -42,15 +42,9 @@
   },
   {
    "suite": "Diário automático",
-   "pass": 5,
+   "pass": 9,
    "fail": 0,
-   "s": 9
-  },
-  {
-   "suite": "ficha segura",
-   "pass": 25,
-   "fail": 0,
-   "s": 20
+   "s": 10
   }
  ],
  "falhas": []

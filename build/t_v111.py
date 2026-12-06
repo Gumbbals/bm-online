@@ -21,3 +21,13 @@ with sync_playwright() as p:
     ok(any(W[1] in (e.get('x') or '') and e.get('auto') for e in jr),f'[{lang}] avanço de Sequência vira entrada no Diário',[e.get('x','')[:80] for e in jr][:2])
     pg.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# prévia das próximas Sequências (374, 375): só nomes, fechada por padrão
+with sync_playwright() as p:
+  b=p.chromium.launch();pg=b.new_page()
+  for lang,W in [('en','Coming next on this Pathway'),('pt','O que vem neste Caminho')]:
+    pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-sheet-lang','{lang}');localStorage.setItem('bm-sheet-v1',JSON.stringify({{sv:2,name:'C',path:'Fool',tier:'Low Sequence'}}))")
+    pg.goto(B+'ficha.html#play');pg.wait_for_selector('.nxpv',state='attached',timeout=15000)
+    ok(not pg.locator('.nxpv').get_attribute('open') is not None and W in pg.locator('.nxpv summary').text_content(),f'[{lang}] prévia fechada por padrão')
+    pg.locator('.nxpv summary').click();pg.wait_for_timeout(150)
+    ok(pg.locator('.nxpv .nxl li').count()>3 and pg.locator('.nxpv .abtx').count()==0,f'[{lang}] prévia com nomes, sem o texto inteiro')
+  b.close()

@@ -1,8 +1,8 @@
 // Presença por sessão (só o Mestre): lista das últimas sessões com quem esteve. Documento campaigns/{c}/gm/att,
 // já restrito ao Mestre pela regra gm/{doc}. Nada aqui é visto pelos jogadores.
 import {esc,L,toast} from './util.js';
-const T=()=>L==='pt'?{h:'Presença',sub:'Marque quem jogou em cada sessão. Só você vê.',add:'Nova sessão (hoje)',none:'Nenhuma sessão registrada.',err:'Não deu para salvar a presença.',tot:(a,b)=>`${a} de ${b}`,rm:'Remover esta sessão',more:n=>`Mais ${n} sessões antigas guardadas`}
- :{h:'Attendance',sub:'Tick who played in each session. Only you see this.',add:'New session (today)',none:'No sessions recorded.',err:'Could not save attendance.',tot:(a,b)=>`${a} of ${b}`,rm:'Remove this session',more:n=>`${n} older sessions saved`};
+const T=()=>L==='pt'?{h:'Presença',sub:'Marque quem jogou em cada sessão. Só você vê.',add:'Nova sessão (hoje)',none:'Nenhuma sessão registrada.',err:'Não deu para salvar a presença.',tot:(a,b)=>`${a} de ${b}`,rm:'Remover esta sessão',more:n=>n===1?'Mais 1 sessão antiga guardada':`Mais ${n} sessões antigas guardadas`}
+ :{h:'Attendance',sub:'Tick who played in each session. Only you see this.',add:'New session (today)',none:'No sessions recorded.',err:'Could not save attendance.',tot:(a,b)=>`${a} of ${b}`,rm:'Remove this session',more:n=>n===1?'1 older session saved':`${n} older sessions saved`};
 export function mount(box,{id,store,members}){if(!box)return;let A={list:[]},tm=null;
  // Contador de sessões (item 398): o total vai para o documento da campanha, onde os jogadores leem “Sessão nº”.
  const pub=()=>{if(store.updateCampaign)store.updateCampaign(id,{sessN:A.n??A.list.length}).catch(e=>console.warn(e))};

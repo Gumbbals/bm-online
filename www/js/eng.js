@@ -388,6 +388,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T17:03',['O que vem nas próximas Sequências','What comes in the next Sequences'],[
+  ['Na lista de habilidades da ficha, “O que vem neste Caminho” mostra os nomes das habilidades das duas próximas Sequências, novas e aprimoradas, sem adiantar o texto completo.','In the sheet’s ability list, “Coming next on this Pathway” shows the names of the abilities in the next two Sequences, new and enhanced, without giving away the full text.']]],
  ['2026-12-06T17:01',['Diário anota avanços e a Escada','The Journal records advancement and the Ladder'],[
   ['Ao beber a poção, o Diário ganha uma entrada com a nova Sequência e o que aconteceu; ao descer na Escada da Perda de Controle, também. As entradas saem no idioma da ficha e podem ser editadas.','When you drink a potion, the Journal gets an entry with the new Sequence and what happened; the same when you go down the Loss of Control Ladder. Entries use the sheet’s language and can be edited.']]],
  ['2026-12-06T16:58',['Alto contraste e fonte de leitura fácil','High contrast and easy-reading font'],[

@@ -156,7 +156,7 @@ export function metaOf(info,state){return {name:(state&&state.name)||info.char||
 // ---------- textos novos (v2) ----------
 Object.assign(STR.pt,{err:'Algo deu errado ao abrir esta página. Recarregue e tente de novo.',
  nf:{title:'Página não encontrada',sub:'O endereço não leva a lugar nenhum. Talvez a névoa tenha engolido o caminho.',back:'Voltar ao início'},
- social:{discord:'Discord',discordT:'Entrar no servidor do Discord',apoia:'Apoia.se',apoiaT:'Apoiar o projeto pelo Apoia.se',live:'LivePix',liveT:'Apoiar o projeto pelo LivePix (só Brasil)',opening:'Gerando convite…',members:(n,o)=>`${n} membros · ${o} online`},
+ social:{discord:'Discord',discordT:'Entrar no servidor do Discord',apoia:'Apoia.se',apoiaT:'Apoiar o projeto pelo Apoia.se',live:'LivePix',liveT:'Apoiar o projeto pelo LivePix (só Brasil)',opening:'Gerando convite…',members:(n,o)=>`${n===1?'1 membro':n+' membros'} · ${o} online`},
  home2:{stats:(a)=>[[a.paths,'Caminhos'],[a.seqs,'Sequências'],[a.abil,'habilidades'],[a.arch,'arquétipos']],
   feats:[['Ficha digital','Tudo do Beyonder num lugar só',['Integridade com Suprimir a Dor e À Beira, Espiritualidade, poções e digestão','Rolagens com um clique e diário da sessão','Inglês e português no mesmo botão'],'Abrir minhas fichas','#/fichas','sheet'],
    ['Criação guiada','Do conceito à poção em oito passos',['Patamar, Caminho, Sequência e arquétipo','Pontos do Cap. 3 e escada da Tabela 3.22 calculados pela própria ficha','Pendências apontadas antes de salvar'],'Criar personagem','#/criar','wizard'],
@@ -172,7 +172,7 @@ Object.assign(STR.pt,{err:'Algo deu errado ao abrir esta página. Recarregue e t
 });
 Object.assign(STR.en,{err:'Something went wrong opening this page. Reload and try again.',
  nf:{title:'Page not found',sub:'This address leads nowhere. Perhaps the fog swallowed the path.',back:'Back to home'},
- social:{discord:'Discord',discordT:'Join the Discord server',apoia:'Apoia.se',apoiaT:'Support the project on Apoia.se',live:'LivePix',liveT:'Support the project on LivePix (Brazil only)',opening:'Creating invite…',members:(n,o)=>`${n} members · ${o} online`},
+ social:{discord:'Discord',discordT:'Join the Discord server',apoia:'Apoia.se',apoiaT:'Support the project on Apoia.se',live:'LivePix',liveT:'Support the project on LivePix (Brazil only)',opening:'Creating invite…',members:(n,o)=>`${n===1?'1 member':n+' members'} · ${o} online`},
  home2:{stats:(a)=>[[a.paths,'Pathways'],[a.seqs,'Sequences'],[a.abil,'abilities'],[a.arch,'archetypes']],
   feats:[['Digital sheet','Everything about your Beyonder in one place',['Integrity with Suppress Pain and On the Brink, Spirituality, potions and digestion','One-click rolls and a session journal','English and Portuguese on one button'],'Open my sheets','#/fichas','sheet'],
    ['Guided creation','From concept to potion in eight steps',['Tier, Pathway, Sequence and archetype','Ch. 3 points and the Table 3.22 ladder worked out by the sheet itself','Issues flagged before you save'],'Create a character','#/criar','wizard'],

@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v83 (2026-12-06)
+
+- Singular e plural certos nas contagens que ainda falhavam: fichas importadas/exportadas, sessões antigas da presença e membros do Discord (777).
+- Ficha: prévia `.nxpv` com os nomes das habilidades das duas próximas Sequências do Caminho atual, fechada por padrão e sem o texto completo (374, 375). Teste em `t_v111.py`.
+
 ## bm-v82 (2026-12-06)
 
 - Ficha: entradas automáticas no Diário (`auto:1`) ao beber a poção (`doDrink`) e ao descer na Escada (`rungLog`), traduzidas com `BM_tr` no idioma da ficha; na primeira pintura, a entrada da Escada é traduzida assim que a tradução carrega, se não foi editada (177).
