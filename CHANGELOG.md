@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v78 (2026-12-06)
+
+- Campanhas: `plan.js`, “Planejamento do Mestre” em `campaigns/{c}/gm/plan` (só o Mestre, regra atual): cenas com estado (624), pistas com quem sabe (660), fios soltos (661), artefatos com quem está (662), dívidas e favores (663), lugares (656), organizações com relação (658), linha do tempo ordenada pela data do jogo (657), NPCs com comportamento em uma linha, tags e contador de aparições (643, 644, 645), Pontos de Transgressão com motivo e soma por jogador (636). Busca em todas as listas. `store.getGm`/`setGm`.
+- `build/t_v107.py`.
+
 ## bm-v77 (2026-12-06)
 
 - Campanhas: total de sessões `A.n` da presença espelhado em `sessN` e mostrado como “Sessão nº” (398); NPC “Oculto dos jogadores” fora da ordem publicada (654); “Pausar a mesa” congela a vez e aparece para todos (682); “É a sua vez” quando a ficha ligada é a da vez, na campanha e na ficha (680); botão “Estou pronto para a sessão” no registro da mesa, com a regra atual (393).

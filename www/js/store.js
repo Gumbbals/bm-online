@@ -171,6 +171,9 @@ export async function getPNotes(campId){need();const d=await FB.getDoc(FB.doc(db
 export async function setPNotes(campId,m){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','pnotes'),{m})}
 export async function getAtt(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','att'));return d.exists()?d.data():{list:[]}}
 export async function setAtt(campId,v){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','att'),v)}
+// Documento genérico do Mestre (campaigns/{c}/gm/{doc}), já restrito a ele pela regra gm/{doc}.
+export async function getGm(campId,doc){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm',doc));return d.exists()?d.data():null}
+export async function setGm(campId,doc,v){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm',doc),v)}
 export async function getThreats(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','threats'));return d.exists()?(d.data()):{list:[],turn:0,round:1}}
 export async function setThreats(campId,v){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','threats'),v)}
 

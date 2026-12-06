@@ -667,3 +667,7 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .handout .paper p{margin:0 0 .7em}
 .ordp ol{margin:6px 0 0;padding-left:1.4em}.ordp li.cur{color:var(--bm-gold);font-weight:600}.ordnow{margin:6px 0 0}
 .sessn{font-weight:600;color:var(--bm-gold)}.yourturn{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--bm-gold);background:rgba(201,162,74,.12);font-weight:600}.thh{grid-column:1/-1;margin:0}
+/* Planejamento do Mestre */
+#plan .pq{width:100%;margin-bottom:8px}.plist{border-top:1px solid var(--bm-line,rgba(255,255,255,.1));padding:6px 0}.plist summary{cursor:pointer;padding:4px 0}
+.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr)) auto;gap:6px;align-items:start;margin:6px 0;padding-bottom:8px;border-bottom:1px dashed var(--bm-line,rgba(255,255,255,.12))}.prow textarea{grid-column:1/-2;min-height:44px}.prow .x{justify-self:end;min-width:40px;min-height:40px;background:none;border:1px solid var(--bm-line,rgba(255,255,255,.2));border-radius:8px;color:inherit;font-size:1.1rem;cursor:pointer}
+.pnum{max-width:90px}.pseen{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ptot{margin:4px 0}

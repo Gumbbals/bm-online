@@ -94,7 +94,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    <div class="panel"><h3>${esc(s.members)}</h3><div id="mem"></div></div>
    ${gm()?`<div class="panel"><h3>${esc(CN().h)}</h3><label class="f">${esc(CN().nl)}<textarea id="cno" maxlength="400" placeholder="${esc(CN().nph)}"></textarea></label><label class="f">${esc(CN().nx)}<input type="datetime-local" id="cnx"></label><label class="f">${esc(CN().ll)}<input type="url" id="clk" maxlength="200" placeholder="https://discord.com/channels/…" inputmode="url"></label><label class="f">${esc(RV().rl)}<textarea id="crc" maxlength="1500" placeholder="${esc(RV().rph)}"></textarea></label><h3 style="margin-top:14px">${esc(RV().sh)}</h3><p class="muted sm">${esc(RV().ss)}</p><label class="f">${esc(RV().li)}<textarea id="cli" maxlength="600" placeholder="${esc(RV().lph)}"></textarea></label><label class="f">${esc(RV().ve)}<textarea id="cve" maxlength="600" placeholder="${esc(RV().vph)}"></textarea></label>
    <h3 style="margin-top:14px">${esc(LV().h)}</h3><label class="f">${esc(LV().sc)}<input type="text" id="csc" maxlength="120" placeholder="${esc(LV().scph)}"></label><label class="f">${esc(LV().mu)}<input type="url" id="cmu" maxlength="200" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label><label class="f">${esc(LV().hr)}<textarea id="chr" maxlength="800" placeholder="${esc(LV().hrph)}"></textarea></label><label class="f">${esc(LV().ht)}<input type="text" id="cht" maxlength="80" placeholder="${esc(LV().htph)}"></label><label class="f">${esc(LV().hd)}<textarea id="chd" maxlength="1500" placeholder="${esc(LV().hdph)}"></textarea></label><label class="ck"><input type="checkbox" id="chon"> ${esc(LV().hon)}</label><p class="status" id="cns" aria-live="polite"></p></div>`:''}
-   ${gm()?`<div class="panel" id="att"></div>`:''}
+   ${gm()?`<div class="panel" id="att"></div>`:''}${gm()?`<div class="panel" id="plan"></div>`:''}
    ${gm()?`<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.notes)}</h3><button class="btn ghost sm" type="button" id="ntts">${esc(L==='pt'?'Marcar a hora':'Add the time')}</button></div><textarea id="nt"></textarea><p class="status" id="nts"></p></div>`:''}
    <div class="panel"><div id="danger"></div></div>
   </div></div>`;
@@ -102,6 +102,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getPNotes(id).then(m=>{PN=m||{};cards()}).catch(e=>console.warn(e));
    import('./att.js').then(m=>{ATT=m.mount($('#att',el),{id,store:c.store,members:()=>C&&C.members})}).catch(e=>console.warn(e));
+   import('./plan.js').then(m=>m.mount($('#plan',el),{id,store:c.store})).catch(e=>console.warn(e));
    const cq=$('#cq',el),cc=$('#ccmp',el),fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    const filt=()=>{const q=fold(cq.value.trim());$$('#cards > .panel',el).forEach(p=>{p.hidden=!!q&&!fold(p.textContent+' '+(p.querySelector('.pn')||{}).value).includes(q)});
     $$('#thr .th',el).forEach(r=>{r.hidden=!!q&&!fold([...r.querySelectorAll('input[type=text],textarea')].map(i=>i.value).join(' ')).includes(q)});

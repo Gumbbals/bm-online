@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T16:36',['Planejamento do Mestre','GM planning'],[
+  ['Nova área só do Mestre na campanha: cenas planejadas (pronta, jogada, pulada), pistas e quem sabe cada uma, fios soltos, NPCs com tags e aparições, lugares, organizações, artefatos e com quem estão, dívidas e favores, linha do tempo e Pontos de Transgressão somados por jogador.','A new GM-only area in the campaign: planned scenes (ready, played, skipped), clues and who knows each, loose threads, NPCs with tags and appearances, places, organizations, artifacts and who holds them, debts and favors, a timeline and Transgression Points totalled per player.'],
+  ['Uma busca procura em todas as listas, e tudo salva sozinho.','One search looks through every list, and everything saves by itself.']]],
  ['2026-12-06T16:33',['Sessão nº, pausa e “é a sua vez”','Session number, pause and “your turn”'],[
   ['Os jogadores veem o número da sessão, contado pela presença que o Mestre registra.','Players see the session number, counted from the attendance the GM records.'],
   ['Na ordem de iniciativa, o Mestre pode ocultar um NPC e pausar a mesa; quem está com a ficha da vez vê “É a sua vez”.','In the initiative order the GM can hide an NPC and pause the table; whoever owns the sheet whose turn it is sees “It is your turn”.'],
