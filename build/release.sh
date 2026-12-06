@@ -15,7 +15,7 @@ python3 "$H/make_sw.py" "$V"
 # (acessibilidade, ordem de títulos, impressão e não regredir), que pegou as quebras que o CI achava; a suíte completa roda no CI
 # antes de publicar, então a qualidade continua garantida pelo mesmo portão. Sem FAST, roda tudo aqui também.
 if [ "${SKIP_TESTS:-0}" != 1 ]; then
-  if [ "${FAST:-0}" = 1 ]; then python3 "$H/t_data.py" | tee /dev/stderr | grep -q '^FAIL' && exit 1 || true; BM_ONLY="${ONLY:-} t_c4.py t_v90.py t_v72.py t_v59.py" python3 "$H/audit/run_tests.py"
+  if [ "${FAST:-0}" = 1 ]; then _td=$(python3 "$H/t_data.py");echo "$_td";if echo "$_td" | grep -q '^FAIL'; then echo 'release: t_data falhou'; exit 1; fi; BM_ONLY="${ONLY:-} t_c4.py t_v90.py t_v72.py t_v59.py" python3 "$H/audit/run_tests.py"
   else python3 "$H/audit/run_tests.py"; fi
 fi
 # Pacote para o plano B (Cloud Shell) só quando pedido: PACK=1.

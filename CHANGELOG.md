@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v76 (2026-12-06)
+
+- Peso: as Novidades além das 20 mais recentes saíram do `eng.js` (111 KB → 71 KB) para `data/news-old.json`, carregado só na página Novidades e guardado no pré-cache. `check_news.js` confere as duas partes. Orçamento do `camp.js` passa a 44 KB (cresceu com a mesa ao vivo).
+- `release.sh`: o portão do `t_data.py` no modo rápido não barrava falhas (o `grep -q` saía cedo e o `pipefail` engolia o resultado); agora guarda a saída e para se houver `FAIL`.
+
 ## bm-v75 (2026-12-06)
 
 - Campanhas, “Mesa ao vivo” (`liveH`, `okMusic` em `camp.js`): cena atual `scene` (385), regras da casa `house` com selo (603), música por link `music` só de YouTube/Spotify, sem tocar nada na página (678), documento `hand`/`handT` revelado por `handOn` em papel envelhecido (626, 627). Aparece na campanha e na ficha ligada (`campNote`). Tudo no documento da campanha, que só o Mestre escreve: regras do Firestore sem mudança.

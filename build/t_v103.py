@@ -36,3 +36,12 @@ with sync_playwright() as p:
   ok('Exaustão 2 −3d' in t and 'Dados Míticos neste estágio' in t and 'tiros' in t,'PT com os termos traduzidos')
   pg.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# Novidades antigas carregam de data/news-old.json: a página mostra todas
+with sync_playwright() as p:
+  b=p.chromium.launch();pg=b.new_page()
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-lang','pt')")
+  pg.goto(B+'index.html#/novidades');pg.wait_for_selector('.nw',timeout=15000);pg.wait_for_timeout(500)
+  import json,os
+  old=len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','www','data','news-old.json'))))
+  ok(pg.locator('.nw').count()>=20+old,'página Novidades com as recentes e as antigas',pg.locator('.nw').count())
+  b.close()
