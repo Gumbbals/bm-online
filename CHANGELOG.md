@@ -2,6 +2,15 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v87 (2026-12-06)
+
+- Ficha: condições físicas do cap. 8 em `mods()` (Caído, Imobilizado, Cego) e Paralisado bloqueando `roll`/`seqroll` (350).
+- Ficha: lembrete da cura de dano Agravado (cap. 2) na Integridade (349).
+- Ficha: beber com a digestão incompleta pede a permissão do Mestre (`#d_gm`) (345); testes que bebem (`t_v41`, `t_nxp`, `t_v111`, `audit/flows.py`) marcam a permissão.
+- Ficha: selos de dados por situação também para Vantagens e Defeitos (`bonuses`, `ADV`), negativos em vermelho (352).
+- Ficha: a explicação dos selos em PT redesenha quando chegam os textos longos traduzidos (evento `bm-trlong` em `build/make_ficha.py`), em vez de esperar com `setInterval`.
+- `build/t_v120.py`, `t_v121.py`.
+
 ## bm-v86 (2026-12-06)
 
 - Ficha, aba Jogo: modos de cena em Rolagens rápidas (`S._qm`, `QM`): Combate (Destreza + Iniciativa, Briga, Armas Brancas, Armas de Fogo, Esquiva, Percepção + Iniciativa), Exploração, Social; o Combate esconde Interlúdio e Avanço (284, 285, 286, 439).

@@ -47,7 +47,7 @@ stub=r'''};
 let p=null,ready=false;const H=document.documentElement;
 const show=()=>H.classList.remove('bm-ptwait');
 // v23: primeiro a parte curta (≈250 KB: rótulos e nomes), que já mostra a ficha; os textos longos chegam em seguida e a tradução é reaplicada.
-const more=()=>fetch('data/i18n-long.json').then(r=>r.json()).then(j=>{Object.assign(window.BM_PT.A,j.A);const l=H.lang==='pt-BR'?'pt':'en';if(l==='pt'&&window.BM_setLang)window.BM_setLang('pt')}).catch(e=>console.warn(e));
+const more=()=>fetch('data/i18n-long.json').then(r=>r.json()).then(j=>{Object.assign(window.BM_PT.A,j.A);window.BM_trLong=true;try{dispatchEvent(new Event('bm-trlong'))}catch(_){};const l=H.lang==='pt-BR'?'pt':'en';if(l==='pt'&&window.BM_setLang)window.BM_setLang('pt')}).catch(e=>console.warn(e));
 const load=()=>p||(p=fetch('data/i18n-ui.json').then(r=>r.json()).then(j=>{window.BM_PT=j;ready=true;window.BM_i18nInit();show();more()}).catch(e=>{p=null;show();console.warn(e)}));
 function go(l){if(ready)return;try{localStorage.setItem('bm-sheet-lang',l)}catch(e){}if(l==='pt')load()}
 window.BM_setLang=go;

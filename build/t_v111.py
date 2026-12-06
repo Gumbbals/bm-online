@@ -16,7 +16,9 @@ with sync_playwright() as p:
     d=pg.locator('[data-act="drink"]')
     if d.count():
       d.first.click();pg.wait_for_timeout(400)
-      if pg.locator('[data-act="dodrink"]').count():pg.locator('[data-act="dodrink"]').first.click();pg.wait_for_timeout(600)
+      if pg.locator('[data-act="dodrink"]').count():
+        if pg.locator('#d_gm').count():pg.check('#d_gm')
+        pg.locator('[data-act="dodrink"]').first.click();pg.wait_for_timeout(600)
     jr=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).jr||[]")
     ok(any(W[1] in (e.get('x') or '') and e.get('auto') for e in jr),f'[{lang}] avanço de Sequência vira entrada no Diário',[e.get('x','')[:80] for e in jr][:2])
     pg.close()

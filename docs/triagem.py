@@ -174,9 +174,14 @@ put('Feito (bm-v86)',[439],'Iniciativa Destreza + Iniciativa (cap. 8) como prime
 put('Feito (bm-v86)',[761],'Data e aparelho (navegador e sistema) da última sincronização na barra da ficha na nuvem (t_v118.py).')
 put('Feito (bm-v86)',[277,278],'Ações em combate do cap. 8 com teste e resultado de uma linha; proteção do alvo (Cobertura Parcial/Significativa na dificuldade, Camuflagem com d10 à parte) e Mirar +2 dados no rolador. Distância: cada arma tem alcance no cap. 7, sem modificador geral no livro (t_v119.py).')
 put('Feito (bm-v86)',[339,466],'Dificuldade da rolagem de Sequência pela tabela do cap. 5 (já passada 4, própria 6, acima 8, duas ou mais acima 10), escolhida no rolador (t_v119.py).')
+put('Feito (bm-v87)',[350],'Condições físicas do cap. 8 aplicadas onde a regra diz a parada: Caído −2d em ataques, Imobilizado −2d na Esquiva, Cego +3 na dificuldade de ataque e Esquiva; Paralisado bloqueia as rolagens com o motivo (t_v120.py).')
+put('Feito (bm-v87)',[349],'Dano Agravado na Integridade lembra a cura do descanso (cap. 2) (t_v120.py).')
+put('Feito (bm-v87)',[345],'Beber com a digestão incompleta exige marcar que o Mestre permitiu (t_v120.py).')
+put('Feito (bm-v87)',[352],'Vantagens e Defeitos com dados por situação mostram +Nd/−Nd ao lado do atributo ou da habilidade, com a frase do texto (t_v121.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 346:'Ficha, beber a poção: o diálogo já mostra o risco de beber sem digerir (Absoluta abaixo de 60; Ingestão Apressada com 4 Pontos de Transgressão)',
  341:'Ficha, rolagem de Sequência: Espiritualidade investida limitada pela reserva atual e por metade do máximo (Math.min no seqroll)',
  426:'Ficha, rolador: investimento de Espiritualidade na rolagem de Sequência, já descontado da reserva',
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

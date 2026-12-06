@@ -31,6 +31,7 @@ async def main():
     d=p.locator('[data-act="drink"]')
     if await d.count():
       await d.click();await p.wait_for_timeout(500)
+      if await p.locator('#d_gm').count():await p.check('#d_gm')
       go=p.locator('#ovc button.pri').first
       if await go.count():await go.click();await p.wait_for_timeout(800)
     st=await p.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))")

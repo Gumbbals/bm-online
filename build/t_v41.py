@@ -10,7 +10,7 @@ with sync_playwright() as p:
     st={'sv':2,'name':'INRI','tier':'Mid Sequence','buy':2,'path':'Death','det':6,'detT':6,'dig':100,'sess':3}
     pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-sheet-lang','{lang}');localStorage.setItem('bm-sheet-v1',JSON.stringify({json.dumps(st)}))")
     pg.goto(B+'ficha.html#play');pg.wait_for_selector('[data-act="drink"]',timeout=15000)
-    pg.evaluate("document.querySelector('[data-act=drink]').click()");pg.wait_for_timeout(400);pg.evaluate("document.querySelector('[data-act=dodrink]').click()");pg.wait_for_timeout(800)
+    pg.evaluate("document.querySelector('[data-act=drink]').click()");pg.wait_for_timeout(400);pg.evaluate("const g=document.getElementById('d_gm');if(g&&!g.checked){g.checked=true;g.dispatchEvent(new Event('change',{bubbles:true}))};document.querySelector('[data-act=dodrink]').click()");pg.wait_for_timeout(800)
     s=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))");m=s.get('mil') or []
     ok(len(m)==1 and m[0]['q']==4 and m[0]['s']==3 and m[0]['p']=='Death',f'[{lang}] poção registra o marco',m)
     pg.goto(B+'ficha.html#journal');pg.wait_for_selector('.mil li',timeout=15000)

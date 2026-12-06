@@ -323,6 +323,7 @@ header{overflow-x:clip}
 @media print{.bons{display:none}}
 
 .qmbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.qmbar button[aria-pressed=true]{border-color:var(--gold);background:rgba(var(--bm-gold-rgb),.12);color:var(--gold)}.qmrow{margin-bottom:6px}.card[hidden]{display:none!important}
+.bonb.neg{color:var(--bad);border-color:var(--bad);background:transparent}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -414,22 +415,28 @@ const owned=()=>{const o=[];(S.perm||[]).forEach(x=>{if(!o.includes(x.from))o.pu
 // Dados de bônus por situação (“+1d em Atletismo…”), tirados do texto das habilidades que o personagem já tem, em todos os Caminhos.
 // Só entra o que o texto diz de forma explícita: “+Nd on/to <nomes> roll/test”, com todos os nomes válidos; o resto fica de fora.
 const BNAMES=new Set([...Object.values(ATTR).flat(),...Object.values(ABIL).flat()]);
-function bonuses(d){const out={};if(d.seq===null)return out;
- segs(d.seq).forEach(g=>{ablNeed(g.p);const A=ABL[g.p]||{};for(let q=g.top;q>=g.bot;q--)(A[q]||[]).forEach(ab=>{const t=String(ab[3]||'');const rx=/\+(\d+)d (?:on|to) ([^.;:]*?) (?:rolls?|tests?)\b/g;let m,k=0;
+function bonuses(d){const out={};
+ if(d.seq!==null)segs(d.seq).forEach(g=>{ablNeed(g.p);const A=ABL[g.p]||{};for(let q=g.top;q>=g.bot;q--)(A[q]||[]).forEach(ab=>{const t=String(ab[3]||'');const rx=/\+(\d+)d (?:on|to) ([^.;:]*?) (?:rolls?|tests?)\b/g;let m,k=0;
   while((m=rx.exec(t))){k++;const parts=m[2].replace(/^(?:all|any|every) /i,'').split(/,? (?:and|or) |, /).map(x=>x.trim()).filter(Boolean);
    if(!parts.length||!parts.every(x=>BNAMES.has(x)))continue;
    const st=t.lastIndexOf('. ',m.index)+1,en=t.indexOf('.',m.index+m[0].length);const sent=t.slice(st,en<0?t.length:en+1).trim();
    parts.forEach(x=>{(out[x]=out[x]||[]).push({n:+m[1],src:ab[1],p:g.p,q,sent,k,full:t})})}})});
+ // Vantagens e Defeitos (item 352): “+2 dice on Presence and Manipulation to negotiate”, só quando todos os nomes são atributos ou habilidades
+ [...(S.adv||[]).map(x=>[x,1]),...(S.dis||[]).map(x=>[x,0])].forEach(([x,isA])=>{const a=ADV.find(y=>y.en===(x.id||x.n));if(!a)return;const t=String(a.d||'');
+  const rx=/([+\-−])(\d+) dic?e? on ([^.;:,]*?)(?= to | against | when | in | for |[.;,]|$)/g;let m,k=0;
+  while((m=rx.exec(t))){k++;const parts=m[3].split(/ (?:and|or) /).map(z=>z.trim()).filter(Boolean);if(!parts.length||!parts.every(z=>BNAMES.has(z)))continue;
+   const st=t.lastIndexOf('. ',m.index)+1,en=t.indexOf('.',m.index+m[0].length);const sent=t.slice(st,en<0?t.length:en+1).trim();const neg=m[1]!=='+';
+   parts.forEach(z=>{(out[z]=out[z]||[]).push({n:+m[2],neg,src:a.en,adv:isA?'Advantage':'Flaw',sent,k,full:t})})}});
  return out}
 // Frase do bônus no idioma da ficha: em PT, pega a frase da tradução que tem o mesmo k-ésimo “+Nd”; se não bater, mostra só a fonte.
 function bonusTip(b){let s=b.sent;try{const pt0=localStorage.getItem('bm-sheet-lang')==='pt';
- // a tradução chega depois do primeiro desenho: redesenha uma vez quando ela estiver pronta
- if(pt0&&!window.BM_tr&&!bonusTip.w){bonusTip.w=1;let n=0;const iv=setInterval(()=>{if(window.BM_tr||++n>50){clearInterval(iv);if(window.BM_tr)render()}},200)}
- if(pt0&&window.BM_tr){const pt=window.BM_tr(b.full);if(pt&&pt!==b.full){const hits=[...pt.matchAll(/\+\d+d\b/g)];const h=hits[b.k-1];
-  if(h&&h[0]===`+${b.n}d`){const st=pt.lastIndexOf('. ',h.index)+1,en=pt.indexOf('.',h.index);s=pt.slice(st,en<0?pt.length:en+1).trim()}else s=''}}}catch(e){}
+ // os textos longos traduzidos chegam depois do primeiro desenho: o evento bm-trlong (build/make_ficha.py) redesenha uma vez
+ if(pt0&&!window.BM_trLong&&!bonusTip.w){bonusTip.w=1;addEventListener('bm-trlong',()=>{if(document.querySelector('.bonb'))render()},{once:true})}
+ if(pt0&&window.BM_tr&&window.BM_trLong){const pt=window.BM_tr(b.full);if(pt&&pt!==b.full){const hits=[...pt.matchAll(b.adv?/[+\-−]\d+ dados?\b/g:/\+\d+d\b/g)];const h=hits[b.k-1];
+  if(h&&(b.adv?h[0].replace(/\D/g,'')===String(b.n):h[0]===`+${b.n}d`)){const st=pt.lastIndexOf('. ',h.index)+1,en=pt.indexOf('.',h.index);s=pt.slice(st,en<0?pt.length:en+1).trim()}else s=''}}}catch(e){}
  return s}
 const bonusH=(BN,x)=>{const L=BN[x];if(!L||!L.length)return '';const sh=L.slice(0,3);
- return `<span class="bons">${sh.map((b,i)=>{const tip=bonusTip(b);return `<button type="button" class="bonb" data-bon="${esc(x)}:${i}" aria-label="+${b.n}d: ${esc(b.src)}, Sequence ${b.q}. ${esc(tip)}"><span aria-hidden="true">+${b.n}d</span><span class="btip" role="tooltip"><span><b>${esc(b.src)}</b> · Sequence ${b.q}</span>${tip?`<span class="bts" data-noi18n>${esc(tip)}</span>`:''}<span class="sm">Only when the situation in the text applies; add it in the roller with “Bonus dice”.</span></span></button>`}).join('')}${L.length>3?`<span class="sm">+${L.length-3}</span>`:''}</span>`};
+ return `<span class="bons">${sh.map((b,i)=>{const tip=bonusTip(b);const sg=b.neg?'−':'+',wh=b.adv?b.adv:`Sequence ${b.q}`;return `<button type="button" class="bonb${b.neg?' neg':''}" data-bon="${esc(x)}:${i}" aria-label="${sg}${b.n}d: ${esc(b.src)}, ${wh}. ${esc(tip)}"><span aria-hidden="true">${sg}${b.n}d</span><span class="btip" role="tooltip"><span><b>${esc(b.src)}</b> · ${wh}</span>${tip?`<span class="bts" data-noi18n>${esc(tip)}</span>`:''}<span class="sm">Only when the situation in the text applies; add it in the roller with “Bonus dice”${b.neg?' as a negative number':''}.</span></span></button>`}).join('')}${L.length>3?`<span class="sm">+${L.length-3}</span>`:''}</span>`};
 function segs(seq){const L=[];let top=9;(S.perm||[]).forEach(x=>{L.push({p:x.from,top,bot:x.dr?x.at+1:x.at});top=x.at});L.push({p:S.path,top,bot:seq});return L}
 const route=()=>[...(S.perm||[]).map(x=>x.from),S.path].map(esc).join(' → ');
 // Permutabilidade: da Sequência 4 em diante; o grupo do Senhor dos Mistérios (Tolo, Porta, Erro) só a partir da Sequência 3.
@@ -660,7 +667,7 @@ function play(d){
  ${ctrCard()}
  <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
-  <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
+  <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${anyA?`<p class="sm agrh">Aggravated damage does not heal on its own. A long rest heals Aggravated levels equal to half of Stamina, rounded up, once no Lethal is left; a short rest turns leftover Lethal healing into Aggravated healing (Ch. 2).</p>`:''}${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
   ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><span>Take</span>${step('hit',S._hit||1)}
    <button data-hit="B">Bashing</button><button data-hit="L">Lethal</button><button data-hit="A">Aggravated</button>
@@ -893,6 +900,11 @@ function mods(d,m,a,kind,ab){ // kind: 'attr' or 'seq'
  if(S.rung===1&&kind==='seq'){diff++;why.push('Instability +1 diff')}
  if(S.rung>=2&&S.rung<4&&ms){dice-=2;why.push('Destabilization −2d')}
  if((S.cnd||{}).Frightened){dice-=2;why.push('Frightened −2d')}
+ // Condições físicas (Livro de Regras, cap. 8, tabela Condições físicas), só onde a regra diz exatamente a parada
+ {const C=S.cnd||{},atk=['Brawl','Melee','Firearms'].includes(ab);
+  if(C.Prone&&atk){dice-=2;why.push('Prone −2d')}
+  if(C.Immobilized&&ab==='Dodge'){dice-=2;why.push('Immobilized −2d')}
+  if(C.Blinded&&(atk||ab==='Dodge')){diff+=3;why.push('Blinded +3 diff')}}
  if(m.ov&&phys){diff+=m.ov===1?1:2;why.push(`Overload +${m.ov===1?1:2} diff`)}
  {const sp=socPen(d);if(sp.c.i>=2){const n=ATTR.Social.includes(a)?sp.s:ATTR.Mental.includes(a)?sp.m:0;if(n){dice-=n;why.push(`${CBANDS[sp.c.i]} −${n}d`)}}}
  const P2=S.pst||{};if(phys&&P2.si){dice-=2;why.push('Sick −2d')}if(phys&&P2.po){dice--;why.push('Poisoned −1d')}
@@ -1261,7 +1273,8 @@ function drinkDlg(d){const cur=d.seq,nx=cur===null?9:cur-1;if(nx<0)return;const 
  if(NP!==S.path){const m0=M(d);ln.push(['warn',`Pathway switch: ${S.path} → ${NP}. Maximum Determination roll (${m0.bi===5?0:m0.eff} dice) at difficulty 10; a failure still switches, with +2 Transgression Points and a new derangement.`])}
  if(rit)ln.push(['', `<label><input type="checkbox" id="d_rit" ${(S.ritd||{})[key]?'checked':''}> The advancement ritual is done</label><span class="sm">Skipping it: 4 Transgression Points, 40 digestion lost and a roll against Loss of Control.</span>`]);
  overlay(`<h2>Drink the ${esc(SEQ[NP][nx])} potion?</h2>${ln.map(x=>`<p class="${x[0]==='bad'?'warn':x[0]==='warn'?'warn':'sm'}" style="${x[0]==='ok'?'color:var(--ok)':''}">${x[1]}</p>`).join('')}
- <p class="sm">You can undo this afterwards if it was a mistake.</p><div class="u-flex"><button class="pri" data-act="dodrink">Drink</button><button data-act="close">Cancel</button></div>`)}
+ ${cur!==null&&dig<T?`<label class="u-mt8"><input type="checkbox" id="d_gm"> The GM allows drinking before the digestion is complete</label>`:''}
+ <p class="sm">You can undo this afterwards if it was a mistake.</p><div class="u-flex"><button class="pri" data-act="dodrink" ${cur!==null&&dig<T?'disabled':''}>Drink</button><button data-act="close">Cancel</button></div>`)}
 function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${NP}-${nx}`,f=(FD.F[NP]||{})[nx],got=S.got||{};
  const snap=JSON.stringify(Object.assign({},S,{prev:null}));const rit=$('#d_rit')?$('#d_rit').checked:true;if(nx<=5){S.ritd=Object.assign(S.ritd||{},{[key]:rit})}
  const T=dgT(),dig=S.dig,out=[];let loc=false,html='';
@@ -1603,6 +1616,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   $('#uout').innerHTML=r.html+`<p>${r.s>0?`<b>The decree forms</b> with ${r.s-1} extra success${r.s===2?'':'es'} to spend.`:'<b>No decree.</b> The Spirituality stays spent.'}</p>`;return}
  if(act==='newscene'){S.auu=0;S.rev1=false;render();return}
  if(act==='addw'){const w=WPN[+$('#wadd').value];S.inv.push({n:w[0],q:1,s:w[2],w:+$('#wadd').value});render();return}
+ if((act==='roll'||act==='seqroll')&&(S.cnd||{}).Paralyzed){$('#out').innerHTML='<p class="warn">Paralyzed: no actions at all, not even reactive, until a Stamina roll against the effect frees you (Ch. 8).</p>';return}
  if(act==='roll'){const a=$('#ra').value,ab=$('#rb').value,cat=ab?Object.keys(ABIL).find(k=>ABIL[k].includes(ab)):'';
   let diff=+$('#rd').value,note='';const lv=ab?S.abil[ab]:0;
   if(ab&&lv===0&&cat==='Skills'){diff=Math.min(10,diff+1);note=' (untrained skill +1)'}
@@ -1642,6 +1656,7 @@ document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
  if(ds.rg){S[ds.rg]=+t.value;t.nextElementSibling.textContent=t.value+'/'+dgT();save()}
 });
 document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
+ if(t.id==='d_gm'){const b=document.querySelector('[data-act="dodrink"]');if(b)b.disabled=!t.checked;return}
  if(ds.pick!==undefined){const it=ADV.find(a=>a.en===t.value);if(it){S[ds.pick].push({n:it.en,c:it.min,id:it.en,g:0});if(it.en==='Supernatural Gift')S.gift=true}t.value='';render();return}
  if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
  if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
@@ -1953,7 +1968,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 let p=null,ready=false;const H=document.documentElement;
 const show=()=>H.classList.remove('bm-ptwait');
 // v23: primeiro a parte curta (≈250 KB: rótulos e nomes), que já mostra a ficha; os textos longos chegam em seguida e a tradução é reaplicada.
-const more=()=>fetch('data/i18n-long.json').then(r=>r.json()).then(j=>{Object.assign(window.BM_PT.A,j.A);const l=H.lang==='pt-BR'?'pt':'en';if(l==='pt'&&window.BM_setLang)window.BM_setLang('pt')}).catch(e=>console.warn(e));
+const more=()=>fetch('data/i18n-long.json').then(r=>r.json()).then(j=>{Object.assign(window.BM_PT.A,j.A);window.BM_trLong=true;try{dispatchEvent(new Event('bm-trlong'))}catch(_){};const l=H.lang==='pt-BR'?'pt':'en';if(l==='pt'&&window.BM_setLang)window.BM_setLang('pt')}).catch(e=>console.warn(e));
 const load=()=>p||(p=fetch('data/i18n-ui.json').then(r=>r.json()).then(j=>{window.BM_PT=j;ready=true;window.BM_i18nInit();show();more()}).catch(e=>{p=null;show();console.warn(e)}));
 function go(l){if(ready)return;try{localStorage.setItem('bm-sheet-lang',l)}catch(e){}if(l==='pt')load()}
 window.BM_setLang=go;

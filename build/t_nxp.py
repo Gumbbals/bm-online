@@ -15,7 +15,7 @@ async def main():
       t=(await card.inner_text()).replace('\n',' | ');i=t.find('NEXT POTION' if lang=='en' else 'PRÓXIMA');print(lang,'adv:',t[max(0,t.find('|',i-400)):i+160])
       await p.evaluate("document.querySelector('[data-act=drink]').click()");await p.wait_for_timeout(400)
       print(lang,'dlg:',(await p.locator('#ovc').inner_text()).replace('\n',' | ')[:500])
-      await p.evaluate("document.querySelector('[data-act=dodrink]').click()");await p.wait_for_timeout(800)
+      await p.evaluate("const g=document.getElementById('d_gm');if(g&&!g.checked){g.checked=true;g.dispatchEvent(new Event('change',{bubbles:true}))};document.querySelector('[data-act=dodrink]').click()");await p.wait_for_timeout(800)
       print(lang,'res:',(await p.locator('#ovc').inner_text()).replace('\n',' | ')[:500])
       s=await p.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))");print(lang,'state',s['path'],s.get('perm'),s.get('trans'),s.get('gain'))
       await p.goto(B+f'ficha.html?{lang}#play');await p.wait_for_timeout(1200)

@@ -388,6 +388,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T20:07',['Condições que valem na rolagem e Vantagens à vista','Conditions that count in the roll and Advantages at a glance'],[
+  ['Caído, Imobilizado e Cego agora entram sozinhos na parada certa, como diz o capítulo 8; Paralisado impede a rolagem e diz por quê.','Prone, Immobilized and Blinded now apply to the right pool on their own, as Chapter 8 says; Paralyzed stops the roll and says why.'],
+  ['Vantagens e Defeitos que dão ou tiram dados em certas situações mostram “+2d” ou “−2d” ao lado do atributo ou da habilidade, com a explicação ao passar o mouse.','Advantages and Flaws that add or remove dice in certain situations show “+2d” or “−2d” next to the attribute or ability, with the explanation on hover.'],
+  ['Beber a próxima poção antes de digerir a atual agora pede que você marque que o Mestre permitiu. Dano Agravado lembra como se cura no descanso.','Drinking the next potion before digesting the current one now asks you to confirm the GM allowed it. Aggravated damage reminds you how rest heals it.']]],
  ['2026-12-06T19:57',['Modos de cena, ações em combate e cobertura','Scene modes, combat actions and cover'],[
   ['Na aba Jogo, escolha Combate, Exploração ou Social: as rolagens mais usadas naquele tipo de cena ficam a um toque, e o Combate esconde o que não se usa na luta.','On the Play tab, pick Combat, Exploration or Social: the rolls that scene uses most are one tap away, and Combat hides what you do not use in a fight.'],
   ['As ações em combate do Livro de Regras (agarrar, derrubar, desarmar, fintar…) aparecem com o teste e o resultado. No rolador, marque a cobertura ou camuflagem do alvo e se você mirou.','The Rulebook combat actions (grapple, trip, disarm, feint…) show their roll and result. In the roller, mark the target\'s cover or concealment and whether you aimed.'],
