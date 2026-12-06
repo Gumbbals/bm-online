@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 52,
+  "pass": 14,
   "fail": 0
  },
  "suites": [
   {
-   "suite": "acessibilidade e roteiro",
-   "pass": 10,
+   "suite": "lembrete de Atuação",
+   "pass": 5,
    "fail": 0,
-   "s": 47
+   "s": 9
   },
   {
-   "suite": "início, glossário e erratas",
-   "pass": 42,
+   "suite": "estatística e vibração",
+   "pass": 9,
    "fail": 0,
-   "s": 69
+   "s": 13
   }
  ],
  "falhas": []

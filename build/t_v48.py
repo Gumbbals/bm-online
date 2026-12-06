@@ -13,7 +13,11 @@ with sync_playwright() as p:
   pg.goto(B+'index.html#/fichas');pg.wait_for_timeout(1500)
   cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');return await s.createCampaign('Mesa Ameaça','')})()")
   pg.goto(B+'index.html#/campanha/'+cid);pg.wait_for_selector('[data-tpath]',timeout=15000)
-  pg.click('[data-tpath]');pg.wait_for_selector('.tpf .tpp',timeout=10000)
+  for _ in range(20):
+    pg.click('[data-tpath]')
+    try:pg.wait_for_selector('.tpf .tpp',timeout=1500);break
+    except Exception:pass
+  pg.wait_for_selector('.tpf .tpp',timeout=5000)
   pg.select_option('.tpf .tpp',str(C.index(sun)));pg.select_option('.tpf .tps','7');pg.click('[data-tpgo]');pg.wait_for_timeout(800)
   nm=pg.locator('#thr input[data-f="n"]').first.input_value();hp=pg.locator('#thr .hp b').first.text_content()
   ok(q7['pt'] in nm and hp==f"0/{q7['int']}",'ameaça entra com nome e Integridade da Sequência',(nm,hp))

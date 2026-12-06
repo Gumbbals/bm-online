@@ -148,6 +148,8 @@ put('Feito (bm-v61)',[366],'Transições e entrada de páginas em até 200 ms (e
 put('Feito (bm-v62)',[725],'Cor estável por jogador no registro, nos membros e no painel')
 put('Feito (bm-v63)',[5],'Versão dos livros no rodapé, com link para as Erratas')
 put('Feito (bm-v63)',[919],'Toda arte registrada no índice com crédito, conferida em todo release e no CI')
+put('Feito (bm-v64)',[456],'Estatística simples da sessão, escondida por padrão')
+put('Feito (bm-v64)',[898],'Vibração curta opcional ao rolar')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

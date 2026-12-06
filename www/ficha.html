@@ -540,7 +540,8 @@ function play(d){
  const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
  return `${qrCard(d)}
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
-  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div></div>
+  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div>
+  <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
  ${ctrCard()}
  <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
@@ -655,6 +656,7 @@ function render(){rungLog();
  save();
 }
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
+document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('sstat')&&t.open&&t.dataset.stale){render();const n=document.querySelector('.sstat');if(n)n.open=true}},true);
 let _pv=null;
 try{if(localStorage.getItem('bm-big')==='1'){document.documentElement.classList.add('bigv');setTimeout(()=>{const bb=document.getElementById('bigvb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
 // Descidas na Escada: compara com o degrau da última renderização (S._rp) e guarda o motivo em S.rgl (até 20).
@@ -682,6 +684,9 @@ function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<
 function roll(pool,diff,target,auto,label){
  const dice=d10s(pool);let s=0,ones=0;
  dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});const net=s+auto;
+ S.sst=S.sst||{n:0,s:0,c:0};S.sst.n++;S.sst.s+=Math.max(0,net);if(net<=0&&ones)S.sst.c++;
+ try{if(localStorage.getItem('bm-vib')==='1'&&navigator.vibrate)navigator.vibrate(25)}catch(e){}
+ {const st=document.querySelector('.sstat');if(st)st.dataset.stale='1'}
  const g=net>target?'Perfect Success':net===target?'Common Success':net<=0?(ones?'Catastrophic Failure':'Failure'):target-net===1?'Partial Success':target-net===2?'Common Failure':'Severe Failure';
  $('#out').innerHTML=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')}</div>
   <div class="res">${net} success${net===1?'':'es'} · ${g}</div><div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}. The GM has the final word on degrees.</div>`;
@@ -750,6 +755,7 @@ function d10s(n){const a=new Uint32Array(Math.max(0,n));crypto.getRandomValues(a
 function rollQ(pool,diff,label){const dice=d10s(pool);let s=0,ones=0;
  dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});
  const html=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')||'<span class="sm">No dice.</span>'}</div>`;
+ S.sst=S.sst||{n:0,s:0,c:0};S.sst.n++;S.sst.s+=Math.max(0,s);if(s<=0&&ones)S.sst.c++;try{if(localStorage.getItem('bm-vib')==='1'&&navigator.vibrate)navigator.vibrate(25)}catch(e){}{const st=document.querySelector('.sstat');if(st)st.dataset.stale='1'}
  S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${s}`);S.log=S.log.slice(0,40);return {s,ones,dice,html}}
 function mind(d,m){
  const b=BANDS[m.bi],r=RUNGS[S.rung||0],ti=+(S._tg??0),tg=TRIG[ti];
@@ -894,7 +900,7 @@ function interludeDlg(d){const m=M(d);
   ${m.cv?`<label><input type="checkbox" id="i_cv" checked> Roll Convergence (Level ${m.cv}, difficulty ${Math.min(10,6+m.cv)})</label>`:'<p class="sm">Convergence Level 0: no roll.</p>'}
   <label for="i_nt">Journal note</label><textarea id="i_nt" placeholder="What happened this session">${esc(S.snote||'')}</textarea>
   <div class="u-flex u-mt10"><button class="pri" data-act="doint">Run the Interlude</button><button data-act="close">Cancel</button></div><div id="i_out"></div>`)}
-function runInterlude(d){const m0=M(d),out=[];S._lint=Date.now();
+function runInterlude(d){const m0=M(d),out=[];S._lint=Date.now();S.sst={n:0,s:0,c:0};
  if(S.rung===1){addTrans(1,'Instability lasted a session');out.push('Instability lasted: +1 Transgression Point.')}
  const aw=Math.max(0,parseInt($('#i_dg').value)||0),sub=10*(S.tsess||0);let net=S.dig+aw-sub;
  if(net<0){const ex=-net,sp=Math.floor(ex/20);S.dig=0;S.san=(S.san||0)+sp;out.push(`Digestion fell to 0${sp?`; ${sp} Sanity Penalty from the excess`:''}.`)}else S.dig=Math.min(dgT(),net);
@@ -1451,6 +1457,7 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
  if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
  if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
+ if(t.id==='vibck'){try{localStorage.setItem('bm-vib',t.checked?'1':'0')}catch(e){}return}
  if(ds.actok!==undefined){const x=(S.actl||[])[+ds.actok];if(x){x.ok=t.checked;save()}return}
  if(ds.ck){S[ds.ck]=t.checked;render()}
  if(ds.iv){const [k,i,f]=ds.iv.split(':');S[k][+i][f]=t.value;if(t.tagName==='SELECT'||f==='q'||f==='s')render();else save()}

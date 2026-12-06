@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v64 (2026-12-09)
+
+- Ficha: `S.sst` conta rolagens, sucessos e Falhas Catastróficas da sessão; `<details>` fechado no card da sessão, atualizado ao abrir; zera no Interlúdio.
+- Ficha: "Vibrar ao rolar" (`bm-vib`, desligado por padrão, `navigator.vibrate(25)`).
+- `build/t_v94.py`.
+
 ## bm-v63 (2026-12-09)
 
 - Rodapé: versão dos livros (`LINKS.booksVer`) com link para as Erratas.

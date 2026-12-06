@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-09T03:00',['Estatística da sessão e vibração ao rolar','Session stats and vibration on roll'],[
+  ['Ficha, aba Jogo: estatística da sessão (rolagens, média de sucessos, Falhas Catastróficas), escondida até você abrir; zera no Interlúdio.','Sheet, Play tab: session stats (rolls, average successes, Catastrophic Failures), hidden until you open it; resets at the Interlude.'],
+  ['Vibração curta ao rolar, no celular, desligada por padrão.','A short vibration on roll, on phones, off by default.']]],
  ['2026-12-09T02:00',['Versão dos livros no rodapé','Book version in the footer'],[
   ['Rodapé: "Livros versão 1.2 · Erratas" mostra qual versão o site segue e leva ao que mudou.','Footer: "Books version 1.2 · Errata" shows which version the site follows and leads to what changed.']]],
  ['2026-12-09T01:00',['Cada jogador com sua cor','Each player with their own colour'],[

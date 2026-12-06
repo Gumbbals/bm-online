@@ -454,7 +454,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 453,Rolagens secretas aparecem no log só para o Mestre.,Rolador de dados (421–470),Integração,A fazer,2,
 454,"Mestre marca uma rolagem como ""anulada"" com motivo.",Rolador de dados (421–470),Integração,A fazer,2,
 455,Exportar o log de rolagens da sessão.,Rolador de dados (421–470),Integração,Já feito,,"Exportar o registro de rolagens (Copiar para o Discord, bm-v34)"
-456,"Estatística simples da sessão (média de sucessos), escondida por padrão.",Rolador de dados (421–470),Integração,A fazer,2,
+456,"Estatística simples da sessão (média de sucessos), escondida por padrão.",Rolador de dados (421–470),Integração,Feito (bm-v64),,"Estatística simples da sessão, escondida por padrão"
 457,Atalhos de rolagem configuráveis por personagem.,Rolador de dados (421–470),Integração,Feito (bm-v43),,Rolagens rápidas fixas com ★ (até 8) no topo da aba Jogo
 458,Rolador funcionando sem login e sem internet.,Rolador de dados (421–470),Integração,Já feito,,Rolador sem login
 459,Rolador avulso numa rota própria (`/rolar`) para quem joga no papel.,Rolador de dados (421–470),Integração,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
@@ -896,7 +896,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 895,Rolador em gaveta que sobe com um toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 896,Botões grandes de −/+ para Integridade e Espiritualidade.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 897,"Tela não apaga durante a sessão, se o jogador ligar (Wake Lock).","Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Wake Lock no modo sessão (sess.js)
-898,Vibração curta opcional ao rolar.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+898,Vibração curta opcional ao rolar.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v64),,Vibração curta opcional ao rolar
 899,"Tabelas do compêndio com rolagem horizontal própria, sem rolar a página.","Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Tabelas com rolagem horizontal própria (.tw)
 900,Testar em iPhone SE (375 px) e Android de 360 px.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Varredura e testes a 360 px de largura
 901,Modo paisagem do tablet com duas colunas.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
