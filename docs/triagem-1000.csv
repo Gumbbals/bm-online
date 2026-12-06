@@ -49,7 +49,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 48,"Tela de boas-vindas só na primeira visita, com três passos e botão Pular.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Tour de boas-vindas só na primeira visita, com passos e botão Pular (x.js tour)"
 49,"Quando a pessoa chega por um link de ficha compartilhada, mostrar a ficha primeiro e o convite para criar conta depois.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Link de ficha compartilhada (/ver) abre a ficha primeiro, com o botão ""Criar a minha"" no topo"
 50,"Quando chega por convite de campanha, pular a home e ir direto para ""Entrar na campanha"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Link de convite #/campanhas/<código> guarda o código, passa pelo login e entra na campanha sozinho"
-51,"Mostrar o que mudou desde a última visita do usuário logado, numa linha.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
+51,"Mostrar o que mudou desde a última visita do usuário logado, numa linha.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Feito (bm-v61),,"Linha ""Desde sua última visita"" no início"
 52,"Avisar quando existem fichas locais que não estão na conta, com botão ""Salvar na nuvem"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Aviso ""Levar para a nuvem"" em Minhas fichas"
 53,Indicar com um ícone se cada ficha está só no aparelho ou sincronizada.,"Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Selo Neste navegador nos cartões de ficha
 54,"Lembrar a aba da ficha em que a pessoa estava (Jogo, Misticismo) ao reabrir.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Feito (bm-v24),,Ficha: aba lembrada (bm-tab); ficha pronta abre em Jogo
@@ -364,7 +364,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 363,Cores por tipo de dano consistentes no site inteiro.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 364,Ícones de condição no cabeçalho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 365,"Destaque suave quando um valor muda, por meio segundo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v52),,"Destaque de meio segundo quando Integridade, Espiritualidade ou Determinação mudam"
-366,Sem animações longas: no máximo 200 ms.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
+366,Sem animações longas: no máximo 200 ms.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v61),,Transições e entrada de páginas em até 200 ms (efeitos disparados pela pessoa mantêm a duração)
 367,Habilidades com nome no idioma escolhido e o nome oficial do outro idioma em letra pequena.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 368,"Botão de rolagem perto do texto, não no fim da página.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 369,Modo escuro e claro com o mesmo contraste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,

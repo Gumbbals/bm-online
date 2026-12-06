@@ -143,6 +143,8 @@ put('Feito (bm-v59)',[115],'Aviso de crédito ao usar arte de terceiros no retra
 put('Feito (bm-v60)',[803],'Títulos em ordem (axe heading-order) e h1 na ficha')
 put('Feito (bm-v60)',[72],'Origem do personagem com as nações do mundo de LotM')
 put('Feito (bm-v60)',[71],'Exemplos de conceito tirados da obra')
+put('Feito (bm-v61)',[51],'Linha "Desde sua última visita" no início')
+put('Feito (bm-v61)',[366],'Transições e entrada de páginas em até 200 ms (efeitos disparados pela pessoa mantêm a duração)')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

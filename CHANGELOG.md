@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v61 (2026-12-09)
+
+- Início: `eng.newsSince()` e a linha "Desde sua última visita" (só para quem já viu alguma novidade); `homeContinue` passou a ser assíncrona.
+- `site.css`: transições da interface e a entrada das páginas em até 200 ms; efeitos que a pessoa dispara (dados rolando, cartas, cerimônia de avanço) mantêm a duração própria e respeitam "reduzir movimento".
+- `build/t_v91.py`.
+
 ## bm-v60 (2026-12-08)
 
 - Títulos: cartões de Guias como `h2`; ficha com `h1` visualmente escondido (`.vh`); axe `heading-order` e `page-has-heading-one` sem violações nas rotas conferidas.

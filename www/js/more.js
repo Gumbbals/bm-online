@@ -12,20 +12,21 @@ export function touchRecent(o){if(!o||!o.id)return;const r=LS.get(RKEY,[]).filte
 export function dropRecent(id){LS.set(RKEY,LS.get(RKEY,[]).filter(x=>x&&x.id!==id))}
 const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4),s=T();if(m<1)return s.now;if(m<60)return s.min(m);const h=Math.round(m/60);if(h<24)return s.hour(h);return s.day(Math.round(h/24))};
 // Bloco do início: continuar a última ficha, até três recentes e o rascunho da criação guiada.
-export function homeContinue(el){if(!el)return;const s=T();const rec=LS.get(RKEY,[]).filter(x=>x&&x.id).slice(0,3);
+export async function homeContinue(el){if(!el)return;const s=T();const rec=LS.get(RKEY,[]).filter(x=>x&&x.id).slice(0,3);
  let wiz=null;try{wiz=JSON.parse(localStorage.getItem('bm-wiz')||'null')}catch(e){}
  const wizOn=wiz&&wiz.d&&(wiz.step||0)>0&&(wiz.step||0)<8;
  const lr=LS.get('bm-lastread',null),lrOn=!!(lr&&lr.p&&lr.s!=null);
  const lrH=lrOn?`<p class="sm" style="margin-top:12px">${esc(s.readK)} <a href="#/compendio/caminhos/${encodeURIComponent(lr.p)}/${+lr.s}">${esc(pathName(lr.p))} · ${esc(s.seq(+lr.s))}</a></p>`:'';
+ let nwH='';try{const E=await import('./eng.js'),ns=E.newsSince();if(ns.length){const tt=ns[0][1][L==='pt'?0:1];nwH=`<p class="sm nws" style="margin-top:12px"><b>${esc(L==='pt'?'Desde sua última visita:':'Since your last visit:')}</b> <a href="#/novidades">${esc(L==='pt'?(ns.length===1?'1 novidade':ns.length+' novidades'):(ns.length===1?'1 update':ns.length+' updates'))}</a>, ${esc(L==='pt'?'a mais recente':'the latest')}: ${esc(tt)}.</p>`}}catch(e){}
  let nx=null;try{const m=JSON.parse(localStorage.getItem('bm-next')||'{}')||{};nx=Object.entries(m).map(([id,v])=>({id,...v})).filter(v=>+v.t>Date.now()-3*36e5).sort((a,b)=>a.t-b.t)[0]||null}catch(e){}
  let nxH='';if(nx){let f='';try{f=new Date(nx.t).toLocaleString(L==='pt'?'pt-BR':'en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){}
   if(f)nxH=`<p class="notice sm nxs" style="margin-top:12px"><b>${esc(s.nxK)}</b> <a href="#/campanha/${encodeURIComponent(nx.id)}">${esc(nx.n||s.nxC)}</a>: <time datetime="${new Date(nx.t).toISOString()}">${esc(f)}</time> <span class="muted">(${esc(s.nxZ)})</span></p>`}
- if(!rec.length&&!wizOn&&!lrOn&&!nxH){el.remove();return}
- if(!rec.length&&!wizOn){el.innerHTML=`<div class="contin"><div><div class="kick">${esc(s.contK)}</div>${nxH}${lrH}</div></div>`;return}
+ if(!rec.length&&!wizOn&&!lrOn&&!nxH&&!nwH){el.remove();return}
+ if(!rec.length&&!wizOn){el.innerHTML=`<div class="contin"><div><div class="kick">${esc(s.contK)}</div>${nwH}${nxH}${lrH}</div></div>`;return}
  const card=x=>`<a class="rcard" href="#/ficha/${encodeURIComponent(x.id)}"><span class="sy" aria-hidden="true">${x.path?sym(x.path):''}</span><span><b>${esc(x.name||s.unnamed)}</b><span class="meta">${esc(x.path?pathName(x.path):'')}${x.seq!=null?` · ${esc(s.seq(x.seq))}`:''}</span><span class="muted sm">${esc(ago(x.at))}</span></span></a>`;
  el.innerHTML=`<div class="contin"><div><div class="kick">${esc(s.contK)}</div><h2 id="cont-h">${esc(rec.length?s.contT:s.wizT)}</h2>
   ${rec.length?`<a class="btn" href="#/ficha/${encodeURIComponent(rec[0].id)}">${esc(s.contB(rec[0].name||s.unnamed))}</a>`:''}
-  ${wizOn?`<p class="notice sm" style="margin-top:12px">${esc(s.wizN(wiz.step+1,8))} <a href="#/criar">${esc(s.wizB)}</a></p>`:''}${nxH}${lrH}</div>
+  ${wizOn?`<p class="notice sm" style="margin-top:12px">${esc(s.wizN(wiz.step+1,8))} <a href="#/criar">${esc(s.wizB)}</a></p>`:''}${nwH}${nxH}${lrH}</div>
   ${rec.length?`<div class="rgrid">${rec.map(card).join('')}</div>`:''}</div>`}
 
 // ---------- atalhos: #/rolar e #/referencia levam às páginas que já existem no compêndio ----------

@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-09T00:00',['O que mudou desde a sua última visita','What changed since your last visit'],[
+  ['Início: quem volta vê numa linha quantas novidades saíram e qual é a mais recente.','Home: returning visitors see in one line how many updates came out and which is the latest.'],
+  ['Transições da interface em até 200 ms.','Interface transitions run in 200 ms or less.']]],
  ['2026-12-08T23:00',['Origem do personagem e títulos em ordem','Character origin and headings in order'],[
   ['Construção: de onde o personagem vem (Loen, Intis, Feysac e outros) e exemplos de conceito tirados da obra.','Build: where the character comes from (Loen, Intis, Feysac and others) and concept examples from the novels.'],
   ['Leitores de tela: títulos em ordem em todas as páginas e um título principal na ficha.','Screen readers: headings in order on every page and a main heading on the sheet.']]],
@@ -615,6 +618,8 @@ const NEWS=[
   ['Apoia.se e LivePix para quem quiser apoiar o projeto.','Apoia.se and LivePix for those who want to support the project.']]],
 ];
 export const newsUnseen=()=>prof().news<NEWS[0][0];
+// Novidades desde a última visita (só para quem já viu alguma; quem chega pela primeira vez não recebe a lista toda).
+export const newsSince=()=>{const v=prof().news;return v?NEWS.filter(n=>n[0]>v):[]};
 export async function news(el){const s=e();const p=prof();const seen=p.news;const i=L==='pt'?0:1;const fmt=d=>new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString(L==='pt'?'pt-BR':'en',{day:'numeric',month:'long',year:'numeric'});
  el.innerHTML=`${banner('spirit-world')}<article class="prose"><h1>${esc(s.newsH)}</h1><p class="sub">${esc(s.newsS)}</p>${NEWS.map(([d,t2,items])=>`<section class="nw"><h2>${esc(t2[i])}${d>seen?` <span class="badge">${esc(s.newsNew)}</span>`:''}</h2><p class="muted sm"><time datetime="${d}">${esc(fmt(d))}</time></p><ul>${items.map(x=>`<li>${esc(x[i])}</li>`).join('')}</ul></section>`).join('')}</article>`;
  p.news=NEWS[0][0];save();ev('news')}
