@@ -166,6 +166,7 @@ put('Feito (bm-v80)',[203,208,209,210,411],'Ficha: aba que falha não derruba as
 put('Feito (bm-v81)',[814,815,858],'Alto contraste, fonte de leitura fácil (Atkinson Hyperlegible, OFL) e atalho G para o glossário (t_v110.py).')
 put('Feito (bm-v82)',[177],'Diário com entradas automáticas no avanço de Sequência e na descida da Escada, no idioma da ficha (t_v111.py).')
 put('Feito (bm-v83)',[374,375,777],'Prévia das próximas Sequências com nomes das habilidades novas e aprimoradas (t_v111.py).')
+put('Feito (bm-v84)',[195,196],'Cartões de habilidade da Sequência atual em tamanho de baralho, com opção de imprimir só eles (t_v112.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

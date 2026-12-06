@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v84 (2026-12-06)
+
+- Ficha, aba Imprimir: cartões das habilidades da Sequência atual (`S._pcards`, `.pcard` 63 × 88 mm na impressão, texto a 9 pt e altura que cresce para não cortar) e “Só os cartões” (`S._ponly`) (195, 196).
+- Roteiro: o `fetch` do `roadmap.json` tenta de novo uma vez; `t_v81.py` espera as linhas da tabela, não a barra de leitura.
+- `build/t_v112.py`.
+
 ## bm-v83 (2026-12-06)
 
 - Singular e plural certos nas contagens que ainda falhavam: fichas importadas/exportadas, sessões antigas da presença e membros do Discord (777).

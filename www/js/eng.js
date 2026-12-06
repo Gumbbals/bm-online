@@ -388,6 +388,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T17:17',['Cartões de habilidade para imprimir','Printable ability cards'],[
+  ['Na aba Imprimir, “Cartões de habilidade” acrescenta um cartão por habilidade da Sequência atual, no tamanho de uma carta de baralho, para recortar e levar à mesa. “Só os cartões” imprime apenas eles.','On the Print tab, “Ability cards” adds one card per ability of the current Sequence, the size of a playing card, to cut out and bring to the table. “Only the cards” prints just those.']]],
  ['2026-12-06T17:03',['O que vem nas próximas Sequências','What comes in the next Sequences'],[
   ['Na lista de habilidades da ficha, “O que vem neste Caminho” mostra os nomes das habilidades das duas próximas Sequências, novas e aprimoradas, sem adiantar o texto completo.','In the sheet’s ability list, “Coming next on this Pathway” shows the names of the abilities in the next two Sequences, new and enhanced, without giving away the full text.']]],
  ['2026-12-06T17:01',['Diário anota avanços e a Escada','The Journal records advancement and the Ladder'],[

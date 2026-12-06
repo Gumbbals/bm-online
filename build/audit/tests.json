@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 54,
+  "pass": 78,
   "fail": 0
  },
  "suites": [
-  {
-   "suite": "dica da ficha nova",
-   "pass": 7,
-   "fail": 0,
-   "s": 9
-  },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
    "s": 11
+  },
+  {
+   "suite": "não regredir",
+   "pass": 9,
+   "fail": 0,
+   "s": 13
   },
   {
    "suite": "impressão 9 pt",
@@ -23,16 +23,10 @@
    "s": 3
   },
   {
-   "suite": "equipar",
-   "pass": 4,
+   "suite": "acessibilidade e roteiro",
+   "pass": 10,
    "fail": 0,
-   "s": 4
-  },
-  {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 12
+   "s": 6
   },
   {
    "suite": "títulos e origem",
@@ -41,10 +35,16 @@
    "s": 10
   },
   {
-   "suite": "Diário automático",
-   "pass": 9,
+   "suite": "cartões de habilidade",
+   "pass": 15,
    "fail": 0,
-   "s": 10
+   "s": 4
+  },
+  {
+   "suite": "cabeçalho, papel e CLS",
+   "pass": 19,
+   "fail": 0,
+   "s": 24
   }
  ],
  "falhas": []
