@@ -190,6 +190,8 @@ put('Feito (bm-v90)',[467],'Regra de casa “o 1 não anula sucesso”, avisada 
 put('Feito (bm-v90)',[432],'Pedido de rolagem: o Mestre vê a última resposta de cada jogador lado a lado (t_v114.py).')
 put('Feito (bm-v90)',[388],'O Mestre trava a aba Construção das fichas da campanha durante a sessão; a trava não fica salva na ficha (t_v125.py).')
 put('Feito (bm-v90)',[269],'Iniciativa (Destreza + Iniciativa) rolada no modo Combate da ficha vai para o registro da campanha como as outras rolagens (t_v117.py, t_v114.py).')
+put('Feito (bm-v91)',[382,383,391,392,625,634,635,637,344],'O Mestre manda a um jogador ou a todos: experiência, digestão por Atuação aprovada, item, pista, dano (Contundente, Fatal, Agravado) ou um degrau da Escada; o jogador aceita ou recusa na ficha e o aceito vai para o registro (t_v126.py).')
+put('Feito (bm-v91)',[632,633],'Resumo da sessão montado pelo registro: momentos marcados pelo Mestre com 🔥, Sucessos Perfeitos, Falhas Catastróficas, entregas aceitas e enquetes, editável antes de salvar (t_v126.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

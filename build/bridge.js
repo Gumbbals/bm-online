@@ -29,6 +29,7 @@
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
   // item 388: o Mestre trava a Construção durante a sessão (campo lockB da campanha); não fica salvo na ficha
   if(m.bmGmLock!==undefined){window.BM_gmLock=!!m.bmGmLock;render()}
+  if(Array.isArray(m.bmGive)){window.BM_give=m.bmGive.slice(-40);render()}
   // Pedido de rolagem do Mestre (itens 389 e 621): abre o rolador com a parada pedida e rola
   if(m.bmRoll&&typeof m.bmRoll==='object'){const q=m.bmRoll;if(location.hash!=='#play')location.hash='#play';render();
    setTimeout(()=>{const set=(id,v)=>{const x=document.getElementById(id);if(x&&v!=null&&[...x.options].some(o=>o.value===String(v))){x.value=String(v);x.dispatchEvent(new Event('change',{bubbles:true}))}};

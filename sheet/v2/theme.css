@@ -292,3 +292,4 @@ header{overflow-x:clip}
 
 .qmbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.qmbar button[aria-pressed=true]{border-color:var(--gold);background:rgba(var(--bm-gold-rgb),.12);color:var(--gold)}.qmrow{margin-bottom:6px}.card[hidden]{display:none!important}
 .bonb.neg{color:var(--bad);border-color:var(--bad);background:transparent}
+.gmgive{border-color:var(--gold)}.gvrow{gap:8px;flex-wrap:wrap;align-items:center}

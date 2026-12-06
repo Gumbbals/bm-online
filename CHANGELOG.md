@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v91 (2026-12-06)
+
+- Campanha: entregas do Mestre (`give[uid]` na campanha; `www/js/give.js`, carregado só para o Mestre); a ficha mostra “Do Mestre” com Aceitar/Recusar (`giveH`, `applyGive`, `S.gotG`; `bmGive` em `build/bridge.js`) (382, 383, 391, 392, 625, 634, 635, 637, 344).
+- Campanha: “Montar o resumo pelo registro” no recapitulado (`recap` em `give.js`) (632, 633).
+- `build/t_v126.py`.
+
 ## bm-v90 (2026-12-06)
 
 - Ficha, rolador: “Rolar de novo” (`roll.last`, ação `reroll`) (428) e regra de casa do 1 (`S.h1`) (467).

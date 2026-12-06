@@ -686,3 +686,4 @@ html.easyf{--body:"Atkinson Hyperlegible",Verdana,sans-serif}html.easyf body,htm
 .popt{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:inherit;cursor:pointer;overflow:hidden;min-height:40px}
 .popt[aria-pressed=true]{border-color:var(--gold)}.popt>span{position:relative;z-index:1}.pbar{position:absolute!important;left:0;top:0;bottom:0;background:var(--gold-d);z-index:0!important}
 .rqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.rqgrid>div{border:1px solid var(--line);border-left:3px solid var(--pc,var(--gold));border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}.rqgrid .trw{overflow-wrap:anywhere}
+.gvf{flex-wrap:wrap;gap:6px}.gvf>*{flex:1 1 140px;min-width:0}
