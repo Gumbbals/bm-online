@@ -812,8 +812,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 811,Zoom de 200% sem quebrar a ficha.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,"Layout testado a 360 px (equivale a zoom de 400% num monitor de 1440), sem rolagem lateral"
 812,"Não usar só cor para indicar dano, sucesso ou erro.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v24),,Integridade na metade ou menos com cor e etiqueta em texto
 813,"Fonte com tamanho mínimo de 16 px em campos, para o iPhone não dar zoom sozinho.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Campos com fonte de 1rem (16 px)
-814,Modo de alto contraste opcional.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+814,Modo de alto contraste opcional.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v81),,"Alto contraste, fonte de leitura fácil (Atkinson Hyperlegible, OFL) e atalho G para o glossário (t_v110.py)."
+815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v81),,"Alto contraste, fonte de leitura fácil (Atkinson Hyperlegible, OFL) e atalho G para o glossário (t_v110.py)."
 816,Espaçamento de linha ajustável no compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v30),,Compêndio: tamanho do texto e espaçamento de linha ajustáveis
 817,Tabelas com cabeçalho marcado para leitor de tela.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
 818,Erros de formulário anunciados e ligados ao campo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -856,7 +856,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 855,Exemplo de campanha pronta para o Mestre testar o painel.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 856,Dicas que aparecem uma vez e não voltam.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Já feito,,Tour de boas-vindas aparece uma vez (bm-tour-done)
 857,Desligar todas as dicas de uma vez.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v57),,"""Desligar as dicas"" no rodapé"
-858,Glossário acessível de qualquer tela por atalho.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+858,Glossário acessível de qualquer tela por atalho.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v81),,"Alto contraste, fonte de leitura fácil (Atkinson Hyperlegible, OFL) e atalho G para o glossário (t_v110.py)."
 859,Explicar o que cada ícone faz ao passar o mouse.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v58),,Botões só de ícone com dica ao passar o mouse
 860,"Changelog do site em linguagem de jogador, não técnica.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Já feito,,#/novidades em linguagem de jogador
 861,"LCP abaixo de 2,5 s no celular, medido no Lighthouse (mediana de 3 execuções) a cada deploy.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,Testes de carregamento (t_c3.py)

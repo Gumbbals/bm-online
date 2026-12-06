@@ -156,7 +156,9 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
  document.addEventListener('keydown',key,true);
  d.addEventListener('click',e=>{if(e.target===d){close();return}const li=e.target.closest('[data-i]');if(li){e.preventDefault();go(+li.dataset.i)}});
  q.addEventListener('input',search);search();q.focus()}
-export function bindCmdk(){addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdk()}
+export function bindCmdk(){addEventListener('keydown',e=>{// G abre o glossário de qualquer página (item 858), fora de campos de texto e sem teclas modificadoras
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='g'){const tg=e.target;if(!(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))&&!document.querySelector('dialog[open]')){e.preventDefault();location.hash='#/glossario';return}}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdk()}
  else if(e.key==='/'&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||'')&&!document.activeElement.isContentEditable){e.preventDefault();cmdk()}})}
 
 // ---------- primeira visita ----------

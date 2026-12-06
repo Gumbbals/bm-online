@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v81 (2026-12-06)
+
+- Acessibilidade: “Alto contraste” (`html.hc`, `bm-hc`) (814) e “Fonte de leitura fácil” com Atkinson Hyperlegible hospedada no site (`fonts/atkinson-*.woff2`, licença OFL em `fonts/ATKINSON-OFL.txt`; `html.easyf`, `bm-easyf`) (815); aplicados antes de desenhar a página, sem piscar. Tecla G abre o glossário fora de campos de texto (858). Página de Acessibilidade atualizada.
+- `build/t_v110.py`.
+
 ## bm-v80 (2026-12-06)
 
 - Ficha: cada aba é calculada dentro de `try`; se falhar, só ela mostra o aviso com o erro, e as outras seguem (411). `fromRaw()` limpa listas com entradas vazias e campos de tipo errado, que derrubavam a ficha inteira (`inv:[null]`, `attr:null`, `bg:'x'`…).

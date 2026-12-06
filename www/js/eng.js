@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T16:58',['Alto contraste e fonte de leitura fácil','High contrast and easy-reading font'],[
+  ['No rodapé: “Alto contraste” clareia o texto e reforça bordas e foco; “Fonte de leitura fácil” troca a letra do site pela Atkinson Hyperlegible. As duas ficam guardadas no aparelho.','In the footer: “High contrast” brightens text and strengthens borders and focus; “Easy-reading font” switches the site to Atkinson Hyperlegible. Both are saved on this device.'],
+  ['A tecla G abre o glossário de qualquer página.','The G key opens the glossary from any page.']]],
  ['2026-12-06T16:54',['Ficha mais segura: desfazer, travar e salvo','A safer sheet: undo, lock and saved status'],[
   ['Ctrl+Z desfaz e Ctrl+Y refaz as últimas 20 mudanças da ficha; também há um botão Desfazer em “Opções”.','Ctrl+Z undoes and Ctrl+Y redoes the last 20 changes to the sheet; there is also an Undo button under “Options”.'],
   ['“Travar construção” impede mudar atributos e habilidades sem querer durante o jogo, e um indicador discreto mostra há quanto tempo a ficha foi salva.','“Lock build” prevents changing attributes and abilities by accident during play, and a quiet indicator shows how long ago the sheet was saved.'],

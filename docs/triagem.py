@@ -163,6 +163,7 @@ put('Feito (bm-v77)',[393,398,654,680,682],'Campanha: sessão nº para os jogado
 put('Feito (bm-v78)',[624,636,643,644,645,656,657,658,660,661,662,663],'Planejamento do Mestre: dez listas privadas com busca, estados, tags, aparições e soma de Transgressão (t_v107.py).')
 put('Feito (bm-v79)',[619,620,722,728],'Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py).')
 put('Feito (bm-v80)',[203,208,209,210,411],'Ficha: aba que falha não derruba as outras e dados corrompidos são limpos; desfazer/refazer; travar construção; salvo há N s; idioma da impressão (t_v109.py).')
+put('Feito (bm-v81)',[814,815,858],'Alto contraste, fonte de leitura fácil (Atkinson Hyperlegible, OFL) e atalho G para o glossário (t_v110.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
