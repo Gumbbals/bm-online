@@ -260,6 +260,8 @@ header{overflow-x:clip}
 
 .actl{display:grid;gap:6px;margin-top:6px}.actr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:6px}.actr .actt{flex:1 1 160px;min-width:0}
 .vit [data-v] b{margin-left:.3em}
+
+@media print{.stat small,th,.nmlab,.brandline,.foot,.chip,.tag,small{font-size:12px!important}}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -622,7 +624,7 @@ function adv(d){
  return h+'</div></div>';
 }
 // ---------- render ----------
-function render(){
+function render(){rungLog();
  const d=D();$('#seal').innerHTML=seal(d);$('#nm').value=S.name;picUI();
  // Sem aba no endereço: volta à última aba usada nesta ficha; se não houver, abre Jogo na ficha pronta e Construção na incompleta.
  const V=['build','play','gear','mystic','journal','print'];let v=V.find(x=>location.hash==='#'+x);
@@ -644,6 +646,9 @@ function render(){
 }
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
 let _pv=null;
+// Descidas na Escada: compara com o degrau da última renderização (S._rp) e guarda o motivo em S.rgl (até 20).
+function rungLog(){const r=S.rung||0,lg=(S.log&&S.log[0])||'';if(S._rp===undefined){S._rp=r;S._rl=lg;return}
+ if(r>S._rp)S.rgl=[{r,w:lg&&lg!==S._rl?lg:'Changed by hand',at:Date.now()},...(S.rgl||[])].slice(0,20);S._rp=r;S._rl=lg}
 function vitals(d){const vt=$('#vit');const sp=S.spi??d.spiM,de=M(d).eff;
  if(vt)vt.innerHTML=`<b class="vn">${esc(S.name||'—')}</b><span data-v="int">Integrity <b>${d.free}/${d.integ}</b></span>${d.spiM?`<span data-v="spi">Spirituality <b>${sp}/${d.spiM}</b></span>`:''}<span data-v="det">Determination <b>${S.detT}/${de}</b></span>`;
  const cur={int:d.free,spi:sp,det:S.detT},pv=_pv;_pv=cur;if(!pv)return;
@@ -728,7 +733,7 @@ function mods(d,m,a,kind,ab){ // kind: 'attr' or 'seq'
  if(kind==='seq'&&S.sus){diff+=S.sus;why.push(`Sustaining +${S.sus} diff`)}
  return {dice,diff,why};
 }
-function addTrans(n){S.trans=(S.trans||0)+n;S.tsess=(S.tsess||0)+n;
+function addTrans(n,w){S.trans=(S.trans||0)+n;S.tsess=(S.tsess||0)+n;S.trl=[{n,w:w||'',at:Date.now()},...(S.trl||[])].slice(0,30);
  if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1;S.log.unshift('10 Transgression Points: back to 0, one rung down the Loss of Control Ladder, and a permanent Mark.')}}
 function d10s(n){const a=new Uint32Array(Math.max(0,n));crypto.getRandomValues(a);return Array.from(a,x=>1+x%10)}
 function rollQ(pool,diff,label){const dice=d10s(pool);let s=0,ones=0;
@@ -754,8 +759,10 @@ function mind(d,m){
   <select data-rs2="rung" aria-label="Rung">${RUNGS.map((x,i)=>`<option value="${i}" ${i===(S.rung||0)?'selected':''}>${x[0]}</option>`).join('')}</select>
   <p class="sm">${r[1]}</p>${(S.rung||0)===3?'<div class="warn">One rung from Absolute Loss of Control.</div>':(S.rung||0)>=4?'<div class="warn">Absolute Loss of Control: the character passes to the Narrator (Rulebook, Ch. 9). Nothing on this sheet is locked.</div>':''}
   <div class="row"><span class="n">Transgression Points <span class="sm">(${S.tsess||0} this session${S.marks?`, ${S.marks} Mark${S.marks>1?'s':''}`:''})</span></span>${step('trans',S.trans)}</div>
+  ${(S.trl||[]).length?`<details class="trl"><summary class="sm">Where the points came from</summary>${S.trl.slice(0,8).map(x=>`<div class="sm">+${x.n} · ${esc(x.w||'—')} · ${esc(new Date(x.at).toLocaleDateString(_lc()))}</div>`).join('')}</details>`:''}
   <div class="row"><span class="n">Difficulty against Loss of Control</span><span class="v"><b>${m.autoFail?'auto fail':m.lod}</b></span></div>
   <p class="sm">Roll when a structural trigger hits: losing a mental contest by 5+, skipping a ritual, drinking too early. ${m.autoFail?'A Demigod whose effective Determination is below their Sequence Points fails with no roll.':''}${m.bi===5?' <b>Collapse:</b> drop one rung each scene.':''}</p>
+  ${(S.rgl||[]).length?`<details class="trl"><summary class="sm">Why the character went down</summary>${S.rgl.slice(0,8).map(x=>`<div class="sm">${esc(new Date(x.at).toLocaleDateString(_lc()))} · ${esc((RUNGS[x.r]||[''])[0])} · <span>${esc(x.w)}</span></div>`).join('')}</details>`:''}
   <div class="u-row"><button class="pri" data-act="loc">Roll against Loss of Control</button>${S.rung>0&&S.rung<4?'<button data-act="climb">Try to climb back</button>':''}${m.bi===5&&S.rung<4?'<button data-act="collapse">Collapse: drop a rung</button>':''}</div>
   <div id="lout"></div></div>`;
 }
@@ -873,7 +880,7 @@ function interludeDlg(d){const m=M(d);
   <label for="i_nt">Journal note</label><textarea id="i_nt" placeholder="What happened this session">${esc(S.snote||'')}</textarea>
   <div class="u-flex u-mt10"><button class="pri" data-act="doint">Run the Interlude</button><button data-act="close">Cancel</button></div><div id="i_out"></div>`)}
 function runInterlude(d){const m0=M(d),out=[];
- if(S.rung===1){addTrans(1);out.push('Instability lasted: +1 Transgression Point.')}
+ if(S.rung===1){addTrans(1,'Instability lasted a session');out.push('Instability lasted: +1 Transgression Point.')}
  const aw=Math.max(0,parseInt($('#i_dg').value)||0),sub=10*(S.tsess||0);let net=S.dig+aw-sub;
  if(net<0){const ex=-net,sp=Math.floor(ex/20);S.dig=0;S.san=(S.san||0)+sp;out.push(`Digestion fell to 0${sp?`; ${sp} Sanity Penalty from the excess`:''}.`)}else S.dig=Math.min(dgT(),net);
  out.push(`Digestion +${aw}${sub?` −${sub}`:''} → ${S.dig}/${dgT()}.`);S.tsess=0;
@@ -1074,7 +1081,7 @@ function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${
  if(NP!==S.path){const m0=M(d),col=m0.bi===5,r=rollQ(col?0:m0.eff,10,'Pathway switch'),ok=!col&&r.s>=1,from=S.path;html+=r.html;
   S.perm=S.perm||[];S.perm.push({from,to:NP,at:nx,ok,dr:true});S.path=NP;S._nxp='';if(!S.myp)S.myp=from;
   if(ok)out.push(`Switch complete: you now advance along the ${NP} Pathway and keep every power of the ${from} Pathway.`);
-  else{addTrans(2);let line=`New derangement from switching to the ${NP} Pathway (the Narrator chooses it).`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)line=window.BM_tr(line)}catch(e){}S.der=(S.der?S.der+'\n':'')+line;S.perm[S.perm.length-1].dl=line;out.push(`${col?'Collapse: automatic failure. ':''}The switch happens anyway: +2 Transgression Points and a new derangement, added to Mind.`)}
+  else{addTrans(2,'Failed pathway switch');let line=`New derangement from switching to the ${NP} Pathway (the Narrator chooses it).`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)line=window.BM_tr(line)}catch(e){}S.der=(S.der?S.der+'\n':'')+line;S.perm[S.perm.length-1].dl=line;out.push(`${col?'Collapse: automatic failure. ':''}The switch happens anyway: +2 Transgression Points and a new derangement, added to Mind.`)}
   S.log.unshift(ok?`Pathway switch at Sequence ${nx}: ${from} → ${NP} (passed).`:`Pathway switch at Sequence ${nx}: ${from} → ${NP} (failed).`)}
  const impure=f&&[...f.m.split('; ').map((_,i)=>got[key+'-m'+i]),...f.s.split('; ').map((_,i)=>got[key+'-s'+i])].some(x=>!x);
  if(cur!==null&&dig<60){S.rung=4;out.push('Below 60 digestion: Absolute Loss of Control. The character is lost to the potion (Undo if this was a test).')}
@@ -1171,7 +1178,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(k.startsWith('ex:')){const a=k.slice(3);S.ex[a]=(+S.ex[a]||0)+d}
   else if(k==='det'){S.det=Math.min(10,Math.max(1,S.det+d));S.detT=Math.min(S.det,S.detT+(d>0?1:0))}
   else if(k==='buy'){const T=TIERS[S.tier];S.buy=Math.min(T.cap-T.sp,Math.max(0,S.buy+d))}
-  else if(k==='trans'){if(d>0)addTrans(1);else{S.trans=Math.max(0,S.trans-1);S.tsess=Math.max(0,(S.tsess||0)-1)}}
+  else if(k==='trans'){if(d>0)addTrans(1,'Added by hand');else{S.trans=Math.max(0,S.trans-1);S.tsess=Math.max(0,(S.tsess||0)-1)}}
   else if(k==='san'){S.san=Math.max(0,Math.min(20,(S.san||0)+d))}
   else if(k==='exh'){S.exh=Math.max(0,Math.min(4,(S.exh||0)+d))}
   else if(['anch','loose','cvr'].includes(k)){S[k]=Math.max(0,Math.min(10,(S[k]||0)+d))}
@@ -1210,7 +1217,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
    if(a.x>=3)out.push('Third failure with this artifact: the characteristic inside gains a voice.')}
   const sd=Math.min(10,8+(m.bi===1?1:0)),st=rollQ(m.bi===5?0:m.eff,sd,'Stability (artifact)');h+=`<h3>Stability · difficulty ${sd}</h3>`+st.html;
   if(st.s>0)out.push('Stability held.');else{const cat=st.ones>0;S.san=(S.san||0)+(cat?4:2);out.push(`Stability failed: +${cat?4:2} Sanity Penalty${cat?' and a derangement':''}.`)}
-  addTrans(2);out.push('+2 Transgression Points (broken sealing protocol).');fitDmg();render();
+  addTrans(2,'Artifact above your tier');out.push('+2 Transgression Points (broken sealing protocol).');fitDmg();render();
   const el=$('#aout'+i);if(el)el.innerHTML=h+out.map(x=>`<p class="sm u-ink">${esc(x)}</p>`).join('');return}
  if(act==='stab'){const m=M(d),ti=+(S._tg??0),tg=TRIG[ti],diff=Math.max(3,Math.min(10,(tg[1]||(+S._tgd||6))+(m.bi===1?1:0)+(S.openrit?1:0))-(S.srDet?1:0));S.srDet=false;
   const pool=m.bi===5?0:m.eff+($('#sanc')?.checked?(S.anch||0):0),r=rollQ(pool,diff,'Stability');let msg;
@@ -1301,7 +1308,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   $('#dout').innerHTML=r.html+`<p><b>${CLAR[Math.max(0,Math.min(5,r.s))]}</b>${cat?' <span class="warn">Catastrophic Failure: the target learns who asked, clearly. The GM must tell you.</span>':''}${q===5?' <span class="sm">A Sequence 4+ target: +1 Convergence Level for a week.</span>':''}</p>`;return}
  if(act==='rstep'){const R=S.rt=S.rt||{},g=GAP[+R.gap||0],st=R.st||0;R.lg=R.lg||[];
   if(st===0){const cur=S.spi??d.spiM,need=Math.max(0,g[4]-(+R.help||0));if(need>cur){$('#rout').innerHTML=`<p class="warn">You need ${need} Spirituality of your own (you have ${cur}). Add helpers, or choose a smaller gap.</p>`;return}
-   S.spi=cur-need;R.acc=0;const sc=SAC[+R.sac||0];if(sc[1]){R.acc+=sc[1];R.lg.push(`Sacrifice: +${sc[1]} automatic success${sc[1]>1?'es':''}.`)}if(sc[2]){addTrans(1);S.san=(S.san||0)+1;R.lg.push('The sacrifice costs 1 Transgression Point and 1 Sanity Penalty.')}R.lg.push(`Paid ${need} Spirituality${+R.help?` (helpers gave ${Math.min(+R.help,g[4])})`:''}.`)}
+   S.spi=cur-need;R.acc=0;const sc=SAC[+R.sac||0];if(sc[1]){R.acc+=sc[1];R.lg.push(`Sacrifice: +${sc[1]} automatic success${sc[1]>1?'es':''}.`)}if(sc[2]){addTrans(1,'Ritual sacrifice');S.san=(S.san||0)+1;R.lg.push('The sacrifice costs 1 Transgression Point and 1 Sanity Penalty.')}R.lg.push(`Paid ${need} Spirituality${+R.help?` (helpers gave ${Math.min(+R.help,g[4])})`:''}.`)}
   const S1=STEPS[st],m=M(d),opts=[S1[1],S1[2]].filter(Boolean).map(o=>{const mo=mods(d,m,o[0],'attr',o[1]);return {o,mo,ok:R.nok||!(ABIL.Knowledges.includes(o[1])&&!S.abil[o[1]]),p:d.fin(o[0])+(S.abil[o[1]]||0)+mo.dice}}).filter(x=>x.ok).sort((a,b)=>b.p-a.p),best=opts[0];
   let h='',got=0,ones=0;
   if(!best){R.lg.push(`Step ${st+1} · ${S1[0]}: no dots in ${S1[1][1]}${S1[2]?' or '+S1[2][1]:''}, automatic failure. ${S1[3]}`)}
@@ -1309,11 +1316,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
    const r=rollQ(pool,Math.min(10,g[1]+best.mo.diff),`Ritual step ${st+1}`);h=r.html;got=Math.max(0,r.s);ones=r.ones;R.acc=(R.acc||0)+got;
    R.lg.push(`Step ${st+1} · ${S1[0]} (${best.o[0]} + ${best.o[1]}): ${r.s} success${r.s===1?'':'es'}.${r.s<=0?' '+S1[3]:''}`)}
   if((!best||got<=0)&&st===1)R.nocog=true;
-  if((!best||got<=0)&&st===4){R.dead=true;if(best&&ones>0){const tg=RTGT[+R.tg||0];R.lg.push('Catastrophic Failure: '+tg[2]);if(+R.tg===2)addTrans(1)}}
+  if((!best||got<=0)&&st===4){R.dead=true;if(best&&ones>0){const tg=RTGT[+R.tg||0];R.lg.push('Catastrophic Failure: '+tg[2]);if(+R.tg===2)addTrans(1,'Ritual: Catastrophic Failure')}}
   R.st=st+1;if(R.st===5&&!R.dead){R.lg.push(R.acc>=g[2]?`Target reached (${R.acc}/${g[2]}): the effect happens in full.`:`Short of the target (${R.acc}/${g[2]}): reduced form, one scale band lower, half duration, no refinements.`)}
   render();$('#rout').innerHTML=h;return}
  if(act==='rclose'||act==='ropen'){const R=S.rt,g=GAP[+R.gap||0];R.closed=true;const out=[];
-  if(+R.gap>=4){addTrans(1);out.push('Gap of 4+: 1 Transgression Point.')}if(+R.gap>=3){S.cvr=(S.cvr||0)+1;out.push('Gap of 3+: counts toward Convergence this week.')}
+  if(+R.gap>=4){addTrans(1,'Ritual with a gap of 4 or more');out.push('Gap of 4+: 1 Transgression Point.')}if(+R.gap>=3){S.cvr=(S.cvr||0)+1;out.push('Gap of 3+: counts toward Convergence this week.')}
   if(+R.gap>=3||R.nocog||+R.nm===3)out.push('Make a Stability roll now (Mind card on the Play tab).');
   if(act==='ropen'){S.openrit=true;out.push('Left open: +1 difficulty on your Stability rolls until your next long rest.')}else out.push('Closed: oil on each candle, the paper burned, candles out in reverse order.');
   R.lg.push(...out);render();return}
@@ -1327,7 +1334,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const m=M(d),col=m.bi===5,r=rollQ(col?0:m.eff,10,'Pathway switch'),ok=!col&&r.s>=1,from=S.path;
   S.perm=S.perm||[];S.perm.push({from,to:tg,at:d.seq,ok});S.path=tg;S._pmt='';if(!S.myp)S.myp=from;
   let msg;if(ok)msg=`Switch complete: you now advance along the ${tg} Pathway and keep every power of the ${from} Pathway.`;
-  else{addTrans(2);let line=`New derangement from switching to the ${tg} Pathway (the Narrator chooses it).`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)line=window.BM_tr(line)}catch(e){}S.der=(S.der?S.der+'\n':'')+line;S.perm[S.perm.length-1].dl=line;
+  else{addTrans(2,'Failed pathway switch');let line=`New derangement from switching to the ${tg} Pathway (the Narrator chooses it).`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)line=window.BM_tr(line)}catch(e){}S.der=(S.der?S.der+'\n':'')+line;S.perm[S.perm.length-1].dl=line;
    msg=`${col?'Collapse: automatic failure. ':''}The switch happens anyway: +2 Transgression Points and a new derangement, added to Mind.`}
   S.log.unshift(ok?`Pathway switch at Sequence ${d.seq}: ${from} → ${tg} (passed).`:`Pathway switch at Sequence ${d.seq}: ${from} → ${tg} (failed).`);save();render();$('#pmout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
  if(act==='pmadd'){const g=grpOf(origin()),P2=S.perm=S.perm||[],last=P2.length?P2[P2.length-1].at:5,at=P2.length?(last===0?0:last-1):pmStart(),free=g[2].filter(p=>!owned().includes(p));

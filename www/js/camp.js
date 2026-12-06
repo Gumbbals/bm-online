@@ -64,7 +64,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
  el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
  let C=null,first=true,sheets=[],rolls=[],mySheets=null,SE=null,fresh=new Set();
  const gm=()=>C&&C.gm===u.uid;
- const unC=c.store.watchCampaign(id,x=>{C=x;rememberNext(id,C);if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();members();cards();wiki()}},
+ const unC=c.store.watchCampaign(id,x=>{C=x;rememberNext(id,C);if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();members();cards();wiki();if(ATT)ATT.redraw()}},
   e=>{console.warn(e);el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`});
  c.addClean(unC);
  function layout(){
@@ -79,12 +79,14 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
    <form class="panel" id="qr"><h3>${esc(s.roll)}</h3><label class="f">${esc(s.label)}<input type="text" id="ql" maxlength="80"></label><div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">${esc(s.pool)}<input type="number" id="qp" min="1" max="30" value="5"></label><label class="f" style="flex:1">${esc(s.dif)}<input type="number" id="qd" min="3" max="10" value="6"></label><label class="f" style="flex:1">${esc(s.goal)}<input type="number" id="qg" min="1" max="20" value="1"></label></div><div id="qo"></div><button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form>
    <div class="panel"><h3>${esc(s.members)}</h3><div id="mem"></div></div>
    ${gm()?`<div class="panel"><h3>${esc(CN().h)}</h3><label class="f">${esc(CN().nl)}<textarea id="cno" maxlength="400" placeholder="${esc(CN().nph)}"></textarea></label><label class="f">${esc(CN().nx)}<input type="datetime-local" id="cnx"></label><label class="f">${esc(CN().ll)}<input type="url" id="clk" maxlength="200" placeholder="https://discord.com/channels/…" inputmode="url"></label><label class="f">${esc(RV().rl)}<textarea id="crc" maxlength="1500" placeholder="${esc(RV().rph)}"></textarea></label><h3 style="margin-top:14px">${esc(RV().sh)}</h3><p class="muted sm">${esc(RV().ss)}</p><label class="f">${esc(RV().li)}<textarea id="cli" maxlength="600" placeholder="${esc(RV().lph)}"></textarea></label><label class="f">${esc(RV().ve)}<textarea id="cve" maxlength="600" placeholder="${esc(RV().vph)}"></textarea></label><p class="status" id="cns" aria-live="polite"></p></div>`:''}
+   ${gm()?`<div class="panel" id="att"></div>`:''}
    ${gm()?`<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.notes)}</h3><button class="btn ghost sm" type="button" id="ntts">${esc(L==='pt'?'Marcar a hora':'Add the time')}</button></div><textarea id="nt"></textarea><p class="status" id="nts"></p></div>`:''}
    <div class="panel"><div id="danger"></div></div>
   </div></div>`;
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getPNotes(id).then(m=>{PN=m||{};cards()}).catch(e=>console.warn(e));
+   import('./att.js').then(m=>{ATT=m.mount($('#att',el),{id,store:c.store,members:()=>C&&C.members})}).catch(e=>console.warn(e));
    const cq=$('#cq',el),cc=$('#ccmp',el),fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    const filt=()=>{const q=fold(cq.value.trim());$$('#cards > .panel',el).forEach(p=>{p.hidden=!!q&&!fold(p.textContent+' '+(p.querySelector('.pn')||{}).value).includes(q)});
     $$('#thr .th',el).forEach(r=>{r.hidden=!!q&&!fold([...r.querySelectorAll('input[type=text],textarea')].map(i=>i.value).join(' ')).includes(q)});
@@ -163,7 +165,7 @@ export async function viewCampaign(el,[id],c){const s=t().camp,sc=t().camps;if(!
   const cc=$('#cc',el);if(cc)cc.onclick=async()=>{if(await copy(C.code))toast(s.copied);else toast(t().copyFail)}}
  function members(){const m=Object.entries(C.members||{});const box=$('#mem',el);if(!box)return;
   box.innerHTML=`<div class="mem"><span>${esc(C.gmName||'')} <span class="badge">${esc(sc.gm)}</span></span></div>`+(m.length?m.map(([k,v])=>`<div class="mem"><span>${esc(v.name||'?')}${k===u.uid?` <span class="muted sm">(${esc(s.you)})</span>`:''}</span>${gm()?`<button class="btn bad sm" data-kick="${esc(k)}" type="button">${esc(s.kick)}</button>`:''}</div>`).join(''):`<p class="empty">${esc(s.noMembers)}</p>`)}
- let PN={},pnT,cardsHook=null;
+ let PN={},pnT,cardsHook=null,ATT=null;
  function cards(){const box=$('#cards',el);if(!box)return;if(box.contains(document.activeElement)&&document.activeElement.classList.contains('pn'))return;const mem=C.members||{};const list=sheets.filter(x=>mem[x.owner]);
   box.innerHTML=list.length?list.map(x=>`<div class="panel"><a class="sc" href="#/ficha/${encodeURIComponent(x.id)}"><div class="sy${x.ico?' pic':''}">${x.ico&&/^data:image\/(webp|jpeg|png);base64,/.test(x.ico)?`<img src="${x.ico}" alt="" width="56" height="56">`:sym(x.path||'Fool')}</div><div style="min-width:0"><h3>${esc(x.name||t().sheets.unnamed)}</h3><div class="meta">${esc((mem[x.owner]||{}).name||x.ownerName||'')}</div><div class="meta">${esc(pathName(x.path||'Fool'))}${x.seq!==null&&x.seq!==undefined?' · '+esc(N(x.seqName||''))+' · '+x.seq:''}</div>${x.sum&&x.sum.cond?`<span class="badge">${esc(N(x.sum.cond))}</span>`:''}${x.sum&&x.sum.rung?` <span class="badge" style="color:var(--bad)">${esc(s.rung)} ${x.sum.rung}</span>`:''}${digB(x)}</div></a>${statBox(x.sum)}<input type="text" class="pn" data-pn="${esc(x.id)}" maxlength="140" value="${esc(PN[x.id]||'')}" placeholder="${esc(L==='pt'?'Nota do Mestre (só você vê)':'GM note (only you see it)')}" aria-label="${esc(L==='pt'?'Nota do Mestre sobre este personagem':'GM note about this character')}"></div>`).join(''):`<p class="empty">${esc(s.noSheets)}</p>`;if(cardsHook)cardsHook()}
  async function mine(){const box=$('#mine',el);if(!box)return;if(!mySheets){try{mySheets=(await c.store.listSheets()).filter(x=>!x.local)}catch(e){mySheets=[]}}

@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v53 (2026-12-08)
+
+- Painel do Mestre: presença por sessão em módulo próprio (`www/js/att.js`, carregado só para o Mestre), documento `campaigns/{c}/gm/att` (`store.getAtt/setAtt`), até 60 sessões.
+- Ficha: `addTrans(n,motivo)` guarda a origem em `S.trl` (até 30); lista "De onde vieram os pontos" sob o contador.
+- Ficha: `rungLog()` no início de cada render registra descidas na Escada em `S.rgl` (até 20) com a última linha do registro como motivo, ou "Mudado à mão".
+- Ficha, impressão: rótulos de 9–11 px sobem para 12 px (9 pt) no papel.
+- `build/t_v69.py` a `build/t_v72.py`.
+
 ## bm-v52 (2026-12-08)
 
 - Ficha: faixa fixa com nome, Integridade, Espiritualidade e Determinação quando o topo sai da tela (`#vit`, IntersectionObserver); destaque de 0,5 s em `[data-v]` quando um desses valores muda.

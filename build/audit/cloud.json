@@ -47,17 +47,17 @@
  {
   "flow": "nuvem: criar ficha na nuvem",
   "pass": true,
-  "info": "mxb7sne60tmzclw"
+  "info": "mxb8nf0h0ykfkst"
  },
  {
   "flow": "conflito na nuvem: avisa e não apaga",
   "pass": true,
-  "info": "(1, 'Nuvem A')"
+  "info": "(2, 'Nuvem A')"
  },
  {
   "flow": "conflito na nuvem: gravar por cima de propósito",
   "pass": true,
-  "info": "(2, 'Nuvem B')"
+  "info": "(3, 'Nuvem B')"
  },
  {
   "flow": "fila offline: sem rede guarda no aparelho e mostra o estado",
@@ -72,7 +72,7 @@
  {
   "flow": "lixeira na nuvem: excluir marca trashed e tira o link público",
   "pass": true,
-  "info": "1796523701591"
+  "info": "1796525137002"
  },
  {
   "flow": "lixeira na nuvem: restaurar",

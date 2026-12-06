@@ -109,6 +109,10 @@ put('Feito (bm-v52)',[691],'Linhas e Véus da campanha visíveis para todos os m
 put('Feito (bm-v52)',[615],'Apagar campanha exige digitar o nome; jogadores mantêm as fichas')
 put('Feito (bm-v52)',[623],'Notas do Mestre com marcador de hora')
 put('Feito (bm-v52)',[44],'Mapa do site em HTML no rodapé para quem navega sem JavaScript')
+put('Feito (bm-v53)',[702],'Presença por sessão no painel do Mestre')
+put('Feito (bm-v53)',[325],'Pontos de Transgressão com a origem de cada um')
+put('Feito (bm-v53)',[323],'Motivo de cada descida na Escada registrado com data')
+put('Feito (bm-v53)',[200],'Impressão da ficha com letra mínima de 9 pt')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -126,6 +130,7 @@ JF={
  736:'Regras do Firestore: só o dono atualiza ou apaga a ficha',
  685:'A campanha aberta é a única escutada ao vivo (watchCampaign por id); a lista usa leitura única',
  674:'Reações no registro de rolagens (palmas, susto, dado, caveira, fogo), uma por membro',
+ 204:'Ficha, aba Imprimir: Vantagens, Artefatos e Laços só aparecem se preenchidos; o Diário não vai para o papel',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

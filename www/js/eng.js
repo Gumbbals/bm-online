@@ -387,6 +387,11 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T12:00',['Presença, Transgressão e Escada com motivo','Attendance, and reasons for Transgression and the Ladder'],[
+  ['Painel do Mestre: presença por sessão, só o Mestre vê.','GM panel: attendance per session, only the GM sees it.'],
+  ['Ficha: cada Ponto de Transgressão guarda de onde veio (troca de Caminho, Artefato, ritual, à mão).','Sheet: each Transgression Point keeps where it came from (pathway switch, Artifact, ritual, by hand).'],
+  ['Ficha: cada descida na Escada da Perda de Controle fica registrada com data e motivo.','Sheet: each step down the Loss of Control Ladder is recorded with date and reason.'],
+  ['Impressão da ficha sem letra menor que 9 pt.','Printed sheet never uses type below 9 pt.']]],
  ['2026-12-08T10:00',['Atuações, Digestão no painel e segurança da mesa','Actings, Digestion on the panel and table safety'],[
   ['Ficha: registro de Atuações com data e caixa "Aprovada pelo Mestre", no card de Avanço.','Sheet: Acting log with dates and an "Approved by the GM" box, in the Advancement card.'],
   ['Painel do Mestre: Digestão de cada personagem, quem está pronto para avançar e quantas Atuações esperam conferência.','GM panel: each character\'s Digestion, who is ready to advance and how many Actings wait to be checked.'],

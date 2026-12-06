@@ -644,3 +644,4 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .nojs{padding-block:18px}.nojs ul{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none}
 .recap,.lv{margin-top:12px}.recap>summary{cursor:pointer}.recap p:last-child,.lv p:last-child{margin-bottom:0}
 .badge.dig.rdy{color:var(--ok);border-color:var(--ok)}
+.attf{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.attf legend{padding:0 4px;color:var(--soft);font-size:var(--bm-fs-sm)}.attf button{margin-left:auto}

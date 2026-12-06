@@ -198,7 +198,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 197,Cartas de Artefato Selado com o Defeito em destaque.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 198,"Folha de referência rápida do sistema (dificuldades, Escada da Perda de Controle, dano) em uma página.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
 199,Quebra de página que nunca corta uma habilidade ao meio.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Feito (bm-v27),,Impressão sem quebrar blocos nem deixar título sozinho
-200,Fonte mínima de 9 pt na impressão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
+200,Fonte mínima de 9 pt na impressão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Feito (bm-v53),,Impressão da ficha com letra mínima de 9 pt
 201,QR code pequeno no canto apontando para a ficha online.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 202,"Exportar em PDF com campos preenchíveis, compatível com a ficha editável que já existe nos livros.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 203,Escolher idioma da impressão independente do idioma da tela.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
@@ -321,9 +321,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 320,"Mostrar o símbolo do Caminho em cada habilidade, útil para quem tem mais de um.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 321,Escada da Perda de Controle desenhada com os quatro degraus e o degrau atual marcado.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Já feito,,Escada da Perda de Controle
 322,Teste contra Perda de Controle com a dificuldade somada de todos os modificadores ativos.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
-323,Registrar o motivo de cada descida na Escada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
+323,Registrar o motivo de cada descida na Escada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Feito (bm-v53),,Motivo de cada descida na Escada registrado com data
 324,Distúrbios do personagem com efeito e gatilho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
-325,Pontos de Transgressão com a origem de cada um.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
+325,Pontos de Transgressão com a origem de cada um.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Feito (bm-v53),,Pontos de Transgressão com a origem de cada um
 326,Aviso visual discreto quando o personagem está a um degrau do Descontrole Absoluto.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Feito (bm-v27),,"Aviso a um degrau do Descontrole Absoluto; no 4, passa ao Narrador sem travar"
 327,"Em Descontrole Absoluto, a ficha avisa que o personagem passa ao Mestre, sem travar nada sozinha.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,Feito (bm-v27),,"Aviso a um degrau do Descontrole Absoluto; no 4, passa ao Narrador sem travar"
 328,Contaminação mental de Divindades Exteriores separada da Perda de Controle comum.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Perda de Controle e saúde mental,A fazer,3,
@@ -700,7 +700,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 699,Registro privado de consentimento do jogador para conteúdo pesado.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 700,Página de recursos de segurança de mesa com links externos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,Feito (bm-v47),,"Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)"
 701,Enquete de data da próxima sessão entre os jogadores.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
-702,Lista de presença por sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
+702,Lista de presença por sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,Feito (bm-v53),,Presença por sessão no painel do Mestre
 703,"Jogadores enviam perguntas ao Mestre entre sessões, num canal da campanha.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 704,"Ações de interlúdio (comprar, pesquisar, treinar) enviadas por formulário e aprovadas pelo Mestre.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 705,Pesquisa em biblioteca entre sessões com teste estendido de Conhecimento.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
