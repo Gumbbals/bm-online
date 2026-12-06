@@ -69,8 +69,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 68,"Passo de Revisão com tudo numa tela e um link ""editar"" ao lado de cada bloco.",Criação guiada (61–120),Fluxo,Já feito,,Passo Revisão
 69,"Ao terminar, abrir a ficha na aba Jogo com uma dica: ""Clique num atributo para rolar"".",Criação guiada (61–120),Fluxo,Feito (bm-v50),,Ficha nova abre na aba Jogo com dica de rolar
 70,"Botão ""Duplicar como base"" para criar outro personagem do mesmo Caminho sem refazer tudo.",Criação guiada (61–120),Fluxo,Já feito,,Botão Duplicar ficha
-71,"Campo de conceito com exemplos tirados da obra (""detetive de Tingen"", ""marinheiro de Bayam"").",Criação guiada (61–120),Conceito,A fazer,4,
-72,"Lista de nacionalidades e regiões do mundo de LotM (Loen, Intis, Feynapotter, Lenburg, Ilhas do Mar de Sonia) com uma linha de contexto cada.",Criação guiada (61–120),Conceito,A fazer,4,
+71,"Campo de conceito com exemplos tirados da obra (""detetive de Tingen"", ""marinheiro de Bayam"").",Criação guiada (61–120),Conceito,Feito (bm-v60),,Exemplos de conceito tirados da obra
+72,"Lista de nacionalidades e regiões do mundo de LotM (Loen, Intis, Feynapotter, Lenburg, Ilhas do Mar de Sonia) com uma linha de contexto cada.",Criação guiada (61–120),Conceito,Feito (bm-v60),,Origem do personagem com as nações do mundo de LotM
 73,"Escolha de época (Quinta Época, ano 1349–1350 por padrão) que muda só as sugestões de equipamento e profissão.",Criação guiada (61–120),Conceito,A fazer,4,
 74,"Lista de profissões vitorianas com as Habilidades que costumam ter, como sugestão, não regra.",Criação guiada (61–120),Conceito,A fazer,4,
 75,"Campo de igreja ou fé (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinaria…) que alimenta ganchos no Diário.",Criação guiada (61–120),Conceito,Feito (bm-v59),,Campo de fé com as sete igrejas ortodoxas
@@ -801,7 +801,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 800,"Navegação completa por teclado, incluindo diálogos, gavetas e rolador.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v33),,Tabelas com rolagem lateral focáveis pelo teclado (axe scrollable-region-focusable)
 801,Diálogos com foco preso dentro e Esc para fechar.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Diálogos com foco preso (bm-v18)
 802,Pular para o conteúdo principal (link escondido no topo).,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Link pular para o conteúdo
-803,"Títulos em ordem (h1, h2, h3) em todas as páginas.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+803,"Títulos em ordem (h1, h2, h3) em todas as páginas.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v60),,Títulos em ordem (axe heading-order) e h1 na ficha
 804,"Rótulos em todos os campos da ficha, não só placeholders.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,axe: todos os campos com rótulo (label)
 805,"Caixas de Integridade com nome acessível (""Integridade 4 de 10, 2 Fatal"").","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v51),,Grupo de Integridade com resumo acessível e caixas com o tipo de dano por extenso
 806,Resultados de rolagem em `aria-live`.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,aria-live

@@ -652,3 +652,4 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .rbar{display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}.rbar>span{display:block;height:100%;background:var(--gold)}
 .steps5{padding-left:1.4em}.steps5 h2{font-size:var(--bm-fs-lg);margin:18px 0 4px}
 .notips .help,.notips .hintro,.notips .newtip{display:none!important}.linkb{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+.gcard h2.h3{font-size:var(--bm-fs-lg);margin:0 0 6px}

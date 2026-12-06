@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T23:00',['Origem do personagem e títulos em ordem','Character origin and headings in order'],[
+  ['Construção: de onde o personagem vem (Loen, Intis, Feysac e outros) e exemplos de conceito tirados da obra.','Build: where the character comes from (Loen, Intis, Feysac and others) and concept examples from the novels.'],
+  ['Leitores de tela: títulos em ordem em todas as páginas e um título principal na ficha.','Screen readers: headings in order on every page and a main heading on the sheet.']]],
  ['2026-12-08T22:00',['Fé do personagem e crédito no retrato','Character faith and portrait credit'],[
   ['Construção: campo de fé com as sete igrejas ortodoxas.','Build: a faith field with the seven orthodox churches.'],
   ['Retrato: lembrete de creditar o artista quando a imagem for de outra pessoa.','Portrait: a reminder to credit the artist when the image is someone else\'s.']]],

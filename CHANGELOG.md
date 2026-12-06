@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v60 (2026-12-08)
+
+- Títulos: cartões de Guias como `h2`; ficha com `h1` visualmente escondido (`.vh`); axe `heading-order` e `page-has-heading-one` sem violações nas rotas conferidas.
+- Ficha, Construção: origem (`S.origin`: Loen, Intis, Feysac, Feynapotter, Lenburg, Masin, Segar, Arquipélago Rorsted, Continente Sul, outra) e exemplo de conceito no campo "Quem é".
+- `build/t_v90.py`.
+
 ## bm-v59 (2026-12-08)
 
 - Ficha, Construção: fé opcional (`S.faith`) com as sete igrejas ortodoxas (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinário, Mãe Terra, Sol Ardente Eterno, Deus do Conhecimento e da Sabedoria, Deus do Combate) ou outra.

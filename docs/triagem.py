@@ -140,6 +140,9 @@ put('Feito (bm-v58)',[859],'Botões só de ícone com dica ao passar o mouse')
 put('Feito (bm-v58)',[185],'Contagem de palavras do Diário escondida')
 put('Feito (bm-v59)',[75],'Campo de fé com as sete igrejas ortodoxas')
 put('Feito (bm-v59)',[115],'Aviso de crédito ao usar arte de terceiros no retrato')
+put('Feito (bm-v60)',[803],'Títulos em ordem (axe heading-order) e h1 na ficha')
+put('Feito (bm-v60)',[72],'Origem do personagem com as nações do mundo de LotM')
+put('Feito (bm-v60)',[71],'Exemplos de conceito tirados da obra')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

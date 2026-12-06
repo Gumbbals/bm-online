@@ -266,6 +266,8 @@ header{overflow-x:clip}
 .invo{flex:1 1 100%;font-size:var(--bm-fs-sm);opacity:.85}
 
 .bigv h2[data-v]{font-size:clamp(1.5rem,4.5vw,2.4rem);letter-spacing:.02em}.bigv .vit b{font-size:1.35em}@media print{.bigv h2[data-v]{font-size:inherit}}
+
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -290,6 +292,7 @@ header{overflow-x:clip}
   <nav class="tabs"><a href="#build" id="tb" aria-keyshortcuts="1">Build</a><a href="#play" id="tp" aria-keyshortcuts="2">Play</a><a href="#gear" id="tg" aria-keyshortcuts="3">Gear</a><a href="#mystic" id="tm" aria-keyshortcuts="4">Mysticism</a><a href="#journal" id="tj" aria-keyshortcuts="5">Journal</a><a href="#print" id="tq" aria-keyshortcuts="6">Print</a></nav>
   <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button data-act="bigv" id="bigvb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)">Big numbers</button><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
 </div></div>
+<h1 class="vh">Character sheet</h1>
 <script src="js/ficha-data.js" async onload="try{if(window.BM_decoSym)BM_decoSym();var e=document.getElementById('seal');if(e&&window.seal&&window.D)e.innerHTML=seal(D())}catch(x){}"></script>
 <main class="wrap">
   <section id="vbuild" class="grid"></section>
@@ -449,9 +452,10 @@ function build(d){
   <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
   <div><label for="pl">Player</label><input type="text" id="pl" data-tx="player" value="${esc(S.player)}"></div></div>
   <div class="sm">${d.T.cu} customization points · ${d.T.bg} background points · ${d.T.sp} Sequence Point${d.T.sp===1?'':'s'} granted.</div>
-  <label for="c1">Who they are</label><input type="text" id="c1" data-tx="who" value="${esc(S.who)}">
+  <label for="c1">Who they are</label><input type="text" id="c1" data-tx="who" value="${esc(S.who)}" placeholder="e.g. a private detective in Tingen, a sailor from Bayam">
   <label for="c2">What they want</label><input type="text" id="c2" data-tx="want" value="${esc(S.want)}">
   <label for="c3">What stops them</label><input type="text" id="c3" data-tx="stops" value="${esc(S.stops)}">
+  <label for="c5">Where they come from (optional)</label><select id="c5" data-sel="origin"><option value="">Not declared</option>${['Loen','Intis','Feysac','Feynapotter','Lenburg','Masin','Segar','Rorsted Archipelago','Southern Continent','Other origin'].map(f=>`<option value="${f}" ${S.origin===f?'selected':''}>${f}</option>`).join('')}</select>
   <label for="c4">Faith (optional)</label><select id="c4" data-sel="faith"><option value="">No faith or not declared</option>${['Evernight Goddess','Lord of Storms','God of Steam and Machinery','Earth Mother','Eternal Blazing Sun','God of Knowledge and Wisdom','God of Combat','Other faith'].map(f=>`<option value="${f}" ${S.faith===f?'selected':''}>${f}</option>`).join('')}</select>
  </div>
  <div class="card"><h2>Archetype and Determination</h2>
