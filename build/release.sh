@@ -11,10 +11,11 @@ python3 "$H/make_roadmap.py"
 python3 "$H/make_static.py"
 python3 "$H/prerender_hero.py"
 python3 "$H/make_sw.py" "$V"
-# Testes: FAST=1 roda só os dados e as suítes passadas em ONLY (ex.: ONLY="t_v86.py t_v87.py"); a suíte completa roda no CI
+# Testes: FAST=1 roda os dados, as suítes passadas em ONLY (ex.: ONLY="t_v86.py t_v87.py") e um núcleo fixo de ~40 s
+# (acessibilidade, ordem de títulos, impressão e não regredir), que pegou as quebras que o CI achava; a suíte completa roda no CI
 # antes de publicar, então a qualidade continua garantida pelo mesmo portão. Sem FAST, roda tudo aqui também.
 if [ "${SKIP_TESTS:-0}" != 1 ]; then
-  if [ "${FAST:-0}" = 1 ]; then python3 "$H/t_data.py" | tee /dev/stderr | grep -q '^FAIL' && exit 1 || true; if [ -n "${ONLY:-}" ]; then BM_ONLY="$ONLY" python3 "$H/audit/run_tests.py"; fi
+  if [ "${FAST:-0}" = 1 ]; then python3 "$H/t_data.py" | tee /dev/stderr | grep -q '^FAIL' && exit 1 || true; BM_ONLY="${ONLY:-} t_c4.py t_v90.py t_v72.py t_v59.py" python3 "$H/audit/run_tests.py"
   else python3 "$H/audit/run_tests.py"; fi
 fi
 # Pacote para o plano B (Cloud Shell) só quando pedido: PACK=1.
