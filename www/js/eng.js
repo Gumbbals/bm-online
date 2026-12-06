@@ -387,6 +387,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T14:00',['Correção no inventário, origem dos itens e livro-caixa','Inventory fix, item origins and a ledger'],[
+  ['Correção: armas carregadas voltaram a contar na carga, e itens guardados em outro lugar não aparecem mais como arma.','Fix: carried weapons count toward load again, and items stored elsewhere no longer show up as weapons.'],
+  ['Inventário: campo opcional "de onde veio" em cada item, que a busca também encontra.','Inventory: an optional "where it came from" field on each item, which search also finds.'],
+  ['Dinheiro: "para quê" em cada gasto ou ganho e um livro-caixa com datas.','Money: a "what for" note on each expense or gain, and a dated ledger.']]],
  ['2026-12-08T12:00',['Presença, Transgressão e Escada com motivo','Attendance, and reasons for Transgression and the Ladder'],[
   ['Painel do Mestre: presença por sessão, só o Mestre vê.','GM panel: attendance per session, only the GM sees it.'],
   ['Ficha: cada Ponto de Transgressão guarda de onde veio (troca de Caminho, Artefato, ritual, à mão).','Sheet: each Transgression Point keeps where it came from (pathway switch, Artifact, ritual, by hand).'],

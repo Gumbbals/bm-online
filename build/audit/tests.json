@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 584,
+  "pass": 601,
   "fail": 0
  },
  "suites": [
@@ -14,13 +14,13 @@
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 79
+   "s": 77
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 21
+   "s": 20
   },
   {
    "suite": "carregamento",
@@ -38,7 +38,7 @@
    "suite": "Firebase sob demanda",
    "pass": 8,
    "fail": 0,
-   "s": 16
+   "s": 17
   },
   {
    "suite": "offline e atualização",
@@ -56,61 +56,61 @@
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 59
+   "s": 58
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 30
+   "s": 29
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 21
+   "s": 20
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 22
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 21
+   "s": 23
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 16
+   "s": 13
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 50
+   "s": 47
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 46
+   "s": 45
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 70
+   "s": 64
   },
   {
    "suite": "arquivar, tabelas e relatório",
    "pass": 37,
    "fail": 0,
-   "s": 47
+   "s": 45
   },
   {
    "suite": "dados do site",
@@ -122,13 +122,13 @@
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 31
+   "s": 30
   },
   {
    "suite": "guias e continuar lendo",
    "pass": 27,
    "fail": 0,
-   "s": 46
+   "s": 51
   },
   {
    "suite": "sessão, rodadas e ordem",
@@ -146,7 +146,7 @@
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 21
   },
   {
    "suite": "aviso e Discord da campanha",
@@ -176,13 +176,13 @@
    "suite": "Caminhos por grupo",
    "pass": 9,
    "fail": 0,
-   "s": 16
+   "s": 15
   },
   {
    "suite": "wiki da mesa",
    "pass": 4,
    "fail": 0,
-   "s": 18
+   "s": 16
   },
   {
    "suite": "marcos do personagem",
@@ -206,7 +206,7 @@
    "suite": "pessoas e organizações",
    "pass": 6,
    "fail": 0,
-   "s": 7
+   "s": 6
   },
   {
    "suite": "itens guardados",
@@ -218,13 +218,13 @@
    "suite": "ameaça do Caminho",
    "pass": 2,
    "fail": 0,
-   "s": 8
+   "s": 12
   },
   {
    "suite": "nota do Mestre",
    "pass": 3,
    "fail": 0,
-   "s": 21
+   "s": 19
   },
   {
    "suite": "busca e modo compacto do Mestre",
@@ -236,7 +236,7 @@
    "suite": "próxima sessão no início",
    "pass": 8,
    "fail": 0,
-   "s": 13
+   "s": 14
   },
   {
    "suite": "arquivar campanha",
@@ -248,19 +248,19 @@
    "suite": "dica da ficha nova",
    "pass": 7,
    "fail": 0,
-   "s": 29
+   "s": 28
   },
   {
    "suite": "lembrete de pausa",
    "pass": 4,
    "fail": 0,
-   "s": 15
+   "s": 14
   },
   {
    "suite": "nome repetido",
    "pass": 5,
    "fail": 0,
-   "s": 29
+   "s": 31
   },
   {
    "suite": "modo leitura",
@@ -284,19 +284,19 @@
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 20
+   "s": 19
   },
   {
    "suite": "trilha do compêndio",
    "pass": 11,
    "fail": 0,
-   "s": 19
+   "s": 15
   },
   {
    "suite": "Integridade acessível",
    "pass": 5,
    "fail": 0,
-   "s": 7
+   "s": 8
   },
   {
    "suite": "números vitais fixos",
@@ -308,7 +308,7 @@
    "suite": "registro de Atuações",
    "pass": 11,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "mapa sem JavaScript",
@@ -326,13 +326,13 @@
    "suite": "resumo e Linhas e Véus",
    "pass": 4,
    "fail": 0,
-   "s": 18
+   "s": 17
   },
   {
    "suite": "Digestão no painel",
    "pass": 4,
    "fail": 0,
-   "s": 20
+   "s": 19
   },
   {
    "suite": "hora nas notas",
@@ -350,7 +350,7 @@
    "suite": "origem da Transgressão",
    "pass": 5,
    "fail": 0,
-   "s": 7
+   "s": 8
   },
   {
    "suite": "motivo da descida",
@@ -361,6 +361,24 @@
   {
    "suite": "impressão 9 pt",
    "pass": 1,
+   "fail": 0,
+   "s": 5
+  },
+  {
+   "suite": "origem dos itens",
+   "pass": 7,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "livro-caixa",
+   "pass": 5,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "arma e item guardado",
+   "pass": 5,
    "fail": 0,
    "s": 5
   }

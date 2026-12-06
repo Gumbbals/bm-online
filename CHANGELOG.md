@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v54 (2026-12-08)
+
+- Correção: "guardado em outro lugar" (bm-v46) gravava em `inv[i].w`, o mesmo campo do índice da arma. Arma carregada saía da carga e item guardado entrava na lista de armas. Agora o guardado é `st`; `fromRaw` migra `w:'home'` para `st:1`; `weapons()` só aceita índices válidos de `WPN`. Teste `build/t_v75.py` e `build/t_v46.py` atualizado.
+- Inventário: origem do item (`inv[i].o`), incluída na busca.
+- Dinheiro: campo "Para quê" e livro-caixa (`S.mny`, até 50, valor em pence com sinal e data), também para a renda semanal.
+- `build/t_v73.py` a `build/t_v75.py`.
+
 ## bm-v53 (2026-12-08)
 
 - Painel do Mestre: presença por sessão em módulo próprio (`www/js/att.js`, carregado só para o Mestre), documento `campaigns/{c}/gm/att` (`store.getAtt/setAtt`), até 60 sessões.

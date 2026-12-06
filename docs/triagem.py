@@ -85,6 +85,7 @@ put('Feito (bm-v46)',[165],'Itens guardados em outro lugar, fora da carga')
 put('Feito (bm-v47)',[598,700],'Guias Mundo e facções, Montando ameaças e Segurança de mesa (com link externo)')
 put('Feito (bm-v48)',[642],'Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade; sem paradas sugeridas)')
 put('Feito (bm-v49)',[726],'Nota rápida do Mestre presa a cada personagem (só o Mestre vê)')
+put('Feito (bm-v49)',[147],'Nota do Mestre presa a cada ficha da campanha, só o Mestre vê (painel da campanha)')
 put('Feito (bm-v50)',[721],'Busca no painel do Mestre filtra fichas, ameaças (NPCs) e páginas da wiki (lugares), por título e texto')
 put('Feito (bm-v50)',[724],'Modo compacto do painel: só nomes e Integridade, lembrado no aparelho')
 put('Feito (bm-v50)',[2],'Linha "Sua próxima sessão" no início, no fuso do aparelho, sem carregar o Firebase')
@@ -113,6 +114,8 @@ put('Feito (bm-v53)',[702],'Presença por sessão no painel do Mestre')
 put('Feito (bm-v53)',[325],'Pontos de Transgressão com a origem de cada um')
 put('Feito (bm-v53)',[323],'Motivo de cada descida na Escada registrado com data')
 put('Feito (bm-v53)',[200],'Impressão da ficha com letra mínima de 9 pt')
+put('Feito (bm-v54)',[168],'Origem de cada item do inventário, encontrada pela busca')
+put('Feito (bm-v54)',[164],'Livro-caixa com data e motivo de cada compra, venda e renda')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -131,6 +134,9 @@ JF={
  685:'A campanha aberta é a única escutada ao vivo (watchCampaign por id); a lista usa leitura única',
  674:'Reações no registro de rolagens (palmas, susto, dado, caveira, fogo), uma por membro',
  204:'Ficha, aba Imprimir: Vantagens, Artefatos e Laços só aparecem se preenchidos; o Diário não vai para o papel',
+ 186:'Notas do Mestre por campanha (campaigns/{c}/gm/notes), separadas do Diário dos jogadores',
+ 49:'Link de ficha compartilhada (/ver) abre a ficha primeiro, com o botão "Criar a minha" no topo',
+ 50:'Link de convite #/campanhas/<código> guarda o código, passa pelo login e entra na campanha sozinho',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

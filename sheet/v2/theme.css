@@ -230,3 +230,5 @@ header{overflow-x:clip}
 .vit [data-v] b{margin-left:.3em}
 
 @media print{.stat small,th,.nmlab,.brandline,.foot,.chip,.tag,small{font-size:12px!important}}
+
+.invo{flex:1 1 100%;font-size:var(--bm-fs-sm);opacity:.85}

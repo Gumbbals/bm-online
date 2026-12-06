@@ -145,7 +145,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 144,"Ajuste manual marcado em amarelo, para o Mestre ver o que fugiu da regra.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 145,"Comparar a ficha atual com uma versão de outra data, mostrando só o que mudou.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 146,"Versões automáticas da ficha a cada avanço de Sequência, restauráveis.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-147,"Campo de notas do Mestre visível só para ele, quando a ficha está numa campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+147,"Campo de notas do Mestre visível só para ele, quando a ficha está numa campanha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v49),,"Nota do Mestre presa a cada ficha da campanha, só o Mestre vê (painel da campanha)"
 148,Retrato com moldura no estilo do Caminho e o símbolo no canto.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 149,"Trocar o retrato por outro quando o personagem assume a Forma de Criatura Mítica, opcional.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 150,Contador de sessões jogadas pelo personagem.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
@@ -162,11 +162,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 161,"Fórmulas de poção conhecidas pelo personagem, separadas do que ele de fato possui.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 162,"Checklist ""posso preparar a poção?"" que cruza fórmula conhecida com ingredientes no inventário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 163,"Dinheiro em libras, sólidos e pence com soma e conversão automática.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,"Moeda em libras, soli e pence"
-164,"Registro de compras e vendas com data, útil para campanhas longas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+164,"Registro de compras e vendas com data, útil para campanhas longas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v54),,"Livro-caixa com data e motivo de cada compra, venda e renda"
 165,"Itens guardados em outro lugar (casa, banco, cofre) separados do que o personagem carrega.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v46),,"Itens guardados em outro lugar, fora da carga"
 166,"Arrastar itens entre ""carregando"" e ""guardado"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 167,"Compartilhar um item com outro personagem da mesma campanha, com registro dos dois lados.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
-168,"Item com campo de origem (""encontrado no porão da Rua Ironcross"") para o Diário puxar depois.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+168,"Item com campo de origem (""encontrado no porão da Rua Ironcross"") para o Diário puxar depois.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v54),,"Origem de cada item do inventário, encontrada pela busca"
 169,Busca dentro do inventário quando ele passa de 20 itens.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v29),,Busca no inventário com mais de 12 itens
 170,"Ícones simples por tipo de item, sem imagens pesadas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 171,"Itens criados pelo jogador marcados como homebrew, para o Mestre aprovar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
@@ -184,7 +184,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 183,Exportar o Diário em Markdown ou PDF simples.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 184,"Formatação mínima (negrito, itálico, lista), sem editor pesado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 185,"Contagem de palavras escondida, para não virar meta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
-186,"Diário do Mestre por campanha, separado do dos jogadores.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+186,"Diário do Mestre por campanha, separado do dos jogadores.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,"Notas do Mestre por campanha (campaigns/{c}/gm/notes), separadas do Diário dos jogadores"
 187,"Linha do tempo do personagem gerada das entradas, mostrando Sequências e marcos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
 188,"Anexar uma imagem por entrada, com limite de tamanho.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 189,Fixar uma entrada no topo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
@@ -202,7 +202,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 201,QR code pequeno no canto apontando para a ficha online.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 202,"Exportar em PDF com campos preenchíveis, compatível com a ficha editável que já existe nos livros.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 203,Escolher idioma da impressão independente do idioma da tela.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
-204,"Remover da impressão o que estiver em branco (Diário vazio, inventário vazio).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
+204,"Remover da impressão o que estiver em branco (Diário vazio, inventário vazio).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Já feito,,"Ficha, aba Imprimir: Vantagens, Artefatos e Laços só aparecem se preenchidos; o Diário não vai para o papel"
 205,"Imprimir a ficha de várias personagens da campanha de uma vez, para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 206,"Cabeçalho fixo com nome, Caminho, Sequência, Espiritualidade e Integridade sempre à vista.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v52),,"Faixa fixa da ficha mostra nome, Integridade, Espiritualidade e Determinação ao rolar"
 207,Abas com atalhos de teclado (1 a 6).,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,Atalhos 1 a 6 nas abas da ficha
