@@ -1,7 +1,7 @@
 {
  "total": {
-  "pass": 601,
-  "fail": 0
+  "pass": 621,
+  "fail": 2
  },
  "suites": [
   {
@@ -14,19 +14,19 @@
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 77
+   "s": 79
   },
   {
    "suite": "ganhos de atributo",
    "pass": 12,
    "fail": 0,
-   "s": 20
+   "s": 21
   },
   {
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 33
+   "s": 34
   },
   {
    "suite": "acessibilidade",
@@ -44,7 +44,7 @@
    "suite": "offline e atualização",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 23
   },
   {
    "suite": "estático e SEO",
@@ -56,7 +56,7 @@
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 58
+   "s": 59
   },
   {
    "suite": "criação com vários caminhos",
@@ -74,37 +74,37 @@
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 22
+   "s": 23
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 24
   },
   {
    "suite": "tabelas do livro",
    "pass": 11,
    "fail": 0,
-   "s": 13
+   "s": 14
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 47
+   "s": 53
   },
   {
    "suite": "FAQ, exportar e Grande Antigo",
    "pass": 23,
    "fail": 0,
-   "s": 45
+   "s": 50
   },
   {
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 64
+   "s": 73
   },
   {
    "suite": "arquivar, tabelas e relatório",
@@ -116,25 +116,25 @@
    "suite": "dados do site",
    "pass": 13,
    "fail": 0,
-   "s": 0
+   "s": 1
   },
   {
    "suite": "diário, conta e Perda de Controle",
    "pass": 17,
    "fail": 0,
-   "s": 30
+   "s": 31
   },
   {
    "suite": "guias e continuar lendo",
-   "pass": 27,
-   "fail": 0,
-   "s": 51
+   "pass": 25,
+   "fail": 2,
+   "s": 105
   },
   {
    "suite": "sessão, rodadas e ordem",
    "pass": 16,
    "fail": 0,
-   "s": 20
+   "s": 21
   },
   {
    "suite": "busca no inventário",
@@ -146,13 +146,13 @@
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 21
+   "s": 22
   },
   {
    "suite": "aviso e Discord da campanha",
    "pass": 8,
    "fail": 0,
-   "s": 28
+   "s": 30
   },
   {
    "suite": "usos e cargas",
@@ -176,19 +176,19 @@
    "suite": "Caminhos por grupo",
    "pass": 9,
    "fail": 0,
-   "s": 15
+   "s": 14
   },
   {
    "suite": "wiki da mesa",
    "pass": 4,
    "fail": 0,
-   "s": 16
+   "s": 17
   },
   {
    "suite": "marcos do personagem",
    "pass": 7,
    "fail": 0,
-   "s": 11
+   "s": 12
   },
   {
    "suite": "ajuda contextual",
@@ -218,19 +218,19 @@
    "suite": "ameaça do Caminho",
    "pass": 2,
    "fail": 0,
-   "s": 12
+   "s": 13
   },
   {
    "suite": "nota do Mestre",
    "pass": 3,
    "fail": 0,
-   "s": 19
+   "s": 20
   },
   {
    "suite": "busca e modo compacto do Mestre",
    "pass": 5,
    "fail": 0,
-   "s": 22
+   "s": 23
   },
   {
    "suite": "próxima sessão no início",
@@ -242,37 +242,37 @@
    "suite": "arquivar campanha",
    "pass": 6,
    "fail": 0,
-   "s": 6
+   "s": 7
   },
   {
    "suite": "dica da ficha nova",
    "pass": 7,
    "fail": 0,
-   "s": 28
+   "s": 30
   },
   {
    "suite": "lembrete de pausa",
    "pass": 4,
    "fail": 0,
-   "s": 14
+   "s": 15
   },
   {
    "suite": "nome repetido",
    "pass": 5,
    "fail": 0,
-   "s": 31
+   "s": 32
   },
   {
    "suite": "modo leitura",
    "pass": 11,
    "fail": 0,
-   "s": 28
+   "s": 29
   },
   {
    "suite": "etiquetas",
    "pass": 7,
    "fail": 0,
-   "s": 14
+   "s": 15
   },
   {
    "suite": "blocos recolhíveis",
@@ -284,19 +284,19 @@
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 19
+   "s": 20
   },
   {
    "suite": "trilha do compêndio",
    "pass": 11,
    "fail": 0,
-   "s": 15
+   "s": 12
   },
   {
    "suite": "Integridade acessível",
    "pass": 5,
    "fail": 0,
-   "s": 8
+   "s": 9
   },
   {
    "suite": "números vitais fixos",
@@ -308,43 +308,43 @@
    "suite": "registro de Atuações",
    "pass": 11,
    "fail": 0,
-   "s": 12
+   "s": 14
   },
   {
    "suite": "mapa sem JavaScript",
    "pass": 5,
    "fail": 0,
-   "s": 6
+   "s": 7
   },
   {
    "suite": "apagar campanha",
    "pass": 6,
    "fail": 0,
-   "s": 4
+   "s": 5
   },
   {
    "suite": "resumo e Linhas e Véus",
    "pass": 4,
    "fail": 0,
-   "s": 17
+   "s": 19
   },
   {
    "suite": "Digestão no painel",
    "pass": 4,
    "fail": 0,
-   "s": 19
+   "s": 21
   },
   {
    "suite": "hora nas notas",
    "pass": 3,
    "fail": 0,
-   "s": 16
+   "s": 18
   },
   {
    "suite": "presença",
    "pass": 5,
    "fail": 0,
-   "s": 31
+   "s": 34
   },
   {
    "suite": "origem da Transgressão",
@@ -380,8 +380,29 @@
    "suite": "arma e item guardado",
    "pass": 5,
    "fail": 0,
+   "s": 6
+  },
+  {
+   "suite": "nomes de NPC",
+   "pass": 9,
+   "fail": 0,
+   "s": 20
+  },
+  {
+   "suite": "equipar",
+   "pass": 4,
+   "fail": 0,
    "s": 5
+  },
+  {
+   "suite": "treino de regras",
+   "pass": 9,
+   "fail": 0,
+   "s": 15
   }
  ],
- "falhas": []
+ "falhas": [
+  "[guias e continuar lendo] FAIL [pt] dez guias ",
+  "[guias e continuar lendo] FAIL [en] dez guias "
+ ]
 }

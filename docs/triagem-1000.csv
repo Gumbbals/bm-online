@@ -47,8 +47,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 46,"Detectar o idioma do navegador na primeira visita e sugerir PT ou EN, sem trocar sozinho.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Idioma do navegador na 1ª visita
 47,"Lembrar o idioma escolhido entre a ficha e o resto do site, hoje separados em `bm-sheet-lang`.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,setLang grava bm-lang e bm-sheet-lang
 48,"Tela de boas-vindas só na primeira visita, com três passos e botão Pular.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
-49,"Quando a pessoa chega por um link de ficha compartilhada, mostrar a ficha primeiro e o convite para criar conta depois.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
-50,"Quando chega por convite de campanha, pular a home e ir direto para ""Entrar na campanha"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
+49,"Quando a pessoa chega por um link de ficha compartilhada, mostrar a ficha primeiro e o convite para criar conta depois.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Link de ficha compartilhada (/ver) abre a ficha primeiro, com o botão ""Criar a minha"" no topo"
+50,"Quando chega por convite de campanha, pular a home e ir direto para ""Entrar na campanha"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Link de convite #/campanhas/<código> guarda o código, passa pelo login e entra na campanha sozinho"
 51,"Mostrar o que mudou desde a última visita do usuário logado, numa linha.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
 52,"Avisar quando existem fichas locais que não estão na conta, com botão ""Salvar na nuvem"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Aviso ""Levar para a nuvem"" em Minhas fichas"
 53,Indicar com um ícone se cada ficha está só no aparelho ou sincronizada.,"Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Selo Neste navegador nos cartões de ficha
@@ -74,7 +74,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 73,"Escolha de época (Quinta Época, ano 1349–1350 por padrão) que muda só as sugestões de equipamento e profissão.",Criação guiada (61–120),Conceito,A fazer,4,
 74,"Lista de profissões vitorianas com as Habilidades que costumam ter, como sugestão, não regra.",Criação guiada (61–120),Conceito,A fazer,4,
 75,"Campo de igreja ou fé (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinaria…) que alimenta ganchos no Diário.",Criação guiada (61–120),Conceito,A fazer,4,
-76,"Gerador de nome por região, usando listas de nomes reais do período, opcional.",Criação guiada (61–120),Conceito,A fazer,4,
+76,"Gerador de nome por região, usando listas de nomes reais do período, opcional.",Criação guiada (61–120),Conceito,Feito (bm-v55),,Sugestão de nome de Loen na criação guiada
 77,Distribuição de atributos com botões + e − e o teto de cada atributo escrito ao lado.,Criação guiada (61–120),Atributos e Habilidades,Já feito,,Atributos com −/+ e teto
 78,"Destacar o atributo primário e o secundário do Caminho escolhido, para o jogador entender por que o teto é maior.",Criação guiada (61–120),Atributos e Habilidades,Já feito,,"Criação mostra Perfil, atributo primário e secundário do Caminho"
 79,Aviso suave quando o jogador põe pontos num atributo que o Caminho não usa em nenhum teste das primeiras Sequências.,Criação guiada (61–120),Atributos e Habilidades,A fazer,4,
@@ -173,7 +173,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 172,Talismãs e amuletos com cargas e o teste de criação registrado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 173,Objetos selados de terceiros que o personagem carrega com o risco de contaminação explicado.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 174,"Peso de itens místicos ignorado por padrão, para não punir quem joga sem regra de carga.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
-175,"Botão ""Equipar"" que coloca a arma no painel de ataques rápidos da aba Jogo.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+175,"Botão ""Equipar"" que coloca a arma no painel de ataques rápidos da aba Jogo.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v55),,Botão Equipar leva a arma ao ataque rápido
 176,"Entradas por sessão com data, título e campo livre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Sessões no Diário
 177,"Entradas automáticas curtas para eventos de regra: avanço de Sequência, Perda de Controle, novo pacto ou Artefato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 178,"Marcar PNJs, lugares e itens dentro do texto com @, criando links para o bloco de contatos ou inventário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
@@ -627,7 +627,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 626,"Revelar handout (carta, recorte de jornal) aos jogadores na hora certa.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 627,"Handouts com estilo de papel vitoriano e fonte manuscrita, gerados em HTML leve.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 628,"Tela do Mestre com as tabelas mais usadas: dificuldades, dano, olhar, Estranheza.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
-629,Gerador de nomes de NPC por região de Loen e Intis.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+629,Gerador de nomes de NPC por região de Loen e Intis.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v55),,Gerador de nomes de NPC para Loen e Intis
 630,"Gerador de clima e hora do dia para Backlund, com névoa e chuva frequentes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 631,"Cronômetro de sessão e lembrete de pausa, desligado por padrão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v51),,"Cronômetro do modo sessão com lembrete de pausa opcional, desligado por padrão e sem som"
 632,Marcar momentos importantes da sessão para o resumo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
@@ -951,7 +951,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 950,Página de parceiros atualizada quando uma parceria é anunciada.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer,8,
 951,"Tutorial interativo de um teste: escolher parada, dificuldade, ler sucessos.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
 952,Cenário de treino curto (uma cena em Tingen) jogável sozinho para aprender as regras.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
-953,"Quiz de regras opcional para jogadores novos, com explicação de cada resposta.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
+953,"Quiz de regras opcional para jogadores novos, com explicação de cada resposta.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,Feito (bm-v55),,Treino de regras com explicação de cada resposta
 954,"Guia ""Seu primeiro Mestre"" com uma sessão pronta.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
 955,"Exemplos de Atuação por Caminho, para o jogador entender o que digere.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
 956,"Comparação ""como era no romance, como fica na mesa"" para os poderes mais conhecidos.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,

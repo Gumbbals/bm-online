@@ -645,3 +645,4 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .recap,.lv{margin-top:12px}.recap>summary{cursor:pointer}.recap p:last-child,.lv p:last-child{margin-bottom:0}
 .badge.dig.rdy{color:var(--ok);border-color:var(--ok)}
 .attf{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.attf legend{padding:0 4px;color:var(--soft);font-size:var(--bm-fs-sm)}.attf button{margin-left:auto}
+.quiz{list-style:none;padding:0;display:grid;gap:14px}.quiz fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.quiz legend{font-weight:600;margin-bottom:10px;width:100%}.qo.qok{border-color:var(--ok);color:var(--ok)}.qo.qno{border-color:var(--bad);color:var(--bad)}.qe{margin:10px 0 0}

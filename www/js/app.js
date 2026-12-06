@@ -325,7 +325,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
   const mseq=(()=>{const tr=T(d.tier);return tr.sp?10-(tr.sp+Math.min(d.buy||0,tr.cap-tr.sp)):null})(),multi=st===2&&mseq!==null&&mseq<=4;
   fb.hidden=!((st>=4&&st<=6)||multi);
   if(st===0){h=`<div class="panel"><h2>${esc(s.steps[0])}</h2><p class="sub">${esc(s.tierH)}</p><div class="opts" style="margin:14px 0 20px">${Object.keys(S.TIERS).map(k=>optB('tier',k,N(k),s.tierPts(T(k).cu,T(k).bg,T(k).sp))).join('')}</div>
-   <div class="two"><label class="f">${esc(s.name)}<input type="text" data-tx="name" value="${esc(d.name||'')}" maxlength="80"></label><label class="f">${esc(s.player)}<input type="text" data-tx="player" value="${esc(d.player||'')}" maxlength="60"></label></div>
+   <div class="two"><label class="f">${esc(s.name)}<input type="text" data-tx="name" value="${esc(d.name||'')}" maxlength="80"><button type="button" class="btn ghost sm" data-sugn="1" style="margin-top:6px;align-self:flex-start">${esc(L==='pt'?'Sugerir um nome de Loen':'Suggest a Loen name')}</button></label><label class="f">${esc(s.player)}<input type="text" data-tx="player" value="${esc(d.player||'')}" maxlength="60"></label></div>
    <label class="f">${esc(s.who)}<input type="text" data-tx="who" value="${esc(d.who||'')}"></label><label class="f">${esc(s.want)}<input type="text" data-tx="want" value="${esc(d.want||'')}"></label><label class="f">${esc(s.stops)}<input type="text" data-tx="stops" value="${esc(d.stops||'')}"></label></div>`}
   if(st===1){const p=S.P.find(x=>x[0]===d.path)||S.P[0];
    // grupos de Caminhos (mesma tabela da ficha, em data/fd.json); sem o arquivo, a lista segue na ordem de sempre
@@ -370,6 +370,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=W.d;
   if(b.id==='issb'){openIss=!openIss;bud();return}
   if(b.dataset.go!==undefined){openIss=false;W.step=+b.dataset.go;saveW();draw();bud();scrollTo(0,0)}
+  else if(b.dataset.sugn){import('./names.js').then(m=>{const i=b.closest('label').querySelector('input[data-tx="name"]');if(!i)return;i.value=m.npcName('loen');i.dispatchEvent(new Event('input',{bubbles:true}))}).catch(()=>{})}
   else if(b.id==='nx'){W.step=Math.min(7,W.step+1);saveW();draw();bud();scrollTo(0,0)}
   else if(b.id==='pv'){W.step=Math.max(0,W.step-1);saveW();draw();bud();scrollTo(0,0)}
   else if(b.id==='rs'){try{localStorage.removeItem(WKEY)}catch(x){}render()}
@@ -385,7 +386,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
 // Páginas leves que não precisam dos dados do jogo (core) para abrir.
 const LIGHT=new Set(['rolar','referencia','glossario','faq','erratas','versao','guia']);
 const lazy=k=>async(el,a,c)=>(await import('./more.js')).routes[k](el,a,c);
-const ROUTES={'':home,rolar:lazy('rolar'),referencia:lazy('referencia'),glossario:lazy('glossario'),faq:lazy('faq'),guia:lazy('guia'),erratas:lazy('erratas'),versao:lazy('versao'),entrar:login,conta:account,fichas:sheets,ficha:sheetView,criar:wizard,campanhas:viewCampaigns,campanha:viewCampaign,compendio:viewCompendium,sobre:about,privacidade:privacy,creditos:async(el)=>{eng.ev('credits');return credits(el)},perfil:async(el,a,c)=>{await eng.profile(el);const b=$('#ppub',el);if(b)soc.profilePanel(b,c)},comunidade:soc.community,u:soc.publicProfile,apoiadores:soc.supporters,teste:eng.quiz,novidades:eng.news,galeria:eng.gallery,ver:publicView};
+const ROUTES={'':home,treino:lazy('treino'),rolar:lazy('rolar'),referencia:lazy('referencia'),glossario:lazy('glossario'),faq:lazy('faq'),guia:lazy('guia'),erratas:lazy('erratas'),versao:lazy('versao'),entrar:login,conta:account,fichas:sheets,ficha:sheetView,criar:wizard,campanhas:viewCampaigns,campanha:viewCampaign,compendio:viewCompendium,sobre:about,privacidade:privacy,creditos:async(el)=>{eng.ev('credits');return credits(el)},perfil:async(el,a,c)=>{await eng.profile(el);const b=$('#ppub',el);if(b)soc.profilePanel(b,c)},comunidade:soc.community,u:soc.publicProfile,apoiadores:soc.supporters,teste:eng.quiz,novidades:eng.news,galeria:eng.gallery,ver:publicView};
 // ---------- partida ----------
 bindCmdk();eng.visit();
 try{move.init()}catch(e){}

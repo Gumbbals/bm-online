@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v55 (2026-12-08)
+
+- `www/js/names.js`: nomes reais da época por região (Loen, Intis), sem personagens da obra; Gerador do compêndio sorteia 6 e copia ao clicar; criação guiada sugere um nome de Loen.
+- Inventário: "Equipar" nas armas (`S._wi`).
+- `#/treino` (`www/js/quiz.js`): dez perguntas sobre regras que a ficha automatiza, com explicação; link na página de Guias.
+- `build/t_v76.py` a `build/t_v78.py`.
+
 ## bm-v54 (2026-12-08)
 
 - Correção: "guardado em outro lugar" (bm-v46) gravava em `inv[i].w`, o mesmo campo do índice da arma. Arma carregada saía da carga e item guardado entrava na lista de armas. Agora o guardado é `st`; `fromRaw` migra `w:'home'` para `st:1`; `weapons()` só aceita índices válidos de `WPN`. Teste `build/t_v75.py` e `build/t_v46.py` atualizado.

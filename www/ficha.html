@@ -813,7 +813,7 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
   ${inv.map((x,i)=>{const lack=x.cs&&!x.st&&str<+x.ms;return `<div class="row invr" data-ii="${i}" style="flex-wrap:wrap"><input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
    <label class="sm u-m0">×<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" aria-label="How many"></label>
    <label class="sm u-m0">slots<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" aria-label="Slots"></label>
-   ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<select data-iv="inv:${i}:st" aria-label="Where it is" class="u-wauto"><option value="" ${x.st?'':'selected'}>Carried</option><option value="1" ${x.st?'selected':''}>Stored elsewhere</option></select><button data-del="inv:${i}" aria-label="Remove">×</button>
+   ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<select data-iv="inv:${i}:st" aria-label="Where it is" class="u-wauto"><option value="" ${x.st?'':'selected'}>Carried</option><option value="1" ${x.st?'selected':''}>Stored elsewhere</option></select>${x.w!==undefined&&x.w!==null&&x.w!==''&&WPN[+x.w]?`<button data-equip="${i}" aria-pressed="${+S._wi===i?'true':'false'}">${+S._wi===i?'Equipped':'Equip'}</button>`:''}<button data-del="inv:${i}" aria-label="Remove">×</button>
    <input type="text" class="invo" data-iv="inv:${i}:o" value="${esc(x.o||'')}" maxlength="120" placeholder="Where it came from (optional)" aria-label="Where it came from">
    ${lack?`<div class="warn" style="flex-basis:100%">Needs Strength ${x.ms}: ${CONT.find(c=>c[0]===x.n)?.[3]||'penalty'} while you carry it.</div>`:''}</div>`}).join('')}
   <div class="u-row u-mt8"><button data-act="additem">+ Item</button><select class="u-wauto u-f1" id="cont" aria-label="Container">${CONT.map((c,i)=>`<option value="${i}">${c[0]} (+${c[1]}, Str ${c[2]})</option>`).join('')}</select><button data-act="addcont">+ Container</button></div>
@@ -1208,6 +1208,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.dg){S.dig=Math.max(0,Math.min(dgT(),S.dig+(+ds.dg)));render();return}
  if(ds.rev){S.rev=Object.assign(S.rev||{},{[ds.rev]:!(S.rev||{})[ds.rev]});render();return}
  if(ds.add){S[ds.add].push({n:'',c:''});render();return}
+ if(ds.equip!==undefined){S._wi=+ds.equip;render();return}
  if(ds.del){const [k,i]=ds.del.split(':');const x=S[k][+i];if(x&&x.id==='Supernatural Gift'){S.gift=false;S.giftA=''}S[k].splice(+i,1);render();return}
  const act=ds.act;const d=D();
  if(ds.cs){const n=+ds.cs;S.cst=(S.cst||0)===n?n-1:n;render();return}

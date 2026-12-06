@@ -387,6 +387,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T16:00',['Nomes de NPC, Equipar e treino de regras','NPC names, Equip and rules practice'],[
+  ['Compêndio, Gerador: nomes de NPC da época para Loen e Intis; na criação, botão para sugerir um nome.','Compendium, Generator: period NPC names for Loen and Intis; in creation, a button to suggest a name.'],
+  ['Inventário: botão Equipar nas armas, que vai direto para o ataque rápido.','Inventory: an Equip button on weapons, straight to the quick attack.'],
+  ['Novo treino de regras com dez perguntas e a explicação de cada resposta (Guias).','New rules practice with ten questions and the explanation of each answer (Guides).']]],
  ['2026-12-08T14:00',['Correção no inventário, origem dos itens e livro-caixa','Inventory fix, item origins and a ledger'],[
   ['Correção: armas carregadas voltaram a contar na carga, e itens guardados em outro lugar não aparecem mais como arma.','Fix: carried weapons count toward load again, and items stored elsewhere no longer show up as weapons.'],
   ['Inventário: campo opcional "de onde veio" em cada item, que a busca também encontra.','Inventory: an optional "where it came from" field on each item, which search also finds.'],

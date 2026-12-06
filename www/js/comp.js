@@ -175,8 +175,13 @@ function roller(box){const s=t().comp,rx=RX();const st=LS.get('bm-roll',{pool:5,
 }
 
 async function generator(box){const s=t().comp;const GE=await gerador();let grau=3,last='';
- box.innerHTML=`<p class="sub">${esc(s.gerSub)}</p><div class="row" style="margin-bottom:14px"><span class="kick">${esc(s.grau)}</span><span class="chips" id="gr"></span><label class="row sm"><input type="checkbox" id="amp"> ${esc(s.amp)}</label><button class="btn" id="gen" type="button">${esc(s.gen)}</button><button class="btn ghost" id="cp" type="button">${esc(s.copy)}</button></div><div class="panel out" id="art"></div>`;
+ box.innerHTML=`<p class="sub">${esc(s.gerSub)}</p><div class="row" style="margin-bottom:14px"><span class="kick">${esc(s.grau)}</span><span class="chips" id="gr"></span><label class="row sm"><input type="checkbox" id="amp"> ${esc(s.amp)}</label><button class="btn" id="gen" type="button">${esc(s.gen)}</button><button class="btn ghost" id="cp" type="button">${esc(s.copy)}</button></div><div class="panel out" id="art"></div>
+ <div class="panel" style="margin-top:22px" id="npcn"><h3>${esc(L==='pt'?'Nomes de NPC':'NPC names')}</h3><p class="sub sm">${esc(L==='pt'?'Nomes reais da época: Loen (inglês vitoriano) e Intis (francês). Clique num nome para copiar.':'Real names of the period: Loen (Victorian English) and Intis (French). Click a name to copy it.')}</p>
+  <div class="row"><select id="nmr" aria-label="${esc(L==='pt'?'Região':'Region')}"><option value="loen">Loen</option><option value="intis">Intis</option></select><select id="nmg" aria-label="${esc(L==='pt'?'Gênero':'Gender')}"><option value="">${esc(L==='pt'?'Qualquer':'Any')}</option><option value="f">${esc(L==='pt'?'Feminino':'Female')}</option><option value="m">${esc(L==='pt'?'Masculino':'Male')}</option></select><button class="btn" type="button" id="nmgo">${esc(L==='pt'?'Sortear 6':'Roll 6')}</button></div><div class="chips" id="nml" style="margin-top:10px"></div></div>`;
  const d10=()=>d10s(1)[0];
+ import('./names.js').then(N2=>{const go=()=>{$('#nml',box).innerHTML=Array.from({length:6},()=>N2.npcName($('#nmr',box).value,$('#nmg',box).value)).map(n=>`<button type="button" class="chip" data-nm="${esc(n)}">${esc(n)}</button>`).join('')};
+  $('#nmgo',box).onclick=go;$('#nmr',box).onchange=go;$('#nmg',box).onchange=go;go();
+  $('#nml',box).addEventListener('click',async e=>{const b=e.target.closest('[data-nm]');if(b)toast(await copy(b.dataset.nm)?(L==='pt'?'Nome copiado':'Name copied'):b.dataset.nm)})}).catch(()=>{});
  const gb=()=>{$('#gr',box).innerHTML=[3,2,1,0].map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${g===grau}">${g}</button>`).join('')};
  function gen(){const G=GE[L];const col=grau>=2?2:3;
   let r=d10();let row=G.def_.rows.slice(1).find(x=>x[0]===String(r)||(r>=9&&/9/.test(x[0])));let flaw=`${row[1]}: ${row[col]}`,roll=`1d10 = ${r}`;

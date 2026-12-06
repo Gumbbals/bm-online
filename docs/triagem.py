@@ -116,6 +116,10 @@ put('Feito (bm-v53)',[323],'Motivo de cada descida na Escada registrado com data
 put('Feito (bm-v53)',[200],'Impressão da ficha com letra mínima de 9 pt')
 put('Feito (bm-v54)',[168],'Origem de cada item do inventário, encontrada pela busca')
 put('Feito (bm-v54)',[164],'Livro-caixa com data e motivo de cada compra, venda e renda')
+put('Feito (bm-v55)',[629],'Gerador de nomes de NPC para Loen e Intis')
+put('Feito (bm-v55)',[76],'Sugestão de nome de Loen na criação guiada')
+put('Feito (bm-v55)',[175],'Botão Equipar leva a arma ao ataque rápido')
+put('Feito (bm-v55)',[953],'Treino de regras com explicação de cada resposta')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
