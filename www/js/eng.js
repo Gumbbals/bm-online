@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T16:11',['B&M nas redes sociais','B&M on social media'],[
+  ['O rodapé de todas as páginas e o painel da comunidade na página inicial ganharam um botão para cada rede oficial: YouTube, Instagram, TikTok, X, Bluesky, Threads e Tumblr.','The footer of every page and the community panel on the home page now have a button for each official network: YouTube, Instagram, TikTok, X, Bluesky, Threads and Tumblr.']]],
  ['2026-12-06T16:00',['Correções nas Novidades e na ficha em português','Fixes to News and to the Portuguese sheet'],[
   ['As cinco últimas Novidades apareciam como letras soltas; agora mostram o texto inteiro, e as datas passam a ser as da publicação real.','The last five News entries showed as stray letters; they now show the full text, and dates are the real publication dates.'],
   ['Ficha no celular: a faixa fixa do topo ficou mais baixa; Números grandes, Botões grandes, Regras e idioma ficam em “Opções”.','Sheet on phones: the sticky top bar is shorter; Big numbers, Large buttons, Rules and language sit under “Options”.'],

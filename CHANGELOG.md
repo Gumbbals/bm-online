@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v74 (2026-12-06)
+
+- Redes sociais oficiais: `SOCIAL` e `socialRow()` em `util.js`; linha “Siga o B&M” no rodapé (`.fsocial`) e no painel da comunidade da página inicial (`.hsocial`), um botão por rede, abrindo em outra aba com `rel="noopener me"`; também no mapa sem JavaScript. Pinterest e Reddit ficam de fora até o endereço público ser confirmado.
+- CI: Actions atualizadas pelo Dependabot (setup-python 7, setup-node 7, cache 6). Teste do roteiro espera as 10 linhas em vez de contar logo depois do primeiro elemento (falha intermitente vista no PR do cache).
+- `build/t_v104.py`.
+
 ## bm-v73 (2026-12-06)
 
 - Novidades: as entradas do bm-v68 ao bm-v72 tinham os itens como `[PT, EN]` em vez de `[[PT, EN], ...]` e apareciam como letras soltas; corrigidas. As datas das Novidades e do CHANGELOG estavam adiantadas (até 10/12) e passaram à hora real do commit; quem guardou uma data adiantada como vista volta para a mais nova real. Guardas novas em `t_data.py` (`build/check_news.js`): formato, ordem e nenhuma data no futuro, também no CHANGELOG.

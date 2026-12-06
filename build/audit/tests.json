@@ -1,12 +1,18 @@
 {
  "total": {
-  "pass": 148,
-  "fail": 2
+  "pass": 127,
+  "fail": 1
  },
  "suites": [
   {
-   "suite": "não regredir",
-   "pass": 9,
+   "suite": "guias e continuar lendo",
+   "pass": 27,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "acessibilidade",
+   "pass": 19,
    "fail": 0,
    "s": 12
   },
@@ -17,10 +23,22 @@
    "s": 3
   },
   {
-   "suite": "números grandes e avanço",
+   "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 5
+   "s": 13
+  },
+  {
+   "suite": "acessibilidade e roteiro",
+   "pass": 10,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "desde a última visita",
+   "pass": 5,
+   "fail": 0,
+   "s": 7
   },
   {
    "suite": "títulos e origem",
@@ -29,62 +47,19 @@
    "s": 10
   },
   {
-   "suite": "desde a última visita",
-   "pass": 1,
-   "fail": 1,
-   "s": 36
-  },
-  {
-   "suite": "estatística e vibração",
-   "pass": 9,
-   "fail": 0,
-   "s": 4
-  },
-  {
-   "suite": "acessibilidade",
-   "pass": 5,
-   "fail": 1,
-   "s": 70
-  },
-  {
-   "suite": "rolador e armazenamento",
-   "pass": 22,
-   "fail": 0,
-   "s": 15
-  },
-  {
-   "suite": "habilidades agrupadas",
-   "pass": 15,
-   "fail": 0,
-   "s": 5
-  },
-  {
-   "suite": "munição e ficha nova",
-   "pass": 20,
-   "fail": 0,
-   "s": 10
-  },
-  {
-   "suite": "dados Míticos e nome em inglês",
-   "pass": 10,
-   "fail": 0,
-   "s": 9
-  },
-  {
    "suite": "Novidades, faixa e traduções",
    "pass": 23,
    "fail": 0,
    "s": 6
   },
   {
-   "suite": "cabeçalho, papel e CLS",
-   "pass": 19,
-   "fail": 0,
-   "s": 51
+   "suite": "redes sociais",
+   "pass": 28,
+   "fail": 1,
+   "s": 11
   }
  ],
  "falhas": [
-  "[desde a última visita] FAIL t_v91.py terminou com erro:   - waiting for locator(\".nws\") to be visible",
-  "[acessibilidade] FAIL t_c4.py terminou com erro:        - waiting 500ms"
+  "[redes sociais] FAIL t_v104.py terminou com erro: FileNotFoundError: [Errno 2] No such file or directory: 'www/index.html'"
  ]
 }
