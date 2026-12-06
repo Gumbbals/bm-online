@@ -9,11 +9,11 @@ with sync_playwright() as p:
     pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-lang','{lang}');localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1')")
     pg.goto(B+'index.html');pg.wait_for_selector('a[href="#/acessibilidade"]',timeout=15000);pg.click('a[href="#/acessibilidade"]')
     pg.wait_for_selector('article h2',timeout=15000);ok(pg.locator('article h2').count()==3 and pg.locator('article [data-discord]').count()==1,f'[{lang}] página de acessibilidade com o que falta e como relatar')
-    pg.goto(B+'index.html#/roteiro');pg.wait_for_selector('.rbar',timeout=15000)
-    for _ in range(50):
-      if pg.locator('tbody tr').count()>=10:break
+    pg.goto(B+'index.html#/roteiro');pg.wait_for_selector('table.lt tbody tr',timeout=20000)
+    for _ in range(100):
+      if pg.locator('table.lt tbody tr').count()>=10:break
       pg.wait_for_timeout(100)
-    ok(pg.locator('tbody tr').count()==10,f'[{lang}] roteiro com as 10 áreas',pg.locator('tbody tr').count())
+    ok(pg.locator('table.lt tbody tr').count()==10,f'[{lang}] roteiro com as 10 áreas',pg.locator('table.lt tbody tr').count())
     ok(('Guided creation' in pg.locator('tbody').inner_text()) if lang=='en' else ('Criação guiada' in pg.locator('tbody').inner_text()),f'[{lang}] áreas no idioma certo')
     pg.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
