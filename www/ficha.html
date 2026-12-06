@@ -281,6 +281,13 @@ header{overflow-x:clip}
 :root[style*="--tint:#"]{--tintpad:8px}
 .tintrow input[type=color]{width:48px;height:32px;padding:0;border:1px solid var(--line);background:none}
 @media print{.card h2{border-left:0;padding-left:0}}
+/* v70: habilidades agrupadas e visão curta */
+.abgrp{margin:10px 0 2px;font-size:var(--bm-fs-xs,.75rem);color:var(--ink2,inherit);opacity:.8}
+.absum .abtx{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.absum .abtx.open{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.absum .abtx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#absumb[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+@media print{.absum .abtx{display:block;-webkit-line-clamp:unset;line-clamp:unset}}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -680,6 +687,7 @@ function render(){rungLog();
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('sstat')&&t.open&&t.dataset.stale){render();const n=document.querySelector('.sstat');if(n)n.open=true}},true);
 let _pv=null;
+try{if(localStorage.getItem('bm-absum')==='1')document.documentElement.classList.add('absum')}catch(e){}
 try{if(localStorage.getItem('bm-bigb')==='1'){document.documentElement.classList.add('bigb');setTimeout(()=>{const bb=document.getElementById('bigbb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
 // Papel da impressão: A4 (padrão) ou Carta; a regra @page é trocada por uma <style> própria.
 function paper(v){let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.appendChild(st)}st.textContent=v==='letter'?'@page{size:letter;margin:0.5in}':'@page{size:A4;margin:12mm}'}
@@ -702,6 +710,8 @@ function foldCards(sec,v){if(!sec)return;let F={};try{F=JSON.parse(localStorage.
  sec.querySelectorAll('.card>h2').forEach(h=>{const t=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).replace(/[·\d\/]+.*$/,'').trim().slice(0,40);if(!t)return;
   const k=v+':'+t,c=h.parentElement,on=!!F[k];c.classList.toggle('folded',on);
   const b=document.createElement('button');b.type='button';b.className='fold';b.dataset.fold=k;b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?'Expand block':'Collapse block');h.appendChild(b)})}
+document.addEventListener('click',e=>{const t=e.target.closest('.absum .abtx');if(t)t.classList.toggle('open')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.absum .abtx')){e.preventDefault();e.target.classList.toggle('open')}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;let F={};try{F=JSON.parse(localStorage.getItem('bm-fold')||'{}')||{}}catch(x){}
  const k=b.dataset.fold,on=!F[k];if(on)F[k]=1;else delete F[k];try{localStorage.setItem('bm-fold',JSON.stringify(F))}catch(x){}
  const c=b.closest('.card');if(c)c.classList.toggle('folded',on);b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?'Expand block':'Collapse block')});
@@ -835,13 +845,15 @@ function conv(d,m){const e=CVT.find(x=>m.cv<=x[0]);
   <p class="sm">On a failed roll: ${e[1]}</p>
   <p class="sm">Once per Interlude: Wisdom + Occult at difficulty ${Math.min(10,6+m.cv)}. Lower it by giving the characteristic away, sealing it with a church, a month without Beyonder Effects, or an organization’s protection.</p>
   ${m.cv?`<button data-act="cvroll">Roll Convergence</button>`:''}<div id="cout"></div></div>`}
+// Visão curta das habilidades (itens 296 e 380): só corta a altura do texto com CSS, para a tradução continuar achando o texto inteiro.
+const absum=()=>{try{return localStorage.getItem('bm-absum')==='1'}catch(e){return false}};
 function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Beyonder abilities.</p>';
  const tag={N:'New',E:'Enhanced'},multi=(S.perm||[]).length>0;let h='';
  segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||(ablNeed(g.p),{}));if(!ABL[g.p]){h+=`<p class="muted">Loading abilities…</p>`;return}if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
  for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
   h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
-  ${L.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15">${esc(a[3])}</div></div>`).join('')}</details>`}});
- return h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}
+  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h4 class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h4>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15 abtx"${absum()?' tabindex="0"':''}>${esc(a[3])}</div></div>`).join(''):''}).join('')}</details>`}});
+ return `<div class="u-row abtools"><button data-act="absum" id="absumb" aria-pressed="${absum()}">Short view</button><span class="sm">Shows the first lines of each ability; click a text to read it all.</span></div>`+h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}
 // ---------- gear view ----------
 function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
  const ovl=['Fine','Light overload: +1 difficulty on physical rolls, no running.','Heavy overload: +2 difficulty on physical rolls, −1 die on Dodge, 1 Exhaustion after each fight or long march.','Extreme overload: Immobilized, or drag yourself 1.5 m a round; Dexterity rolls fail.'][m.ov];
@@ -1305,6 +1317,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
  if(act==='svis'){S.svis=!S.svis;S.log.unshift(S.svis?'Spirit Vision on.':'Spirit Vision off.');render();return}
+ if(act==='absum'){const on=!absum();try{localStorage.setItem('bm-absum',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('absum',on);document.querySelectorAll('.abtx').forEach(x=>{if(on)x.tabIndex=0;else x.removeAttribute('tabindex')});const bb=$('#absumb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='bigb'){let on=false;try{on=localStorage.getItem('bm-bigb')!=='1';localStorage.setItem('bm-bigb',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigb',on);const bb=$('#bigbb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='tintoff'){delete S.tint;render();return}
  if(act==='bigv'){let on=false;try{on=localStorage.getItem('bm-big')!=='1';localStorage.setItem('bm-big',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigv',on);const bb=$('#bigvb');if(bb)bb.setAttribute('aria-pressed',String(on));return}

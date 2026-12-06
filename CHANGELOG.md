@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v70 (2026-12-10)
+
+- Ficha, habilidades da Sequência: grupos “Habilidades novas” e “Aprimoramentos” (`.abgrp`) (291); “Visão curta” (`bm-absum`, classe `absum`) recorta o texto em 3 linhas só com CSS, para a tradução continuar achando o texto inteiro; clique ou Enter abre (296, 380).
+- Dinheiro inicial em libras, sólidos e pence com a conversão já existia na aba Equipamento (101).
+- `build/t_v100.py`.
+
 ## bm-v69 (2026-12-09)
 
 - Ficha: condições ativas, Exaustão, Envenenado e Doente como etiquetas em `#vit` (364); botão “Botões grandes” (`bm-bigb`, classe `bigb`, 48 px) para tablet (362); papel A4 ou Carta na aba Imprimir (`bm-paper`, `<style id="pgsz">`) (192); cor da ficha `S.tint` só nos detalhes (nome, faixa e títulos) (211).

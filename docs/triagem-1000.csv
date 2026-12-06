@@ -99,7 +99,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 98,"Mostrar o efeito mecânico de cada Vantagem ao passar o mouse, sem abrir outra página.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
 99,"Limite de pontos de Defeito aplicado, com o saldo atualizado na hora.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",Já feito,,"Defeitos devolvem no máximo 7 pontos, já somados ao selo de customização restante"
 100,"Kits iniciais por profissão (detetive, médico, marinheiro, professor) que o jogador pode aceitar ou editar.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
-101,"Dinheiro inicial em libras, sólidos e pence, com a conversão de Loen.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
+101,"Dinheiro inicial em libras, sólidos e pence, com a conversão de Loen.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",Já feito,,"Aba Equipamento: dinheiro em libras, sólidos e pence (1 libra = 20 sólidos = 240 pence), dinheiro inicial pelo antecedente Recursos."
 102,"Ingredientes da poção da Sequência atual listados como ""o que você bebeu"", só como lembrança.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
 103,Painel lateral recolhível com a regra do passo atual e a página do livro.,Criação guiada (61–120),Ajuda durante a criação,A fazer,4,
 104,"Exemplo completo de personagem pronto (""Klein Moretti, Sequência 9"") que pode ser aberto como modelo.",Criação guiada (61–120),Ajuda durante a criação,Já feito,,Exemplo do livro (Elowen) e 22 personagens prontos
@@ -289,12 +289,12 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 288,Botão de descanso que restaura Espiritualidade e Determinação temporária conforme a regra.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Descanso curto e longo
 289,Fim de cena: limpa condições de cena e duração de efeitos.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Nova cena (newscene)
 290,"Fim de sessão: pergunta sobre digestão, experiência e Pontos de Transgressão ganhos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Interlúdio
-291,"Habilidades da Sequência agrupadas em Novas e Aprimoramentos, como nos Volumes.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+291,"Habilidades da Sequência agrupadas em Novas e Aprimoramentos, como nos Volumes.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v70),,Ficha: habilidades em Novas e Aprimoramentos e visão curta do texto (t_v100.py).
 292,"Cada habilidade com custo, teste, dificuldade e efeito por sucesso em linhas separadas.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 293,"Botão de usar habilidade que já rola a parada certa, desconta a Espiritualidade e mostra o efeito pelo número de sucessos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 294,"Habilidades passivas mostradas com fundo diferente, sem botão de rolar.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 295,"Filtro de habilidades por uso: combate, investigação, social, utilidade.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
-296,Recolher o texto longo da habilidade e mostrar só a linha de custo e teste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+296,Recolher o texto longo da habilidade e mostrar só a linha de custo e teste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v70),,Ficha: habilidades em Novas e Aprimoramentos e visão curta do texto (t_v100.py).
 297,"Marcar habilidades de uso limitado por cena ou por dia, com contador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 298,Habilidades com duração mostram um temporizador de rodadas quando ativadas.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 299,"Visão Espiritual com botão próprio e indicador ""ativa"", porque é usada o tempo todo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v67),,Botão de Visão Espiritual com indicador de ativa
@@ -378,7 +378,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 377,"Nota de cânone curta (""no romance, Klein usa isso em Tingen"") quando o Volume traz.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 378,"Separar habilidade canônica de adaptação do sistema com selo, como pede o projeto.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 379,Link para o PDF na página exata da habilidade.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
-380,"Modo resumo que mostra só nome, custo e efeito de 3 sucessos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
+380,"Modo resumo que mostra só nome, custo e efeito de 3 sucessos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Feito (bm-v70),,Ficha: habilidades em Novas e Aprimoramentos e visão curta do texto (t_v100.py).
 381,Enviar rolagem para o log da campanha com um clique.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 382,"Receber do Mestre dano, condições e Espiritualidade gasta, com confirmação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 383,Mestre aprova digestão e experiência pela própria ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
