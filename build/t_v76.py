@@ -22,7 +22,10 @@ with sync_playwright() as p:
 with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page();errs2=[];pg.on('pageerror',lambda e:errs2.append(str(e)))
   pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-lang','pt');localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-wiz',JSON.stringify({step:0,d:{tier:'Low Sequence',path:'Fool',buy:0,det:1,detT:1}}))")
-  pg.goto(B+'index.html#/criar');pg.wait_for_selector('[data-sugn]',timeout=20000);pg.click('[data-sugn]');pg.wait_for_timeout(800)
+  pg.goto(B+'index.html#/criar');pg.wait_for_selector('[data-sugn]',timeout=20000);pg.click('[data-sugn]')
+  for _ in range(40):
+    if pg.evaluate("(JSON.parse(localStorage.getItem('bm-wiz')).d.name||'').includes(' ')"):break
+    pg.wait_for_timeout(250)
   v=pg.input_value('input[data-tx="name"]');w=pg.evaluate("JSON.parse(localStorage.getItem('bm-wiz')).d.name")
   ok(len(v.split(' '))==2 and w==v,'criação: sugere nome e guarda no rascunho',(v,w))
   ok(not errs2,'sem erros na criação',errs2[:2]);b.close()
