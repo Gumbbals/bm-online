@@ -388,6 +388,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T16:42',['Rastreador do Mestre mais rápido','A faster GM tracker'],[
+  ['Marque várias ameaças e aplique dano ou cura em todas de uma vez.','Select several threats and apply damage or healing to all of them at once.'],
+  ['Cada ameaça pode ter um efeito com rodadas; ele conta sozinho a cada rodada nova e some ao acabar, com aviso.','Each threat can carry an effect with a number of rounds; it counts down on each new round and disappears with a notice when it ends.'],
+  ['Botão Desfazer e atalhos de teclado: N para o próximo turno, P para pausar e Ctrl+Z para desfazer. O rastreador também ficou legível no celular.','An Undo button and keyboard shortcuts: N for next turn, P to pause and Ctrl+Z to undo. The tracker is also readable on phones now.']]],
  ['2026-12-06T16:36',['Planejamento do Mestre','GM planning'],[
   ['Nova área só do Mestre na campanha: cenas planejadas (pronta, jogada, pulada), pistas e quem sabe cada uma, fios soltos, NPCs com tags e aparições, lugares, organizações, artefatos e com quem estão, dívidas e favores, linha do tempo e Pontos de Transgressão somados por jogador.','A new GM-only area in the campaign: planned scenes (ready, played, skipped), clues and who knows each, loose threads, NPCs with tags and appearances, places, organizations, artifacts and who holds them, debts and favors, a timeline and Transgression Points totalled per player.'],
   ['Uma busca procura em todas as listas, e tudo salva sozinho.','One search looks through every list, and everything saves by itself.']]],

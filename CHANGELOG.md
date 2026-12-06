@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v79 (2026-12-06)
+
+- Rastreador do Mestre: marcar ameaças e aplicar dano/cura em grupo (619); efeito com rodadas `ef`/`er` que conta a cada rodada nova e some com aviso (620); Desfazer com histórico de 30 passos (728); atalhos N, P e Ctrl+Z fora de campos de texto (722). No celular, o nome da ameaça ocupa a linha inteira em vez de ficar com duas letras.
+- `build/t_v108.py`.
+
 ## bm-v78 (2026-12-06)
 
 - Campanhas: `plan.js`, “Planejamento do Mestre” em `campaigns/{c}/gm/plan` (só o Mestre, regra atual): cenas com estado (624), pistas com quem sabe (660), fios soltos (661), artefatos com quem está (662), dívidas e favores (663), lugares (656), organizações com relação (658), linha do tempo ordenada pela data do jogo (657), NPCs com comportamento em uma linha, tags e contador de aparições (643, 644, 645), Pontos de Transgressão com motivo e soma por jogador (636). Busca em todas as listas. `store.getGm`/`setGm`.

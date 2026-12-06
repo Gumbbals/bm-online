@@ -617,8 +617,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 616,"Visão de mesa com todos os personagens: Integridade, Espiritualidade, condições, degrau da Escada.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Campanha acompanha as fichas ao vivo
 617,"Rastreador de iniciativa com ordem, rodada atual e quem já agiu.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,"Painel de ameaças com iniciativa, ordenar, vez atual e rodada"
 618,Adicionar NPCs e ameaças à iniciativa a partir das fichas de ameaça dos Volumes.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
-619,Aplicar dano ou condição a vários alvos de uma vez.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
-620,Contador de rodadas com efeitos que expiram sozinhos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+619,Aplicar dano ou condição a vários alvos de uma vez.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v79),,"Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py)."
+620,Contador de rodadas com efeitos que expiram sozinhos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v79),,"Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py)."
 621,Pedir rolagem a um ou a todos os jogadores com parada sugerida.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 622,Rolagem secreta do Mestre com resultado só para ele.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 623,Notas da sessão do Mestre com marcador de tempo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v52),,Notas do Mestre com marcador de hora
@@ -720,13 +720,13 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 719,Mapa de onde estão os personagens no mundo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
 720,Mestre convidado numa mesa específica do mundo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
 721,"Busca no painel por personagem, NPC ou lugar.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v50),,"Busca no painel do Mestre filtra fichas, ameaças (NPCs) e páginas da wiki (lugares), por título e texto"
-722,"Atalhos de teclado para dano, condição e próximo turno.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
+722,"Atalhos de teclado para dano, condição e próximo turno.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v79),,"Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py)."
 723,Painel responsivo para Mestre que narra pelo tablet.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 724,Modo compacto que mostra só nomes e Integridade.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v50),,"Modo compacto do painel: só nomes e Integridade, lembrado no aparelho"
 725,Cores por jogador consistentes no log e na iniciativa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v62),,"Cor estável por jogador no registro, nos membros e no painel"
 726,"Notas rápidas presas a um personagem (""devendo resposta sobre o pacto"").","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v49),,Nota rápida do Mestre presa a cada personagem (só o Mestre vê)
 727,Sessão de teste para o Mestre treinar o painel sem afetar a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
-728,Desfazer ações do Mestre no painel.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
+728,Desfazer ações do Mestre no painel.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v79),,"Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py)."
 729,Registro de quem mudou o quê na campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,A fazer,6,
 730,Exportar o log da sessão em texto para postar no Discord.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Detalhes do painel do Mestre,Feito (bm-v34),,Copiar o registro da mesa em texto para o Discord
 731,Carregar NPCs e wiki só quando o Mestre abre a aba.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,

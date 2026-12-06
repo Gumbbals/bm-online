@@ -161,6 +161,7 @@ put('Feito (bm-v72)',[427,787],'Dados Míticos com cor própria; nome oficial em
 put('Feito (bm-v75)',[385,387,603,626,627,677,678],'Campanha: cena atual, regras da casa com selo, música por link externo e documento revelado na hora certa, na campanha e na ficha (t_v105.py).')
 put('Feito (bm-v77)',[393,398,654,680,682],'Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py).')
 put('Feito (bm-v78)',[624,636,643,644,645,656,657,658,660,661,662,663],'Planejamento do Mestre: dez listas privadas com busca, estados, tags, aparições e soma de Transgressão (t_v107.py).')
+put('Feito (bm-v79)',[619,620,722,728],'Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
