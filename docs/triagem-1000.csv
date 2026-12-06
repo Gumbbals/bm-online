@@ -46,7 +46,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 45,Página de status com a versão do site (`bm-vN`) e a data do último deploy.,"Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v23),,#/versao + link no rodapé
 46,"Detectar o idioma do navegador na primeira visita e sugerir PT ou EN, sem trocar sozinho.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Idioma do navegador na 1ª visita
 47,"Lembrar o idioma escolhido entre a ficha e o resto do site, hoje separados em `bm-sheet-lang`.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,setLang grava bm-lang e bm-sheet-lang
-48,"Tela de boas-vindas só na primeira visita, com três passos e botão Pular.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
+48,"Tela de boas-vindas só na primeira visita, com três passos e botão Pular.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Tour de boas-vindas só na primeira visita, com passos e botão Pular (x.js tour)"
 49,"Quando a pessoa chega por um link de ficha compartilhada, mostrar a ficha primeiro e o convite para criar conta depois.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Link de ficha compartilhada (/ver) abre a ficha primeiro, com o botão ""Criar a minha"" no topo"
 50,"Quando chega por convite de campanha, pular a home e ir direto para ""Entrar na campanha"".","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,"Link de convite #/campanhas/<código> guarda o código, passa pelo login e entra na campanha sozinho"
 51,"Mostrar o que mudou desde a última visita do usuário logado, numa linha.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,A fazer,8,
@@ -183,7 +183,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 182,"Lista de objetivos do personagem, curta, no topo do Diário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Vínculos no Diário
 183,Exportar o Diário em Markdown ou PDF simples.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 184,"Formatação mínima (negrito, itálico, lista), sem editor pesado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
-185,"Contagem de palavras escondida, para não virar meta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+185,"Contagem de palavras escondida, para não virar meta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v58),,Contagem de palavras do Diário escondida
 186,"Diário do Mestre por campanha, separado do dos jogadores.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,"Notas do Mestre por campanha (campaigns/{c}/gm/notes), separadas do Diário dos jogadores"
 187,"Linha do tempo do personagem gerada das entradas, mostrando Sequências e marcos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
 188,"Anexar uma imagem por entrada, com limite de tamanho.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
@@ -314,7 +314,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 313,Fórmula de poção da próxima Sequência com ingredientes marcados como obtidos.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Próxima poção
 314,Rituais de avanço das Sequências altas listados com as condições.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Ficha: card da próxima poção mostra o ritual de avanço canônico ou avisa que o Narrador define
 315,"Atuação da Sequência atual em destaque na aba Misticismo, com o que digere e o que atrasa.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,"Ficha, aba Misticismo: card ""Atuando agora"" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão"
-316,"Lembrete ""você usou o papel hoje?"" opcional no fim da sessão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+316,"Lembrete ""você usou o papel hoje?"" opcional no fim da sessão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v57),,Lembrete de Atuação no Interlúdio
 317,"Habilidades de outro Caminho (troca de caminho) separadas e com a mutação marcada, quando a campanha usa o homebrew de mutação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 318,Efeitos de Dádiva com a Semelhança que cada uso acrescenta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 319,Retirada de Dádiva com o efeito explicado e reversão das habilidades.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
@@ -359,7 +359,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 358,Desfazer qualquer automação pelo log.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 359,"Regras de casa da campanha sobrepostas às do livro, mostradas com selo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 360,Testes automatizados de cada regra (Playwright) para não regredir.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-361,"Números grandes para Integridade e Espiritualidade, legíveis do outro lado da mesa.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
+361,"Números grandes para Integridade e Espiritualidade, legíveis do outro lado da mesa.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v57),,"Botão ""Números grandes"" na ficha"
 362,"Modo ""tablet na mesa"" com botões maiores.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 363,Cores por tipo de dano consistentes no site inteiro.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 364,Ícones de condição no cabeçalho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
@@ -590,7 +590,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 589,Revisor humano marcado em cada página revisada.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
 590,"Contador de relatórios de erro por Caminho, para priorizar revisão.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
 591,"Página ""Como funciona uma poção"": digestão, Atuação, riscos, com referência ao Livro.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v28),,"#/guia: poção, Perda de Controle, troca de caminho, com as tabelas do livro"
-592,"Página ""Como avançar de Sequência"" em cinco passos.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,A fazer,5,
+592,"Página ""Como avançar de Sequência"" em cinco passos.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v57),,"Guia ""Como avançar de Sequência"" em cinco passos"
 593,"Página ""Como funciona a Perda de Controle"" com a Escada desenhada.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v28),,"#/guia: poção, Perda de Controle, troca de caminho, com as tabelas do livro"
 594,"Página ""Como se faz um ritual"" com um exemplo completo.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v42),,"Guias de ritual e de Características e Artefatos Selados, com as tabelas do livro"
 595,"Página ""Características Beyonder e Artefatos"" ligando os Volumes I e III.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Conteúdo de apoio que falta,Feito (bm-v42),,"Guias de ritual e de Características e Artefatos Selados, com as tabelas do livro"
@@ -638,7 +638,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 637,Marcar descida na Escada da Perda de Controle e a ficha do jogador atualiza.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 638,Mostrar quem está perto de avançar de Sequência.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v52),,Painel do Mestre mostra Digestão e quem está pronto para avançar
 639,Mostrar quem está perto do Descontrole Absoluto.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Painel mostra o degrau da Escada de cada ficha
-640,Painel funciona num segundo monitor sem barras de navegação.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+640,Painel funciona num segundo monitor sem barras de navegação.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,"Modo sessão do painel esconde o menu, amplia os números e mantém a tela acesa: serve para o segundo monitor"
 641,Fichas de ameaça dos Volumes importadas com um clique para a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 642,"Criador de NPC rápido: Caminho, Sequência e papel, com paradas sugeridas pela régua de dificuldade.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,Feito (bm-v48),,"Ameaça rápida a partir de Caminho e Sequência (nome, Integridade, Espiritualidade; sem paradas sugeridas)"
 643,"NPCs com comportamento em uma linha, como as fichas dos Volumes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
@@ -855,9 +855,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 854,Ajuda para Mestres numa página própria.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v35),,"Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre"
 855,Exemplo de campanha pronta para o Mestre testar o painel.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
 856,Dicas que aparecem uma vez e não voltam.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Já feito,,Tour de boas-vindas aparece uma vez (bm-tour-done)
-857,Desligar todas as dicas de uma vez.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+857,Desligar todas as dicas de uma vez.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v57),,"""Desligar as dicas"" no rodapé"
 858,Glossário acessível de qualquer tela por atalho.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
-859,Explicar o que cada ícone faz ao passar o mouse.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,A fazer,7,
+859,Explicar o que cada ícone faz ao passar o mouse.,"Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Feito (bm-v58),,Botões só de ícone com dica ao passar o mouse
 860,"Changelog do site em linguagem de jogador, não técnica.","Contas, dados, idiomas e acessibilidade (741–860)",Ajuda e suporte,Já feito,,#/novidades em linguagem de jogador
 861,"LCP abaixo de 2,5 s no celular, medido no Lighthouse (mediana de 3 execuções) a cada deploy.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,Testes de carregamento (t_c3.py)
 862,Página inicial com menos de 500 KB na primeira visita.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
@@ -902,7 +902,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 901,Modo paisagem do tablet com duas colunas.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 902,Campos de texto que não ficam atrás do teclado virtual.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 903,"Barra de rolagem de índice nas listas longas (Caminhos, Artefatos).","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
-904,Menus que fecham ao tocar fora.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+904,Menus que fecham ao tocar fora.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v58),,"Menu fecha ao tocar fora, com Esc e ao trocar de página"
 905,Sem efeitos de hover que escondem informação no toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 906,"Paleta curta e fixa (tinta, papel, dourado, vinho) definida em variáveis CSS.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,tokens.css
 907,"Cores de Caminho só em detalhes (borda, símbolo), nunca no fundo inteiro.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,

@@ -86,7 +86,7 @@ label{display:block;font-size:var(--bm-fs-sm);color:var(--soft);margin:8px 0 3px
 </header>
 <div class="strip"><div class="wrap">
   <nav class="tabs"><a href="#build" id="tb" aria-keyshortcuts="1">Build</a><a href="#play" id="tp" aria-keyshortcuts="2">Play</a><a href="#gear" id="tg" aria-keyshortcuts="3">Gear</a><a href="#mystic" id="tm" aria-keyshortcuts="4">Mysticism</a><a href="#journal" id="tj" aria-keyshortcuts="5">Journal</a><a href="#print" id="tq" aria-keyshortcuts="6">Print</a></nav>
-  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
+  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button data-act="bigv" id="bigvb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)">Big numbers</button><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
 </div></div>
 <main class="wrap">
   <section id="vbuild" class="grid"></section>
@@ -447,6 +447,7 @@ function render(){rungLog();
 }
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
 let _pv=null;
+try{if(localStorage.getItem('bm-big')==='1'){document.documentElement.classList.add('bigv');setTimeout(()=>{const bb=document.getElementById('bigvb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
 // Descidas na Escada: compara com o degrau da última renderização (S._rp) e guarda o motivo em S.rgl (até 20).
 function rungLog(){const r=S.rung||0,lg=(S.log&&S.log[0])||'';if(S._rp===undefined){S._rp=r;S._rl=lg;return}
  if(r>S._rp)S.rgl=[{r,w:lg&&lg!==S._rl?lg:'Changed by hand',at:Date.now()},...(S.rgl||[])].slice(0,20);S._rp=r;S._rl=lg}
@@ -646,7 +647,7 @@ function journal(){const jr=S.jr||[],npc=S.npc||[];
  <div class="card span"><h2>Sessions</h2>
   <div class="row"><button data-act="addjr">+ New entry</button>${jr.length?'<button data-act="jrmd">Export as Markdown</button>':''}${jr.length>2?`<input type="search" id="jrq" class="sp" placeholder="Search the journal" aria-label="Search the journal" value="${esc(JRQ)}">`:''}</div>
   ${jr.map((x,i)=>[x,i]).sort((a,b)=>(b[0].p?1:0)-(a[0].p?1:0)).map(([x,i])=>`<div class="jre" data-jri="${i}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="row"><input class="u-fw6" type="text" data-iv="jr:${i}:t" value="${esc(x.t)}" aria-label="Entry title">${x.p?'<span class="sm">Pinned</span>':''}<button data-act="pinjr" data-pj="${i}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Unpin':'Pin to the top'}" title="${x.p?'Unpin':'Pin to the top'}">📌</button><button data-del="jr:${i}" aria-label="Remove">×</button></div>
-   <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}<p class="sm" id="jrnone" hidden>No entry matches the search.</p></div>
+   <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}<p class="sm" id="jrnone" hidden>No entry matches the search.</p>${jr.length?`<details class="sm u-mt8 jrwc"><summary>Word count</summary>${jr.reduce((a,x)=>a+String(x.x||'').trim().split(/\s+/).filter(Boolean).length,0)} words</details>`:''}</div>
  <div class="card"><h2>People</h2>
   ${npc.map((x,i)=>`<div class="u-mb8"><div class="row"><input type="text" data-iv="npc:${i}:n" value="${esc(x.n)}" placeholder="Name" aria-label="Name"><button data-del="npc:${i}" aria-label="Remove">×</button></div>
    <input type="text" data-iv="npc:${i}:x" value="${esc(x.x)}" placeholder="Who they are, what they want" aria-label="Notes"><select data-iv="npc:${i}:r" aria-label="Relationship" class="u-mt4">${[['','Relationship'],['ally','Ally'],['rival','Rival'],['enemy','Enemy'],['contact','Contact'],['owes','Owes you'],['owed','You owe them']].map(([k,v])=>`<option value="${k}" ${(x.r||'')===k?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')}
@@ -677,13 +678,14 @@ function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.value
   <div class="noprint u-mt14 u-flex"><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
 function interludeDlg(d){const m=M(d);
  overlay(`<h2>Interlude · session ${S.sess||1}</h2>
+  ${(()=>{const n=(S.actl||[]).filter(a=>a&&a.at>(S._lint||0)).length;return n?`<p class="sm">Actings recorded this session: ${n}.</p>`:'<p class="sm">No acting recorded this session. Did you act out your role? Note it in the Acting log, on the Advancement card.</p>'})()}
   <label for="i_dg">Digestion points for acting this session</label><input type="text" inputmode="numeric" id="i_dg" value="0">
   <p class="sm">Transgression Points gained this session: <b>${S.tsess||0}</b> → −${10*(S.tsess||0)} digestion.${S.rung===1?' Instability lasted: +1 Transgression Point.':''}</p>
   <label for="i_xp">XP earned</label><input type="text" inputmode="numeric" id="i_xp" value="0">
   ${m.cv?`<label><input type="checkbox" id="i_cv" checked> Roll Convergence (Level ${m.cv}, difficulty ${Math.min(10,6+m.cv)})</label>`:'<p class="sm">Convergence Level 0: no roll.</p>'}
   <label for="i_nt">Journal note</label><textarea id="i_nt" placeholder="What happened this session">${esc(S.snote||'')}</textarea>
   <div class="u-flex u-mt10"><button class="pri" data-act="doint">Run the Interlude</button><button data-act="close">Cancel</button></div><div id="i_out"></div>`)}
-function runInterlude(d){const m0=M(d),out=[];
+function runInterlude(d){const m0=M(d),out=[];S._lint=Date.now();
  if(S.rung===1){addTrans(1,'Instability lasted a session');out.push('Instability lasted: +1 Transgression Point.')}
  const aw=Math.max(0,parseInt($('#i_dg').value)||0),sub=10*(S.tsess||0);let net=S.dig+aw-sub;
  if(net<0){const ex=-net,sp=Math.floor(ex/20);S.dig=0;S.san=(S.san||0)+sp;out.push(`Digestion fell to 0${sp?`; ${sp} Sanity Penalty from the excess`:''}.`)}else S.dig=Math.min(dgT(),net);
@@ -1052,6 +1054,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
+ if(act==='bigv'){let on=false;try{on=localStorage.getItem('bm-big')!=='1';localStorage.setItem('bm-big',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigv',on);const bb=$('#bigvb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='addact'){const i=$('#actn'),v=(i&&i.value||'').trim();if(!v){if(i)i.focus();return}S.actl=S.actl||[];S.actl.unshift({t:v.slice(0,160),at:Date.now(),ok:false});S.actl=S.actl.slice(0,40);render();return}
  if(act==='addorg'){S.org=S.org||[];S.org.push({n:'',c:'',s:''});render();return}
  if(act==='rndz'){S.rnd=0;render();return}

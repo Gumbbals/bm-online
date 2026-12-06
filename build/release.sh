@@ -11,7 +11,15 @@ python3 "$H/make_roadmap.py"
 python3 "$H/make_static.py"
 python3 "$H/prerender_hero.py"
 python3 "$H/make_sw.py" "$V"
-if [ "${SKIP_TESTS:-0}" != 1 ]; then python3 "$H/audit/run_tests.py"; fi
-D="$S/site/dep_$V"; rm -rf "$D"; mkdir -p "$D"
-tar -cJf "$D/v.txz" -C "$S/site/www" .
-(cd "$D" && split -b 2900000 -d v.txz p_ && sha256sum v.txz p_*)
+# Testes: FAST=1 roda só os dados e as suítes passadas em ONLY (ex.: ONLY="t_v86.py t_v87.py"); a suíte completa roda no CI
+# antes de publicar, então a qualidade continua garantida pelo mesmo portão. Sem FAST, roda tudo aqui também.
+if [ "${SKIP_TESTS:-0}" != 1 ]; then
+  if [ "${FAST:-0}" = 1 ]; then python3 "$H/t_data.py" | tee /dev/stderr | grep -q '^FAIL' && exit 1 || true; if [ -n "${ONLY:-}" ]; then BM_ONLY="$ONLY" python3 "$H/audit/run_tests.py"; fi
+  else python3 "$H/audit/run_tests.py"; fi
+fi
+# Pacote para o plano B (Cloud Shell) só quando pedido: PACK=1.
+if [ "${PACK:-0}" = 1 ]; then
+  D="$S/site/dep_$V"; rm -rf "$D"; mkdir -p "$D"
+  tar -cJf "$D/v.txz" -C "$S/site/www" .
+  (cd "$D" && split -b 2900000 -d v.txz p_ && sha256sum v.txz p_*)
+fi

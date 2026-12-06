@@ -8,10 +8,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-# Uma publicação por vez: um push novo espera o anterior terminar, sem dois deploys ao mesmo tempo.
+# Uma publicação por vez. Um push novo cancela o run antigo ainda em andamento: o novo já contém tudo, e o Hosting só troca
+# de versão quando um deploy termina, então um cancelamento nunca deixa o site pela metade.
 concurrency:
   group: publicar-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -22,12 +23,17 @@ jobs:
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v5
         with: {node-version: '22'}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-1.63.0-${{ runner.os }}
       - name: Dependências
         run: |
           pip install "playwright==1.63.0"
           python -m playwright install --with-deps chromium
           cd build/audit && npm ci --no-audit --no-fund
       - name: Suíte de testes
+        env: {BM_JOBS: '4'}
         run: python build/audit/run_tests.py
       - uses: actions/upload-artifact@v5
         if: always()

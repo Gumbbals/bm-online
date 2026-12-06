@@ -650,3 +650,5 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .tw:has(tbody tr:nth-child(16)){max-height:72vh;overflow:auto}.tw thead th{position:sticky;top:0;z-index:1;background:var(--panel2)}
 .rsep #cards{background:#221a12;color:#eadcc4;border-radius:var(--r);padding:14px}.rsep #cards .panel,.rsep #cards .acard{background:#2a2017;border-color:#4a3a28;color:#eadcc4}.rsep #cards .sub,.rsep #cards .muted{color:#c9b796}
 .rbar{display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}.rbar>span{display:block;height:100%;background:var(--gold)}
+.steps5{padding-left:1.4em}.steps5 h2{font-size:var(--bm-fs-lg);margin:18px 0 4px}
+.notips .help,.notips .hintro,.notips .newtip{display:none!important}.linkb{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}

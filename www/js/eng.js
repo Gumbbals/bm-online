@@ -387,6 +387,15 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T21:00',['Menu e dicas mais à mão','Menu and tips closer at hand'],[
+  ['O menu do celular fecha ao tocar fora ou com Esc.','The phone menu closes when you tap outside or press Esc.'],
+  ['Botões só de ícone mostram o que fazem ao passar o mouse.','Icon-only buttons show what they do on hover.'],
+  ['Diário: contagem de palavras escondida num recolhível.','Journal: word count tucked away in a collapsible.']]],
+ ['2026-12-08T20:00',['Números grandes, guia de avanço e dicas sob controle','Big numbers, an advancement guide and tips under control'],[
+  ['Ficha: botão "Números grandes" deixa Integridade, Espiritualidade e Determinação legíveis do outro lado da mesa.','Sheet: a "Big numbers" button makes Integrity, Spirituality and Determination readable across the table.'],
+  ['Novo guia "Como avançar de Sequência", em cinco passos.','New guide "How to advance a Sequence", in five steps.'],
+  ['Rodapé: "Desligar as dicas" esconde ajudas e apresentações de uma vez.','Footer: "Turn tips off" hides help and introductions at once.'],
+  ['Interlúdio: lembra de anotar a Atuação da sessão.','Interlude: reminds you to log the session\'s Acting.']]],
  ['2026-12-08T18:00',['Apresentação, acessibilidade e roteiro','Introduction, accessibility and roadmap'],[
   ['Início: uma frase sobre o jogo para quem nunca leu Lord of the Mysteries, com "O que é um Beyonder?".','Home: one sentence about the game for anyone who never read Lord of the Mysteries, with "What is a Beyonder?".'],
   ['Livros em PDF com pasta própria para cada idioma.','PDF books with a folder for each language.'],

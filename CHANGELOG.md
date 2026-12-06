@@ -2,6 +2,23 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v58 (2026-12-08)
+
+- Menu: fecha ao tocar fora, com Esc e ao trocar de página.
+- Botões só de ícone recebem `title` a partir do `aria-label` (observador único no `body`).
+- Diário: contagem de palavras num `<details>` fechado.
+- Publicação mais curta, mesmo portão: `release.sh` com `FAST=1 ONLY="..."` (dados e suítes ligadas à mudança), pacote do plano B só com `PACK=1`; `run_tests.py` com `BM_ONLY` e jobs pelo número de CPUs; CI com 4 suítes em paralelo, cache do Playwright e cancelamento do run antigo quando chega push novo. Detalhes em `DEPLOY.md`.
+- `build/t_v53.py` sem espera fixa; `build/t_v86.py`, `build/t_v87.py`.
+
+## bm-v57 (2026-12-08)
+
+- Ficha: botão "Números grandes" (`bm-big`, classe `bigv`) amplia os títulos de Integridade, Espiritualidade e Determinação.
+- `#/avancar`: guia de avanço em cinco passos (`info.js`), com link na página de Guias.
+- Rodapé: "Desligar as dicas" (`bm-notips`, classe `notips` aplicada antes da primeira pintura) marca tour e tarô como vistos e esconde `.help`, `.hintro` e `.newtip`.
+- Interlúdio: conta as Atuações registradas desde o último Interlúdio (`S._lint`) ou pergunta se o jogador atuou o papel.
+- `build/audit/run_tests.py`: suítes em paralelo (`BM_JOBS`, padrão 3).
+- `build/t_v83.py` a `build/t_v85.py`.
+
 ## bm-v56 (2026-12-08)
 
 - Início: frase de apresentação (`home.intro`, também no pré-render do herói) com link para a nova pergunta "O que é um Beyonder?" (`faq.json`, chave `beyonder`).

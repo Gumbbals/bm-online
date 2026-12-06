@@ -131,6 +131,13 @@ put('Feito (bm-v56)',[998],'Roteiro público com progresso por área, gerado da 
 put('Feito (bm-v56)',[630],'Clima e hora do dia em Backlund no Gerador')
 put('Feito (bm-v56)',[583],'Verificação de links quebrados nas páginas estáticas em todo release')
 put('Feito (bm-v34)',[531],'"selagem" em todo o site; t_data barra "selamento"')
+put('Feito (bm-v57)',[361],'Botão "Números grandes" na ficha')
+put('Feito (bm-v57)',[592],'Guia "Como avançar de Sequência" em cinco passos')
+put('Feito (bm-v57)',[857],'"Desligar as dicas" no rodapé')
+put('Feito (bm-v57)',[316],'Lembrete de Atuação no Interlúdio')
+put('Feito (bm-v58)',[904],'Menu fecha ao tocar fora, com Esc e ao trocar de página')
+put('Feito (bm-v58)',[859],'Botões só de ícone com dica ao passar o mouse')
+put('Feito (bm-v58)',[185],'Contagem de palavras do Diário escondida')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -154,6 +161,8 @@ JF={
  50:'Link de convite #/campanhas/<código> guarda o código, passa pelo login e entra na campanha sozinho',
  229:'Desligar o compartilhamento público apaga a vitrine e fecha o link (store.setPublic)',
  783:'lang do documento muda com o idioma; nomes no outro idioma marcados com lang no compêndio',
+ 48:'Tour de boas-vindas só na primeira visita, com passos e botão Pular (x.js tour)',
+ 640:'Modo sessão do painel esconde o menu, amplia os números e mantém a tela acesa: serve para o segundo monitor',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',
