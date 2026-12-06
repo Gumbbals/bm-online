@@ -29,6 +29,9 @@ with sync_playwright() as p:
     n=fr.evaluate("(S.perm||[]).length") if False else None
   for i in range(8):
     if pg.locator('main button:has-text("Curious")').count():pg.locator('main button:has-text("Curious")').first.click();pg.wait_for_timeout(300)
+    # Determinação à altura da Sequência (bm-v88: erro de regra do passo segura o Próximo)
+    if pg.locator('main [data-det="1"]').count():
+      for _ in range(9):pg.locator('main [data-det="1"]').first.click();pg.wait_for_timeout(120)
     h=(pg.locator('main h2').all_inner_texts())[:1]
     if h and 'Review' in h[0]:break
     pg.locator('main button:has-text("Next")').last.click();pg.wait_for_timeout(2000)

@@ -577,7 +577,8 @@ function build(d){
   <div class="cols3">${attrCard}</div>
   <label for="gfa">Supernatural Gift (3 points): attribute with ceiling +1</label><select id="gfa" data-sel="giftA" style="max-width:320px"><option value="">— none —</option>${Object.values(ATTR).flat().map(a=>`<option value="${a}" ${S.giftA===a?'selected':''}>${a}</option>`).join('')}</select></div>
  <div class="card span"><h2>Abilities <span class="sm u-ffi">· 13 / 8 / 5 points, ranked automatically; extra points cost 2 each · faded dots are locked</span></h2>
-  <div class="cols3">${abilCard}</div></div>
+  <div class="cols3">${abilCard}</div>
+  <p class="sm cpools">Common pools now: ${[['Perception','Investigation'],['Dexterity','Dodge'],['Dexterity','Brawl'],['Dexterity','Firearms'],['Dexterity','Initiative'],['Manipulation','Subterfuge'],['Wisdom','Occult']].map(([a,b])=>`${a} + ${b} <b>${d.fin(a)+(+S.abil[b]||0)}</b>`).join(' · ')}</p></div>
  <div class="card"><h2>Backgrounds · ${d.bgTot}/${d.T.bg}${d.bgCost?` <span class="warn">+${d.bgCost} pts</span>`:''}</h2>
   ${BG.map(b=>`<div class="row"><span class="n">${b}${b==='Resources'?`<div class="sm">${MONEY[S.bg[b]]} (start / week)</div>`:''}</span>${dots('bg:'+b,S.bg[b],5)}</div>`).join('')}
   <div class="sm">Drinking a potion grants Spirituality 1 for free.</div></div>

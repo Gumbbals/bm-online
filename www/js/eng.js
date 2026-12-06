@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T20:17',['Criação guiada mais clara','Clearer guided creation'],[
+  ['O botão Próximo só segura você quando há um erro de regra no passo atual, e diz qual é. Vantagens e Defeitos aparecem como opcionais.','The Next button only holds you back when the current step has a rule error, and says which. Advantages and Flaws are marked as optional.'],
+  ['No passo do Caminho, conte por que escolheu esse Caminho: o texto vira a primeira entrada do Diário. Na ficha, as paradas mais comuns já aparecem somadas enquanto você distribui os pontos.','On the Pathway step, write why you chose it: the text becomes the first Journal entry. On the sheet, the most common pools appear already added up while you spend points.']]],
  ['2026-12-06T20:07',['Condições que valem na rolagem e Vantagens à vista','Conditions that count in the roll and Advantages at a glance'],[
   ['Caído, Imobilizado e Cego agora entram sozinhos na parada certa, como diz o capítulo 8; Paralisado impede a rolagem e diz por quê.','Prone, Immobilized and Blinded now apply to the right pool on their own, as Chapter 8 says; Paralyzed stops the roll and says why.'],
   ['Vantagens e Defeitos que dão ou tiram dados em certas situações mostram “+2d” ou “−2d” ao lado do atributo ou da habilidade, com a explicação ao passar o mouse.','Advantages and Flaws that add or remove dice in certain situations show “+2d” or “−2d” next to the attribute or ability, with the explanation on hover.'],

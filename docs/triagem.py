@@ -178,9 +178,15 @@ put('Feito (bm-v87)',[350],'Condições físicas do cap. 8 aplicadas onde a regr
 put('Feito (bm-v87)',[349],'Dano Agravado na Integridade lembra a cura do descanso (cap. 2) (t_v120.py).')
 put('Feito (bm-v87)',[345],'Beber com a digestão incompleta exige marcar que o Mestre permitiu (t_v120.py).')
 put('Feito (bm-v87)',[352],'Vantagens e Defeitos com dados por situação mostram +Nd/−Nd ao lado do atributo ou da habilidade, com a frase do texto (t_v121.py).')
+put('Feito (bm-v88)',[66],'Criação guiada: o Próximo só fica barrado com erro de regra do próprio passo, que aparece na lista de pendências e num aviso (t_v122.py).')
+put('Feito (bm-v88)',[67],'Passo de antecedentes avisa que Vantagens e Defeitos são opcionais e ficam em branco (t_v122.py).')
+put('Feito (bm-v88)',[113],'Campo “Por que este Caminho?” no passo do Caminho, salvo como primeira entrada do Diário (t_v122.py).')
+put('Feito (bm-v88)',[84],'Cartão de Habilidades mostra as paradas comuns já somadas enquanto se distribui (t_v122.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 111:'Ficha: Espiritualidade e Integridade são derivadas do Caminho a cada desenho (D()), então trocar de Caminho na criação já recalcula',
+ 117:'Ficha: o idioma é uma camada de tradução sobre o que foi desenhado (sheet/v2/i18n.js); trocar PT/EN não muda o personagem',
  346:'Ficha, beber a poção: o diálogo já mostra o risco de beber sem digerir (Absoluta abaixo de 60; Ingestão Apressada com 4 Pontos de Transgressão)',
  341:'Ficha, rolagem de Sequência: Espiritualidade investida limitada pela reserva atual e por metade do máximo (Math.min no seqroll)',
  426:'Ficha, rolador: investimento de Espiritualidade na rolagem de Sequência, já descontado da reserva',

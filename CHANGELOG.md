@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v88 (2026-12-06)
+
+- Criação guiada: o Próximo só barra com erro de regra do passo atual e abre a lista de pendências (66); aviso de Vantagens e Defeitos opcionais (67); “Por que este Caminho?” (`why`) vira a primeira entrada do Diário ao criar (113).
+- Ficha, Construção: “Paradas comuns agora” no cartão de Habilidades (84).
+- `build/t_c6b.py` sobe a Determinação até a Sequência antes de avançar. `build/t_v122.py`.
+
 ## bm-v87 (2026-12-06)
 
 - Ficha: condições físicas do cap. 8 em `mods()` (Caído, Imobilizado, Cego) e Paralisado bloqueando `roll`/`seqroll` (350).

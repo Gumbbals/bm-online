@@ -348,7 +348,8 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
    const gp=G&&G.find(g=>g[2].includes(p[0])),nb=gp?gp[2].filter(k=>k!==p[0]):[];
    const nbl=gp?`<div class="meta">${nb.length?`${esc(L==='pt'?'Vizinhos':'Neighbors')}: ${esc(nb.map(k=>N(k)).join(', '))}. ${esc(L==='pt'?`Troca a partir da Sequência ${p[0]==='Fool'||gp[2].includes('Fool')?3:4} (Permutabilidade, Cap. 6).`:`Switch from Sequence ${gp[2].includes('Fool')?3:4} on (Permutability, Ch. 6).`)}`:esc(L==='pt'?'Único Caminho do grupo: sem vizinho para trocar.':'Only Pathway in its group: no neighbor to switch to.')}</div>`:'';
    h=`<div class="panel"><h2>${esc(s.pathH)}</h2><p class="sub">${esc(s.pathSub)}</p><div class="pcards">${cards}</div></div>
-   <div class="panel" style="margin-top:16px"><div class="sc"><div class="sy">${sym(p[0])}</div><div><h3>${esc(pathName(p[0]))}</h3><div class="meta">${esc(s.prof)}: ${esc(N(p[1]))} · ${esc(s.pri)}: ${esc(N(p[2]))} · ${esc(s.sec)}: ${esc(N(p[3]))}</div><div class="meta">${esc(s.sig)}: ${esc(N(p[4]))}, ${esc(N(p[5]))}</div>${nbl}</div></div></div>`}
+   <div class="panel" style="margin-top:16px"><div class="sc"><div class="sy">${sym(p[0])}</div><div><h3>${esc(pathName(p[0]))}</h3><div class="meta">${esc(s.prof)}: ${esc(N(p[1]))} · ${esc(s.pri)}: ${esc(N(p[2]))} · ${esc(s.sec)}: ${esc(N(p[3]))}</div><div class="meta">${esc(s.sig)}: ${esc(N(p[4]))}, ${esc(N(p[5]))}</div>${nbl}</div></div>
+   <label class="f" style="margin-top:14px">${esc(s.why)}<textarea data-tx="why" rows="2" maxlength="600">${esc(d.why||'')}</textarea></label></div>`}
   if(st===2){const tr=T(d.tier);
    if(!tr.sp)h=`<div class="panel"><h2>${esc(s.seqH)}</h2><p class="notice">${esc(s.mund)}</p></div>`;
    else{const maxB=tr.cap-tr.sp,cur=Math.min(d.buy||0,maxB);const seqOf=b=>10-(tr.sp+b);
@@ -364,7 +365,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
    ${(()=>{const tr=T(d.tier),seq=tr.sp?10-(tr.sp+Math.min(d.buy||0,tr.cap-tr.sp)):null;const need=seq!==null&&seq<=7?10-seq:0;
      return need?`<p class="notice" style="margin-top:14px">${esc(s.detNeed(seq,need))}</p>${seq>=5?`<label class="chk"><input type="checkbox" data-ck="acting" ${d.acting?'checked':''}> ${esc(s.acting)}</label>`:''}`:''})()}</div>`}
   if(multi)sh.send({bmFocus:['multi'],wiz:true});
-  if(st>=4&&st<=6){const k=[['attr'],['abil'],['bg','adv']][st-4];sh.send({bmFocus:k,wiz:true});const hh=[[s.attrH,s.attrSub],[s.abilH,s.abilSub],[s.bgH,s.bgSub]][st-4];h=`<h2>${esc(hh[0])}</h2><p class="sub">${esc(hh[1])}</p>`}
+  if(st>=4&&st<=6){const k=[['attr'],['abil'],['bg','adv']][st-4];sh.send({bmFocus:k,wiz:true});const hh=[[s.attrH,s.attrSub],[s.abilH,s.abilSub],[s.bgH,s.bgSub]][st-4];h=`<h2>${esc(hh[0])}</h2><p class="sub">${esc(hh[1])}</p>${st===6?`<p class="sub sm wopt">${esc(s.optAdv)}</p>`:''}`}
   if(st===7){const i=info||{};const w=i.warns||[];const A=S.ARCHX.find(x=>x.en===d.arch1);
    h=`<div class="side"><div class="panel"><h2>${esc(s.revH)}</h2><p class="sub">${esc(s.revSub)}</p>
     <div class="sc" style="margin:14px 0"><div class="sy">${sym(d.path)}</div><div><h3>${esc(d.name||t().sheets.unnamed)}</h3><div class="meta">${esc(pathName(d.path))}</div><div class="meta">${i.seq===null||i.seq===undefined?esc(t().sheets.noPotion):`${esc(N(i.name||''))} · ${esc(s.seq)} ${i.seq}`}</div><div class="meta">${esc(N(d.tier))}${A?' · '+esc(L==='pt'?A.pt:A.en):''}</div></div></div>
@@ -376,13 +377,20 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
   {const dn=$('#dupn',el),nm=(d&&d.name||'').trim();const fk=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
    if(dn&&nm)(_dupL||(_dupL=store.listSheets())).then(ls=>{if(!dn.isConnected)return;const n=ls.filter(x=>fk(x.name)===fk(nm)).length;if(n){dn.textContent=L==='pt'?`Você já tem ${n===1?'um personagem':n+' personagens'} chamado "${nm}". Dá para criar assim mesmo; o nome pode ser mudado depois na ficha.`:`You already have ${n===1?'a character':n+' characters'} named "${nm}". You can still create this one; the name can be changed later on the sheet.`;dn.hidden=false}}).catch(()=>{})}
   const fin=$('#fin',el);if(fin)fin.onclick=async()=>{fin.disabled=true;sh.send({bmGet:1});await new Promise(r=>setTimeout(r,300));
-   const meta=metaOf(info||{},W.d);try{const id=await store.createSheet(meta,W.d);eng.ev('sheet');eng.ev('wiz');try{localStorage.removeItem(WKEY);sessionStorage.setItem('bm-new',id)}catch(e){}location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){console.error(e);fin.disabled=false;toast(t().sheet.err)}};
+   const meta=metaOf(info||{},W.d);
+   // item 113: o “por que este Caminho” vira a primeira entrada do Diário
+   const why=String(W.d.why||'').trim();if(why&&!(W.d.jr||[]).some(x=>x&&x.why))W.d.jr=[{t:s.whyT,x:why,why:1},...(W.d.jr||[])];
+   try{const id=await store.createSheet(meta,W.d);eng.ev('sheet');eng.ev('wiz');try{localStorage.removeItem(WKEY);sessionStorage.setItem('bm-new',id)}catch(e){}location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){console.error(e);fin.disabled=false;toast(t().sheet.err)}};
  }
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=W.d;
   if(b.id==='issb'){openIss=!openIss;bud();return}
   if(b.dataset.go!==undefined){openIss=false;W.step=+b.dataset.go;saveW();draw();bud();scrollTo(0,0)}
   else if(b.dataset.sugn){import('./names.js').then(m=>{const i=b.closest('label').querySelector('input[data-tx="name"]');if(!i)return;i.value=m.npcName('loen');i.dispatchEvent(new Event('input',{bubbles:true}))}).catch(()=>{})}
-  else if(b.id==='nx'){W.step=Math.min(7,W.step+1);saveW();draw();bud();scrollTo(0,0)}
+  else if(b.id==='nx'){
+   // item 66: só barra o Próximo quando há erro de regra deste passo, e diz qual
+   const cur=((info&&info.warns)||[]).map((x,i)=>({tx:x,st:stepOf(((info.warnsEN||info.warns)||[])[i]||'')})).filter(x=>x.st===W.step);
+   if(cur.length){openIss=true;bud();toast(s.blocked+cur[0].tx);return}
+   W.step=Math.min(7,W.step+1);saveW();draw();bud();scrollTo(0,0)}
   else if(b.id==='pv'){W.step=Math.max(0,W.step-1);saveW();draw();bud();scrollTo(0,0)}
   else if(b.id==='rs'){try{localStorage.removeItem(WKEY)}catch(x){}render()}
   else if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;const p={[k]:v};if(k==='tier'){const tr=T(v);p.buy=Math.min(d.buy||0,Math.max(0,tr.cap-tr.sp))}if(k==='arch1'&&d.arch2===v)p.arch2='';patch(p);draw()}
