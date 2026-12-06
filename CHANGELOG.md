@@ -2,6 +2,18 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v51 (2026-12-08)
+
+- Ficha: blocos recolhíveis (`foldCards`, botão `.fold` no título, estado em `bm-fold` por aba e título; escondido no assistente e na impressão).
+- Minhas fichas: etiquetas livres (`store.setTags`, até 6, sem mexer em `rev`) e filtro por etiqueta.
+- Compêndio: trilha de navegação (`#crumb`, com `aria-current`) e modo leitura (`data-rfo`, guardado em `bm-read`): esconde topo e rodapé e limita o texto a 70ch.
+- Modo sessão: lembrete de pausa (`bm-pause`, 0 por padrão), por aviso na tela, sem som.
+- Criação guiada: aviso de nome repetido no último passo (lista consultada uma vez por criação).
+- Ficha: grupo de Integridade com nome acessível e caixas com o tipo de dano por extenso, PT e EN.
+- `docs/nao-regredir.md`: recursos que não podem regredir e o teste de cada um; `build/t_v59.py` cobre Permutabilidade (Tolo na Seq. 3, demais na Seq. 4), Suprimir Dor e Resistir com a Determinação máxima efetiva, Grande Antigo fora da criação e "Levar meus dados e ir".
+- `build/t_data.py`: varredura de segredos em `www/` (webhooks do Discord, tokens, chaves privadas).
+- `build/t_v54.py` a `build/t_v61.py`.
+
 ## bm-v50 (2026-12-08)
 
 - Campanha, painel do Mestre: busca (`#cq`) que filtra as fichas da mesa, as ameaças e as páginas da wiki (título e texto), reaplicada a cada redesenho (`cardsHook`); modo compacto (`#ccmp`, lembrado em `bm-gmcmp`) que esconde detalhes, barras extras e notas.

@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 458,
+  "pass": 524,
   "fail": 0
  },
  "suites": [
@@ -14,7 +14,7 @@
    "suite": "fluxos",
    "pass": 12,
    "fail": 0,
-   "s": 79
+   "s": 78
   },
   {
    "suite": "ganhos de atributo",
@@ -26,7 +26,7 @@
    "suite": "carregamento",
    "pass": 17,
    "fail": 0,
-   "s": 33
+   "s": 34
   },
   {
    "suite": "acessibilidade",
@@ -50,37 +50,37 @@
    "suite": "estático e SEO",
    "pass": 5,
    "fail": 0,
-   "s": 13
+   "s": 14
   },
   {
    "suite": "distribuição sugerida",
    "pass": 4,
    "fail": 0,
-   "s": 58
+   "s": 60
   },
   {
    "suite": "criação com vários caminhos",
    "pass": 6,
    "fail": 0,
-   "s": 28
+   "s": 29
   },
   {
    "suite": "campanha",
    "pass": 7,
    "fail": 0,
-   "s": 20
+   "s": 21
   },
   {
    "suite": "busca de tarefas",
    "pass": 9,
    "fail": 0,
-   "s": 23
+   "s": 24
   },
   {
    "suite": "personagens prontos",
    "pass": 9,
    "fail": 0,
-   "s": 24
+   "s": 25
   },
   {
    "suite": "tabelas do livro",
@@ -104,7 +104,7 @@
    "suite": "poção, busca e cópia de segurança",
    "pass": 32,
    "fail": 0,
-   "s": 76
+   "s": 71
   },
   {
    "suite": "arquivar, tabelas e relatório",
@@ -114,7 +114,7 @@
   },
   {
    "suite": "dados do site",
-   "pass": 12,
+   "pass": 13,
    "fail": 0,
    "s": 0
   },
@@ -128,7 +128,7 @@
    "suite": "guias e continuar lendo",
    "pass": 27,
    "fail": 0,
-   "s": 52
+   "s": 51
   },
   {
    "suite": "sessão, rodadas e ordem",
@@ -146,7 +146,7 @@
    "suite": "desfazer e leitura",
    "pass": 7,
    "fail": 0,
-   "s": 22
+   "s": 21
   },
   {
    "suite": "aviso e Discord da campanha",
@@ -164,7 +164,7 @@
    "suite": "registro para o Discord",
    "pass": 4,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "imprimir Caminho",
@@ -176,19 +176,19 @@
    "suite": "Caminhos por grupo",
    "pass": 9,
    "fail": 0,
-   "s": 14
+   "s": 15
   },
   {
    "suite": "wiki da mesa",
    "pass": 4,
    "fail": 0,
-   "s": 17
+   "s": 18
   },
   {
    "suite": "marcos do personagem",
    "pass": 7,
    "fail": 0,
-   "s": 11
+   "s": 12
   },
   {
    "suite": "ajuda contextual",
@@ -206,7 +206,7 @@
    "suite": "pessoas e organizações",
    "pass": 6,
    "fail": 0,
-   "s": 6
+   "s": 7
   },
   {
    "suite": "itens guardados",
@@ -224,13 +224,13 @@
    "suite": "nota do Mestre",
    "pass": 3,
    "fail": 0,
-   "s": 23
+   "s": 22
   },
   {
    "suite": "busca e modo compacto do Mestre",
    "pass": 5,
    "fail": 0,
-   "s": 24
+   "s": 23
   },
   {
    "suite": "próxima sessão no início",
@@ -242,13 +242,61 @@
    "suite": "arquivar campanha",
    "pass": 6,
    "fail": 0,
-   "s": 7
+   "s": 6
   },
   {
    "suite": "dica da ficha nova",
    "pass": 7,
    "fail": 0,
-   "s": 33
+   "s": 29
+  },
+  {
+   "suite": "lembrete de pausa",
+   "pass": 4,
+   "fail": 0,
+   "s": 14
+  },
+  {
+   "suite": "nome repetido",
+   "pass": 5,
+   "fail": 0,
+   "s": 31
+  },
+  {
+   "suite": "modo leitura",
+   "pass": 11,
+   "fail": 0,
+   "s": 28
+  },
+  {
+   "suite": "etiquetas",
+   "pass": 7,
+   "fail": 0,
+   "s": 14
+  },
+  {
+   "suite": "blocos recolhíveis",
+   "pass": 13,
+   "fail": 0,
+   "s": 16
+  },
+  {
+   "suite": "não regredir",
+   "pass": 9,
+   "fail": 0,
+   "s": 19
+  },
+  {
+   "suite": "trilha do compêndio",
+   "pass": 11,
+   "fail": 0,
+   "s": 15
+  },
+  {
+   "suite": "Integridade acessível",
+   "pass": 5,
+   "fail": 0,
+   "s": 7
   }
  ],
  "falhas": []

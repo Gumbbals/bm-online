@@ -18,7 +18,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 17,"Indicar no menu a rota atual com sublinhado dourado, não só por cor.","Início, navegação e estrutura (1–60)",Navegação,Já feito,,aria-current com sublinhado dourado
 18,"Trocar as rotas de `#/` por caminhos reais (`/fichas`, `/compendio/tolo`) para links que funcionem no Discord e em buscadores.","Início, navegação e estrutura (1–60)",Navegação,Feito (bm-v23),,Rewrites do Hosting + redirecionamento no index.html; links com # seguem iguais
 19,"Manter os links antigos com `#/` redirecionando para os novos, para não quebrar o que já foi compartilhado.","Início, navegação e estrutura (1–60)",Navegação,Feito (bm-v23),,Rewrites do Hosting + redirecionamento no index.html; links com # seguem iguais
-20,Breadcrumb curto no compêndio: Compêndio › Caminhos › Tolo › Sequência 7.,"Início, navegação e estrutura (1–60)",Navegação,A fazer,8,
+20,Breadcrumb curto no compêndio: Compêndio › Caminhos › Tolo › Sequência 7.,"Início, navegação e estrutura (1–60)",Navegação,Feito (bm-v51),,Trilha Compêndio › Caminhos › Caminho › Sequência
 21,"Botão Voltar que respeita o histórico real, sem jogar o usuário para a home.","Início, navegação e estrutura (1–60)",Navegação,Já feito,,Botão ← Fichas na ficha
 22,Atalho de teclado `/` para abrir a busca global.,"Início, navegação e estrutura (1–60)",Navegação,Já feito,,Atalho / abre a busca (x.js)
 23,"Busca global que procura em Caminhos, habilidades, artefatos, regras e fichas próprias, com resultados agrupados por tipo.","Início, navegação e estrutura (1–60)",Navegação,A fazer,8,
@@ -107,7 +107,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 106,"Explicar Espiritualidade e Integridade com o valor do perfil de escalonamento do Caminho, no momento em que aparecem.",Criação guiada (61–120),Ajuda durante a criação,A fazer,4,
 107,"Glossário inline: termos sublinhados (Sequência, Digestão, Atuação) abrem uma definição curta.",Criação guiada (61–120),Ajuda durante a criação,A fazer,4,
 108,"Modo para o Mestre criar NPCs rápido, pulando conceito e vantagens.",Criação guiada (61–120),Ajuda durante a criação,A fazer,4,
-109,Impedir dois personagens com o mesmo nome na mesma conta sem um aviso.,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
+109,Impedir dois personagens com o mesmo nome na mesma conta sem um aviso.,Criação guiada (61–120),Detalhes que evitam erro,Feito (bm-v51),,Aviso de nome repetido no último passo da criação guiada
 110,"Validar que a soma de Habilidades bate com a regra antes de salvar, e mostrar a conta.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 111,Recalcular Espiritualidade e Integridade se o jogador voltar e trocar o Caminho.,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 112,"Limpar habilidades de outro Caminho quando o jogador troca de Caminho no passo 4, avisando o que saiu.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
@@ -124,8 +124,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 123,Histórico de avanço: cada Sequência alcançada com a data e a sessão em que aconteceu.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
 124,"Botão ""Avançar de Sequência"" que mostra antes o que muda (habilidades, Espiritualidade, Integridade, tetos) e pede confirmação.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 125,"Desfazer o último avanço dentro de 24 horas, para corrigir clique errado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-126,"Gasto de experiência com o custo de cada compra mostrado antes de confirmar, conforme a tabela do Livro de Regras.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
-127,"Registro de onde a experiência foi gasta, para o Mestre conferir.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+126,"Gasto de experiência com o custo de cada compra mostrado antes de confirmar, conforme a tabela do Livro de Regras.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)"
+127,"Registro de onde a experiência foi gasta, para o Mestre conferir.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Ficha: compras com experiência guardadas (S.xph, lista ""Comprado"") e no registro, com desfazer"
 128,Campo de pontos de digestão com barra até o próximo marco e o que já foi feito de Atuação.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Digestão
 129,"Lista de Atuações que o jogador marcou como feitas, com data, para o Mestre validar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 130,Mostrar os Pontos de Transgressão e o efeito atual deles na Escada da Perda de Controle.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Transgressão e Convergência
@@ -212,7 +212,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 211,"Campo de cor da ficha por personagem, aplicada só em detalhes.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 212,"Mostrar o símbolo do Caminho como marca d'água leve no fundo, desligável.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 213,"Ordem dos blocos personalizável na aba Jogo, guardada por ficha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
-214,"Recolher blocos que o jogador não usa (Diário, contatos).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+214,"Recolher blocos que o jogador não usa (Diário, contatos).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v51),,"Blocos da ficha recolhíveis, lembrados no aparelho"
 215,"Abrir duas fichas lado a lado no computador, útil para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 216,"Lista de fichas com filtro por campanha, Caminho e Sequência.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 217,Arquivar personagens mortos ou aposentados sem apagar.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,"Arquivar fichas sem apagar (store.archiveSheet), seção Arquivadas, exportar inclui"
@@ -223,7 +223,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 222,"Importar ficha a partir do PDF editável dos livros, lendo os campos.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Descartado,,Ler campos de PDF exige pdf.js (~400 KB) só para importar
 223,Exportar todas as fichas de uma vez em um arquivo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 224,"Selo de ""ficha validada pelo Mestre"" com data.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
-225,"Campo de tags livres na ficha (""one-shot"", ""principal"").","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+225,"Campo de tags livres na ficha (""one-shot"", ""principal"").","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v51),,Etiquetas livres nas fichas com filtro por etiqueta
 226,Ordenar fichas por última edição.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Lista ordenada por edição
 227,Pré-visualização da ficha ao passar o mouse na lista.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 228,"Link de compartilhamento só de leitura, com opção de esconder Diário e notas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Ficha pública por link (/ver)
@@ -245,7 +245,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 244,Avisar se uma habilidade da ficha não existe mais na versão atual do Volume.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 245,"Atualizar o texto de habilidades quando sai errata, mantendo as escolhas do jogador.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 246,Mostrar na habilidade a versão do livro de onde o texto veio.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
-247,"Campo de Âncoras para Sequências altas, com contagem de Âncoras vivas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
+247,"Campo de Âncoras para Sequências altas, com contagem de Âncoras vivas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,Já feito,,"Ficha, Perda de Controle: contador de Âncoras ativas (S.anch)"
 248,"Âncoras ligadas ao bônus do Ritual de Acomodação (+1d por Âncora viva), quando a campanha usa a regra nova.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,Feito (bm-v24),,"Ficha: ritual revisado opcional (30, +1d por Âncora viva, metade na Catastrófica) e sandbox"
 249,Separar claramente o que é regra do Livro e o que é adaptação marcada nos Volumes.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 250,"Ficha de NPC simplificada (só paradas e poderes), para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
@@ -302,8 +302,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 301,"Investimento de Espiritualidade para reduzir dificuldade, com o limite de 3 e o piso 3 aplicados.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,"Planejador de Efeito Beyonder (investimento, piso 3)"
 302,"Efeitos Conjuntivos: escolher duas habilidades e calcular custo mínimo, dificuldade e limite de conjunções por turno.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 303,"Contador de conjunções usadas no turno, até os pontos de Sequência.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
-304,"Forma de Criatura Mítica com estágio pela Sequência, Dados Míticos, Caixas Míticas e Transbordo aplicados.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
-305,Ativar e reverter a Forma Mítica com o custo e o dano da reversão aplicados.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+304,"Forma de Criatura Mítica com estágio pela Sequência, Dados Míticos, Caixas Míticas e Transbordo aplicados.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,"Ficha: Forma de Criatura Mítica com estágio por Sequência (tabela STAGE), Dados Míticos e Caixas Míticas"
+305,Ativar e reverter a Forma Mítica com o custo e o dano da reversão aplicados.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,"Ficha: assumir a forma (3 de Espiritualidade e teste), reverter (2 Contundente, −1d na cena) e reversão forçada (4 Contundente, −2d, teste de Perda de Controle)"
 306,"Acúmulo da Forma Mítica contado por cena, com o aviso da regra.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 307,Habilidades-assinatura da forma com a redução de dificuldade aplicada no rolador.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 308,"Quimera do Volume IV para quem tem duas formas, como opção avançada.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
@@ -312,8 +312,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 311,"Rituais conhecidos com materiais, tempo e teste estendido.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Ritual com passos
 312,Talismãs criados registrados com a Espiritualidade gasta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 313,Fórmula de poção da próxima Sequência com ingredientes marcados como obtidos.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Próxima poção
-314,Rituais de avanço das Sequências altas listados com as condições.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
-315,"Atuação da Sequência atual em destaque na aba Misticismo, com o que digere e o que atrasa.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+314,Rituais de avanço das Sequências altas listados com as condições.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Ficha: card da próxima poção mostra o ritual de avanço canônico ou avisa que o Narrador define
+315,"Atuação da Sequência atual em destaque na aba Misticismo, com o que digere e o que atrasa.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,"Ficha, aba Misticismo: card ""Atuando agora"" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão"
 316,"Lembrete ""você usou o papel hoje?"" opcional no fim da sessão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 317,"Habilidades de outro Caminho (troca de caminho) separadas e com a mutação marcada, quando a campanha usa o homebrew de mutação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 318,Efeitos de Dádiva com a Semelhança que cada uso acrescenta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
@@ -335,18 +335,18 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 334,Desconto automático de Espiritualidade.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 335,Desconto automático de munição.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 336,Duração automática de efeitos por rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-337,Recuperação automática no descanso.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
+337,Recuperação automática no descanso.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,"Ficha: descanso curto e longo recuperam dano, Espiritualidade, Exaustão e Sanidade pela regra"
 338,Tetos de atributo aplicados no avanço.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 339,"Dificuldade padrão por Sequência sugerida (4 nas 9–8, 6 nas 7–5, 8 nas 4–1, 10 na 0).","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 340,"Diferença de Sequência entre atacante e alvo ajustando a dificuldade, quando a regra prevê.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 341,Espiritualidade investida limitada pela reserva atual.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 342,Transbordo da Forma Mítica somado só no atributo certo.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-343,Penalidade de reversão da forma aplicada por uma cena.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
+343,Penalidade de reversão da forma aplicada por uma cena.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,Ficha: penalidade de reversão da forma (−1d ou −2d físicos) dura a cena (S.rev1)
 344,Pontos de digestão somados por Atuação aprovada pelo Mestre.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 345,"Bloqueio de avanço até a digestão completa, com opção de o Mestre liberar.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 346,Risco de avançar sem digerir mostrado com a regra.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-347,Pontos de Transgressão de Permutabilidade aplicados na falha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-348,Distúrbio da troca de caminho registrado sozinho na falha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
+347,Pontos de Transgressão de Permutabilidade aplicados na falha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,Ficha: falha na troca de Caminho aplica +2 Pontos de Transgressão
+348,Distúrbio da troca de caminho registrado sozinho na falha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,Ficha: falha na troca de Caminho acrescenta o Distúrbio ao campo Distúrbios sozinha
 349,Dano Agravado com cura especial lembrada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 350,Condições que impedem ações bloqueando os botões certos (Paralisado bloqueia ataques).,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 351,Efeitos de itens equipados somados às paradas.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
@@ -369,7 +369,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 368,"Botão de rolagem perto do texto, não no fim da página.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 369,Modo escuro e claro com o mesmo contraste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 370,Ficha cabendo sem rolagem lateral em 360 px.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
-371,"Texto completo da habilidade como no Volume, com o nome do capítulo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
+371,"Texto completo da habilidade como no Volume, com o nome do capítulo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Já feito,,"Ficha: habilidades com o texto dos Volumes I e II, agrupadas por Sequência"
 372,Exemplo de uso de cada habilidade quando o Volume traz um.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 373,"Ligações entre habilidades (""aprimora a Visão Espiritual da Sequência 9"").","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 374,"Mostrar o que a habilidade vira nas Sequências seguintes, como prévia.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
@@ -497,7 +497,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 496,"Lacunas canônicas listadas no fim do Caminho, sem inventar no lugar.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 497,Data da última revisão da página.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 498,"Botão ""Relatar erro"" por Caminho que abre o canal de erratas com o Caminho já citado.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,"Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho"
-499,Modo leitura com largura de texto confortável e sem distração.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
+499,Modo leitura com largura de texto confortável e sem distração.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v51),,"Modo leitura do compêndio: sem topo nem rodapé, texto em 70ch"
 500,Imprimir um Caminho inteiro em formato de livreto.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v37),,Imprimir um Caminho inteiro em livreto (páginas públicas)
 501,"Capítulos do Livro de Regras como páginas navegáveis, com o mesmo número de tabela do PDF.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Compêndio → Tabelas
 502,"Tabelas do livro como tabelas HTML reais, não imagens.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Tabelas HTML reais
@@ -629,7 +629,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 628,"Tela do Mestre com as tabelas mais usadas: dificuldades, dano, olhar, Estranheza.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
 629,Gerador de nomes de NPC por região de Loen e Intis.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 630,"Gerador de clima e hora do dia para Backlund, com névoa e chuva frequentes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
-631,"Cronômetro de sessão e lembrete de pausa, desligado por padrão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+631,"Cronômetro de sessão e lembrete de pausa, desligado por padrão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v51),,"Cronômetro do modo sessão com lembrete de pausa opcional, desligado por padrão e sem som"
 632,Marcar momentos importantes da sessão para o resumo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 633,"Resumo da sessão gerado dos eventos registrados (rolagens marcantes, avanços, itens), editável pelo Mestre.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 634,Distribuir experiência no fim da sessão com um formulário para todos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
@@ -672,7 +672,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 671,"Sincronização em tempo real pelo Firestore só dos campos que mudam em jogo (Integridade, Espiritualidade, condições).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Campanha já acompanha as fichas ao vivo dentro da cota gratuita
 672,Indicador de quem está online na campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 673,"Log da sessão com rolagens e eventos, em ordem.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-674,Reações simples no log (marcar uma rolagem como memorável).,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
+674,Reações simples no log (marcar uma rolagem como memorável).,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,"Reações no registro de rolagens (palmas, susto, dado, caveira, fogo), uma por membro"
 675,Mestre mostra uma imagem de cena para todos ao mesmo tempo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 676,"Modo ""tela da mesa"" para projetar numa TV durante sessão presencial.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,Modo sessão (sess.js)
 677,Contador de iniciativa visível para todos na tela da mesa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
@@ -683,7 +683,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 682,Pausa da mesa: congela o rastreador de iniciativa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 683,Reconexão sem perder o estado da sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 684,"Leitura e escrita do Firestore limitadas por sessão, para não estourar a cota gratuita.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-685,"Escutar só a campanha aberta, não todas as do usuário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
+685,"Escutar só a campanha aberta, não todas as do usuário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,A campanha aberta é a única escutada ao vivo (watchCampaign por id); a lista usa leitura única
 686,"Desligar a sincronização ao vivo e usar só salvamento normal, para quem joga no Discord.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 687,Integração com bot do Discord para rolar pelo chat e registrar no site.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Exige hospedagem e token; reavaliar se a comunidade pedir
 688,Comando no Discord que mostra a ficha resumida de um personagem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Exige bot; o link público da ficha já mostra o resumo
@@ -733,8 +733,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 732,Paginação no log de sessões antigas.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
 733,Imagens da campanha com limite de tamanho e conversão para WebP no envio.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
 734,Avisar o Mestre quando a campanha está perto do limite de armazenamento.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
-735,Regras do Firestore que deixam o jogador ler só a própria ficha e a campanha em que está.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
-736,Regras que impedem jogador de editar a ficha de outro.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
+735,Regras do Firestore que deixam o jogador ler só a própria ficha e a campanha em que está.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,Já feito,,"Regras do Firestore: ficha só para o dono e o Mestre da campanha ligada (ou por link público, sem listar); campanha só para Mestre e membros"
+736,Regras que impedem jogador de editar a ficha de outro.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,Já feito,,Regras do Firestore: só o dono atualiza ou apaga a ficha
 737,Testes das regras do Firestore com o emulador antes de cada deploy.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
 738,Índices do Firestore criados só para as consultas que existem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
 739,"Sessões antigas resumidas em um documento, liberando leituras.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Desempenho e custos da campanha,A fazer,6,
@@ -803,7 +803,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 802,Pular para o conteúdo principal (link escondido no topo).,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Link pular para o conteúdo
 803,"Títulos em ordem (h1, h2, h3) em todas as páginas.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 804,"Rótulos em todos os campos da ficha, não só placeholders.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,axe: todos os campos com rótulo (label)
-805,"Caixas de Integridade com nome acessível (""Integridade 4 de 10, 2 Fatal"").","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+805,"Caixas de Integridade com nome acessível (""Integridade 4 de 10, 2 Fatal"").","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v51),,Grupo de Integridade com resumo acessível e caixas com o tipo de dano por extenso
 806,Resultados de rolagem em `aria-live`.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,aria-live
 807,Ícones com texto alternativo ou escondidos do leitor quando decorativos.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Ícones decorativos com aria-hidden; axe sem violações de imagem
 808,Símbolos de Caminho com o nome do Caminho como texto alternativo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,Símbolos de Caminho com o nome como rótulo (aria-label)
@@ -957,7 +957,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 956,"Comparação ""como era no romance, como fica na mesa"" para os poderes mais conhecidos.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
 957,Glossário com pronúncia dos nomes estrangeiros mais difíceis.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
 958,"Trilha de leitura dos livros por papel: jogador, Mestre, criador de homebrew.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Aprendizado,A fazer,8,
-959,"Nenhum token ou segredo no código do cliente, conferido por script no build.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer,1,
+959,"Nenhum token ou segredo no código do cliente, conferido por script no build.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Feito (bm-v51),,"Varredura de segredos em www/ no t_data.py, roda em todo release e no CI"
 960,Content Security Policy restringindo scripts ao próprio domínio e ao Firebase.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,Content-Security-Policy
 961,"Sanitizar todo texto do usuário (Diário, nomes) antes de exibir, contra XSS.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,esc() em todo texto
 962,Fichas compartilhadas sem expor IDs internos de usuário.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer,1,
@@ -990,7 +990,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 989,Script que gera as páginas estáticas de Caminho dos mesmos dados da ficha.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Já feito,,make_static.py
 990,"Uma fonte de dados para PDF, ficha e site, para a errata entrar em tudo de uma vez.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
 991,"Auditoria periódica dos 15 critérios do rework, com meta de 95 em todos.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Já feito,,Auditoria de 15 critérios
-992,"Lista de recursos que não podem regredir (Permutabilidade, Grande Antigo, Suprimir Dor, migração) com teste para cada um.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
+992,"Lista de recursos que não podem regredir (Permutabilidade, Grande Antigo, Suprimir Dor, migração) com teste para cada um.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Feito (bm-v51),,docs/nao-regredir.md com o teste de cada recurso; t_v59 no conjunto de testes
 993,Remover código morto das versões antigas da ficha depois da migração.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
 994,"Documentação interna curta de como publicar, em `PUBLICAR.md`, sempre atualizada.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Já feito,,DEPLOY.md
 995,Feature flags para lançar recursos só para testadores do Discord antes de todos.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,8,

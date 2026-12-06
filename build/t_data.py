@@ -40,3 +40,18 @@ BUD={'index.html':40e3,'ficha.html':400e3,'css/site.css':80e3,'js/app.js':80e3,'
      'data/busca.json':220e3,'data/sym.json':230e3,'data/i18n-ui.json':300e3,'data/sheet.json':40e3,'data/pt.json':90e3,'js/ficha-data.js':260e3}
 over=[(f,os.path.getsize(os.path.join(R,f)),int(v)) for f,v in BUD.items() if os.path.getsize(os.path.join(R,f))>v]
 ok(not over,'orçamento de peso por arquivo',over)
+
+# Nenhum segredo no código do cliente (item 959). A apiKey do Firebase Web é pública por desenho e fica de fora;
+# webhooks do Discord, tokens de bot, chaves privadas, tokens do GitHub e chaves de serviço não podem aparecer em www/.
+import os as _os,re as _re
+_PAT=[('webhook do Discord',r'discord(?:app)?\.com/api/webhooks/\d+/[\w-]{20,}'),('token de bot do Discord',r'\b[MN][A-Za-z\d]{23,25}\.[\w-]{6}\.[\w-]{27,}\b'),
+ ('chave privada',r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'),('token do GitHub',r'\bgh[pousr]_[A-Za-z0-9]{36,}\b'),('conta de serviço',r'"private_key_id"\s*:'),('chave secreta',r'\bsk_(?:live|test)_[A-Za-z0-9]{16,}')]
+_hits=[]
+for _dp,_dn,_fn in _os.walk(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','www')):
+  for _f in _fn:
+    if not _f.endswith(('.js','.html','.json','.txt','.webmanifest','.css','.xml')):continue
+    try:_t=open(_os.path.join(_dp,_f),encoding='utf8',errors='ignore').read()
+    except Exception:continue
+    for _n,_rx in _PAT:
+      if _re.search(_rx,_t):_hits.append(f'{_n} em {_f}')
+print('PASS' if not _hits else 'FAIL','nenhum segredo no código do cliente',_hits[:3])

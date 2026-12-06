@@ -252,6 +252,8 @@ header{overflow-x:clip}
 .mil{margin:6px 0 0;padding-left:22px}.mil li{margin:4px 0}.mil li .sm{margin-left:8px}
 
 .qrrow .qrg{display:inline-flex;flex:1 1 auto;gap:2px}.qrrow .qrg>button:first-child{flex:1 1 auto}.qrrow .qpin{flex:0 0 44px;min-width:44px;padding:0}
+
+.card>h2{position:relative}.card>h2 .fold{order:2;flex:none;margin:0 0 0 8px;width:28px;height:28px;border:1px solid var(--line,#8884);border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:0;line-height:1}.card>h2 .fold::before{content:'\2212'}.card.folded>h2 .fold::before{content:'+'}.card.folded>*:not(h2){display:none!important}.card.folded>h2{margin-bottom:0}.bm-wiz .fold{display:none}@media print{.fold{display:none}}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -523,7 +525,7 @@ function play(d){
   <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div></div>
  ${ctrCard()}
  <div class="card span"><h2${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
-  <div class="wound">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1} ${b||'empty'}">${b||''}</button>`).join('')}</div>
+  <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
   <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
   ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><span>Take</span>${step('hit',S._hit||1)}
@@ -625,8 +627,17 @@ function render(){
  else if(v==='journal'){$('#vjournal').innerHTML=journal();jrFilter()}
  else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
  else $('#vprint').innerHTML=printv(d);
+ if(v!=='print')foldCards($('#v'+v),v);
  save();
 }
+// Blocos recolhíveis: um botão no título de cada bloco; o que fica recolhido é guardado neste aparelho.
+function foldCards(sec,v){if(!sec)return;let F={};try{F=JSON.parse(localStorage.getItem('bm-fold')||'{}')||{}}catch(e){}
+ sec.querySelectorAll('.card>h2').forEach(h=>{const t=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).replace(/[·\d\/]+.*$/,'').trim().slice(0,40);if(!t)return;
+  const k=v+':'+t,c=h.parentElement,on=!!F[k];c.classList.toggle('folded',on);
+  const b=document.createElement('button');b.type='button';b.className='fold';b.dataset.fold=k;b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?'Expand block':'Collapse block');h.appendChild(b)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;let F={};try{F=JSON.parse(localStorage.getItem('bm-fold')||'{}')||{}}catch(x){}
+ const k=b.dataset.fold,on=!F[k];if(on)F[k]=1;else delete F[k];try{localStorage.setItem('bm-fold',JSON.stringify(F))}catch(x){}
+ const c=b.closest('.card');if(c)c.classList.toggle('folded',on);b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?'Expand block':'Collapse block')});
 function fitDmg(){const d=D();S.dmg=S.dmg.filter(Boolean).slice(0,d.integ);while(S.dmg.length<d.integ)S.dmg.push('');if(S.spi!==null&&S.spi>d.spiM)S.spi=d.spiM;if(S.detT>S.det)S.detT=S.det;const ef=Math.max(0,S.det-(S.san||0));if(S.detT>ef)S.detT=ef}
 function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<n;k++){if(F&&(S.mbox||0)<F[2]){S.mbox=(S.mbox||0)+1;continue}const i=S.dmg.indexOf('');if(i>=0){S.dmg[i]=t;continue}
   const up=t==='A'?null:(t==='B'?['B','L']:['L','A']);let j=-1;

@@ -220,3 +220,5 @@ header{overflow-x:clip}
 .mil{margin:6px 0 0;padding-left:22px}.mil li{margin:4px 0}.mil li .sm{margin-left:8px}
 
 .qrrow .qrg{display:inline-flex;flex:1 1 auto;gap:2px}.qrrow .qrg>button:first-child{flex:1 1 auto}.qrrow .qpin{flex:0 0 44px;min-width:44px;padding:0}
+
+.card>h2{position:relative}.card>h2 .fold{order:2;flex:none;margin:0 0 0 8px;width:28px;height:28px;border:1px solid var(--line,#8884);border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:0;line-height:1}.card>h2 .fold::before{content:'\2212'}.card.folded>h2 .fold::before{content:'+'}.card.folded>*:not(h2){display:none!important}.card.folded>h2{margin-bottom:0}.bm-wiz .fold{display:none}@media print{.fold{display:none}}

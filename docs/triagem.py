@@ -90,8 +90,33 @@ put('Feito (bm-v50)',[724],'Modo compacto do painel: só nomes e Integridade, le
 put('Feito (bm-v50)',[2],'Linha "Sua próxima sessão" no início, no fuso do aparelho, sem carregar o Firebase')
 put('Feito (bm-v50)',[612],'Arquivar e reabrir campanha; fichas, wiki e notas mantidas')
 put('Feito (bm-v50)',[69],'Ficha nova abre na aba Jogo com dica de rolar')
+put('Feito (bm-v51)',[631],'Cronômetro do modo sessão com lembrete de pausa opcional, desligado por padrão e sem som')
+put('Feito (bm-v51)',[109],'Aviso de nome repetido no último passo da criação guiada')
+put('Feito (bm-v51)',[499],'Modo leitura do compêndio: sem topo nem rodapé, texto em 70ch')
+put('Feito (bm-v51)',[225],'Etiquetas livres nas fichas com filtro por etiqueta')
+put('Feito (bm-v51)',[214],'Blocos da ficha recolhíveis, lembrados no aparelho')
+put('Feito (bm-v51)',[992],'docs/nao-regredir.md com o teste de cada recurso; t_v59 no conjunto de testes')
+put('Feito (bm-v51)',[959],'Varredura de segredos em www/ no t_data.py, roda em todo release e no CI')
+put('Feito (bm-v51)',[20],'Trilha Compêndio › Caminhos › Caminho › Sequência')
+put('Feito (bm-v51)',[805],'Grupo de Integridade com resumo acessível e caixas com o tipo de dano por extenso')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
+ 127:'Ficha: compras com experiência guardadas (S.xph, lista "Comprado") e no registro, com desfazer',
+ 247:'Ficha, Perda de Controle: contador de Âncoras ativas (S.anch)',
+ 304:'Ficha: Forma de Criatura Mítica com estágio por Sequência (tabela STAGE), Dados Míticos e Caixas Míticas',
+ 305:'Ficha: assumir a forma (3 de Espiritualidade e teste), reverter (2 Contundente, −1d na cena) e reversão forçada (4 Contundente, −2d, teste de Perda de Controle)',
+ 314:'Ficha: card da próxima poção mostra o ritual de avanço canônico ou avisa que o Narrador define',
+ 337:'Ficha: descanso curto e longo recuperam dano, Espiritualidade, Exaustão e Sanidade pela regra',
+ 343:'Ficha: penalidade de reversão da forma (−1d ou −2d físicos) dura a cena (S.rev1)',
+ 347:'Ficha: falha na troca de Caminho aplica +2 Pontos de Transgressão',
+ 348:'Ficha: falha na troca de Caminho acrescenta o Distúrbio ao campo Distúrbios sozinha',
+ 371:'Ficha: habilidades com o texto dos Volumes I e II, agrupadas por Sequência',
+ 735:'Regras do Firestore: ficha só para o dono e o Mestre da campanha ligada (ou por link público, sem listar); campanha só para Mestre e membros',
+ 736:'Regras do Firestore: só o dono atualiza ou apaga a ficha',
+ 685:'A campanha aberta é a única escutada ao vivo (watchCampaign por id); a lista usa leitura única',
+ 674:'Reações no registro de rolagens (palmas, susto, dado, caveira, fogo), uma por membro',
+ 315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',
  405:'Envio para a nuvem agrupado 1,2 s depois da última alteração',407:'Só a aba aberta é montada; Imprimir só é desenhada quando aberta',

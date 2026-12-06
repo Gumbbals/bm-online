@@ -387,6 +387,13 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T08:00',['Ficha arrumável, etiquetas e modo leitura','Tidy sheet, tags and reading mode'],[
+  ['Ficha: cada bloco tem um botão para recolher; o que você recolhe fica assim neste aparelho.','Sheet: every block has a collapse button; what you collapse stays that way on this device.'],
+  ['Minhas fichas: etiquetas livres ("principal", "one-shot") e filtro por etiqueta.','My sheets: free tags ("main", "one-shot") and a tag filter.'],
+  ['Compêndio: trilha "Compêndio › Caminhos › Caminho › Sequência" e modo leitura sem topo e com largura confortável.','Compendium: a "Compendium › Pathways › Pathway › Sequence" trail and a reading mode without the top bar and with a comfortable width.'],
+  ['Modo sessão: lembrete de pausa opcional (60, 90 ou 120 minutos), desligado por padrão e sem som.','Session mode: optional break reminder (60, 90 or 120 minutes), off by default and silent.'],
+  ['Criação guiada avisa quando você já tem um personagem com o mesmo nome.','Guided creation warns when you already have a character with the same name.'],
+  ['Leitores de tela: as caixas de Integridade dizem quantas estão livres e o tipo de cada dano.','Screen readers: the Integrity boxes say how many are free and the type of each damage.']]],
  ['2026-12-08T06:00',['Mesa mais fácil de conduzir','Running the table, made easier'],[
   ['Painel do Mestre: busca por personagem, NPC (ameaças) ou página da wiki, e modo compacto que mostra só nomes e Integridade.','GM panel: search by character, NPC (threats) or wiki page, and a compact mode that shows only names and Integrity.'],
   ['Início: "Sua próxima sessão" com dia e hora no seu fuso, para quem está numa campanha com data marcada.','Home: "Your next session" with day and time in your time zone, for players in a campaign with a date set.'],

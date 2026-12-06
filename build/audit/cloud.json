@@ -7,7 +7,7 @@
  {
   "flow": "migração: ficha antiga salva ganha v e rev, sem perder campos",
   "pass": true,
-  "info": "{'v': 1, 'rev': 1, 'name': 'Antiga 3 editada', 'dname': 'Antiga 3 editada', 'notes': 'nnn'}"
+  "info": "{'v': 1, 'rev': 2, 'name': 'Antiga 3 editada', 'dname': 'Antiga 3 editada', 'notes': 'nnn'}"
  },
  {
   "flow": "lixeira local: excluir move para a lixeira",
@@ -47,7 +47,7 @@
  {
   "flow": "nuvem: criar ficha na nuvem",
   "pass": true,
-  "info": "mxb66dos0nkwawh"
+  "info": "mxb70a4f0jgv4yp"
  },
  {
   "flow": "conflito na nuvem: avisa e não apaga",
@@ -72,7 +72,7 @@
  {
   "flow": "lixeira na nuvem: excluir marca trashed e tira o link público",
   "pass": true,
-  "info": "1796520983774"
+  "info": "1796522378564"
  },
  {
   "flow": "lixeira na nuvem: restaurar",
