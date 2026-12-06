@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T20:29',['Rolar de novo, regra do 1 e respostas lado a lado','Reroll, the 1s house rule and answers side by side'],[
+  ['Depois de rolar, “Rolar de novo” refaz a mesma parada quando um poder permite, e o registro marca a rolagem como refeita. Mesas que não anulam sucesso com o 1 podem ligar essa regra de casa no rolador.','After a roll, “Reroll” rolls the same pool again when a power allows it, and the log marks it. Tables where 1s do not cancel successes can turn that house rule on in the roller.'],
+  ['Quando o Mestre pede uma rolagem, ele vê a resposta de cada jogador lado a lado. O Mestre também pode travar a aba Construção das fichas durante a sessão.','When the GM asks for a roll, they see each player’s answer side by side. The GM can also lock the sheets’ Build tab during the session.']]],
  ['2026-12-06T20:24',['Antes de beber, veja o que muda','See what changes before you drink'],[
   ['O diálogo de beber a próxima poção mostra a nova Integridade, a nova Espiritualidade e as habilidades da Sequência antes de você confirmar.','The drink-the-next-potion dialog shows the new Integrity, the new Spirituality and the Sequence abilities before you confirm.'],
   ['Da Sequência 3 em diante, a aba Construção ganha um campo para o nome honorífico, com o lembrete do que acontece quando ele é dito.','From Sequence 3 on, the Build tab has a field for the honorific name, with a reminder of what happens when it is spoken.']]],

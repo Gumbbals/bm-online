@@ -1,26 +1,14 @@
 {
  "total": {
-  "pass": 71,
+  "pass": 115,
   "fail": 0
  },
  "suites": [
   {
-   "suite": "marcos do personagem",
-   "pass": 7,
-   "fail": 0,
-   "s": 6
-  },
-  {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 11
-  },
-  {
-   "suite": "impressão 9 pt",
-   "pass": 1,
-   "fail": 0,
-   "s": 3
+   "s": 12
   },
   {
    "suite": "não regredir",
@@ -29,28 +17,52 @@
    "s": 13
   },
   {
+   "suite": "impressão 9 pt",
+   "pass": 1,
+   "fail": 0,
+   "s": 3
+  },
+  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
    "s": 10
   },
   {
-   "suite": "Diário automático",
-   "pass": 9,
-   "fail": 0,
-   "s": 11
-  },
-  {
-   "suite": "condições e digestão",
-   "pass": 11,
+   "suite": "rolador e armazenamento",
+   "pass": 22,
    "fail": 0,
    "s": 15
   },
   {
-   "suite": "Caminhos de 9 a 0",
+   "suite": "ficha segura",
+   "pass": 25,
+   "fail": 0,
+   "s": 22
+  },
+  {
+   "suite": "pedido de rolagem",
    "pass": 10,
    "fail": 0,
-   "s": 24
+   "s": 41
+  },
+  {
+   "suite": "rolar de novo e regra do 1",
+   "pass": 6,
+   "fail": 0,
+   "s": 5
+  },
+  {
+   "suite": "cobertura, mira e ações",
+   "pass": 14,
+   "fail": 0,
+   "s": 42
+  },
+  {
+   "suite": "trava do Mestre",
+   "pass": 4,
+   "fail": 0,
+   "s": 22
   }
  ],
  "falhas": []

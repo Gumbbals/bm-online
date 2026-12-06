@@ -185,9 +185,15 @@ put('Feito (bm-v88)',[84],'Cartão de Habilidades mostra as paradas comuns já s
 put('Feito (bm-v89)',[241,242,243],'Teste que abre os 22 Caminhos da Sequência 9 à 0 e confere Integridade e Espiritualidade contra a tabela do Caminho e que os tetos de atributo não diminuem (t_v123.py).')
 put('Feito (bm-v89)',[141],'Campo de nome honorífico da Sequência 3 em diante, com a regra de invocação (cap. 6) e o gatilho de Estabilidade (cap. 9) (t_v123.py).')
 put('Feito (bm-v89)',[124],'O diálogo de beber mostra antes o que muda: Integridade, Espiritualidade e as habilidades da Sequência (t_v123.py).')
+put('Feito (bm-v90)',[428],'Rolar de novo a mesma parada quando um poder permite, marcada como refeita no registro (t_v124.py).')
+put('Feito (bm-v90)',[467],'Regra de casa “o 1 não anula sucesso”, avisada no resultado (t_v124.py).')
+put('Feito (bm-v90)',[432],'Pedido de rolagem: o Mestre vê a última resposta de cada jogador lado a lado (t_v114.py).')
+put('Feito (bm-v90)',[388],'O Mestre trava a aba Construção das fichas da campanha durante a sessão; a trava não fica salva na ficha (t_v125.py).')
+put('Feito (bm-v90)',[269],'Iniciativa (Destreza + Iniciativa) rolada no modo Combate da ficha vai para o registro da campanha como as outras rolagens (t_v117.py, t_v114.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 386:'Campanha: cada ficha da mesa mostra Integridade, Espiritualidade e Determinação resumidas (miniStats)',
  125:'Ficha: “Desfazer a última poção” (S.prev) desfaz o avanço a qualquer momento, sem prazo',
  142:'Ficha, cartão da Forma Mítica: Autoridades do Caminho listadas na Sequência 3 a 0 com alcance, usos, custo e a regra do cap. 5',
  111:'Ficha: Espiritualidade e Integridade são derivadas do Caminho a cada desenho (D()), então trocar de Caminho na criação já recalcula',
@@ -271,7 +277,7 @@ JF={
 for n,e in JF.items():
   if n not in S:S[n]=('Já feito',e)
 # ---------- Descartado / fora do código ----------
-D={119:'Mede tempo por passo: conta como rastreio; restrição "nenhum rastreador"',222:'Ler campos de PDF exige pdf.js (~400 KB) só para importar',847:'Vídeo precisa ser gravado pelo dono, fora do site',964:'App Check usa reCAPTCHA de terceiros; conflita com "sem captcha" e "sem rastreador"',
+D={394:'O Mestre não edita a ficha do jogador: a regra do Firestore só deixa o dono escrever, então não há edição do Mestre para avisar',119:'Mede tempo por passo: conta como rastreio; restrição "nenhum rastreador"',222:'Ler campos de PDF exige pdf.js (~400 KB) só para importar',847:'Vídeo precisa ser gravado pelo dono, fora do site',964:'App Check usa reCAPTCHA de terceiros; conflita com "sem captcha" e "sem rastreador"',
    996:'Organização da comunidade, não é código',999:'Processo do dono (revisão trimestral)',1000:'Regra de triagem, aplicada a todos os itens',948:'Evento da comunidade, organizado no Discord',949:'Agenda da comunidade, organizada no Discord'}
 for n,e in D.items():S[n]=('Descartado',e)
 # Itens G: decididos em 05/12/2026 (ver docs/decisoes-G.md)

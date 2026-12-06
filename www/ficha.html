@@ -706,6 +706,7 @@ function play(d){
   <div class="f2"><div><label for="rcv">Target protection (Ch. 8)</label><select id="rcv" data-rs2="_cv">${Object.entries(CVR).map(([k,v])=>`<option value="${k}" ${(S._cv||'')===k?'selected':''}>${v[0]}</option>`).join('')}</select></div>
   <div style="align-self:end"><label><input type="checkbox" data-ck="_aim" ${S._aim?'checked':''}> Aimed last turn (+2 dice, ranged attack)</label></div></div>
   <label><input type="checkbox" id="rdet"> Spend 1 Determination (+1 automatic success)</label>
+  <label><input type="checkbox" data-ck="h1" ${S.h1?'checked':''}> House rule: 1s do not cancel successes</label>
   <label><input type="checkbox" data-ck="_xon" ${S._xon?'checked':''}> Extended roll: add each roll's successes toward a goal</label>
   ${S._xon?`<div class="row xrow"><span class="n">Goal</span><select data-rs2="_xg" aria-label="Extended roll goal">${[3,4,5,6,7,8,10,12,15,20].map(n=>`<option ${n===(+S._xg||5)?'selected':''}>${n}</option>`).join('')}</select><span class="v" id="xacc">${S._xa||0}/${+S._xg||5}</span><button data-act="xreset">Start over</button></div>`:''}
   <div class="u-row u-mt10"><button class="pri" data-act="roll">Roll</button>${d.pts?`<button data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
@@ -791,8 +792,8 @@ function render(){rungLog();
  }catch(e){console.error(e);$('#v'+v).innerHTML=`<div class="card span"><h2>Something on this tab could not be calculated</h2><p>Your data is saved. Try another tab, or use “Copy sheet code” and report the problem with it.</p><p class="sm">${esc(String(e&&e.message||e).slice(0,160))}</p></div>`}
  if(v!=='print')foldCards($('#v'+v),v);
  vitals(d);
- document.documentElement.classList.toggle('locked',!!S._lock);{const lb=$('#lockb');if(lb)lb.setAttribute('aria-pressed',String(!!S._lock))}
- if(S._lock&&v==='build'){const n=document.createElement('p');n.className='warn lockn';n.textContent='The build is locked while you play. Use “Lock build” again to edit.';$('#vbuild').prepend(n);$('#vbuild').querySelectorAll('input,select,textarea,button').forEach(x=>{if(!x.closest('.lockok'))x.disabled=true})}
+ const gmL=!!window.BM_gmLock;document.documentElement.classList.toggle('locked',!!S._lock||gmL);{const lb=$('#lockb');if(lb){lb.setAttribute('aria-pressed',String(!!S._lock||gmL));lb.disabled=gmL}}
+ if((S._lock||gmL)&&v==='build'){const n=document.createElement('p');n.className='warn lockn';n.textContent=gmL?'The GM locked the Build tab during the session.':'The build is locked while you play. Use “Lock build” again to edit.';$('#vbuild').prepend(n);$('#vbuild').querySelectorAll('input,select,textarea,button').forEach(x=>{if(!x.closest('.lockok'))x.disabled=true})}
  save();
 }
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
@@ -843,8 +844,10 @@ function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<
   if(t==='L'){j=S.dmg.indexOf('B');if(j<0)j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   S.log.unshift('☠ Aggravated damage past full Integrity: the character dies.');break}}
 function roll(pool,diff,target,auto,label,form,my){
+ roll.last=[pool,diff,target,auto,label,form,my];
+ // item 467: regra de casa em que o 1 não anula sucesso (S.h1); a Falha Catastrófica continua sendo nenhum sucesso com algum 1
  const dice=d10s(pool);let s=0,ones=0;
- dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});const net=s+auto;
+ dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){if(!S.h1)s--;ones++}});const net=s+auto;
  S.sst=S.sst||{n:0,s:0,c:0};S.sst.n++;S.sst.s+=Math.max(0,net);if(net<=0&&ones)S.sst.c++;
  try{if(localStorage.getItem('bm-vib')==='1'&&navigator.vibrate)navigator.vibrate(25)}catch(e){}
  {const st=document.querySelector('.sstat');if(st)st.dataset.stale='1'}
@@ -852,7 +855,7 @@ function roll(pool,diff,target,auto,label,form,my){
  // Dados Míticos (item 427): os últimos dados da parada levam a cor da Forma; como os dados são independentes, quais são os míticos não muda o resultado.
  const myk=Math.min(dice.length,Math.max(0,my||0));
  $('#out').innerHTML=`<div class="dice">${dice.map((x,i)=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}${i>=dice.length-myk?' my':''}"${i>=dice.length-myk?' title="Mythic die"':''}>${x}</span>`).join('')}</div>${myk?`<div class="sm myl">${myk} Mythic ${myk===1?'die':'dice'} from the Form</div>`:''}
-  <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}`;
+  <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
  S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);save();
  const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');
@@ -1627,6 +1630,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='newscene'){S.auu=0;S.rev1=false;render();return}
  if(act==='addw'){const w=WPN[+$('#wadd').value];S.inv.push({n:w[0],q:1,s:w[2],w:+$('#wadd').value});render();return}
  if((act==='roll'||act==='seqroll')&&(S.cnd||{}).Paralyzed){$('#out').innerHTML='<p class="warn">Paralyzed: no actions at all, not even reactive, until a Stamina roll against the effect frees you (Ch. 8).</p>';return}
+ if(act==='reroll'&&roll.last){const L=roll.last.slice();L[3]=0;L[4]=String(L[4]).replace(/ · reroll$/,'')+' · reroll';roll(...L);return}
  if(act==='roll'){const a=$('#ra').value,ab=$('#rb').value,cat=ab?Object.keys(ABIL).find(k=>ABIL[k].includes(ab)):'';
   let diff=+$('#rd').value,note='';const lv=ab?S.abil[ab]:0;
   if(ab&&lv===0&&cat==='Skills'){diff=Math.min(10,diff+1);note=' (untrained skill +1)'}
@@ -1774,6 +1778,8 @@ fitDmg();render();
    render();lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
+  // item 388: o Mestre trava a Construção durante a sessão (campo lockB da campanha); não fica salvo na ficha
+  if(m.bmGmLock!==undefined){window.BM_gmLock=!!m.bmGmLock;render()}
   // Pedido de rolagem do Mestre (itens 389 e 621): abre o rolador com a parada pedida e rola
   if(m.bmRoll&&typeof m.bmRoll==='object'){const q=m.bmRoll;if(location.hash!=='#play')location.hash='#play';render();
    setTimeout(()=>{const set=(id,v)=>{const x=document.getElementById(id);if(x&&v!=null&&[...x.options].some(o=>o.value===String(v))){x.value=String(v);x.dispatchEvent(new Event('change',{bubbles:true}))}};

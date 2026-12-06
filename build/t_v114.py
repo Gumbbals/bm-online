@@ -25,7 +25,9 @@ with sync_playwright() as p:
     pg.click('#cnb [data-rqroll]');pg.wait_for_timeout(1500)
     out=fr.locator('#out').inner_text() if fr.locator('#out').count() else ''
     ok(('7' in out) and (W[1] in out or 'Perception' in out),f'[{lang}] um clique rola a parada pedida na ficha',out[:120])
-    login('u_qg','Mestre');pg.goto(B+'index.html#/campanha/'+r['id']);pg.wait_for_selector('#rqx',timeout=15000);pg.click('#rqx');pg.wait_for_timeout(800)
+    login('u_qg','Mestre');pg.goto(B+'index.html#/campanha/'+r['id']);pg.wait_for_selector('#rqx',timeout=15000);pg.wait_for_timeout(1500)
+    rt=pg.locator('#rqres').inner_text();ok('Audrey Hall' in rt and '7' in rt,f'[{lang}] o Mestre vê as respostas ao pedido lado a lado (432)',rt[:120])
+    pg.click('#rqx');pg.wait_for_timeout(800)
     login('u_qp','Jogadora');pg.goto(B+'index.html#/campanha/'+r['id']);pg.wait_for_timeout(1500);ok(pg.locator('.creq').count()==0,f'[{lang}] encerrar o pedido tira o aviso')
     ok(not errs,f'[{lang}] sem erros',errs[:2]);c.close()
   b.close()

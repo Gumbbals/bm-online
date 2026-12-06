@@ -28,7 +28,10 @@ with sync_playwright() as p:
   pg.select_option('#rsq','4');pg.locator('[data-act="seqroll"]').last.click();pg.wait_for_timeout(300)
   ok('difficulty 4' in pg.locator('#out').inner_text(),'efeito de Sequência já passada: dificuldade 4')
   q=b.new_page();q.on('pageerror',lambda e:errs.append(str(e)));load(q,'pt',{'_qm':'c'});q.click('.cact summary')
-  t=q.locator('.cact').inner_text()
+  for _ in range(40):
+    t=q.locator('.cact').inner_text()
+    if 'Opposed' not in t and 'meters' not in t and 'Agarrar' in t:break
+    q.wait_for_timeout(250)
   ok('Opposed' not in t and 'meters' not in t and 'Agarrar' in t and '1,5 metro' in t,'[pt] ações traduzidas',t[:80])
   ok('Cobertura Parcial' in q.locator('#rcv').inner_text(),'[pt] proteção do alvo traduzida')
   q.set_viewport_size({'width':360,'height':800});q.wait_for_timeout(200);ok(q.evaluate("document.documentElement.scrollWidth<=innerWidth"),'360 px sem rolagem lateral')

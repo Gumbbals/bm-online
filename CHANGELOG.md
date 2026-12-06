@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v90 (2026-12-06)
+
+- Ficha, rolador: “Rolar de novo” (`roll.last`, ação `reroll`) (428) e regra de casa do 1 (`S.h1`) (467).
+- Campanha: respostas ao pedido de rolagem lado a lado para o Mestre (`rqRes`, `.rqgrid`) (432).
+- Campanha: trava da Construção durante a sessão (`lockB` na campanha → `bmGmLock` em `build/bridge.js` → `window.BM_gmLock`) (388).
+- `build/t_v124.py`, `t_v125.py`; `t_v114.py` confere as respostas.
+
 ## bm-v89 (2026-12-06)
 
 - Ficha: nome honorífico (`S.hon`, `authCard`) da Sequência 3 em diante (141).
