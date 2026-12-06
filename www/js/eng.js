@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-09T04:00',['A conta dos pontos na Construção','The points math on the Build tab'],[
+  ['Ficha, Construção: uma linha mostra onde foram os pontos de customização (Determinação, Antecedentes, Atributos, Habilidades, Sequência, Vantagens) e quanto os Defeitos devolveram.','Sheet, Build: one line shows where the customization points went (Determination, Backgrounds, Attributes, Abilities, Sequence, Advantages) and how much Flaws gave back.']]],
  ['2026-12-09T03:00',['Estatística da sessão e vibração ao rolar','Session stats and vibration on roll'],[
   ['Ficha, aba Jogo: estatística da sessão (rolagens, média de sucessos, Falhas Catastróficas), escondida até você abrir; zera no Interlúdio.','Sheet, Play tab: session stats (rolls, average successes, Catastrophic Failures), hidden until you open it; resets at the Interlude.'],
   ['Vibração curta ao rolar, no celular, desligada por padrão.','A short vibration on roll, on phones, off by default.']]],

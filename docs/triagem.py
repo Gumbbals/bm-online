@@ -150,6 +150,7 @@ put('Feito (bm-v63)',[5],'Versão dos livros no rodapé, com link para as Errata
 put('Feito (bm-v63)',[919],'Toda arte registrada no índice com crédito, conferida em todo release e no CI')
 put('Feito (bm-v64)',[456],'Estatística simples da sessão, escondida por padrão')
 put('Feito (bm-v64)',[898],'Vibração curta opcional ao rolar')
+put('Feito (bm-v65)',[110],'Conta dos pontos de customização por categoria na Construção')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -176,6 +177,9 @@ JF={
  48:'Tour de boas-vindas só na primeira visita, com passos e botão Pular (x.js tour)',
  640:'Modo sessão do painel esconde o menu, amplia os números e mantém a tela acesa: serve para o segundo monitor',
  820:'O site não usa captcha em nenhum fluxo',
+ 99:'Defeitos devolvem no máximo 7 pontos, já somados ao selo de customização restante',
+ 274:'Ficha, aba Jogo: botão Defender (Destreza + Esquiva + escudo) rola a defesa com os modificadores e a penalidade de ferimento',
+ 283:'Ficha, aba Jogo: ataque calcula os dados de dano pelos sucessos e pela arma, desconta Armadura e diz os níveis e o tipo de dano',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

@@ -97,7 +97,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 96,"Grande Antigo como opção de campanha, nunca na criação comum.",Criação guiada (61–120),Caminho e Sequência,A fazer,4,
 97,Vantagens e Defeitos filtrados pelo que faz sentido para a Sequência escolhida.,Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
 98,"Mostrar o efeito mecânico de cada Vantagem ao passar o mouse, sem abrir outra página.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
-99,"Limite de pontos de Defeito aplicado, com o saldo atualizado na hora.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
+99,"Limite de pontos de Defeito aplicado, com o saldo atualizado na hora.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",Já feito,,"Defeitos devolvem no máximo 7 pontos, já somados ao selo de customização restante"
 100,"Kits iniciais por profissão (detetive, médico, marinheiro, professor) que o jogador pode aceitar ou editar.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
 101,"Dinheiro inicial em libras, sólidos e pence, com a conversão de Loen.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
 102,"Ingredientes da poção da Sequência atual listados como ""o que você bebeu"", só como lembrança.",Criação guiada (61–120),"Vantagens, Defeitos e equipamento inicial",A fazer,4,
@@ -108,7 +108,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 107,"Glossário inline: termos sublinhados (Sequência, Digestão, Atuação) abrem uma definição curta.",Criação guiada (61–120),Ajuda durante a criação,A fazer,4,
 108,"Modo para o Mestre criar NPCs rápido, pulando conceito e vantagens.",Criação guiada (61–120),Ajuda durante a criação,A fazer,4,
 109,Impedir dois personagens com o mesmo nome na mesma conta sem um aviso.,Criação guiada (61–120),Detalhes que evitam erro,Feito (bm-v51),,Aviso de nome repetido no último passo da criação guiada
-110,"Validar que a soma de Habilidades bate com a regra antes de salvar, e mostrar a conta.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
+110,"Validar que a soma de Habilidades bate com a regra antes de salvar, e mostrar a conta.",Criação guiada (61–120),Detalhes que evitam erro,Feito (bm-v65),,Conta dos pontos de customização por categoria na Construção
 111,Recalcular Espiritualidade e Integridade se o jogador voltar e trocar o Caminho.,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 112,"Limpar habilidades de outro Caminho quando o jogador troca de Caminho no passo 4, avisando o que saiu.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 113,"Guardar a escolha de ""por que este Caminho"" no Diário automaticamente, como primeira entrada.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
@@ -272,7 +272,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 271,Contador de rodadas local para quem joga sem campanha online.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
 272,"Resistir com Determinação máxima efetiva com um botão próprio, já mostrando a parada.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Resistir com Determinação máxima efetiva
 273,"Determinação temporária separada da máxima, com barra própria.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Determinação temporária
-274,"Defesa e Esquiva calculadas e visíveis, sem precisar procurar na Construção.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+274,"Defesa e Esquiva calculadas e visíveis, sem precisar procurar na Construção.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,"Ficha, aba Jogo: botão Defender (Destreza + Esquiva + escudo) rola a defesa com os modificadores e a penalidade de ferimento"
 275,Teste oposto: botão que gera a rolagem e pede o número de sucessos do oponente.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 276,Teste estendido com contador de sucessos acumulados e meta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 277,"Ações de combate comuns (agarrar, desarmar, mirar) com a regra de uma linha e o modificador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
@@ -281,7 +281,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 280,Reação gasta marcada até a próxima rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 281,Lembrete de Falha Catastrófica explicando o que acontece na regra quando ela sai.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Rolador explica a Falha Catastrófica (catNote)
 282,Contador de munição visível no ataque rápido.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
-283,Dano causado calculado a partir dos sucessos e do tipo da arma.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+283,Dano causado calculado a partir dos sucessos e do tipo da arma.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,"Ficha, aba Jogo: ataque calcula os dados de dano pelos sucessos e pela arma, desconta Armadura e diz os níveis e o tipo de dano"
 284,Mostrar só o que importa em combate quando o modo combate está ligado.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 285,"Modo exploração com Percepção, Investigação e Furtividade à mão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 286,"Modo social com Lábia, Expressão, Intimidação e Etiqueta à mão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,

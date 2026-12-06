@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v65 (2026-12-09)
+
+- Ficha, Construção: linha "Gastos" com `D().spent` por categoria e `disR` (Defeitos, até 7), a mesma conta do selo "Customização restante".
+- `build/t_v95.py`.
+
 ## bm-v64 (2026-12-09)
 
 - Ficha: `S.sst` conta rolagens, sucessos e Falhas Catastróficas da sessão; `<details>` fechado no card da sessão, atualizado ao abrir; zera no Interlúdio.

@@ -451,6 +451,7 @@ function build(d){
  <div class="card"><h2>Table and concept</h2>
   <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
   <div><label for="pl">Player</label><input type="text" id="pl" data-tx="player" value="${esc(S.player)}"></div></div>
+  <div class="sm spentl">Spent: Determination ${d.spent.Determination} · Backgrounds ${d.spent.Backgrounds} · Attributes ${d.spent.Attributes} · Abilities ${d.spent.Abilities} · Sequence ${d.spent.Sequence} · Advantages ${d.spent.Advantages} · Flaws +${d.disR}</div>
   <div class="sm">${d.T.cu} customization points · ${d.T.bg} background points · ${d.T.sp} Sequence Point${d.T.sp===1?'':'s'} granted.</div>
   <label for="c1">Who they are</label><input type="text" id="c1" data-tx="who" value="${esc(S.who)}" placeholder="e.g. a private detective in Tingen, a sailor from Bayam">
   <label for="c2">What they want</label><input type="text" id="c2" data-tx="want" value="${esc(S.want)}">

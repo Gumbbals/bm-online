@@ -1,20 +1,26 @@
 {
  "total": {
-  "pass": 14,
+  "pass": 13,
   "fail": 0
  },
  "suites": [
   {
-   "suite": "lembrete de Atuação",
-   "pass": 5,
+   "suite": "criação com vários caminhos",
+   "pass": 6,
    "fail": 0,
-   "s": 9
+   "s": 31
   },
   {
-   "suite": "estatística e vibração",
-   "pass": 9,
+   "suite": "conta dos pontos",
+   "pass": 3,
    "fail": 0,
-   "s": 13
+   "s": 7
+  },
+  {
+   "suite": "distribuição sugerida",
+   "pass": 4,
+   "fail": 0,
+   "s": 78
   }
  ],
  "falhas": []
