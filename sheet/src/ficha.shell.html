@@ -86,7 +86,7 @@ label{display:block;font-size:var(--bm-fs-sm);color:var(--soft);margin:8px 0 3px
 </header>
 <div class="strip"><div class="wrap">
   <nav class="tabs"><a href="#build" id="tb" aria-keyshortcuts="1">Build</a><a href="#play" id="tp" aria-keyshortcuts="2">Play</a><a href="#gear" id="tg" aria-keyshortcuts="3">Gear</a><a href="#mystic" id="tm" aria-keyshortcuts="4">Mysticism</a><a href="#journal" id="tj" aria-keyshortcuts="5">Journal</a><a href="#print" id="tq" aria-keyshortcuts="6">Print</a></nav>
-  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button data-act="bigv" id="bigvb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)">Big numbers</button><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
+  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button data-act="bigv" id="bigvb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)">Big numbers</button><button data-act="bigb" id="bigbb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)" title="Larger buttons for a tablet on the table">Large buttons</button><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
 </div></div>
 <h1 class="vh">Character sheet</h1>
 <main class="wrap">
@@ -255,6 +255,7 @@ function build(d){
   <label for="c2">What they want</label><input type="text" id="c2" data-tx="want" value="${esc(S.want)}">
   <label for="c3">What stops them</label><input type="text" id="c3" data-tx="stops" value="${esc(S.stops)}">
   <label for="c5">Where they come from (optional)</label><select id="c5" data-sel="origin"><option value="">Not declared</option>${['Loen','Intis','Feysac','Feynapotter','Lenburg','Masin','Segar','Rorsted Archipelago','Southern Continent','Other origin'].map(f=>`<option value="${f}" ${S.origin===f?'selected':''}>${f}</option>`).join('')}</select>
+  <div class="u-row u-mt8 tintrow"><label for="c6">Sheet color (details only)</label><input type="color" id="c6" data-sel="tint" value="${/^#[0-9a-f]{6}$/i.test(S.tint||'')?S.tint:'#c9a24a'}">${S.tint?'<button data-act="tintoff">Default color</button>':''}</div>
   <label for="c4">Faith (optional)</label><select id="c4" data-sel="faith"><option value="">No faith or not declared</option>${['Evernight Goddess','Lord of Storms','God of Steam and Machinery','Earth Mother','Eternal Blazing Sun','God of Knowledge and Wisdom','God of Combat','Other faith'].map(f=>`<option value="${f}" ${S.faith===f?'selected':''}>${f}</option>`).join('')}</select>
  </div>
  <div class="card"><h2>Archetype and Determination</h2>
@@ -460,12 +461,20 @@ function render(){rungLog();
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('sstat')&&t.open&&t.dataset.stale){render();const n=document.querySelector('.sstat');if(n)n.open=true}},true);
 let _pv=null;
+try{if(localStorage.getItem('bm-bigb')==='1'){document.documentElement.classList.add('bigb');setTimeout(()=>{const bb=document.getElementById('bigbb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
+// Papel da impressão: A4 (padrão) ou Carta; a regra @page é trocada por uma <style> própria.
+function paper(v){let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.appendChild(st)}st.textContent=v==='letter'?'@page{size:letter;margin:0.5in}':'@page{size:A4;margin:12mm}'}
+try{paper(localStorage.getItem('bm-paper')||'a4')}catch(e){paper('a4')}
 try{if(localStorage.getItem('bm-big')==='1'){document.documentElement.classList.add('bigv');setTimeout(()=>{const bb=document.getElementById('bigvb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
 // Descidas na Escada: compara com o degrau da última renderização (S._rp) e guarda o motivo em S.rgl (até 20).
 function rungLog(){const r=S.rung||0,lg=(S.log&&S.log[0])||'';if(S._rp===undefined){S._rp=r;S._rl=lg;return}
  if(r>S._rp)S.rgl=[{r,w:lg&&lg!==S._rl?lg:'Changed by hand',at:Date.now()},...(S.rgl||[])].slice(0,20);S._rp=r;S._rl=lg}
+// Condições ativas no cabeçalho fixo: as marcadas em Condições, Exaustão e os estados físicos.
+function cdTags(){const c=S.cnd||{},on=[...PHYS,...MENT].filter(x=>c[x[0]]).map(x=>x[0]);if(S.exh)on.push('Exhaustion '+S.exh);const P2=S.pst||{};if(P2.po)on.push('Poisoned');if(P2.si)on.push('Sick');
+ return on.length?`<span class="cdtags">${on.map(x=>`<span class="cdtag">${esc(x)}</span>`).join('')}</span>`:''}
 function vitals(d){const vt=$('#vit');const sp=S.spi??d.spiM,de=M(d).eff;
- if(vt)vt.innerHTML=`<b class="vn">${esc(S.name||'—')}</b><span data-v="int">Integrity <b>${d.free}/${d.integ}</b></span>${d.spiM?`<span data-v="spi">Spirituality <b>${sp}/${d.spiM}</b></span>`:''}<span data-v="det">Determination <b>${S.detT}/${de}</b></span>${S.svis?'<span class="svtag">Spirit Vision active</span>':''}`;
+ if(vt)vt.innerHTML=`<b class="vn">${esc(S.name||'—')}</b><span data-v="int">Integrity <b>${d.free}/${d.integ}</b></span>${d.spiM?`<span data-v="spi">Spirituality <b>${sp}/${d.spiM}</b></span>`:''}<span data-v="det">Determination <b>${S.detT}/${de}</b></span>${S.svis?'<span class="svtag">Spirit Vision active</span>':''}${cdTags()}`;
+ document.documentElement.style.setProperty('--tint',/^#[0-9a-f]{6}$/i.test(S.tint||'')?S.tint:'');
  const cur={int:d.free,spi:sp,det:S.detT},pv=_pv;_pv=cur;if(!pv)return;
  Object.keys(cur).forEach(k=>{if(pv[k]!==cur[k])document.querySelectorAll(`[data-v="${k}"]`).forEach(e=>{e.classList.remove('chg');void e.offsetWidth;e.classList.add('chg')})})}
 try{const hd=document.querySelector('header');if(hd&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const st=document.querySelector('.strip');if(st)st.classList.toggle('stuck',!es[0].isIntersecting)}).observe(hd)}catch(e){}
@@ -696,7 +705,7 @@ function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.value
   <h3 class="u-mt8">Gear</h3><div class="sm u-ink">${lsd(S.cash||0)}${(S.inv||[]).length?' · '+S.inv.map(x=>esc(x.n)+((+x.q||1)>1?' ×'+x.q:'')).join(', '):''}${S.gear?' · '+esc(S.gear):''}</div>
   ${(S.art||[]).length?`<h3 class="u-mt8">Sealed Artifacts</h3><div class="sm u-ink">${S.art.map(x=>`${esc(x.n)} (Grade ${x.g}, Seq. ${x.q}) · Protocol: ${esc(x.p||'—')}`).join('<br>')}</div>`:''}
   ${S.bonds?`<h3 class="u-mt8">Bonds</h3><div class="sm u-ink">${esc(S.bonds)}</div>`:''}
-  <div class="noprint u-mt14 u-flex"><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
+  <div class="noprint u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
 function interludeDlg(d){const m=M(d);
  overlay(`<h2>Interlude · session ${S.sess||1}</h2>
   ${(()=>{const n=(S.actl||[]).filter(a=>a&&a.at>(S._lint||0)).length;return n?`<p class="sm">Actings recorded this session: ${n}.</p>`:'<p class="sm">No acting recorded this session. Did you act out your role? Note it in the Acting log, on the Advancement card.</p>'})()}
@@ -1077,6 +1086,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
  if(act==='svis'){S.svis=!S.svis;S.log.unshift(S.svis?'Spirit Vision on.':'Spirit Vision off.');render();return}
+ if(act==='bigb'){let on=false;try{on=localStorage.getItem('bm-bigb')!=='1';localStorage.setItem('bm-bigb',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigb',on);const bb=$('#bigbb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
+ if(act==='tintoff'){delete S.tint;render();return}
  if(act==='bigv'){let on=false;try{on=localStorage.getItem('bm-big')!=='1';localStorage.setItem('bm-big',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigv',on);const bb=$('#bigvb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='addact'){const i=$('#actn'),v=(i&&i.value||'').trim();if(!v){if(i)i.focus();return}S.actl=S.actl||[];S.actl.unshift({t:v.slice(0,160),at:Date.now(),ok:false});S.actl=S.actl.slice(0,40);render();return}
  if(act==='addorg'){S.org=S.org||[];S.org.push({n:'',c:'',s:''});render();return}
@@ -1268,6 +1279,7 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
  if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
  if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
+ if(t.id==='pps'){try{localStorage.setItem('bm-paper',t.value)}catch(e){}paper(t.value);return}
  if(t.id==='vibck'){try{localStorage.setItem('bm-vib',t.checked?'1':'0')}catch(e){}return}
  if(ds.actok!==undefined){const x=(S.actl||[])[+ds.actok];if(x){x.ok=t.checked;save()}return}
  if(ds.ck){S[ds.ck]=t.checked;render()}

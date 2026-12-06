@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v69 (2026-12-09)
+
+- Ficha: condições ativas, Exaustão, Envenenado e Doente como etiquetas em `#vit` (364); botão “Botões grandes” (`bm-bigb`, classe `bigb`, 48 px) para tablet (362); papel A4 ou Carta na aba Imprimir (`bm-paper`, `<style id="pgsz">`) (192); cor da ficha `S.tint` só nos detalhes (nome, faixa e títulos) (211).
+- CLS medido abaixo de 0,1 em 390 e 1280 px nas páginas principais e guardado em teste (876). Imagens já tinham `width`/`height` e `loading="lazy"` (871, 872).
+- `build/t_v99.py`.
+
 ## bm-v68 (2026-12-09)
 
 - Ficha, rolador: linha `.fml` com a conta da parada (itens 450 e 464); teste oposto `S._ro` com resultado líquido (275, 429); teste estendido `S._xon`/`S._xg`/`S._xa` com meta e recomeço (276, 430). Empate e Falha Catastrófica no estendido ficam com o Narrador.

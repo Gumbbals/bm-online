@@ -190,7 +190,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 189,Fixar uma entrada no topo.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 190,Rascunho que salva sozinho enquanto o jogador escreve durante a sessão.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Diário salva a cada tecla (data-iv)
 191,Pré-visualização exata da página antes de imprimir.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Já feito,,Aba Imprimir com prévia
-192,"Escolha entre A4 e Carta, com margens corretas para cada um.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
+192,"Escolha entre A4 e Carta, com margens corretas para cada um.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Feito (bm-v69),,"Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py)."
 193,"Versão de impressão sem fundo escuro, para economizar tinta.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,Já feito,,Impressão em fundo branco (@media print)
 194,"Versão ""ficha em branco"" para quem joga no papel.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 195,"Imprimir só a página de habilidades da Sequência atual, para levar à mesa.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
@@ -209,7 +209,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 208,"Salvar em segundo plano com indicador discreto ""salvo há 3 s"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
 209,"Desfazer e refazer na ficha inteira (Ctrl+Z), guardando as últimas 20 ações.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
 210,"Bloquear a ficha em modo leitura durante o jogo, para não mudar atributos sem querer.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
-211,"Campo de cor da ficha por personagem, aplicada só em detalhes.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+211,"Campo de cor da ficha por personagem, aplicada só em detalhes.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v69),,"Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py)."
 212,"Mostrar o símbolo do Caminho como marca d'água leve no fundo, desligável.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 213,"Ordem dos blocos personalizável na aba Jogo, guardada por ficha.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 214,"Recolher blocos que o jogador não usa (Diário, contatos).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v51),,"Blocos da ficha recolhíveis, lembrados no aparelho"
@@ -360,9 +360,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 359,"Regras de casa da campanha sobrepostas às do livro, mostradas com selo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 360,Testes automatizados de cada regra (Playwright) para não regredir.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 361,"Números grandes para Integridade e Espiritualidade, legíveis do outro lado da mesa.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v57),,"Botão ""Números grandes"" na ficha"
-362,"Modo ""tablet na mesa"" com botões maiores.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
+362,"Modo ""tablet na mesa"" com botões maiores.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v69),,"Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py)."
 363,Cores por tipo de dano consistentes no site inteiro.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
-364,Ícones de condição no cabeçalho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
+364,Ícones de condição no cabeçalho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v69),,"Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py)."
 365,"Destaque suave quando um valor muda, por meio segundo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v52),,"Destaque de meio segundo quando Integridade, Espiritualidade ou Determinação mudam"
 366,Sem animações longas: no máximo 200 ms.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v61),,Transições e entrada de páginas em até 200 ms (efeitos disparados pela pessoa mantêm a duração)
 367,Habilidades com nome no idioma escolhido e o nome oficial do outro idioma em letra pequena.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
@@ -869,12 +869,12 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 868,Cache longo com nome de arquivo por hash e cache curto no HTML.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 869,`preload` só da fonte do título e do CSS crítico.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,preload de fontes
 870,`font-display: swap` em todas as fontes.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,font-display:swap nas fontes
-871,Imagens em WebP ou AVIF com `width` e `height` para não pular o layout.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
-872,Carregamento preguiçoso das artes abaixo da dobra.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
+871,Imagens em WebP ou AVIF com `width` e `height` para não pular o layout.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,"Imagens com width e height em todo o site (x.js art(), eng.js galeria, app.js ícones)."
+872,Carregamento preguiçoso das artes abaixo da dobra.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,"Artes abaixo da dobra com loading=""lazy"" e decoding=""async""; só o herói usa fetchpriority=""high""."
 873,Firebase carregado só quando a pessoa entra na conta ou abre uma campanha.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,Já feito,,Firebase sob demanda (t_lazyfb.py)
 874,"Importar só os módulos do Firebase usados (Auth, Firestore), não o pacote completo em `vendor/firebase.js`.","Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 875,Código do painel do Mestre fora do pacote do jogador.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
-876,"CLS abaixo de 0,1, com espaço reservado para banners e imagens.","Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
+876,"CLS abaixo de 0,1, com espaço reservado para banners e imagens.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Feito (bm-v69),,"Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py)."
 877,INP abaixo de 200 ms ao marcar dano e rolar.,"Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,
 878,"Orçamento de peso por rota verificado no build, falhando se passar.","Desempenho, offline, mobile e visual (861–940)",Desempenho,Feito (bm-v38),,Orçamento de peso por arquivo no teste de dados
 879,"Medição de desempenho real (Web Vitals) anônima, sem rastreador de terceiros.","Desempenho, offline, mobile e visual (861–940)",Desempenho,A fazer,1,

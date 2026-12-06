@@ -242,3 +242,10 @@ header{overflow-x:clip}
 .fml{margin-top:4px;font-variant-numeric:tabular-nums}.fml span{white-space:nowrap}
 .opp{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--gold,#c9a24a);background:rgba(201,162,74,.08)}
 .xrow select{width:auto}.rxrow label{margin:0}.rxrow:has(input:checked) label{color:var(--gold,#c9a24a);font-weight:600}
+/* v69: condições no cabeçalho, botões grandes, cor da ficha */
+.cdtags{display:inline-flex;flex-wrap:wrap;gap:4px}.cdtag{font-size:var(--bm-fs-xs,.75rem);padding:1px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink,inherit);background:rgba(170,60,50,.14)}
+.bigb button,.bigb select,.bigb .pip,.bigb input[type=checkbox]{min-height:48px;font-size:1.05rem}.bigb .pip{min-width:44px}.bigb input[type=checkbox]{min-width:24px;min-height:24px}
+.vit .vn{color:var(--tint,inherit)}.strip{border-bottom-color:var(--tint,var(--line))}.card h2{border-left:3px solid var(--tint,transparent);padding-left:var(--tintpad,0)}
+:root[style*="--tint:#"]{--tintpad:8px}
+.tintrow input[type=color]{width:48px;height:32px;padding:0;border:1px solid var(--line);background:none}
+@media print{.card h2{border-left:0;padding-left:0}}

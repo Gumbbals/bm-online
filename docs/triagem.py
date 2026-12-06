@@ -154,6 +154,7 @@ put('Feito (bm-v65)',[110],'Conta dos pontos de customização por categoria na 
 put('Feito (bm-v66)',[486],'Índice de Sequências fixo no computador')
 put('Feito (bm-v67)',[299],'Botão de Visão Espiritual com indicador de ativa')
 put('Feito (bm-v68)',[275,276,280,416,429,430,450,464,967],'Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py).')
+put('Feito (bm-v69)',[192,211,362,364,876],'Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -185,6 +186,8 @@ JF={
  283:'Ficha, aba Jogo: ataque calcula os dados de dano pelos sucessos e pela arma, desconta Armadura e diz os níveis e o tipo de dano',
  472:'Compêndio: resumo da Sequência com Espiritualidade, Integridade, tetos e perfil',
  568:'Busca Ctrl+K procura no texto das habilidades: “agravado”, “paralis” e “aggravated” retornam habilidades (conferido em bm-v68).',
+ 871:'Imagens com width e height em todo o site (x.js art(), eng.js galeria, app.js ícones).',
+ 872:'Artes abaixo da dobra com loading="lazy" e decoding="async"; só o herói usa fetchpriority="high".',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

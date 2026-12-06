@@ -1,14 +1,38 @@
 {
  "total": {
-  "pass": 22,
+  "pass": 78,
   "fail": 0
  },
  "suites": [
   {
+   "suite": "números vitais fixos",
+   "pass": 9,
+   "fail": 0,
+   "s": 4
+  },
+  {
+   "suite": "números grandes e avanço",
+   "pass": 9,
+   "fail": 0,
+   "s": 6
+  },
+  {
+   "suite": "acessibilidade",
+   "pass": 19,
+   "fail": 0,
+   "s": 11
+  },
+  {
    "suite": "rolador e armazenamento",
    "pass": 22,
    "fail": 0,
-   "s": 14
+   "s": 16
+  },
+  {
+   "suite": "cabeçalho, papel e CLS",
+   "pass": 19,
+   "fail": 0,
+   "s": 25
   }
  ],
  "falhas": []
