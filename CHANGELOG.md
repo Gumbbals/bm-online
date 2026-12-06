@@ -2,6 +2,18 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v52 (2026-12-08)
+
+- Ficha: faixa fixa com nome, Integridade, Espiritualidade e Determinação quando o topo sai da tela (`#vit`, IntersectionObserver); destaque de 0,5 s em `[data-v]` quando um desses valores muda.
+- Ficha, card de Avanço (aba Jogo): registro de Atuações (`S.actl`, até 40, data e aprovação do Mestre).
+- Painel do Mestre: selo de Digestão (`data.dig`), "Pronto para avançar" em 100 e contagem de Atuações sem aprovação.
+- Campanha: resumo da última sessão (`recap`, 1500 caracteres) e Linhas e Véus (`lines`, `veils`, 600 cada), editados pelo Mestre e mostrados a todos os membros; regra atual já permite (o Mestre muda tudo menos `code`).
+- Apagar campanha: botão travado até digitar o nome; aviso de que as fichas ficam com os jogadores.
+- Notas do Mestre: "Marcar a hora" insere `[hh:mm]` numa linha nova.
+- `index.html`: mapa do site em `<noscript>` no rodapé (compêndio estático PT e EN, Discord, sitemap.xml).
+- Orçamento de `js/camp.js` passou de 35 KB para 40 KB (módulo carregado só nas rotas de campanha).
+- `build/t_v62.py` a `build/t_v68.py`.
+
 ## bm-v51 (2026-12-08)
 
 - Ficha: blocos recolhíveis (`foldCards`, botão `.fold` no título, estado em `bm-fold` por aba e título; escondido no assistente e na impressão).

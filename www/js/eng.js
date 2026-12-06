@@ -387,6 +387,12 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T10:00',['Atuações, Digestão no painel e segurança da mesa','Actings, Digestion on the panel and table safety'],[
+  ['Ficha: registro de Atuações com data e caixa "Aprovada pelo Mestre", no card de Avanço.','Sheet: Acting log with dates and an "Approved by the GM" box, in the Advancement card.'],
+  ['Painel do Mestre: Digestão de cada personagem, quem está pronto para avançar e quantas Atuações esperam conferência.','GM panel: each character\'s Digestion, who is ready to advance and how many Actings wait to be checked.'],
+  ['Campanha: resumo da última sessão e Linhas e Véus da mesa, visíveis para todos os jogadores.','Campaign: last-session recap and the table\'s Lines and Veils, visible to every player.'],
+  ['Ficha: nome, Integridade, Espiritualidade e Determinação ficam à vista ao rolar a página, com um destaque rápido quando mudam.','Sheet: name, Integrity, Spirituality and Determination stay in view as you scroll, with a quick highlight when they change.'],
+  ['Notas do Mestre: botão que marca a hora. Apagar campanha pede o nome dela; as fichas dos jogadores ficam.','GM notes: a button that stamps the time. Deleting a campaign asks for its name; players keep their sheets.']]],
  ['2026-12-08T08:00',['Ficha arrumável, etiquetas e modo leitura','Tidy sheet, tags and reading mode'],[
   ['Ficha: cada bloco tem um botão para recolher; o que você recolhe fica assim neste aparelho.','Sheet: every block has a collapse button; what you collapse stays that way on this device.'],
   ['Minhas fichas: etiquetas livres ("principal", "one-shot") e filtro por etiqueta.','My sheets: free tags ("main", "one-shot") and a tag filter.'],

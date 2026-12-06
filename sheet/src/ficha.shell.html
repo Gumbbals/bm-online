@@ -86,7 +86,7 @@ label{display:block;font-size:var(--bm-fs-sm);color:var(--soft);margin:8px 0 3px
 </header>
 <div class="strip"><div class="wrap">
   <nav class="tabs"><a href="#build" id="tb" aria-keyshortcuts="1">Build</a><a href="#play" id="tp" aria-keyshortcuts="2">Play</a><a href="#gear" id="tg" aria-keyshortcuts="3">Gear</a><a href="#mystic" id="tm" aria-keyshortcuts="4">Mysticism</a><a href="#journal" id="tj" aria-keyshortcuts="5">Journal</a><a href="#print" id="tq" aria-keyshortcuts="6">Print</a></nav>
-  <span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
+  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button>
 </div></div>
 <main class="wrap">
   <section id="vbuild" class="grid"></section>
@@ -332,7 +332,7 @@ function play(d){
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
   <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div></div>
  ${ctrCard()}
- <div class="card span"><h2${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
+ <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
   <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
   ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
@@ -341,10 +341,10 @@ function play(d){
    <span class="u-f1"></span><button data-heal="B">Heal 1 B</button><button data-heal="L">Heal 1 L</button><button data-heal="A">Heal 1 A</button></div>
   <p class="sm">Overflow: extra Bashing turns a box to Lethal, extra Lethal to Aggravated. Aggravated past full Integrity kills.</p>
   <div class="u-row"><button data-act="srest">Short rest</button><button data-act="lrest">Long rest</button></div></div>
- <div class="card"><h2>Spirituality · ${spiCur}/${d.spiM}</h2>
+ <div class="card"><h2 data-v="spi">Spirituality · ${spiCur}/${d.spiM}</h2>
   <div class="pips">${Array.from({length:d.spiM},(_,i)=>`<button class="pip ${i<spiCur?'f':''}" data-pip="spi:${i+1}" aria-label="Spirituality ${i+1}"></button>`).join('')||'<span class="sm">No Spirituality before the potion.</span>'}</div>
   <p class="sm">Spend up to ${Math.floor(d.spiM/2)} on one casting. Refills with rest (Spirituality background ${S.bg.Spirituality}).</p><button data-act="rest">Refill</button></div>
- <div class="card"><h2>Determination · ${S.detT}/${m.eff}</h2>
+ <div class="card"><h2 data-v="det">Determination · ${S.detT}/${m.eff}</h2>
   <div class="pips">${Array.from({length:m.eff},(_,i)=>`<button class="pip ${i<S.detT?'f':''}" data-pip="detT:${i+1}" aria-label="Determination ${i+1}"></button>`).join('')}</div>
   <p class="sm">${esc([S.arch1,S.arch2].filter(Boolean).join(' + ')||'No archetype')}. Against a Beyonder effect, roll ${m.eff} ${m.eff===1?'die':'dice'} (effective maximum Determination${m.san?`: ${S.det} − ${m.san} Sanity Penalty`:''}).</p>
   <div class="f2 u-mt8"><div><label for="rdm">Roll</label><select id="rdm" data-rs2="_rdm"><option value="opp" ${S._rdm!=='fix'?'selected':''}>Against a Beyonder effect</option><option value="fix" ${S._rdm==='fix'?'selected':''}>Fixed difficulty</option></select></div>
@@ -387,6 +387,7 @@ function play(d){
 }
 
 const dgT=()=>100;
+const _lc=()=>{try{return localStorage.getItem('bm-sheet-lang')==='pt'?'pt-BR':'en-GB'}catch(e){return 'en-GB'}};
 function adv(d){
  const NP=nextPath(d),P=FD.F[NP]||{},RR=FD.R[NP]||{},cur=d.seq,nx=cur===null?9:cur-1,NO=nxOpts(d);
  const curF=cur!==null?(FD.F[S.path]||{})[cur]:null;
@@ -397,6 +398,10 @@ function adv(d){
    <div class="u-bar"><div style="height:100%;width:${Math.min(100,S.dig/dgT()*100)}%;background:var(--gold)"></div></div>
    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${[-10,5,10,20].map(n=>`<button data-dg="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>
    <p class="sm">The GM awards points at the end of each session for good acting, and takes 10 away for each Transgression Point. At ${dgT()} the potion is digested.</p>
+   <h3 class="u-mt12">Acting log</h3>
+   <p class="sm">Write down what you did in character; the GM checks it and awards digestion.</p>
+   ${(S.actl||[]).length?`<div class="actl">${S.actl.map((x,i)=>`<div class="actr"><span class="sm">${esc(new Date(x.at).toLocaleDateString(_lc()))}</span><span class="actt">${esc(x.t)}</span><label class="sm"><input type="checkbox" data-actok="${i}" ${x.ok?'checked':''}> Approved by the GM</label><button data-del="actl:${i}" aria-label="Remove">×</button></div>`).join('')}</div>`:''}
+   <div class="u-row u-mt8"><input type="text" id="actn" maxlength="160" placeholder="e.g. Read fortunes at the Tingen market" aria-label="What did you do in character?" style="flex:1 1 200px"><button data-act="addact">Record</button></div>
 </div>`;
  h+='<div>';
  if(nx<0){h+='<h3>Next potion</h3><p class="sm">There is nothing above Sequence 0.</p>'}
@@ -436,8 +441,16 @@ function render(){
  else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
  else $('#vprint').innerHTML=printv(d);
  if(v!=='print')foldCards($('#v'+v),v);
+ vitals(d);
  save();
 }
+// Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
+let _pv=null;
+function vitals(d){const vt=$('#vit');const sp=S.spi??d.spiM,de=M(d).eff;
+ if(vt)vt.innerHTML=`<b class="vn">${esc(S.name||'—')}</b><span data-v="int">Integrity <b>${d.free}/${d.integ}</b></span>${d.spiM?`<span data-v="spi">Spirituality <b>${sp}/${d.spiM}</b></span>`:''}<span data-v="det">Determination <b>${S.detT}/${de}</b></span>`;
+ const cur={int:d.free,spi:sp,det:S.detT},pv=_pv;_pv=cur;if(!pv)return;
+ Object.keys(cur).forEach(k=>{if(pv[k]!==cur[k])document.querySelectorAll(`[data-v="${k}"]`).forEach(e=>{e.classList.remove('chg');void e.offsetWidth;e.classList.add('chg')})})}
+try{const hd=document.querySelector('header');if(hd&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const st=document.querySelector('.strip');if(st)st.classList.toggle('stuck',!es[0].isIntersecting)}).observe(hd)}catch(e){}
 // Blocos recolhíveis: um botão no título de cada bloco; o que fica recolhido é guardado neste aparelho.
 function foldCards(sec,v){if(!sec)return;let F={};try{F=JSON.parse(localStorage.getItem('bm-fold')||'{}')||{}}catch(e){}
  sec.querySelectorAll('.card>h2').forEach(h=>{const t=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).replace(/[·\d\/]+.*$/,'').trim().slice(0,40);if(!t)return;
@@ -1029,6 +1042,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
+ if(act==='addact'){const i=$('#actn'),v=(i&&i.value||'').trim();if(!v){if(i)i.focus();return}S.actl=S.actl||[];S.actl.unshift({t:v.slice(0,160),at:Date.now(),ok:false});S.actl=S.actl.slice(0,40);render();return}
  if(act==='addorg'){S.org=S.org||[];S.org.push({n:'',c:'',s:''});render();return}
  if(act==='rndz'){S.rnd=0;render();return}
  if(act==='addctr'){S.ctr=S.ctr||[];S.ctr.push({n:'',v:1,m:1,r:'scene'});render();return}
@@ -1215,6 +1229,7 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
  if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
  if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
+ if(ds.actok!==undefined){const x=(S.actl||[])[+ds.actok];if(x){x.ok=t.checked;save()}return}
  if(ds.ck){S[ds.ck]=t.checked;render()}
  if(ds.iv){const [k,i,f]=ds.iv.split(':');S[k][+i][f]=t.value;if(t.tagName==='SELECT'||f==='q'||f==='s')render();else save()}
  if(ds.rs2){S[ds.rs2]=ds.rs2==='rung'?+t.value:t.value;render()}

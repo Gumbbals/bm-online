@@ -42,7 +42,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 41,"Glossário PT↔EN com os termos oficiais do sistema (Defeito/Flaw, selagem, Determinação).","Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
 42,"Página ""Como imprimir"" com dicas de impressão da ficha em A4 e Carta.","Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v24),,"#/faq (data/faq.json), a partir das respostas do autor no Discord"
 43,"Unificar ""Perfil"" e ""Conta"" numa só página com duas abas, porque hoje são duas rotas para pouca coisa.","Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
-44,Sitemap HTML simples no rodapé para quem navega sem JavaScript.,"Início, navegação e estrutura (1–60)",Estrutura e organização,A fazer,8,
+44,Sitemap HTML simples no rodapé para quem navega sem JavaScript.,"Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v52),,Mapa do site em HTML no rodapé para quem navega sem JavaScript
 45,Página de status com a versão do site (`bm-vN`) e a data do último deploy.,"Início, navegação e estrutura (1–60)",Estrutura e organização,Feito (bm-v23),,#/versao + link no rodapé
 46,"Detectar o idioma do navegador na primeira visita e sugerir PT ou EN, sem trocar sozinho.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,Idioma do navegador na 1ª visita
 47,"Lembrar o idioma escolhido entre a ficha e o resto do site, hoje separados em `bm-sheet-lang`.","Início, navegação e estrutura (1–60)",Primeira visita e retorno,Já feito,,setLang grava bm-lang e bm-sheet-lang
@@ -127,7 +127,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 126,"Gasto de experiência com o custo de cada compra mostrado antes de confirmar, conforme a tabela do Livro de Regras.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)"
 127,"Registro de onde a experiência foi gasta, para o Mestre conferir.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Ficha: compras com experiência guardadas (S.xph, lista ""Comprado"") e no registro, com desfazer"
 128,Campo de pontos de digestão com barra até o próximo marco e o que já foi feito de Atuação.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Digestão
-129,"Lista de Atuações que o jogador marcou como feitas, com data, para o Mestre validar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+129,"Lista de Atuações que o jogador marcou como feitas, com data, para o Mestre validar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v52),,Registro de Atuações com data e aprovação do Mestre
 130,Mostrar os Pontos de Transgressão e o efeito atual deles na Escada da Perda de Controle.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Transgressão e Convergência
 131,"Bloco de Caminhos secundários para Beyonder de múltiplos caminhos, com a forma mista indicada.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Card ""Múltiplos caminhos"""
 132,"Selo visual quando o personagem tem Dádiva Não Padrão, com a Semelhança atual.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
@@ -204,7 +204,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 203,Escolher idioma da impressão independente do idioma da tela.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 204,"Remover da impressão o que estiver em branco (Diário vazio, inventário vazio).","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
 205,"Imprimir a ficha de várias personagens da campanha de uma vez, para o Mestre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Imprimir,A fazer,4,
-206,"Cabeçalho fixo com nome, Caminho, Sequência, Espiritualidade e Integridade sempre à vista.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
+206,"Cabeçalho fixo com nome, Caminho, Sequência, Espiritualidade e Integridade sempre à vista.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v52),,"Faixa fixa da ficha mostra nome, Integridade, Espiritualidade e Determinação ao rolar"
 207,Abas com atalhos de teclado (1 a 6).,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,Atalhos 1 a 6 nas abas da ficha
 208,"Salvar em segundo plano com indicador discreto ""salvo há 3 s"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
 209,"Desfazer e refazer na ficha inteira (Ctrl+Z), guardando as últimas 20 ações.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,2,
@@ -363,7 +363,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 362,"Modo ""tablet na mesa"" com botões maiores.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 363,Cores por tipo de dano consistentes no site inteiro.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 364,Ícones de condição no cabeçalho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
-365,"Destaque suave quando um valor muda, por meio segundo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
+365,"Destaque suave quando um valor muda, por meio segundo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v52),,"Destaque de meio segundo quando Integridade, Espiritualidade ou Determinação mudam"
 366,Sem animações longas: no máximo 200 ms.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 367,Habilidades com nome no idioma escolhido e o nome oficial do outro idioma em letra pequena.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
 368,"Botão de rolagem perto do texto, não no fim da página.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
@@ -613,7 +613,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 612,"Arquivar campanha encerrada, mantendo fichas e diário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Feito (bm-v50),,"Arquivar e reabrir campanha; fichas, wiki e notas mantidas"
 613,"Co-Mestre com as mesmas permissões, para mesas com dois narradores.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
 614,"Permissões por jogador: ver fichas dos outros, editar a própria durante a sessão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
-615,"Excluir campanha com confirmação digitando o nome, e os jogadores mantêm as fichas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,A fazer,6,
+615,"Excluir campanha com confirmação digitando o nome, e os jogadores mantêm as fichas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Criar e configurar a campanha,Feito (bm-v52),,Apagar campanha exige digitar o nome; jogadores mantêm as fichas
 616,"Visão de mesa com todos os personagens: Integridade, Espiritualidade, condições, degrau da Escada.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Campanha acompanha as fichas ao vivo
 617,"Rastreador de iniciativa com ordem, rodada atual e quem já agiu.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,"Painel de ameaças com iniciativa, ordenar, vez atual e rodada"
 618,Adicionar NPCs e ameaças à iniciativa a partir das fichas de ameaça dos Volumes.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
@@ -621,7 +621,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 620,Contador de rodadas com efeitos que expiram sozinhos.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 621,Pedir rolagem a um ou a todos os jogadores com parada sugerida.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 622,Rolagem secreta do Mestre com resultado só para ele.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
-623,Notas da sessão do Mestre com marcador de tempo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+623,Notas da sessão do Mestre com marcador de tempo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v52),,Notas do Mestre com marcador de hora
 624,"Lista de cenas planejadas com estado (pronta, jogada, pulada).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 625,"Entregar item, pista ou Artefato a um jogador com um clique.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 626,"Revelar handout (carta, recorte de jornal) aos jogadores na hora certa.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
@@ -636,7 +636,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 635,Aprovar Atuação e pontos de digestão de cada jogador numa lista.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 636,"Registrar Pontos de Transgressão por jogador, com motivo.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 637,Marcar descida na Escada da Perda de Controle e a ficha do jogador atualiza.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
-638,Mostrar quem está perto de avançar de Sequência.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+638,Mostrar quem está perto de avançar de Sequência.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v52),,Painel do Mestre mostra Digestão e quem está pronto para avançar
 639,Mostrar quem está perto do Descontrole Absoluto.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Já feito,,Painel mostra o degrau da Escada de cada ficha
 640,Painel funciona num segundo monitor sem barras de navegação.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 641,Fichas de ameaça dos Volumes importadas com um clique para a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
@@ -689,7 +689,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 688,Comando no Discord que mostra a ficha resumida de um personagem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Exige bot; o link público da ficha já mostra o resumo
 689,"Ver a sessão como espectador (só leitura), para streams.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 690,"Sobreposição de iniciativa para OBS, com fundo transparente.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-691,Linhas e véus da campanha numa página que todos veem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
+691,Linhas e véus da campanha numa página que todos veem.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,Feito (bm-v52),,Linhas e Véus da campanha visíveis para todos os membros
 692,Cartão X digital anônimo: qualquer jogador sinaliza e o Mestre recebe sem nome.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 693,Temas marcados como véu escondem descrições gráficas nas fichas de ameaça.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
 694,Avisos de conteúdo nos Caminhos sensíveis aparecem para a mesa antes da sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Segurança de mesa,A fazer,6,
@@ -707,7 +707,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 706,Compras de ingredientes de poção com disponibilidade definida pelo Mestre.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 707,Fila de avanços pendentes de aprovação.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 708,Mestre agenda a revelação de um handout para o começo da próxima sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
-709,Recapitulação da última sessão mostrada para todos ao abrir a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
+709,Recapitulação da última sessão mostrada para todos ao abrir a campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,Feito (bm-v52),,Resumo da última sessão mostrado a todos ao abrir a campanha
 710,Notificação discreta quando a campanha tem novidade.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Organização entre sessões,A fazer,6,
 711,"Mundo compartilhado entre várias mesas, com eventos que valem para todas.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,Descartado,,Custo alto e novas regras de acesso entre campanhas
 712,"Personagem que joga em mais de uma mesa do mesmo mundo, com um único histórico.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Campanha de mundo aberto e várias mesas,A fazer,6,
@@ -890,7 +890,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 889,Página offline temática quando algo não está em cache.,"Desempenho, offline, mobile e visual (861–940)",Offline e PWA,A fazer,8,
 890,Não colocar em cache dados de outros usuários.,"Desempenho, offline, mobile e visual (861–940)",Offline e PWA,A fazer,8,
 891,"Ficha em coluna única abaixo de 600 px, com abas no rodapé.","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
-892,"Cabeçalho da ficha compacto no celular, só nome, Integridade e Espiritualidade.","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+892,"Cabeçalho da ficha compacto no celular, só nome, Integridade e Espiritualidade.","Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v52),,"No celular, a faixa fixa mostra só nome e números vitais quando o cabeçalho sai da tela"
 893,Gesto de deslizar entre abas da ficha.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 894,Teclado numérico nos campos de número (`inputmode`).,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
 895,Rolador em gaveta que sobe com um toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,

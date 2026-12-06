@@ -36,7 +36,7 @@ ok(set(F['F'])<=keys and set(F['R'])<=keys,'fórmulas e rituais só de Caminhos 
 ok(sorted(k for g in F['G'] for k in g[2])==sorted(keys),'cada Caminho em exatamente um grupo',sorted(keys-{k for g in F['G'] for k in g[2]}))
 # Orçamento de peso (sem compressão; o Hosting entrega com brotli/gzip). Falha se um arquivo crescer além do limite.
 R=os.path.join(W,'..')
-BUD={'index.html':40e3,'ficha.html':400e3,'css/site.css':80e3,'js/app.js':80e3,'js/util.js':60e3,'js/eng.js':110e3,'js/comp.js':60e3,'js/x.js':40e3,'js/more.js':40e3,'js/camp.js':35e3,
+BUD={'index.html':40e3,'ficha.html':400e3,'css/site.css':80e3,'js/app.js':80e3,'js/util.js':60e3,'js/eng.js':110e3,'js/comp.js':60e3,'js/x.js':40e3,'js/more.js':40e3,'js/camp.js':40e3,
      'data/busca.json':220e3,'data/sym.json':230e3,'data/i18n-ui.json':300e3,'data/sheet.json':40e3,'data/pt.json':90e3,'js/ficha-data.js':260e3}
 over=[(f,os.path.getsize(os.path.join(R,f)),int(v)) for f,v in BUD.items() if os.path.getsize(os.path.join(R,f))>v]
 ok(not over,'orçamento de peso por arquivo',over)

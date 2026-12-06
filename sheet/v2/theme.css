@@ -222,3 +222,9 @@ header{overflow-x:clip}
 .qrrow .qrg{display:inline-flex;flex:1 1 auto;gap:2px}.qrrow .qrg>button:first-child{flex:1 1 auto}.qrrow .qpin{flex:0 0 44px;min-width:44px;padding:0}
 
 .card>h2{position:relative}.card>h2 .fold{order:2;flex:none;margin:0 0 0 8px;width:28px;height:28px;border:1px solid var(--line,#8884);border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:0;line-height:1}.card>h2 .fold::before{content:'\2212'}.card.folded>h2 .fold::before{content:'+'}.card.folded>*:not(h2){display:none!important}.card.folded>h2{margin-bottom:0}.bm-wiz .fold{display:none}@media print{.fold{display:none}}
+
+.vit{display:none;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:var(--bm-fs-sm);color:var(--soft);width:100%;order:-1}.vit b{color:var(--ink,inherit);font-weight:600}.vit .vn{font-family:var(--disp);color:var(--gold);letter-spacing:.04em}.strip.stuck .vit{display:flex}.bm-wiz .vit{display:none!important}
+@keyframes bmchg{from{background:rgba(var(--bm-gold-rgb),.3)}to{background:transparent}}[data-v].chg{animation:bmchg .5s ease-out;border-radius:4px}@media print{.vit{display:none!important}}
+
+.actl{display:grid;gap:6px;margin-top:6px}.actr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:6px}.actr .actt{flex:1 1 160px;min-width:0}
+.vit [data-v] b{margin-left:.3em}

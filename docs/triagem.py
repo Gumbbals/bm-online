@@ -99,6 +99,16 @@ put('Feito (bm-v51)',[992],'docs/nao-regredir.md com o teste de cada recurso; t_
 put('Feito (bm-v51)',[959],'Varredura de segredos em www/ no t_data.py, roda em todo release e no CI')
 put('Feito (bm-v51)',[20],'Trilha Compêndio › Caminhos › Caminho › Sequência')
 put('Feito (bm-v51)',[805],'Grupo de Integridade com resumo acessível e caixas com o tipo de dano por extenso')
+put('Feito (bm-v52)',[206],'Faixa fixa da ficha mostra nome, Integridade, Espiritualidade e Determinação ao rolar')
+put('Feito (bm-v52)',[892],'No celular, a faixa fixa mostra só nome e números vitais quando o cabeçalho sai da tela')
+put('Feito (bm-v52)',[365],'Destaque de meio segundo quando Integridade, Espiritualidade ou Determinação mudam')
+put('Feito (bm-v52)',[129],'Registro de Atuações com data e aprovação do Mestre')
+put('Feito (bm-v52)',[638],'Painel do Mestre mostra Digestão e quem está pronto para avançar')
+put('Feito (bm-v52)',[709],'Resumo da última sessão mostrado a todos ao abrir a campanha')
+put('Feito (bm-v52)',[691],'Linhas e Véus da campanha visíveis para todos os membros')
+put('Feito (bm-v52)',[615],'Apagar campanha exige digitar o nome; jogadores mantêm as fichas')
+put('Feito (bm-v52)',[623],'Notas do Mestre com marcador de hora')
+put('Feito (bm-v52)',[44],'Mapa do site em HTML no rodapé para quem navega sem JavaScript')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
