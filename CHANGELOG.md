@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v62 (2026-12-09)
+
+- Campanha: `pcol(uid)` (FNV-1a com ângulo áureo) dá a cada jogador a mesma cor no registro de rolagens, nos membros e nas fichas do painel.
+- Início: a seção "Hoje" só chama `eng.today` quando entra na tela (IntersectionObserver), poupando o Caminho do dia no primeiro carregamento do celular.
+- `build/t_v92.py`.
+
 ## bm-v61 (2026-12-09)
 
 - Início: `eng.newsSince()` e a linha "Desde sua última visita" (só para quem já viu alguma novidade); `homeContinue` passou a ser assíncrona.

@@ -1,39 +1,47 @@
 {
  "total": {
-  "pass": 73,
-  "fail": 0
+  "pass": 80,
+  "fail": 1
  },
  "suites": [
   {
-   "suite": "acessibilidade",
-   "pass": 19,
+   "suite": "Firebase sob demanda",
+   "pass": 8,
    "fail": 0,
-   "s": 24
+   "s": 33
   },
   {
-   "suite": "busca no inventário",
-   "pass": 3,
-   "fail": 0,
-   "s": 8
-  },
-  {
-   "suite": "wiki da mesa",
-   "pass": 4,
-   "fail": 0,
-   "s": 25
+   "suite": "carregamento",
+   "pass": 16,
+   "fail": 1,
+   "s": 94
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 77
+   "s": 67
   },
   {
-   "suite": "desde a última visita",
-   "pass": 5,
+   "suite": "busca no inventário",
+   "pass": 3,
    "fail": 0,
-   "s": 30
+   "s": 6
+  },
+  {
+   "suite": "cor por jogador",
+   "pass": 3,
+   "fail": 0,
+   "s": 34
+  },
+  {
+   "suite": "aviso e Discord da campanha",
+   "pass": 8,
+   "fail": 0,
+   "s": 35
   }
  ],
- "falhas": []
+ "falhas": [
+  "[carregamento] FAIL revelação do dia aparece "
+ ]
 }

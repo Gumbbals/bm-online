@@ -145,6 +145,7 @@ put('Feito (bm-v60)',[72],'Origem do personagem com as nações do mundo de LotM
 put('Feito (bm-v60)',[71],'Exemplos de conceito tirados da obra')
 put('Feito (bm-v61)',[51],'Linha "Desde sua última visita" no início')
 put('Feito (bm-v61)',[366],'Transições e entrada de páginas em até 200 ms (efeitos disparados pela pessoa mantêm a duração)')
+put('Feito (bm-v62)',[725],'Cor estável por jogador no registro, nos membros e no painel')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

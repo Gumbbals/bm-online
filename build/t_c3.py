@@ -8,8 +8,17 @@ with sync_playwright() as p:
   pg.goto(B+'robots.txt');pg.evaluate("localStorage.setItem('bm-tour-done','1')")
   pg.goto(B+'index.html#/');pg.wait_for_timeout(3500)
   ok(not any('caminhos.json' in u for u in reqs),'início não baixa caminhos.json',[u.split('/')[-1] for u in reqs if '/data/' in u])
+  # A seção "Hoje" carrega quando entra na tela (bm-v62): rola até ela antes de virar a carta.
+  pg.evaluate("document.getElementById('today')&&document.getElementById('today').scrollIntoView()")
+  for _ in range(40):
+    if pg.query_selector('#dcard'):break
+    pg.wait_for_timeout(250)
   pg.click('#dcard',force=True) if pg.query_selector('#dcard') else None;pg.wait_for_timeout(800)
-  t=pg.inner_text('#drev') if pg.query_selector('#drev') else ''
+  t=''
+  for _ in range(40):
+    t=pg.inner_text('#drev') if pg.query_selector('#drev') else ''
+    if len(t)>60:break
+    pg.wait_for_timeout(250)
   ok(len(t)>60,'revelação do dia aparece',t[:80].replace('\n',' | '))
   fonts=pg.evaluate("[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)");ok(len(fonts)>=2,'fontes woff2 carregam',fonts)
   reqs.clear();pg.goto(B+'index.html#/compendio/caminhos/Sun')
