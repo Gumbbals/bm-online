@@ -1,20 +1,26 @@
 {
  "total": {
-  "pass": 127,
-  "fail": 1
+  "pass": 117,
+  "fail": 0
  },
  "suites": [
   {
-   "suite": "guias e continuar lendo",
-   "pass": 27,
+   "suite": "sessão, rodadas e ordem",
+   "pass": 16,
    "fail": 0,
-   "s": 7
+   "s": 9
   },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 12
+   "s": 11
+  },
+  {
+   "suite": "resumo e Linhas e Véus",
+   "pass": 4,
+   "fail": 0,
+   "s": 6
   },
   {
    "suite": "impressão 9 pt",
@@ -29,12 +35,6 @@
    "s": 13
   },
   {
-   "suite": "acessibilidade e roteiro",
-   "pass": 10,
-   "fail": 0,
-   "s": 7
-  },
-  {
    "suite": "desde a última visita",
    "pass": 5,
    "fail": 0,
@@ -44,22 +44,20 @@
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
-   "s": 10
-  },
-  {
-   "suite": "Novidades, faixa e traduções",
-   "pass": 23,
-   "fail": 0,
-   "s": 6
+   "s": 11
   },
   {
    "suite": "redes sociais",
+   "pass": 30,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "mesa ao vivo",
    "pass": 28,
-   "fail": 1,
-   "s": 11
+   "fail": 0,
+   "s": 45
   }
  ],
- "falhas": [
-  "[redes sociais] FAIL t_v104.py terminou com erro: FileNotFoundError: [Errno 2] No such file or directory: 'www/index.html'"
- ]
+ "falhas": []
 }

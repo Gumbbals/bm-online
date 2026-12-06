@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v75 (2026-12-06)
+
+- Campanhas, “Mesa ao vivo” (`liveH`, `okMusic` em `camp.js`): cena atual `scene` (385), regras da casa `house` com selo (603), música por link `music` só de YouTube/Spotify, sem tocar nada na página (678), documento `hand`/`handT` revelado por `handOn` em papel envelhecido (626, 627). Aparece na campanha e na ficha ligada (`campNote`). Tudo no documento da campanha, que só o Mestre escreve: regras do Firestore sem mudança.
+- Rastreador de iniciativa do Mestre: “Mostrar a ordem aos jogadores” espelha só nomes, iniciativa, rodada e vez no campo `ord` da campanha; dano e notas ficam no documento privado do Mestre (387, 677).
+- `build/t_v105.py`.
+
 ## bm-v74 (2026-12-06)
 
 - Redes sociais oficiais: `SOCIAL` e `socialRow()` em `util.js`; linha “Siga o B&M” no rodapé (`.fsocial`) e no painel da comunidade da página inicial (`.hsocial`), um botão por rede, abrindo em outra aba com `rel="noopener me"`; também no mapa sem JavaScript. Pinterest e Reddit ficam de fora até o endereço público ser confirmado.

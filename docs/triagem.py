@@ -158,6 +158,7 @@ put('Feito (bm-v69)',[192,211,362,364,876],'Ficha: condições no cabeçalho, bo
 put('Feito (bm-v70)',[291,296,380],'Ficha: habilidades em Novas e Aprimoramentos e visão curta do texto (t_v100.py).')
 put('Feito (bm-v71)',[120,153,282,335,896],'Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py).')
 put('Feito (bm-v72)',[427,787],'Dados Míticos com cor própria; nome oficial em inglês opcional na ficha e no compêndio em PT (t_v102.py).')
+put('Feito (bm-v75)',[385,387,603,626,627,677,678],'Campanha: cena atual, regras da casa com selo, música por link externo e documento revelado na hora certa, na campanha e na ficha (t_v105.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',

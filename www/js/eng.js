@@ -387,6 +387,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-06T16:16',['Mesa ao vivo nas campanhas','Live table in campaigns'],[
+  ['O Mestre pode mostrar a cena atual, as regras da casa (com selo) e um link de música do YouTube ou do Spotify, que só abre quando o jogador clica.','The GM can show the current scene, house rules (with a seal) and a YouTube or Spotify music link that only opens when a player clicks it.'],
+  ['Documentos para os jogadores (carta, recorte, bilhete) ficam guardados até o Mestre marcar “Revelar” e aparecem em papel envelhecido na campanha e na ficha.','Handouts for the players (letter, clipping, note) stay hidden until the GM ticks “Reveal”, then show on aged paper in the campaign and on the sheet.'],
+  ['O Mestre pode mostrar a ordem de iniciativa aos jogadores: só nomes e iniciativa, com a rodada e de quem é a vez; dano e notas continuam só com ele.','The GM can show the initiative order to the players: names and initiative only, with the round and whose turn it is; damage and notes stay with the GM.']]],
  ['2026-12-06T16:11',['B&M nas redes sociais','B&M on social media'],[
   ['O rodapé de todas as páginas e o painel da comunidade na página inicial ganharam um botão para cada rede oficial: YouTube, Instagram, TikTok, X, Bluesky, Threads e Tumblr.','The footer of every page and the community panel on the home page now have a button for each official network: YouTube, Instagram, TikTok, X, Bluesky, Threads and Tumblr.']]],
  ['2026-12-06T16:00',['Correções nas Novidades e na ficha em português','Fixes to News and to the Portuguese sheet'],[
