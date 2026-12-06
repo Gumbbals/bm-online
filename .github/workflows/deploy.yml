@@ -17,6 +17,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # A suíte é dividida em 4 máquinas, cada uma rodando sua fatia em sequência (sem disputa de CPU entre navegadores).
+    strategy:
+      fail-fast: false
+      matrix: {shard: [1, 2, 3, 4]}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -33,11 +37,11 @@ jobs:
           python -m playwright install --with-deps chromium
           cd build/audit && npm ci --no-audit --no-fund
       - name: Suíte de testes
-        env: {BM_JOBS: '4'}
+        env: {BM_JOBS: '1', BM_SHARD: '${{ matrix.shard }}/4'}
         run: python build/audit/run_tests.py
       - uses: actions/upload-artifact@v5
         if: always()
-        with: {name: resultados-dos-testes, path: build/audit/tests.json}
+        with: {name: 'resultados-dos-testes-${{ matrix.shard }}', path: build/audit/tests-*.json}
   deploy:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

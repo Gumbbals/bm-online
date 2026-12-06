@@ -7,7 +7,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - Menu: fecha ao tocar fora, com Esc e ao trocar de página.
 - Botões só de ícone recebem `title` a partir do `aria-label` (observador único no `body`).
 - Diário: contagem de palavras num `<details>` fechado.
-- Publicação mais curta, mesmo portão: `release.sh` com `FAST=1 ONLY="..."` (dados e suítes ligadas à mudança), pacote do plano B só com `PACK=1`; `run_tests.py` com `BM_ONLY` e jobs pelo número de CPUs; CI com 4 suítes em paralelo, cache do Playwright e cancelamento do run antigo quando chega push novo. Detalhes em `DEPLOY.md`.
+- Publicação mais curta, mesmo portão: `release.sh` com `FAST=1 ONLY="..."` (dados e suítes ligadas à mudança), pacote do plano B só com `PACK=1`; `run_tests.py` com `BM_ONLY` e jobs pelo número de CPUs; CI com a suíte dividida em 4 máquinas (`BM_SHARD`, uma suíte por vez em cada uma, para não haver disputa de CPU), cache do Playwright e cancelamento do run antigo quando chega push novo. Detalhes em `DEPLOY.md`.
 - `build/t_v53.py` sem espera fixa; `build/t_v86.py`, `build/t_v87.py`.
 
 ## bm-v57 (2026-12-08)

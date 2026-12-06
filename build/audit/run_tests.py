@@ -37,10 +37,14 @@ try:
   todo=[x for x in SUITES if os.path.exists(os.path.join(x[1],x[2]))]
   _only=os.environ.get('BM_ONLY','').split()
   if _only:todo=[x for x in todo if x[2] in _only]
+  # BM_SHARD="i/n": esta máquina roda só a fatia i de n (o CI divide a suíte entre várias máquinas, sem disputa de CPU).
+  _sh=os.environ.get('BM_SHARD','')
+  if _sh:
+    _i,_n=(int(v) for v in _sh.split('/'));todo=[x for k,x in enumerate(todo) if k%_n==_i-1]
   with _cf.ThreadPoolExecutor(max_workers=max(1,int(os.environ.get('BM_JOBS',str(min(4,os.cpu_count() or 2)))))) as ex:list(ex.map(_run,todo))
 finally:
   if srv:srv.terminate()
-json.dump({'total':tot,'suites':rep,'falhas':fails},open(os.path.join(H,'tests.json'),'w'),ensure_ascii=False,indent=1)
+json.dump({'total':tot,'suites':rep,'falhas':fails},open(os.path.join(H,'tests'+(('-'+os.environ['BM_SHARD'].replace('/','de')) if os.environ.get('BM_SHARD') else '')+'.json'),'w'),ensure_ascii=False,indent=1)
 print(f"\nTOTAL {tot['pass']} ok, {tot['fail']} falhas")
 for x in fails:print(x)
 sys.exit(1 if tot['fail'] else 0)

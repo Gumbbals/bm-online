@@ -14,7 +14,7 @@ O site é estático (`www/`) e fica no Firebase Hosting do projeto `bm-online-cb
 ## Fluxo rápido (sem perder qualidade)
 
 - **Local:** `FAST=1 ONLY="t_vNN.py ..." bash build/release.sh bm-vNN` reconstrói tudo, roda `t_data.py` e só as suítes novas ou ligadas ao que mudou.
-- **Portão:** o CI roda a suíte completa (todas as suítes, 4 em paralelo, com 2ª tentativa para separar lentidão de defeito) e só publica se tudo passar. É o mesmo portão de antes; a diferença é não rodar a suíte inteira duas vezes.
+- **Portão:** o CI roda a suíte completa dividida em 4 máquinas (`BM_SHARD`), cada uma em sequência e com 2ª tentativa para separar lentidão de defeito, e só publica se tudo passar. É o mesmo portão de antes; a diferença é não rodar a suíte inteira duas vezes.
 - **Enquanto o CI roda:** prepara-se a próxima leva. Um push novo cancela o run anterior ainda em andamento, já que o novo contém tudo.
 - **Suíte completa local:** `bash build/release.sh bm-vNN` (sem `FAST`) antes de mudanças grandes de formato de dados ou de regras.
 - **Pacote do plano B:** `PACK=1` (só quando o Cloud Shell for necessário).
