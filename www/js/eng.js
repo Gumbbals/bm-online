@@ -387,6 +387,12 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T18:00',['Apresentação, acessibilidade e roteiro','Introduction, accessibility and roadmap'],[
+  ['Início: uma frase sobre o jogo para quem nunca leu Lord of the Mysteries, com "O que é um Beyonder?".','Home: one sentence about the game for anyone who never read Lord of the Mysteries, with "What is a Beyonder?".'],
+  ['Livros em PDF com pasta própria para cada idioma.','PDF books with a folder for each language.'],
+  ['Novas páginas: Acessibilidade (o que já funciona, o que falta e como relatar) e Roteiro (o que já foi feito e o que falta).','New pages: Accessibility (what works, what is missing and how to report) and Roadmap (what is done and what is left).'],
+  ['Compêndio: leitura em sépia, cabeçalho fixo em tabelas longas e, no Gerador, clima e hora do dia em Backlund.','Compendium: sepia reading, sticky headers on long tables and, in the Generator, weather and time of day in Backlund.'],
+  ['Datas com o mês por extenso.','Dates with the month spelled out.']]],
  ['2026-12-08T16:00',['Nomes de NPC, Equipar e treino de regras','NPC names, Equip and rules practice'],[
   ['Compêndio, Gerador: nomes de NPC da época para Loen e Intis; na criação, botão para sugerir um nome.','Compendium, Generator: period NPC names for Loen and Intis; in creation, a button to suggest a name.'],
   ['Inventário: botão Equipar nas armas, que vai direto para o ataque rápido.','Inventory: an Equip button on weapons, straight to the quick attack.'],

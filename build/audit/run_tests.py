@@ -5,7 +5,7 @@ Firebase sob demanda, troca de caminho. As regras do Firestore têm suíte próp
 import subprocess,os,sys,socket,time,re,json
 H=os.path.dirname(os.path.abspath(__file__));B=os.path.dirname(H);W=os.path.join(B,'..','www')
 SUITES=[('nuvem',H,'cloud.py'),('fluxos',H,'flows.py'),('ganhos de atributo',H,'efx.py'),('carregamento',B,'t_c3.py'),
-        ('acessibilidade',B,'t_c4.py'),('Firebase sob demanda',B,'t_lazyfb.py'),('offline e atualização',B,'t_c8.py'),('estático e SEO',B,'t_seo.py'),('distribuição sugerida',B,'t_c6.py'),('criação com vários caminhos',B,'t_c6b.py'),('campanha',B,'t_c7.py'),('busca de tarefas',B,'t_c8b.py'),('personagens prontos',B,'t_c6c.py'),('tabelas do livro',B,'t_tables.py'),('início, glossário e erratas',B,'t_more.py'),('FAQ, exportar e Grande Antigo',B,'t_v24.py'),('poção, busca e cópia de segurança',B,'t_v25.py'),('arquivar, tabelas e relatório',B,'t_v26.py'),('dados do site',B,'t_data.py'),('diário, conta e Perda de Controle',B,'t_v27.py'),('guias e continuar lendo',B,'t_v28.py'),('sessão, rodadas e ordem',B,'t_v29.py'),('busca no inventário',B,'t_v30.py'),('desfazer e leitura',B,'t_v31.py'),('aviso e Discord da campanha',B,'t_v32.py'),('usos e cargas',B,'t_v33.py'),('registro para o Discord',B,'t_v35.py'),('imprimir Caminho',B,'t_v38.py'),('Caminhos por grupo',B,'t_v39.py'),('wiki da mesa',B,'t_v40.py'),('marcos do personagem',B,'t_v41.py'),('ajuda contextual',B,'t_v42.py'),('rolagens fixas',B,'t_v44.py'),('pessoas e organizações',B,'t_v45.py'),('itens guardados',B,'t_v46.py'),('ameaça do Caminho',B,'t_v48.py'),('nota do Mestre',B,'t_v49.py'),('busca e modo compacto do Mestre',B,'t_v50.py'),('próxima sessão no início',B,'t_v51.py'),('arquivar campanha',B,'t_v52.py'),('dica da ficha nova',B,'t_v53.py'),('lembrete de pausa',B,'t_v54.py'),('nome repetido',B,'t_v55.py'),('modo leitura',B,'t_v56.py'),('etiquetas',B,'t_v57.py'),('blocos recolhíveis',B,'t_v58.py'),('não regredir',B,'t_v59.py'),('trilha do compêndio',B,'t_v60.py'),('Integridade acessível',B,'t_v61.py'),('números vitais fixos',B,'t_v62.py'),('registro de Atuações',B,'t_v63.py'),('mapa sem JavaScript',B,'t_v64.py'),('apagar campanha',B,'t_v65.py'),('resumo e Linhas e Véus',B,'t_v66.py'),('Digestão no painel',B,'t_v67.py'),('hora nas notas',B,'t_v68.py'),('presença',B,'t_v69.py'),('origem da Transgressão',B,'t_v70.py'),('motivo da descida',B,'t_v71.py'),('impressão 9 pt',B,'t_v72.py'),('origem dos itens',B,'t_v73.py'),('livro-caixa',B,'t_v74.py'),('arma e item guardado',B,'t_v75.py'),('nomes de NPC',B,'t_v76.py'),('equipar',B,'t_v77.py'),('treino de regras',B,'t_v78.py')]
+        ('acessibilidade',B,'t_c4.py'),('Firebase sob demanda',B,'t_lazyfb.py'),('offline e atualização',B,'t_c8.py'),('estático e SEO',B,'t_seo.py'),('distribuição sugerida',B,'t_c6.py'),('criação com vários caminhos',B,'t_c6b.py'),('campanha',B,'t_c7.py'),('busca de tarefas',B,'t_c8b.py'),('personagens prontos',B,'t_c6c.py'),('tabelas do livro',B,'t_tables.py'),('início, glossário e erratas',B,'t_more.py'),('FAQ, exportar e Grande Antigo',B,'t_v24.py'),('poção, busca e cópia de segurança',B,'t_v25.py'),('arquivar, tabelas e relatório',B,'t_v26.py'),('dados do site',B,'t_data.py'),('diário, conta e Perda de Controle',B,'t_v27.py'),('guias e continuar lendo',B,'t_v28.py'),('sessão, rodadas e ordem',B,'t_v29.py'),('busca no inventário',B,'t_v30.py'),('desfazer e leitura',B,'t_v31.py'),('aviso e Discord da campanha',B,'t_v32.py'),('usos e cargas',B,'t_v33.py'),('registro para o Discord',B,'t_v35.py'),('imprimir Caminho',B,'t_v38.py'),('Caminhos por grupo',B,'t_v39.py'),('wiki da mesa',B,'t_v40.py'),('marcos do personagem',B,'t_v41.py'),('ajuda contextual',B,'t_v42.py'),('rolagens fixas',B,'t_v44.py'),('pessoas e organizações',B,'t_v45.py'),('itens guardados',B,'t_v46.py'),('ameaça do Caminho',B,'t_v48.py'),('nota do Mestre',B,'t_v49.py'),('busca e modo compacto do Mestre',B,'t_v50.py'),('próxima sessão no início',B,'t_v51.py'),('arquivar campanha',B,'t_v52.py'),('dica da ficha nova',B,'t_v53.py'),('lembrete de pausa',B,'t_v54.py'),('nome repetido',B,'t_v55.py'),('modo leitura',B,'t_v56.py'),('etiquetas',B,'t_v57.py'),('blocos recolhíveis',B,'t_v58.py'),('não regredir',B,'t_v59.py'),('trilha do compêndio',B,'t_v60.py'),('Integridade acessível',B,'t_v61.py'),('números vitais fixos',B,'t_v62.py'),('registro de Atuações',B,'t_v63.py'),('mapa sem JavaScript',B,'t_v64.py'),('apagar campanha',B,'t_v65.py'),('resumo e Linhas e Véus',B,'t_v66.py'),('Digestão no painel',B,'t_v67.py'),('hora nas notas',B,'t_v68.py'),('presença',B,'t_v69.py'),('origem da Transgressão',B,'t_v70.py'),('motivo da descida',B,'t_v71.py'),('impressão 9 pt',B,'t_v72.py'),('origem dos itens',B,'t_v73.py'),('livro-caixa',B,'t_v74.py'),('arma e item guardado',B,'t_v75.py'),('nomes de NPC',B,'t_v76.py'),('equipar',B,'t_v77.py'),('treino de regras',B,'t_v78.py'),('apresentação e leitura',B,'t_v79.py'),('acessibilidade e roteiro',B,'t_v81.py')]
 def up():
   s=socket.socket();s.settimeout(.5)
   try:s.connect(('127.0.0.1',8790));return True
@@ -14,21 +14,28 @@ def up():
 srv=None
 if not up():srv=subprocess.Popen(['node',os.path.join(H,'serve.js'),W,'8790'],stdout=subprocess.DEVNULL);time.sleep(1.5)
 tot={'pass':0,'fail':0};fails=[];rep=[]
-try:
-  for name,cwd,f in SUITES:
-    if not os.path.exists(os.path.join(cwd,f)):continue
-    t0=time.time();retry=''
-    for tent in (1,2):
-      r=subprocess.run([sys.executable,f],cwd=cwd,capture_output=True,text=True,timeout=900)
-      ps=[l for l in r.stdout.splitlines() if l.startswith('PASS')];fs=[l for l in r.stdout.splitlines() if l.startswith('FAIL')]
-      if r.returncode and not fs:fs=['FAIL '+f+' terminou com erro: '+(r.stderr.strip().splitlines() or ['?'])[-1][:200]]
-      if not fs:break
-      # Uma 2ª tentativa só para suítes com falha: separa lentidão da máquina (passa na 2ª) de defeito real (falha nas duas).
-      if tent==1:retry=' (passou na 2ª tentativa)';print(f'{name:24} falhou, tentando de novo: '+fs[0][:120],flush=True)
-    if fs:retry=''
-    tot['pass']+=len(ps);tot['fail']+=len(fs);fails+=[f'[{name}] {x}' for x in fs]
+# Suítes em paralelo (BM_JOBS, padrão 3): cada uma usa navegador e localStorage próprios; o servidor só serve arquivos.
+import concurrent.futures as _cf,threading
+_lk=threading.Lock()
+def _run(item):
+  name,cwd,f=item;t0=time.time();retry='';ps=fs=[]
+  for tent in (1,2):
+    r=subprocess.run([sys.executable,f],cwd=cwd,capture_output=True,text=True,timeout=900)
+    ps=[l for l in r.stdout.splitlines() if l.startswith('PASS')];fs=[l for l in r.stdout.splitlines() if l.startswith('FAIL')]
+    if r.returncode and not fs:fs=['FAIL '+f+' terminou com erro: '+(r.stderr.strip().splitlines() or ['?'])[-1][:200]]
+    if not fs:break
+    # Uma 2ª tentativa só para suítes com falha: separa lentidão da máquina (passa na 2ª) de defeito real (falha nas duas).
+    if tent==1:
+      retry=' (passou na 2ª tentativa)'
+      with _lk:print(f'{name:24} falhou, tentando de novo: '+fs[0][:120],flush=True)
+  if fs:retry=''
+  with _lk:
+    tot['pass']+=len(ps);tot['fail']+=len(fs);fails.extend(f'[{name}] {x}' for x in fs)
     rep.append({'suite':name,'pass':len(ps),'fail':len(fs),'s':round(time.time()-t0)})
     print(f'{name:24} {len(ps):3} ok  {len(fs):2} falhas  ({round(time.time()-t0)} s){retry}',flush=True)
+try:
+  todo=[x for x in SUITES if os.path.exists(os.path.join(x[1],x[2]))]
+  with _cf.ThreadPoolExecutor(max_workers=max(1,int(os.environ.get('BM_JOBS','3')))) as ex:list(ex.map(_run,todo))
 finally:
   if srv:srv.terminate()
 json.dump({'total':tot,'suites':rep,'falhas':fails},open(os.path.join(H,'tests.json'),'w'),ensure_ascii=False,indent=1)

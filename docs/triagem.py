@@ -120,6 +120,17 @@ put('Feito (bm-v55)',[629],'Gerador de nomes de NPC para Loen e Intis')
 put('Feito (bm-v55)',[76],'Sugestão de nome de Loen na criação guiada')
 put('Feito (bm-v55)',[175],'Botão Equipar leva a arma ao ataque rápido')
 put('Feito (bm-v55)',[953],'Treino de regras com explicação de cada resposta')
+put('Feito (bm-v56)',[4],'Frase de apresentação na home com link para "O que é um Beyonder?"')
+put('Feito (bm-v56)',[977],'Home cita "Lord of the Mysteries" e o RPG de mesa no texto visível')
+put('Feito (bm-v56)',[7],'Pastas dos PDFs separadas por idioma em Sobre e nas Perguntas frequentes')
+put('Feito (bm-v56)',[779],'Datas com o mês por extenso no idioma da tela')
+put('Feito (bm-v56)',[503],'Tabelas longas com cabeçalho fixo ao rolar')
+put('Feito (bm-v56)',[574],'Leitura em sépia escuro no compêndio')
+put('Feito (bm-v56)',[824,825],'Página de acessibilidade com o que ainda falta e como relatar')
+put('Feito (bm-v56)',[998],'Roteiro público com progresso por área, gerado da triagem')
+put('Feito (bm-v56)',[630],'Clima e hora do dia em Backlund no Gerador')
+put('Feito (bm-v56)',[583],'Verificação de links quebrados nas páginas estáticas em todo release')
+put('Feito (bm-v34)',[531],'"selagem" em todo o site; t_data barra "selamento"')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -141,6 +152,8 @@ JF={
  186:'Notas do Mestre por campanha (campaigns/{c}/gm/notes), separadas do Diário dos jogadores',
  49:'Link de ficha compartilhada (/ver) abre a ficha primeiro, com o botão "Criar a minha" no topo',
  50:'Link de convite #/campanhas/<código> guarda o código, passa pelo login e entra na campanha sozinho',
+ 229:'Desligar o compartilhamento público apaga a vitrine e fecha o link (store.setPublic)',
+ 783:'lang do documento muda com o idioma; nomes no outro idioma marcados com lang no compêndio',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

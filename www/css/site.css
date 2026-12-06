@@ -646,3 +646,7 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .badge.dig.rdy{color:var(--ok);border-color:var(--ok)}
 .attf{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.attf legend{padding:0 4px;color:var(--soft);font-size:var(--bm-fs-sm)}.attf button{margin-left:auto}
 .quiz{list-style:none;padding:0;display:grid;gap:14px}.quiz fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.quiz legend{font-weight:600;margin-bottom:10px;width:100%}.qo.qok{border-color:var(--ok);color:var(--ok)}.qo.qno{border-color:var(--bad);color:var(--bad)}.qe{margin:10px 0 0}
+.hintro{max-width:60ch;margin-top:10px}
+.tw:has(tbody tr:nth-child(16)){max-height:72vh;overflow:auto}.tw thead th{position:sticky;top:0;z-index:1;background:var(--panel2)}
+.rsep #cards{background:#221a12;color:#eadcc4;border-radius:var(--r);padding:14px}.rsep #cards .panel,.rsep #cards .acard{background:#2a2017;border-color:#4a3a28;color:#eadcc4}.rsep #cards .sub,.rsep #cards .muted{color:#c9b796}
+.rbar{display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}.rbar>span{display:block;height:100%;background:var(--gold)}

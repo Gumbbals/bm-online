@@ -2,10 +2,10 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 1,"Botão ""Continuar de onde parei"" que abre a última ficha editada, lida de `bm-site-sheets`, sem precisar de login.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,"Início: bloco ""Continue de onde parou"" (js/more.js, bm-recent, bm-wiz)"
 2,"Card ""Sua próxima sessão"" para quem está numa campanha com data marcada, mostrando dia e hora no fuso do jogador.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v50),,"Linha ""Sua próxima sessão"" no início, no fuso do aparelho, sem carregar o Firebase"
 3,"Três portas claras no topo: Criar personagem, Abrir ficha, Sou Mestre. Nada mais acima da dobra.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v35),,"Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre"
-4,"Uma frase de apresentação do jogo para quem nunca leu LotM, com link para ""O que é um Beyonder"" no compêndio.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
+4,"Uma frase de apresentação do jogo para quem nunca leu LotM, com link para ""O que é um Beyonder"" no compêndio.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v56),,"Frase de apresentação na home com link para ""O que é um Beyonder?"""
 5,"Contador discreto de versão dos livros (""Livro de Regras 1.1 · Vol. IV"") que leva às Erratas.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
 6,"Faixa de novidade que some depois de lida (guardada em `localStorage`), em vez de banner fixo.","Início, navegação e estrutura (1–60)",Página inicial,Já feito,,Ponto de novidade no rodapé (eng.newsUnseen)
-7,"Link direto para a pasta do Drive com os PDFs, separado por idioma.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
+7,"Link direto para a pasta do Drive com os PDFs, separado por idioma.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v56),,Pastas dos PDFs separadas por idioma em Sobre e nas Perguntas frequentes
 8,"Bloco ""Apoie o projeto"" com Apoia.se para todos e LivePix só na interface em português.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,LivePix só na interface PT; Apoia.se nas duas
 9,"Arte de abertura trocada por Caminho a cada visita, sempre com o crédito do artista sob a imagem.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
 10,"Imagem da home em `srcset` com versão de 800 px para celular, para não puxar a arte inteira.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
@@ -227,7 +227,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 226,Ordenar fichas por última edição.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Lista ordenada por edição
 227,Pré-visualização da ficha ao passar o mouse na lista.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
 228,"Link de compartilhamento só de leitura, com opção de esconder Diário e notas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Ficha pública por link (/ver)
-229,Revogar link de compartilhamento.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,A fazer,4,
+229,Revogar link de compartilhamento.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Já feito,,Desligar o compartilhamento público apaga a vitrine e fecha o link (store.setPublic)
 230,Mostrar na ficha compartilhada a data da última atualização.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Organização geral da ficha,Feito (bm-v26),,Ficha pública com data da última atualização
 231,"Verificador de ficha que aponta valores fora da regra, com a regra citada.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
 232,"Diferenciar ""fora da regra"" de ""homebrew aprovado pelo Mestre"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Consistência e regras na ficha,A fazer,4,
@@ -501,7 +501,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 500,Imprimir um Caminho inteiro em formato de livreto.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v37),,Imprimir um Caminho inteiro em livreto (páginas públicas)
 501,"Capítulos do Livro de Regras como páginas navegáveis, com o mesmo número de tabela do PDF.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Compêndio → Tabelas
 502,"Tabelas do livro como tabelas HTML reais, não imagens.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Tabelas HTML reais
-503,Tabelas com cabeçalho fixo ao rolar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
+503,Tabelas com cabeçalho fixo ao rolar.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Feito (bm-v56),,Tabelas longas com cabeçalho fixo ao rolar
 504,Busca dentro do capítulo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,Já feito,,Tabelas do livro com busca e filtro por capítulo
 505,"Regras citadas por outras páginas com link de volta (""usado em: Forma Mítica"").","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
 506,"Exemplos de mesa em caixas próprias, recolhíveis.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Regras no compêndio,A fazer,5,
@@ -529,7 +529,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 528,Artefatos criados pelos jogadores marcados como homebrew da campanha.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
 529,"Código de catálogo no estilo das Igrejas (""0-08"") quando o cânone dá.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
 530,"Busca de Artefato por efeito (""teleporte"", ""adivinhação"").","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
-531,"Termo ""selagem"" usado em todo o site, nunca ""selamento"".","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
+531,"Termo ""selagem"" usado em todo o site, nunca ""selamento"".","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),Feito (bm-v34),,"""selagem"" em todo o site; t_data barra ""selamento"""
 532,Imagem do Artefato só quando houver arte oficial ou de artista creditado.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
 533,Ligar Artefatos aos Caminhos das Características que os originam.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
 534,"Regra de Características Beyonder (conservação, absorção) numa página própria.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Artefatos Selados (Volume III),A fazer,5,
@@ -572,7 +572,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 571,Favoritar habilidades e regras para consulta rápida.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Já feito,,Favoritar habilidades no compêndio
 572,"Notas pessoais em qualquer página do compêndio, guardadas na conta.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 573,Destacar trechos e ver todos os destaques numa lista.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
-574,Modo noturno de leitura com fundo sépia escuro.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
+574,Modo noturno de leitura com fundo sépia escuro.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v56),,Leitura em sépia escuro no compêndio
 575,Ajuste de tamanho de letra no compêndio.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v30),,Compêndio: tamanho do texto e espaçamento de linha ajustáveis
 576,Tempo de leitura estimado em capítulos longos.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
 577,"""Continuar lendo"" volta ao último capítulo aberto.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v28),,Novo no sistema? Comece pelos guias; Continuar lendo o compêndio
@@ -581,7 +581,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 580,"Ver a mesma página no outro idioma com um clique, mantendo a posição.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Já feito,,Trocar idioma mantém a página
 581,Script que confere a ordem 9 a 0 e os valores de cada Sequência em todos os Caminhos a cada build.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
 582,"Script que confere a paridade PT/EN de títulos, itens e tabelas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
-583,Script que acha links quebrados entre páginas.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
+583,Script que acha links quebrados entre páginas.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v56),,Verificação de links quebrados nas páginas estáticas em todo release
 584,"Script que procura termos proibidos (""selamento"", ""Maldição"" no lugar de Defeito).","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,Feito (bm-v27),,"build/t_data.py: ordem das Sequências, paridade PT/EN, termo proibido, contagem por Sequência"
 585,"Script que lista habilidades sem custo, teste ou dificuldade.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
 586,"Checagem de dificuldades fora da régua da Sequência, com lista de exceções aprovadas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Qualidade do conteúdo,A fazer,5,
@@ -628,7 +628,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 627,"Handouts com estilo de papel vitoriano e fonte manuscrita, gerados em HTML leve.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 628,"Tela do Mestre com as tabelas mais usadas: dificuldades, dano, olhar, Estranheza.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v23),,Escudo do Narrador com 8 tabelas do Livro de Regras (#/referencia)
 629,Gerador de nomes de NPC por região de Loen e Intis.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v55),,Gerador de nomes de NPC para Loen e Intis
-630,"Gerador de clima e hora do dia para Backlund, com névoa e chuva frequentes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
+630,"Gerador de clima e hora do dia para Backlund, com névoa e chuva frequentes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v56),,Clima e hora do dia em Backlund no Gerador
 631,"Cronômetro de sessão e lembrete de pausa, desligado por padrão.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,Feito (bm-v51),,"Cronômetro do modo sessão com lembrete de pausa opcional, desligado por padrão e sem som"
 632,Marcar momentos importantes da sessão para o resumo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
 633,"Resumo da sessão gerado dos eventos registrados (rolagens marcantes, avanços, itens), editável pelo Mestre.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Painel do Mestre durante a sessão,A fazer,6,
@@ -777,11 +777,11 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 776,"Nomes oficiais dos termos nos dois idiomas, vindos do glossário, e nunca traduzidos à mão em cada tela.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
 777,"Plural correto (""1 sucesso"", ""2 sucessos"") nas duas línguas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 778,"Números com o separador do idioma (1.000 em PT, 1,000 em EN).","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-779,"Datas por extenso no idioma (""5 de dezembro"" / ""December 5"").","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+779,"Datas por extenso no idioma (""5 de dezembro"" / ""December 5"").","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v56),,Datas com o mês por extenso no idioma da tela
 780,"Ficha compartilhada abre no idioma de quem lê, não de quem escreveu.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 781,"Conteúdo criado pelo usuário (nomes, Diário) nunca traduzido.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v29),,Títulos do Diário nascem no idioma da ficha; conteúdo do jogador não é traduzido depois
 782,Indicar quando um texto do compêndio ainda não tem versão no outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-783,Atributo `lang` certo em cada página e em trechos de outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+783,Atributo `lang` certo em cada página e em trechos de outro idioma.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,lang do documento muda com o idioma; nomes no outro idioma marcados com lang no compêndio
 784,URL com prefixo de idioma (`/en/`) para páginas públicas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 785,"Detecção de idioma só como sugestão, nunca redirecionamento forçado.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,"Idioma do navegador só na 1ª visita, sem redirecionar"
 786,"Escolher idiomas diferentes para interface e para nomes de habilidade, para quem leu o romance em inglês.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
@@ -822,8 +822,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 821,Texto alternativo nas artes com descrição curta da cena.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 822,"Links com texto que diz para onde vão (nada de ""clique aqui"").","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,axe: link-name sem violações
 823,Teste de leitor de tela (NVDA e VoiceOver) na criação guiada.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-824,Declaração de acessibilidade com o que ainda não está bom.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-825,Canal para relatar problema de acessibilidade.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+824,Declaração de acessibilidade com o que ainda não está bom.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v56),,Página de acessibilidade com o que ainda falta e como relatar
+825,Canal para relatar problema de acessibilidade.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v56),,Página de acessibilidade com o que ainda falta e como relatar
 826,Sem rastreadores de terceiros.,"Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,Sem rastreadores
 827,"Medição de uso, se houver, anônima, sem cookies e com opção de recusar.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,Sem medição de uso (regra do projeto; política de privacidade)
 828,"Política de privacidade curta e clara sobre Firebase, dados de ficha e Discord.","Contas, dados, idiomas e acessibilidade (741–860)",Privacidade e consentimento,Já feito,,#/privacidade
@@ -975,7 +975,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 974,"Prévia de link de ficha compartilhada com nome, Caminho e Sequência.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,/ver/?f= com OG (bm-v22)
 975,Prévia de convite de campanha com nome da campanha e do Mestre.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
 976,"Domínio antigo com redirecionamento 301 nas páginas públicas, mantendo a migração de dados.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
-977,"Termos que as pessoas buscam (""Lord of the Mysteries RPG"", ""LotM TTRPG"") no texto da home, sem encher de palavras-chave.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
+977,"Termos que as pessoas buscam (""Lord of the Mysteries RPG"", ""LotM TTRPG"") no texto da home, sem encher de palavras-chave.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Feito (bm-v56),,"Home cita ""Lord of the Mysteries"" e o RPG de mesa no texto visível"
 978,Links do Reddit e do Discord apontando sempre para o domínio novo.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,A fazer,8,
 979,Testes Playwright para as rotas principais rodando antes de cada deploy.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Já feito,,Suíte Playwright no CI
 980,Teste visual de cada aba da ficha em 360 px e 1280 px.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,1,
@@ -996,6 +996,6 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 995,Feature flags para lançar recursos só para testadores do Discord antes de todos.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,8,
 996,Grupo de testadores voluntários com acesso ao preview.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Descartado,,"Organização da comunidade, não é código"
 997,"Formulário curto de satisfação depois de 5 sessões, opcional e uma vez só.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,8,
-998,"Roadmap público simples no site, com o que vem e o que foi feito.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,A fazer,8,
+998,"Roadmap público simples no site, com o que vem e o que foi feito.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Feito (bm-v56),,"Roteiro público com progresso por área, gerado da triagem"
 999,"Revisão trimestral desta lista, riscando o que foi feito e o que perdeu sentido.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Descartado,,Processo do dono (revisão trimestral)
 1000,"Regra de ouro para cada recurso novo: se ele não ajuda a criar, jogar ou narrar uma sessão de Beyonders & Mysteries, não entra.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Manutenção e qualidade,Descartado,,"Regra de triagem, aplicada a todos os itens"

@@ -1,24 +1,134 @@
 [
- {"k":"det","pt":["Posso comprar muita Determinação na criação?","Pode. A Determinação começa em 1 e cada ponto acima custa 1 ponto de customização, até 10. Os pontos que vão para ela não vão para atributos e habilidades, então o personagem fica mais fraco em outra parte. A partir da Sequência 7, a Determinação máxima precisa ser pelo menos igual aos Pontos de Sequência (Tabela 3.10)."],
-  "en":["Can I buy a lot of Determination at creation?","Yes. Determination starts at 1 and each point above costs 1 customization point, up to 10. Points spent there don't go into attributes or abilities, so the character is weaker somewhere else. From Sequence 7 on, maximum Determination must be at least your Sequence Points (Table 3.10)."]},
- {"k":"spend","pt":["Espiritualidade e Determinação temporária valem para qualquer teste?","Não do mesmo jeito. A Espiritualidade serve só para Efeitos Beyonder: cada ponto gasto reduz em 1 a dificuldade, no máximo −3 e nunca abaixo de 3. A Determinação temporária vale em qualquer teste, mundano ou Beyonder: cada ponto é 1 sucesso automático. Duas exceções: no teste para resistir a um Efeito Beyonder rola-se a Determinação máxima efetiva (não é gasto), e em Colapso não se gasta Determinação temporária."],
-  "en":["Do Spirituality and temporary Determination work on any roll?","Not in the same way. Spirituality is for Beyonder Effects only: each point spent lowers the difficulty by 1, to a maximum of −3 and never below 3. Temporary Determination works on any roll, mundane or Beyonder: each point is 1 automatic success. Two exceptions: when resisting a Beyonder Effect you roll your effective maximum Determination (not a spend), and while in Collapse you can't spend temporary Determination."]},
- {"k":"goo","pt":["Como meu personagem vira Grande Antigo?","Pela Acomodação Sefirótica, o clímax de uma campanha: Divindade Verdadeira com a Singularidade integrada, o grupo inteiro de Caminhos, Âncoras em massa e o ritual. O autor anunciou no Discord uma revisão do ritual (30 sucessos, +1d por Âncora viva, Falha Catastrófica corta o progresso pela metade), que a ficha já oferece como opção. Para só testar fichas, a ficha tem o modo sandbox, que pula o ritual."],
-  "en":["How does my character become a Great Old One?","Through Sefirotic Accommodation, the climax of a campaign: a True God with the Uniqueness integrated, the whole group of Pathways, Anchors en masse and the ritual. The author announced a revised ritual on Discord (30 successes, +1 die per living Anchor, a Catastrophic Failure halves the progress), which the sheet already offers as an option. To just test builds, the sheet has a sandbox mode that skips the ritual."]},
- {"k":"sefirah","pt":["O que cada Sefirah dá ao portador em cada Sequência?","O livro deixa essa decisão para o Narrador, a partir do que a obra mostra (por exemplo, o que o Castelo de Sefirah deu a Klein). Combinem na mesa e registrem como regra de casa."],
-  "en":["What does each Sefirah give its bearer at each Sequence?","The book leaves this to the Narrator, based on what the novels show (for example, what Sefirah Castle gave Klein). Agree on it at your table and write it down as a house rule."]},
- {"k":"lost","pt":["Minha ficha sumiu. E agora?","Sem conta, as fichas ficam neste navegador: outro aparelho, outro navegador ou uma janela anônima não as veem, e limpar os dados do site apaga tudo. Abra Minhas fichas no mesmo navegador e confira a Lixeira, que guarda as fichas apagadas por 30 dias. Para não depender do aparelho, entre na conta e use “Enviar para minha conta”."],
-  "en":["My sheet is gone. What now?","Without an account, sheets live in this browser: another device, another browser or a private window can't see them, and clearing the site's data deletes them. Open My sheets in the same browser and check the Trash, which keeps deleted sheets for 30 days. To stop depending on one device, sign in and use “Send to my account”."]},
- {"k":"old","pt":["Tenho fichas no endereço antigo (bm-online-cbd97.web.app).","Abra o endereço antigo no mesmo navegador em que as fichas foram feitas e use o botão “Levar meus dados e ir”: ele copia as fichas deste aparelho para beyonders-mysteries.web.app. Com conta, as fichas na nuvem aparecem nos dois endereços."],
-  "en":["I have sheets on the old address (bm-online-cbd97.web.app).","Open the old address in the same browser where the sheets were made and use “Bring my data and go”: it copies the sheets on this device to beyonders-mysteries.web.app. With an account, cloud sheets show up on both addresses."]},
- {"k":"offline","pt":["Dá para jogar sem internet?","Sim, depois da primeira visita. A ficha e o rolador abrem sem conexão. Fichas na nuvem guardam as mudanças no aparelho e sobem sozinhas quando a internet volta."],
-  "en":["Can I play without internet?","Yes, after the first visit. The sheet and the dice roller open offline. Cloud sheets keep changes on the device and sync by themselves when you're back online."]},
- {"k":"print","pt":["Como imprimo a ficha?","Na ficha, abra a aba Imprimir e use “Imprimir ou salvar em PDF”. A página é pensada para A4; em papel Carta, escolha “Ajustar à página” na janela de impressão. Para jogar no papel, há também as fichas em PDF na pasta dos livros."],
-  "en":["How do I print the sheet?","On the sheet, open the Print tab and use “Print or save as PDF”. The page is laid out for A4; on Letter paper, choose “Fit to page” in the print dialog. To play on paper, there are also PDF sheets in the books folder."]},
- {"k":"pdfs","pt":["Onde estão os livros em PDF?","Na pasta pública do Google Drive, com o Livro de Regras e os Volumes I a IV em português e inglês, em versão completa e leve (para celular)."],
-  "en":["Where are the PDF books?","In the public Google Drive folder, with the Rulebook and Volumes I to IV in Portuguese and English, in full and light (mobile) versions."]},
- {"k":"error","pt":["Achei um erro num livro ou no site.","Conte no fórum de erros e sugestões do Discord, com livro, versão e página. As correções aceitas saem no canal de Erratas e na página Erratas daqui, com crédito a quem relatou. Erro do site: use “Reportar erro” no rodapé."],
-  "en":["I found a mistake in a book or on the site.","Post it in the errors and suggestions forum on Discord, with the book, version and page. Accepted fixes go to the Errata channel and to the Errata page here, credited to whoever reported them. For a site bug, use “Report a problem” in the footer."]},
- {"k":"pdfsheet","pt":["A ficha do site e a ficha em PDF dos livros são a mesma coisa?","Têm os mesmos campos e as mesmas regras. A do site faz as contas sozinha, rola os dados e guarda o histórico; a em PDF serve para quem joga no papel."],
-  "en":["Are the site sheet and the books' PDF sheet the same?","They have the same fields and rules. The site one does the math, rolls the dice and keeps a history; the PDF one is for tables playing on paper."]}
+ {
+  "k": "beyonder",
+  "pt": [
+   "O que é um Beyonder?",
+   "É quem bebeu a poção de uma Sequência de um dos 22 Caminhos e ganhou os poderes dela. Cada Caminho vai da Sequência 9, a mais fraca, até a 0. Para avançar, o Beyonder precisa atuar o papel da poção até digeri-la; quem avança rápido demais ou abusa dos poderes arrisca a Perda de Controle e pode virar um monstro. Na mesa, cada jogador cria um Beyonder."
+  ],
+  "en": [
+   "What is a Beyonder?",
+   "Someone who drank the potion of a Sequence from one of the 22 Pathways and gained its powers. Each Pathway runs from Sequence 9, the weakest, to 0. To advance, a Beyonder has to act out the role of the potion until it is digested; whoever advances too fast or abuses their powers risks Loss of Control and may become a monster. At the table, each player makes a Beyonder."
+  ]
+ },
+ {
+  "k": "det",
+  "pt": [
+   "Posso comprar muita Determinação na criação?",
+   "Pode. A Determinação começa em 1 e cada ponto acima custa 1 ponto de customização, até 10. Os pontos que vão para ela não vão para atributos e habilidades, então o personagem fica mais fraco em outra parte. A partir da Sequência 7, a Determinação máxima precisa ser pelo menos igual aos Pontos de Sequência (Tabela 3.10)."
+  ],
+  "en": [
+   "Can I buy a lot of Determination at creation?",
+   "Yes. Determination starts at 1 and each point above costs 1 customization point, up to 10. Points spent there don't go into attributes or abilities, so the character is weaker somewhere else. From Sequence 7 on, maximum Determination must be at least your Sequence Points (Table 3.10)."
+  ]
+ },
+ {
+  "k": "spend",
+  "pt": [
+   "Espiritualidade e Determinação temporária valem para qualquer teste?",
+   "Não do mesmo jeito. A Espiritualidade serve só para Efeitos Beyonder: cada ponto gasto reduz em 1 a dificuldade, no máximo −3 e nunca abaixo de 3. A Determinação temporária vale em qualquer teste, mundano ou Beyonder: cada ponto é 1 sucesso automático. Duas exceções: no teste para resistir a um Efeito Beyonder rola-se a Determinação máxima efetiva (não é gasto), e em Colapso não se gasta Determinação temporária."
+  ],
+  "en": [
+   "Do Spirituality and temporary Determination work on any roll?",
+   "Not in the same way. Spirituality is for Beyonder Effects only: each point spent lowers the difficulty by 1, to a maximum of −3 and never below 3. Temporary Determination works on any roll, mundane or Beyonder: each point is 1 automatic success. Two exceptions: when resisting a Beyonder Effect you roll your effective maximum Determination (not a spend), and while in Collapse you can't spend temporary Determination."
+  ]
+ },
+ {
+  "k": "goo",
+  "pt": [
+   "Como meu personagem vira Grande Antigo?",
+   "Pela Acomodação Sefirótica, o clímax de uma campanha: Divindade Verdadeira com a Singularidade integrada, o grupo inteiro de Caminhos, Âncoras em massa e o ritual. O autor anunciou no Discord uma revisão do ritual (30 sucessos, +1d por Âncora viva, Falha Catastrófica corta o progresso pela metade), que a ficha já oferece como opção. Para só testar fichas, a ficha tem o modo sandbox, que pula o ritual."
+  ],
+  "en": [
+   "How does my character become a Great Old One?",
+   "Through Sefirotic Accommodation, the climax of a campaign: a True God with the Uniqueness integrated, the whole group of Pathways, Anchors en masse and the ritual. The author announced a revised ritual on Discord (30 successes, +1 die per living Anchor, a Catastrophic Failure halves the progress), which the sheet already offers as an option. To just test builds, the sheet has a sandbox mode that skips the ritual."
+  ]
+ },
+ {
+  "k": "sefirah",
+  "pt": [
+   "O que cada Sefirah dá ao portador em cada Sequência?",
+   "O livro deixa essa decisão para o Narrador, a partir do que a obra mostra (por exemplo, o que o Castelo de Sefirah deu a Klein). Combinem na mesa e registrem como regra de casa."
+  ],
+  "en": [
+   "What does each Sefirah give its bearer at each Sequence?",
+   "The book leaves this to the Narrator, based on what the novels show (for example, what Sefirah Castle gave Klein). Agree on it at your table and write it down as a house rule."
+  ]
+ },
+ {
+  "k": "lost",
+  "pt": [
+   "Minha ficha sumiu. E agora?",
+   "Sem conta, as fichas ficam neste navegador: outro aparelho, outro navegador ou uma janela anônima não as veem, e limpar os dados do site apaga tudo. Abra Minhas fichas no mesmo navegador e confira a Lixeira, que guarda as fichas apagadas por 30 dias. Para não depender do aparelho, entre na conta e use “Enviar para minha conta”."
+  ],
+  "en": [
+   "My sheet is gone. What now?",
+   "Without an account, sheets live in this browser: another device, another browser or a private window can't see them, and clearing the site's data deletes them. Open My sheets in the same browser and check the Trash, which keeps deleted sheets for 30 days. To stop depending on one device, sign in and use “Send to my account”."
+  ]
+ },
+ {
+  "k": "old",
+  "pt": [
+   "Tenho fichas no endereço antigo (bm-online-cbd97.web.app).",
+   "Abra o endereço antigo no mesmo navegador em que as fichas foram feitas e use o botão “Levar meus dados e ir”: ele copia as fichas deste aparelho para beyonders-mysteries.web.app. Com conta, as fichas na nuvem aparecem nos dois endereços."
+  ],
+  "en": [
+   "I have sheets on the old address (bm-online-cbd97.web.app).",
+   "Open the old address in the same browser where the sheets were made and use “Bring my data and go”: it copies the sheets on this device to beyonders-mysteries.web.app. With an account, cloud sheets show up on both addresses."
+  ]
+ },
+ {
+  "k": "offline",
+  "pt": [
+   "Dá para jogar sem internet?",
+   "Sim, depois da primeira visita. A ficha e o rolador abrem sem conexão. Fichas na nuvem guardam as mudanças no aparelho e sobem sozinhas quando a internet volta."
+  ],
+  "en": [
+   "Can I play without internet?",
+   "Yes, after the first visit. The sheet and the dice roller open offline. Cloud sheets keep changes on the device and sync by themselves when you're back online."
+  ]
+ },
+ {
+  "k": "print",
+  "pt": [
+   "Como imprimo a ficha?",
+   "Na ficha, abra a aba Imprimir e use “Imprimir ou salvar em PDF”. A página é pensada para A4; em papel Carta, escolha “Ajustar à página” na janela de impressão. Para jogar no papel, há também as fichas em PDF na pasta dos livros."
+  ],
+  "en": [
+   "How do I print the sheet?",
+   "On the sheet, open the Print tab and use “Print or save as PDF”. The page is laid out for A4; on Letter paper, choose “Fit to page” in the print dialog. To play on paper, there are also PDF sheets in the books folder."
+  ]
+ },
+ {
+  "k": "pdfs",
+  "pt": [
+   "Onde estão os livros em PDF?",
+   "Na pasta pública do Google Drive, com o Livro de Regras e os Volumes I a IV em português e inglês, em versão completa e leve (para celular)."
+  ],
+  "en": [
+   "Where are the PDF books?",
+   "In the public Google Drive folder, with the Rulebook and Volumes I to IV in Portuguese and English, in full and light (mobile) versions."
+  ]
+ },
+ {
+  "k": "error",
+  "pt": [
+   "Achei um erro num livro ou no site.",
+   "Conte no fórum de erros e sugestões do Discord, com livro, versão e página. As correções aceitas saem no canal de Erratas e na página Erratas daqui, com crédito a quem relatou. Erro do site: use “Reportar erro” no rodapé."
+  ],
+  "en": [
+   "I found a mistake in a book or on the site.",
+   "Post it in the errors and suggestions forum on Discord, with the book, version and page. Accepted fixes go to the Errata channel and to the Errata page here, credited to whoever reported them. For a site bug, use “Report a problem” in the footer."
+  ]
+ },
+ {
+  "k": "pdfsheet",
+  "pt": [
+   "A ficha do site e a ficha em PDF dos livros são a mesma coisa?",
+   "Têm os mesmos campos e as mesmas regras. A do site faz as contas sozinha, rola os dados e guarda o histórico; a em PDF serve para quem joga no papel."
+  ],
+  "en": [
+   "Are the site sheet and the books' PDF sheet the same?",
+   "They have the same fields and rules. The site one does the math, rolls the dice and keeps a history; the PDF one is for tables playing on paper."
+  ]
+ }
 ]

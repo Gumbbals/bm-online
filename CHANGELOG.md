@@ -2,6 +2,17 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v56 (2026-12-08)
+
+- Início: frase de apresentação (`home.intro`, também no pré-render do herói) com link para a nova pergunta "O que é um Beyonder?" (`faq.json`, chave `beyonder`).
+- Livros: pastas da versão 1.2 por idioma (`LINKS.booksPT`, `LINKS.booksEN`) em Sobre e nas Perguntas frequentes.
+- `#/acessibilidade` e `#/roteiro` (`www/js/info.js`); `build/make_roadmap.py` gera `data/roadmap.json` da triagem a cada release.
+- Compêndio: leitura em sépia (`data-rse`, em `bm-read`); tabelas com mais de 15 linhas ganham altura máxima e cabeçalho fixo.
+- Gerador: clima e hora do dia em Backlund (2d10).
+- `fmtDate` com o mês por extenso.
+- `build/t_data.py`: links relativos das páginas estáticas conferidos.
+- `build/t_v79.py`, `build/t_v81.py`.
+
 ## bm-v55 (2026-12-08)
 
 - `www/js/names.js`: nomes reais da época por região (Loen, Intis), sem personagens da obra; Gerador do compêndio sorteia 6 e copia ao clicar; criação guiada sugere um nome de Loen.

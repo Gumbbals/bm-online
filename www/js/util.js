@@ -17,7 +17,7 @@ pt:{nav:{home:'Início',sheets:'Fichas',create:'Criar',camps:'Campanhas',comp:'C
  signin:'Entrar',account:'Conta',
  foot:['Beyonders & Mysteries · RPG de Lord of the Mysteries','Lord of the Mysteries é obra de Cuttlefish That Loves Diving. Projeto de fãs, sem fins lucrativos.'],
  home:{eyebrow:'Beyonders & Mysteries',title:'Fichas, campanhas e o mistério acima da névoa',lead:'Crie seu Beyonder passo a passo, guarde as fichas na nuvem, reúna a mesa numa campanha e consulte os 22 Caminhos sem abrir um PDF.',
-  cta1:'Criar personagem',cta2:'Minhas fichas',cta3:'Sou Mestre',guide:'Novo no sistema? Comece pelos guias.',
+  cta1:'Criar personagem',cta2:'Minhas fichas',cta3:'Sou Mestre',guide:'Novo no sistema? Comece pelos guias.',intro:'Beyonders & Mysteries é um RPG de mesa ambientado em Lord of the Mysteries, o romance de Cuttlefish That Loves Diving: gente comum bebe poções, ganha poderes e luta para não perder o controle.',introL:'O que é um Beyonder?',
   f:[['Criação guiada','Mesa, Caminho, Sequência, arquétipo e pontos, com a conta feita pela própria ficha.','Começar','#/criar'],
      ['Fichas digitais','A ficha completa do livro: Integridade, Espiritualidade, poções, rituais, rolagens e diário.','Ver fichas','#/fichas'],
      ['Campanhas','O Narrador cria a campanha, os jogadores entram com um código e as rolagens chegam ao vivo.','Abrir campanhas','#/campanhas'],
@@ -64,7 +64,7 @@ en:{nav:{home:'Home',sheets:'Sheets',create:'Create',camps:'Campaigns',comp:'Com
  signin:'Sign in',account:'Account',
  foot:['Beyonders & Mysteries · the Lord of the Mysteries TTRPG','Lord of the Mysteries is the work of Cuttlefish That Loves Diving. A non-profit fan project.'],
  home:{eyebrow:'Beyonders & Mysteries',title:'Sheets, campaigns and the mystery above the fog',lead:'Build your Beyonder step by step, keep sheets in the cloud, gather the table in a campaign and look up the 22 Pathways without opening a PDF.',
-  cta1:'Create a character',cta2:'My sheets',cta3:'I am the GM',guide:'New to the system? Start with the guides.',
+  cta1:'Create a character',cta2:'My sheets',cta3:'I am the GM',guide:'New to the system? Start with the guides.',intro:'Beyonders & Mysteries is a tabletop RPG set in Lord of the Mysteries, the novel by Cuttlefish That Loves Diving: ordinary people drink potions, gain powers and fight not to lose control.',introL:'What is a Beyonder?',
   f:[['Guided creation','Table, Pathway, Sequence, archetype and points, with the sheet doing the math.','Start','#/criar'],
      ['Digital sheets','The full sheet from the book: Integrity, Spirituality, potions, rituals, rolls and journal.','See sheets','#/fichas'],
      ['Campaigns','The Narrator creates the campaign, players join with a code and rolls arrive live.','Open campaigns','#/campanhas'],
@@ -130,7 +130,7 @@ let tt;export function toast(m,act){const e=document.getElementById('toast');e.t
  if(act&&act.fn){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=act.label;b.onclick=()=>{e.classList.remove('on');clearTimeout(tt);act.fn()};e.append(' ',b)}
  e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),act?7000:2600)}
 export async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch(e){return false}}
-export const fmtDate=ms=>{if(!ms)return '';try{return new Date(ms).toLocaleString(L==='pt'?'pt-BR':'en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+export const fmtDate=ms=>{if(!ms)return '';try{return new Date(ms).toLocaleString(L==='pt'?'pt-BR':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
 
 // Ficha incorporada (iframe com ponte postMessage)
 export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,onRoll,onReady}){
@@ -189,7 +189,7 @@ Object.assign(STR.en,{err:'Something went wrong opening this page. Reload and tr
 STR.pt.comp.tabs.escudo=STR.pt.escudo.tab;STR.en.comp.tabs.escudo=STR.en.escudo.tab;
 
 // ---------- Discord e LivePix ----------
-export const LINKS={apoia:'https://apoia.se/beyondersmysteriesrpg',live:'https://livepix.gg/beyondersmysteriesrp',books:'https://drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ',discordCode:'bjMBe835Mh',guild:'1503154040387932331'};
+export const LINKS={apoia:'https://apoia.se/beyondersmysteriesrpg',live:'https://livepix.gg/beyondersmysteriesrp',books:'https://drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ',booksPT:'https://drive.google.com/drive/folders/14tvmvbdsSpePdxOSkJDu_wP4640NIhvR',booksEN:'https://drive.google.com/drive/folders/12HALw0CubtImksXOBylmzyX4vfVkLT8Q',discordCode:'bjMBe835Mh',guild:'1503154040387932331'};
 export const ICON={
  apoia:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14.5h3.2l3.3 1.4h3.4a1.4 1.4 0 0 1 0 2.8H9.7"/><path d="M12.9 18.7l4.9-1.9a1.5 1.5 0 0 1 1.2 2.7L13 22H8.5L6.2 20.6H3"/><path d="M15 11.2s-3.6-2.2-3.6-4.6c0-1.2.9-2 1.9-2 .8 0 1.4.5 1.7 1 .3-.5.9-1 1.7-1 1 0 1.9.8 1.9 2 0 2.4-3.6 4.6-3.6 4.6z"/></svg>',
  discord:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5v8c0 1.4-1.1 2.5-2.5 2.5H11l-4.5 3.5V17h0C5.1 17 4 15.9 4 14.5z"/><circle cx="9.2" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.1" fill="currentColor" stroke="none"/></svg>',

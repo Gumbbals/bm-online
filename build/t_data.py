@@ -60,3 +60,16 @@ print('PASS' if not _hits else 'FAIL','nenhum segredo no código do cliente',_hi
 import glob as _g
 _abs=[f for f in _g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'*.py'))+_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'audit','*.py')) if '/home/'+'claude' in open(f,encoding='utf8').read()]
 ok(not _abs,'testes sem caminho absoluto da máquina',_abs)
+
+# Links relativos das páginas estáticas apontam para arquivos que existem (item 583).
+import re as _re2
+_W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','www');_bad=[]
+for _dp,_dn,_fn in os.walk(_W):
+  for _f in _fn:
+    if not _f.endswith('.html') or _dp==_W:continue
+    _t=open(os.path.join(_dp,_f),encoding='utf8',errors='ignore').read()
+    for _h in _re2.findall(r'href="([^"#:?]+)"',_t):
+      if _h.startswith(('/','http','mailto')) or not _h.strip():continue
+      _p=os.path.normpath(os.path.join(_dp,_h))
+      if not (os.path.exists(_p) or os.path.exists(os.path.join(_p,'index.html'))):_bad.append(os.path.relpath(os.path.join(_dp,_f),_W)+' -> '+_h)
+ok(not _bad,'páginas estáticas sem link quebrado',_bad[:5])
