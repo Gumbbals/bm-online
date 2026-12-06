@@ -256,3 +256,4 @@ header{overflow-x:clip}
 .absum .abtx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #absumb[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 @media print{.absum .abtx{display:block;-webkit-line-clamp:unset;line-clamp:unset}}
+.ammo b.bad{color:var(--bad,#d66)}

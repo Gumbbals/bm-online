@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v71 (2026-12-10)
+
+- Ficha, Combate: munição da arma de fogo no item do inventário (`am`, `amx`), ligada por `S._ammo` (desligada por padrão); Ataque gasta 1 e recusa sem munição; botões −1 e Recarregar (153, 282, 335).
+- Site: a dica da ficha recém-criada ganhou “Compartilhar ficha” (quando há `#pub`) e “Enviar ao Mestre (entrar numa campanha)” lado a lado (120).
+- Ficha, aba Imprimir: o bloco do botão de impressão usava `noprint` junto de `u-flex`, e o `u-flex` vencia; agora o `noprint` envolve o bloco e nada dele sai no papel (pego pelo `t_v72.py` no CI do bm-v70).
+- `build/t_v101.py`.
+
 ## bm-v70 (2026-12-10)
 
 - Ficha, habilidades da Sequência: grupos “Habilidades novas” e “Aprimoramentos” (`.abgrp`) (291); “Visão curta” (`bm-absum`, classe `absum`) recorta o texto em 3 linhas só com CSS, para a tradução continuar achando o texto inteiro; clique ou Enter abre (296, 380).

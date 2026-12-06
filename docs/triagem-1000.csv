@@ -118,7 +118,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 117,Criação em PT ou EN sem trocar o personagem: o idioma muda só os textos.,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 118,Atalho para criar a partir de uma ficha de ameaça dos Volumes (NPC pronto que vira personagem).,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 119,"Contagem simples de tempo médio por passo, só para o projeto saber onde as pessoas travam (anônimo, opcional).",Criação guiada (61–120),Detalhes que evitam erro,Descartado,,"Mede tempo por passo: conta como rastreio; restrição ""nenhum rastreador"""
-120,"Tela final com ""Compartilhar ficha"" e ""Enviar ao Mestre"" lado a lado.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
+120,"Tela final com ""Compartilhar ficha"" e ""Enviar ao Mestre"" lado a lado.",Criação guiada (61–120),Detalhes que evitam erro,Feito (bm-v71),,"Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py)."
 121,"Mostrar ao lado de cada atributo de onde vem cada ponto: base, Sequência, Vantagem, item.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,"Card ""Ganhos de atributo das habilidades"""
 122,"Teto do atributo desenhado como uma marca na própria barra de pontos, não só como número.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 123,Histórico de avanço: cada Sequência alcançada com a data e a sessão em que aconteceu.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v40),,"Marcos: cada Sequência alcançada com Caminho, sessão e data, no Diário"
@@ -151,7 +151,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 150,Contador de sessões jogadas pelo personagem.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v29),,"Aba Jogo: nota da sessão (vai ao Diário no Interlúdio), contador de rodadas, número da sessão"
 151,"Inventário com peso e capacidade de carga calculada pela Força, como regra opcional.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,Carga e espaços pela Força + Vigor
 152,"Armas com dano, alcance, munição e tipo de dano (Contundente, Fatal, Agravado) prontos para o rolador.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,Armas com dano e tipo
-153,"Munição que desconta sozinha quando a arma é usada no rolador, com botão de recarregar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+153,"Munição que desconta sozinha quando a arma é usada no rolador, com botão de recarregar.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v71),,"Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py)."
 154,"Armaduras e proteções com o efeito aplicado na absorção, desligável.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 155,"Catálogo de armas do período (revólveres de Loen, rifles, bengalas-espada) para adicionar com um clique.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,Catálogo de armas do período
 156,Itens místicos com Espiritualidade armazenada e custo de uso.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
@@ -280,7 +280,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 279,"Modo ""turno"" que destaca o que o personagem pode fazer: ação, movimento, reação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 280,Reação gasta marcada até a próxima rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 281,Lembrete de Falha Catastrófica explicando o que acontece na regra quando ela sai.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Rolador explica a Falha Catastrófica (catNote)
-282,Contador de munição visível no ataque rápido.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+282,Contador de munição visível no ataque rápido.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v71),,"Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py)."
 283,Dano causado calculado a partir dos sucessos e do tipo da arma.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,"Ficha, aba Jogo: ataque calcula os dados de dano pelos sucessos e pela arma, desconta Armadura e diz os níveis e o tipo de dano"
 284,Mostrar só o que importa em combate quando o modo combate está ligado.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 285,"Modo exploração com Percepção, Investigação e Furtividade à mão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
@@ -333,7 +333,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 332,"Cada automação com a regra citada no tooltip (""Livro de Regras, Cap. 4"").","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,Cards citam capítulo e seção (bm-v22)
 333,Penalidade de ferimento automática.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,Penalidade automática
 334,Desconto automático de Espiritualidade.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
-335,Desconto automático de munição.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
+335,Desconto automático de munição.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Feito (bm-v71),,"Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py)."
 336,Duração automática de efeitos por rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
 337,Recuperação automática no descanso.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),Já feito,,"Ficha: descanso curto e longo recuperam dano, Espiritualidade, Exaustão e Sanidade pela regra"
 338,Tetos de atributo aplicados no avanço.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Regras automatizadas (todas com botão de desligar),A fazer,2,
@@ -894,7 +894,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 893,Gesto de deslizar entre abas da ficha.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 894,Teclado numérico nos campos de número (`inputmode`).,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v24),,Campos de número: inputmode numérico e roda do mouse desligada no campo focado
 895,Rolador em gaveta que sobe com um toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
-896,Botões grandes de −/+ para Integridade e Espiritualidade.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+896,Botões grandes de −/+ para Integridade e Espiritualidade.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v71),,"Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py)."
 897,"Tela não apaga durante a sessão, se o jogador ligar (Wake Lock).","Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Wake Lock no modo sessão (sess.js)
 898,Vibração curta opcional ao rolar.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v64),,Vibração curta opcional ao rolar
 899,"Tabelas do compêndio com rolagem horizontal própria, sem rolar a página.","Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Tabelas com rolagem horizontal própria (.tw)
@@ -903,9 +903,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 902,Campos de texto que não ficam atrás do teclado virtual.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 903,"Barra de rolagem de índice nas listas longas (Caminhos, Artefatos).","Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
 904,Menus que fecham ao tocar fora.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Feito (bm-v58),,"Menu fecha ao tocar fora, com Esc e ao trocar de página"
-905,Sem efeitos de hover que escondem informação no toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,A fazer,8,
+905,Sem efeitos de hover que escondem informação no toque.,"Desempenho, offline, mobile e visual (861–940)",Mobile,Já feito,,Auditoria do CSS: nenhum :hover mostra informação escondida; os quatro casos só aumentam a opacidade de algo já visível (bm-v71).
 906,"Paleta curta e fixa (tinta, papel, dourado, vinho) definida em variáveis CSS.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,tokens.css
-907,"Cores de Caminho só em detalhes (borda, símbolo), nunca no fundo inteiro.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
+907,"Cores de Caminho só em detalhes (borda, símbolo), nunca no fundo inteiro.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,O site não pinta fundos com cor de Caminho; o Caminho aparece pelo símbolo e pela arte (bm-v71).
 908,Escala de tipos definida (5 tamanhos) e usada em todo o site.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,Escala de 7 tamanhos (bm-v22)
 909,"Cinzel só nos títulos e EB Garamond no texto, como os livros.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,Cinzel + EB Garamond
 910,Largura de leitura de 65 a 75 caracteres no compêndio.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,

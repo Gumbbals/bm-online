@@ -710,7 +710,7 @@ function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.value
   <h3 class="u-mt8">Gear</h3><div class="sm u-ink">${lsd(S.cash||0)}${(S.inv||[]).length?' · '+S.inv.map(x=>esc(x.n)+((+x.q||1)>1?' ×'+x.q:'')).join(', '):''}${S.gear?' · '+esc(S.gear):''}</div>
   ${(S.art||[]).length?`<h3 class="u-mt8">Sealed Artifacts</h3><div class="sm u-ink">${S.art.map(x=>`${esc(x.n)} (Grade ${x.g}, Seq. ${x.q}) · Protocol: ${esc(x.p||'—')}`).join('<br>')}</div>`:''}
   ${S.bonds?`<h3 class="u-mt8">Bonds</h3><div class="sm u-ink">${esc(S.bonds)}</div>`:''}
-  <div class="noprint u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><button class="pri" data-act="print">Print or save as PDF</button></div></div>`}
+  <div class="noprint"><div class="u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><button class="pri" data-act="print">Print or save as PDF</button></div></div></div>`}
 function interludeDlg(d){const m=M(d);
  overlay(`<h2>Interlude · session ${S.sess||1}</h2>
   ${(()=>{const n=(S.actl||[]).filter(a=>a&&a.at>(S._lint||0)).length;return n?`<p class="sm">Actings recorded this session: ${n}.</p>`:'<p class="sm">No acting recorded this session. Did you act out your role? Note it in the Acting log, on the Advancement card.</p>'})()}
@@ -781,6 +781,10 @@ function xpCard(d){const free=(S.xp||0)-(S.xps||0),sel=S._xk||'attr:Strength',[k
   ${(S.xph||[]).length?`<p class="sm">Bought: ${S.xph.slice(-6).map(h=>esc(h.n)+' ('+h.c+')').join(', ')}</p>`:''}
   ${d.seq!==null&&S.dig<dgT()?'<p class="sm">Digest with XP is an optional rule (Rulebook, Experience Progression): ask your GM.</p>':''}</div>`}
 // attack
+// Munição da arma de fogo (itens 282, 335, 153): contador no próprio item do inventário, ligado só se o jogador quiser; cada Ataque gasta 1.
+function ammoRow(i){const x=(S.inv||[])[i];if(!x)return '';if(!S._ammo)return `<label><input type="checkbox" data-ck="_ammo"> Count ammunition (each Attack spends 1)</label>`;
+ const mx=Math.max(1,+x.amx||6),v=Math.min(mx,x.am??mx);
+ return `<label><input type="checkbox" data-ck="_ammo" checked> Count ammunition (each Attack spends 1)</label><div class="row ammo"><span class="n">Ammunition</span><span class="step"><button data-act="amdn" data-ai="${i}" aria-label="Spend one round">−</button><b class="${v?'':'bad'}">${v}</b><span class="sm">/</span><input type="text" inputmode="numeric" data-iv="inv:${i}:amx" value="${mx}" aria-label="Capacity" class="u-sq44"></span><button data-act="amre" data-ai="${i}">Reload</button></div>`}
 function weapons(){return [[-1,'Unarmed or pistol-whip',0],...(S.inv||[]).map((x,i)=>[i,x.n,x.w]).filter(x=>x[2]!==undefined&&x[2]!==null&&x[2]!==''&&Number.isFinite(+x[2])&&WPN[+x[2]])]}
 function atkCard(d){const ws=weapons(),wi=S._wi??-1,cur=ws.find(x=>+x[0]===+wi)||ws[0],w=WPN[cur[0]<0?0:+cur[2]];
  const th=S._th&&/Throwable/.test(w[6]),ab=w[1]==='r'?'Firearms':(w[1]==='t'||th)?'Athletics':(cur[0]<0?'Brawl':'Melee'),at=(w[1]!=='m'||th)?'Dexterity':w[3];
@@ -789,6 +793,7 @@ function atkCard(d){const ws=weapons(),wi=S._wi??-1,cur=ws.find(x=>+x[0]===+wi)|
   <label for="wsel">Weapon</label><select id="wsel" data-rs2="_wi">${ws.map(x=>`<option value="${x[0]}" ${+x[0]===+wi?'selected':''}>${esc(x[1]||WPN[+x[2]][0])}</option>`).join('')}</select>
   <p class="sm">${at} + ${ab} · damage ${w[1]==='m'&&!th?'Strength ':''}${w[4]?'+'+w[4]:'+0'} + net successes${/Two-handed/.test(w[6])?' +1 (two-handed)':''} · ${TN[w[5]]} · ${esc(w[6])}</p>
   ${/Throwable/.test(w[6])?`<label><input type="checkbox" data-ck="_th" ${S._th?'checked':''}> Throw it (Dexterity + Athletics)</label>`:''}
+  ${w[1]==='r'&&cur[0]>=0?ammoRow(+cur[0]):''}
   <div class="f2"><div><label>Difficulty</label><select data-rs2="_ad">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._ad||6)?'selected':''}>${n}</option>`).join('')}</select></div>
   <div><label>Their defense successes</label><select data-rs2="_dd">${[0,1,2,3,4,5,6].map(n=>`<option ${n===(+S._dd||0)?'selected':''}>${n}</option>`).join('')}</select></div>
   <div><label>Their Armor vs ${TN[w[5]]}</label><select data-rs2="_ta">${[0,1,2,3,4,5].map(n=>`<option ${n===(+S._ta||0)?'selected':''}>${n}</option>`).join('')}</select></div>
@@ -1210,7 +1215,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='xpbuy'){const [k,n]=(S._xk||'attr:Strength').split(':'),c=xpCost(d,k,n);if(xpOk(d,k,n)&&c<=(S.xp||0)-(S.xps||0)){xpApply(k,n,1);S.xps=(S.xps||0)+c;S.xph=S.xph||[];S.xph.push({k,n,c});S.log.unshift(`XP: ${n} raised for ${c} XP.`);fitDmg();render()}return}
  if(act==='xpundo'){const h=(S.xph||[]).pop();if(h){xpApply(h.k,h.n,-1);S.xps-=h.c;fitDmg();render()}return}
  if(act==='xpdig'){const c=2*d.pts;if((S.xp||0)-(S.xps||0)>=c){S.xps=(S.xps||0)+c;S.dig=dgT();S.log.unshift(`Digested the potion with ${c} XP (optional rule).`);render()}return}
+ if(act==='amdn'||act==='amre'){const x=(S.inv||[])[+b.dataset.ai];if(x){const mx=Math.max(1,+x.amx||6);x.am=act==='amre'?mx:Math.max(0,Math.min(mx,x.am??mx)-1);if(act==='amre')S.log.unshift(`Reload · ${x.n}`)}render();return}
  if(act==='attack'){const ws=weapons(),wi=S._wi??-1,cur=ws.find(x=>+x[0]===+wi)||ws[0],w=WPN[cur[0]<0?0:+cur[2]],th=S._th&&/Throwable/.test(w[6]);
+  if(S._ammo&&w[1]==='r'&&cur[0]>=0){const x=S.inv[+cur[0]],mx=Math.max(1,+x.amx||6),v=Math.min(mx,x.am??mx);if(v<=0){$('#aout').innerHTML='<p class="warn">Out of ammunition: reload first.</p>';return}x.am=v-1}
   const ab=w[1]==='r'?'Firearms':(w[1]==='t'||th)?'Athletics':(cur[0]<0?'Brawl':'Melee'),at=(w[1]!=='m'||th)?'Dexterity':w[3],m=M(d),mo=mods(d,m,at,'attr',ab);
   const fl=S.dmg.filter(Boolean),wp=ATTR.Physical.includes(at)?woundPen(d):0;
   let diff=Math.min(10,(+S._ad||6)+mo.diff);const lv=S.abil[ab]||0;if(!lv&&ABIL.Skills.includes(ab))diff=Math.min(10,diff+1);
@@ -1289,7 +1296,7 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(t.id==='vibck'){try{localStorage.setItem('bm-vib',t.checked?'1':'0')}catch(e){}return}
  if(ds.actok!==undefined){const x=(S.actl||[])[+ds.actok];if(x){x.ok=t.checked;save()}return}
  if(ds.ck){S[ds.ck]=t.checked;render()}
- if(ds.iv){const [k,i,f]=ds.iv.split(':');S[k][+i][f]=t.value;if(t.tagName==='SELECT'||f==='q'||f==='s')render();else save()}
+ if(ds.iv){const [k,i,f]=ds.iv.split(':');S[k][+i][f]=t.value;if(t.tagName==='SELECT'||f==='q'||f==='s'||f==='amx')render();else save()}
  if(ds.rs2){S[ds.rs2]=ds.rs2==='rung'?+t.value:t.value;render()}
  if(ds.scnd){S.scnd=Object.assign(S.scnd||{},{[ds.scnd]:t.checked});render()}
  if(ds.pst){S.pst=Object.assign(S.pst||{},{[ds.pst]:t.checked});render()}
