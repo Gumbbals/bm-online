@@ -197,10 +197,14 @@ put('Feito (bm-v92)',[82],'Misticismo, Ocultismo e Cosmologia mostram o máximo 
 put('Feito (bm-v92)',[102],'“O que você bebeu”: ingredientes principais e suplementares da poção atual, no cartão de Avanço (t_v127.py).')
 put('Feito (bm-v92)',[98],'Cada Vantagem e Defeito da lista mostra a descrição ao passar o mouse; os escolhidos já mostram o efeito na ficha (t_v127.py).')
 put('Feito (bm-v92)',[987],'build/changelog_draft.py lista os commits desde a última versão do CHANGELOG para revisar antes de publicar.')
+put('Feito (bm-v93)',[912,913],'Tema Papel (claro) com os mesmos papéis de cor do Noite e contraste conferido pelo axe nas rotas principais; botão Tema no rodapé com Noite, Papel e Sistema (segue o aparelho). O padrão continua Noite, a identidade do B&M (t_v128.py).')
+put('Feito (bm-v93)',[791],'Página de Termos de uso em PT e EN, ao lado da Privacidade, com link no rodapé (t_v128.py).')
+put('Feito (bm-v93)',[790],'E-mail de recuperação de senha no idioma do site (auth.languageCode pt-BR ou en, modelos padrão do Firebase).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  112:'Ficha: as habilidades vêm do Caminho escolhido a cada desenho (segs/ABL), sem lista guardada; trocar de Caminho na criação já troca as habilidades',
+ 789:'Site: erros do Firebase Auth traduzidos em PT e EN (util.js, auth/invalid-credential, auth/too-many-requests e outros)',
  386:'Campanha: cada ficha da mesa mostra Integridade, Espiritualidade e Determinação resumidas (miniStats)',
  125:'Ficha: “Desfazer a última poção” (S.prev) desfaz o avanço a qualquer momento, sem prazo',
  142:'Ficha, cartão da Forma Mítica: Autoridades do Caminho listadas na Sequência 3 a 0 com alcance, usos, custo e a regra do cap. 5',

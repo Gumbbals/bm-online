@@ -31,7 +31,8 @@ export const signIn={
  async google(){need();const p=new FB.GoogleAuthProvider();try{await FB.signInWithPopup(auth,p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return FB.signInWithRedirect(auth,p);throw e}},
  async email(e,p){need();await FB.signInWithEmailAndPassword(auth,e,p)},
  async create(e,p,name){need();const c=await FB.createUserWithEmailAndPassword(auth,e,p);if(name){await FB.updateProfile(c.user,{displayName:name});U={...U,name};emit()}},
- async reset(e){need();await FB.sendPasswordResetEmail(auth,e)},
+ // item 790: o e-mail de recuperação sai no idioma do site (modelos padrão do Firebase em pt-BR ou en)
+ async reset(e){need();try{auth.languageCode=localStorage.getItem('bm-lang')==='en'?'en':'pt-BR'}catch(_){}await FB.sendPasswordResetEmail(auth,e)},
  async out(){if(auth)await FB.signOut(auth)}
 };
 export async function rename(name){need();await FB.updateProfile(auth.currentUser,{displayName:name});U={...U,name};emit()}

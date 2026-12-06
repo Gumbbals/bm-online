@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v93 (2026-12-06)
+
+- Site: tema Papel (`html.paper` em `www/css/tokens.css`, tokens claros incluindo `--p-*` e `--bm-*-rgb`) e botão Tema no rodapé (Noite, Papel, Sistema; `bm-theme`), aplicado antes do primeiro desenho em `index.html` (912, 913).
+- Site: página Termos de uso (`#/termos`, `info.js`) (791); `auth.languageCode` no e-mail de recuperação (790).
+- `build/t_v128.py` (contraste do axe nos dois temas).
+
 ## bm-v92 (2026-12-06)
 
 - Ficha: selo “máx. N” com o motivo da trava em Misticismo, Ocultismo e Cosmologia (82); “O que você bebeu” no Avanço (102); descrição das Vantagens e Defeitos no `title` das opções (98).

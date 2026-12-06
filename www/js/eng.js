@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T20:50',['Tema Papel','Paper theme'],[
+  ['No rodapé, o botão Tema alterna entre Noite (o de sempre), Papel (claro, para ler de dia) e Sistema, que segue o tema do aparelho.','In the footer, the Theme button switches between Night (the usual), Paper (light, for daytime reading) and System, which follows your device.'],
+  ['Novas páginas: Termos de uso, ao lado da Privacidade. O e-mail de recuperação de senha agora chega no idioma do site.','New page: Terms of use, next to Privacy. The password recovery e-mail now arrives in the site’s language.']]],
  ['2026-12-06T20:45',['Detalhes da ficha','Sheet details'],[
   ['Misticismo, Ocultismo e Cosmologia mostram o máximo permitido agora e, ao passar o mouse, o motivo. No Avanço, “O que você bebeu” lembra os ingredientes da poção atual.','Mysticism, Occult and Cosmology show the current maximum and, on hover, the reason. In Advancement, “What you drank” lists the current potion’s ingredients.'],
   ['Na lista de Vantagens e Defeitos, cada opção mostra a descrição ao passar o mouse.','In the Advantages and Flaws list, each option shows its description on hover.']]],

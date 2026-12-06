@@ -27,3 +27,18 @@ const ADV={pt:{h:'Como avançar de Sequência',sub:'Cinco passos, do papel que v
  more:'Rules practice',guides:'Guides'}};
 export function advance(el){const s=ADV[L==='pt'?'pt':'en'];
  el.innerHTML=`<article class="prose"><div class="kick">${esc(L==='pt'?'Aprender':'Learn')}</div><h1>${esc(s.h)}</h1><p class="sub">${esc(s.sub)}</p><ol class="steps5">${s.s.map(([h,p])=>`<li><h2>${esc(h)}</h2><p>${esc(p)}</p></li>`).join('')}</ol><p><a href="#/treino">${esc(s.more)}</a> · <a href="#/guia">${esc(s.guides)}</a></p></article>`}
+
+// Termos de uso (item 791), nos dois idiomas, ao lado da página de privacidade
+const TERMS={pt:{t:'Termos de uso',p:[
+ ['O que é o site','O B&M Online é um projeto de fã, gratuito e sem fins lucrativos, para jogar Beyonders & Mysteries, um RPG de mesa inspirado em Lord of the Mysteries. Não tem ligação com o autor do romance nem com as editoras.'],
+ ['Seu conteúdo','Fichas, diários, campanhas e textos que você escreve são seus. O site só os guarda para você usar, e você pode exportar ou apagar tudo a qualquer momento pela sua conta.'],
+ ['Uso aceitável','Não use o site para assediar outras pessoas, publicar conteúdo ilegal ou tentar acessar dados de outros usuários. Campanhas e fichas públicas que violem isso podem ser removidas.'],
+ ['Sem garantia','O site é oferecido como está. Fazemos o possível para não perder dados, mas guarde cópias do que for importante (Exportar tudo, na conta).'],
+ ['Mudanças','Quando estes termos mudarem, a página Novidades avisa. Dúvidas: fale com a equipe no Discord do projeto.']]},
+ en:{t:'Terms of use',p:[
+ ['What the site is','B&M Online is a free, non-profit fan project for playing Beyonders & Mysteries, a tabletop RPG inspired by Lord of the Mysteries. It is not affiliated with the novel’s author or publishers.'],
+ ['Your content','Sheets, journals, campaigns and texts you write are yours. The site only stores them for you to use, and you can export or delete everything at any time from your account.'],
+ ['Acceptable use','Do not use the site to harass people, publish illegal content or try to reach other users’ data. Public campaigns and sheets that break this may be removed.'],
+ ['No warranty','The site is provided as is. We do our best not to lose data, but keep copies of what matters (Export everything, in your account).'],
+ ['Changes','When these terms change, the News page says so. Questions: talk to the team on the project’s Discord.']]}};
+export function terms(el){const s=TERMS[L==='pt'?'pt':'en'];el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${s.t}</h1>${s.p.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('')}<p><a href="#/privacidade">${L==='pt'?'Privacidade':'Privacy'}</a></p></article>`}
