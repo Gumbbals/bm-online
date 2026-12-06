@@ -273,12 +273,12 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 272,"Resistir com Determinação máxima efetiva com um botão próprio, já mostrando a parada.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Resistir com Determinação máxima efetiva
 273,"Determinação temporária separada da máxima, com barra própria.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Determinação temporária
 274,"Defesa e Esquiva calculadas e visíveis, sem precisar procurar na Construção.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,"Ficha, aba Jogo: botão Defender (Destreza + Esquiva + escudo) rola a defesa com os modificadores e a penalidade de ferimento"
-275,Teste oposto: botão que gera a rolagem e pede o número de sucessos do oponente.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
-276,Teste estendido com contador de sucessos acumulados e meta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+275,Teste oposto: botão que gera a rolagem e pede o número de sucessos do oponente.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
+276,Teste estendido com contador de sucessos acumulados e meta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 277,"Ações de combate comuns (agarrar, desarmar, mirar) com a regra de uma linha e o modificador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 278,Cobertura e distância como modificadores rápidos no rolador.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 279,"Modo ""turno"" que destaca o que o personagem pode fazer: ação, movimento, reação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
-280,Reação gasta marcada até a próxima rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
+280,Reação gasta marcada até a próxima rodada.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 281,Lembrete de Falha Catastrófica explicando o que acontece na regra quando ela sai.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,Rolador explica a Falha Catastrófica (catNote)
 282,Contador de munição visível no ataque rápido.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,A fazer,2,
 283,Dano causado calculado a partir dos sucessos e do tipo da arma.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Jogo: combate e testes,Já feito,,"Ficha, aba Jogo: ataque calcula os dados de dano pelos sucessos e pela arma, desconta Armadura e diz os níveis e o tipo de dano"
@@ -414,7 +414,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 413,Recuperar a última versão boa da ficha se a atual estiver corrompida.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v25),,"Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio"
 414,"Backup local diário automático das fichas, guardando 7 dias.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v25),,"Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio"
 415,Aviso quando o armazenamento local está quase cheio.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v25),,"Cópia de segurança diária (IndexedDB, 7 dias, restaura como cópias) e aviso de espaço quase cheio"
-416,Fichas grandes (Diário longo) com aviso de tamanho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,A fazer,1,
+416,Fichas grandes (Diário longo) com aviso de tamanho.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 417,Tela de erro com o código da versão para facilitar o suporte.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v24),,"Tela de erro com rota, versão e Discord"
 418,Validar o JSON importado antes de substituir qualquer coisa.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
 419,Nunca sobrescrever ficha existente na importação sem perguntar.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Erros e recuperação,Feito (bm-v24),,"Minhas fichas: filtro, Exportar todas, Importar arquivo (sempre como novas, validado)"
@@ -427,8 +427,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 426,"Investimento de Espiritualidade no próprio rolador, com o desconto já feito na ficha.",Rolador de dados (421–470),Rolagem,A fazer,2,
 427,Dados Míticos com cor própria quando a Forma Mítica está ativa.,Rolador de dados (421–470),Rolagem,A fazer,2,
 428,"Rerrolagem quando um poder permite, marcando a rolagem como refeita.",Rolador de dados (421–470),Rolagem,A fazer,2,
-429,Teste oposto com a rolagem dos dois lados e o resultado líquido.,Rolador de dados (421–470),Rolagem,A fazer,2,
-430,Teste estendido que soma sucessos de várias rolagens até a meta.,Rolador de dados (421–470),Rolagem,A fazer,2,
+429,Teste oposto com a rolagem dos dois lados e o resultado líquido.,Rolador de dados (421–470),Rolagem,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
+430,Teste estendido que soma sucessos de várias rolagens até a meta.,Rolador de dados (421–470),Rolagem,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 431,Rolagem secreta para o Mestre.,Rolador de dados (421–470),Rolagem,A fazer,2,
 432,Rolagem em grupo: o Mestre pede e vê o resultado de todos lado a lado.,Rolador de dados (421–470),Rolagem,A fazer,2,
 433,Botão de repetir a última rolagem.,Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
@@ -448,7 +448,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 447,"Resultado grande no centro e detalhes dos dados embaixo, recolhíveis.",Rolador de dados (421–470),Apresentação,A fazer,2,
 448,Copiar o resultado em texto formatado para o Discord.,Rolador de dados (421–470),Apresentação,Já feito,,Copiar para o Discord (copyd)
 449,Marcar a rolagem com o símbolo do Caminho quando é uma habilidade.,Rolador de dados (421–470),Apresentação,A fazer,2,
-450,"Mostrar a parada como fórmula legível: ""Manipulação 4 + Lábia 3 + 1d (Vantagem) = 8d, dif. 6"".",Rolador de dados (421–470),Apresentação,A fazer,2,
+450,"Mostrar a parada como fórmula legível: ""Manipulação 4 + Lábia 3 + 1d (Vantagem) = 8d, dif. 6"".",Rolador de dados (421–470),Apresentação,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 451,"Enviar a rolagem para um canal do Discord por webhook da campanha, configurado pelo Mestre no servidor (sem token no cliente).",Rolador de dados (421–470),Integração,Descartado,,"Substituído por Copiar para o Discord (bm-v34), sem segredo nem servidor"
 452,"Log de rolagens da campanha visível a todos, com filtro por jogador.",Rolador de dados (421–470),Integração,Já feito,,Log de rolagens da campanha
 453,Rolagens secretas aparecem no log só para o Mestre.,Rolador de dados (421–470),Integração,A fazer,2,
@@ -462,7 +462,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 461,"Explicação curta de como se lê um teste, a um clique do rolador.",Rolador de dados (421–470),Regras do rolador,Já feito,,Rolador com motivo e explicação do resultado
 462,"Mostrar quando um 1 cancela um sucesso, se a regra do sistema prevê.",Rolador de dados (421–470),Regras do rolador,Já feito,,Dados 1 marcados no rolador
 463,Dificuldade mínima e máxima respeitando o piso 3 do investimento de Espiritualidade.,Rolador de dados (421–470),Regras do rolador,Já feito,,"Rolador: dificuldade final com piso 3 no investimento de Espiritualidade (Math.max(3,dif-esp))"
-464,"Penalidade de ferimento mostrada separada, para o jogador ver por que perdeu dados.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
+464,"Penalidade de ferimento mostrada separada, para o jogador ver por que perdeu dados.",Rolador de dados (421–470),Regras do rolador,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 465,Parada nunca abaixo do mínimo da regra (sem parada negativa).,Rolador de dados (421–470),Regras do rolador,Já feito,,Parada mínima 1 no rolador
 466,Avisar quando a dificuldade escolhida não bate com a padrão da Sequência da habilidade.,Rolador de dados (421–470),Regras do rolador,A fazer,2,
 467,"Modo ""regra de casa"" para mesas que mudam a contagem de 1.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
@@ -566,7 +566,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 565,Aviso de material de fã em homebrews inspirados em outras obras.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Homebrews no compêndio,A fazer,5,
 566,Resultado de busca mostra o trecho com o termo destacado.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v25),,"Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro ""seq N"""
 567,"Busca por número de Sequência (""seq 5 espelho"").","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v25),,"Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro ""seq N"""
-568,Busca por tipo de dano ou condição retorna as habilidades que causam aquilo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,A fazer,5,
+568,Busca por tipo de dano ou condição retorna as habilidades que causam aquilo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Já feito,,"Busca Ctrl+K procura no texto das habilidades: “agravado”, “paralis” e “aggravated” retornam habilidades (conferido em bm-v68)."
 569,"Índice invertido gerado no build, para a busca não carregar os volumes inteiros.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v25),,"Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro ""seq N"""
 570,Busca carregada só quando a pessoa abre o campo.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Feito (bm-v25),,"Busca: índice leve data/busca.json gerado no build, texto só sob demanda, termo destacado, filtro ""seq N"""
 571,Favoritar habilidades e regras para consulta rápida.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Busca e leitura,Já feito,,Favoritar habilidades no compêndio
@@ -965,7 +965,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 964,App Check do Firebase para dificultar uso da API por terceiros.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Descartado,,"App Check usa reCAPTCHA de terceiros; conflita com ""sem captcha"" e ""sem rastreador"""
 965,"Regras do Firestore testadas no emulador, com casos de ataque (ler ficha alheia).","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,build/rules_test no emulador
 966,Validação de tamanho e tipo no servidor para uploads.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer,1,
-967,Dependências atualizadas com aviso automático de vulnerabilidade.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,A fazer,1,
+967,Dependências atualizadas com aviso automático de vulnerabilidade.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 968,"Cabeçalhos de segurança no Hosting (HSTS, X-Content-Type-Options).","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Segurança técnica,Já feito,,"nosniff, Referrer-Policy, Permissions-Policy"
 969,Título e descrição únicos em cada página estática de Caminho.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,Páginas estáticas com título próprio
 970,"Sitemap XML com as páginas PT e EN, enviado ao Search Console.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",SEO e compartilhamento,Já feito,,sitemap.xml

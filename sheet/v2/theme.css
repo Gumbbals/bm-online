@@ -238,3 +238,7 @@ header{overflow-x:clip}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .svis.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.svtag{color:var(--gold);font-weight:600}
+/* v68: fórmula da parada, teste oposto/estendido, reação */
+.fml{margin-top:4px;font-variant-numeric:tabular-nums}.fml span{white-space:nowrap}
+.opp{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--gold,#c9a24a);background:rgba(201,162,74,.08)}
+.xrow select{width:auto}.rxrow label{margin:0}.rxrow:has(input:checked) label{color:var(--gold,#c9a24a);font-weight:600}

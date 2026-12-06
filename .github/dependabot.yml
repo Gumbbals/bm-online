@@ -1,0 +1,9 @@
+# Aviso automático de versões novas e de vulnerabilidades nas Actions do deploy (item 967).
+# O Firebase do site é vendorizado em www/vendor/ e é conferido à mão a cada atualização (DEPLOY.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

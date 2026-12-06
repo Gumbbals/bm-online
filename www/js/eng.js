@@ -387,6 +387,7 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-09T12:00',['Rolador com fórmula, teste oposto e estendido','Roller with formula, opposed and extended rolls'],['Na ficha, o resultado mostra a conta da parada (atributo, habilidade, bônus, ferimentos e condições). Dá para marcar os sucessos do oponente num teste oposto e somar rolagens num teste estendido até uma meta. O combate ganhou o marcador “Reação gasta nesta rodada”, e a ficha avisa quando o navegador não consegue salvar.','On the sheet, the result shows how the pool adds up (attribute, ability, bonus, wounds and conditions). You can enter the opponent’s successes for an opposed roll and add rolls toward a goal for an extended roll. Combat gained a “Reaction used this round” marker, and the sheet warns when the browser cannot save.']],
  ['2026-12-09T06:00',['Visão Espiritual com botão próprio','Spirit Vision with its own button'],[
   ['Ficha, aba Jogo: botão de Visão Espiritual que marca quando ela está ativa, também na faixa fixa do topo.','Sheet, Play tab: a Spirit Vision button that shows when it is active, also on the pinned top strip.']]],
  ['2026-12-09T05:00',['Sequências sempre à mão no compêndio','Sequences always at hand in the compendium'],[

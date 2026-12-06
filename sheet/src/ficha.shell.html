@@ -90,6 +90,7 @@ label{display:block;font-size:var(--bm-fs-sm);color:var(--soft);margin:8px 0 3px
 </div></div>
 <h1 class="vh">Character sheet</h1>
 <main class="wrap">
+  <p id="szw" class="warn szw" role="status" hidden></p>
   <section id="vbuild" class="grid"></section>
   <section id="vplay" class="grid" hidden></section>
   <section id="vgear" class="grid" hidden></section>
@@ -133,7 +134,10 @@ function fromRaw(o){const old=!o||!o.sv||o.sv<2;const s=Object.assign(blank(),o|
  (Array.isArray(s.inv)?s.inv:[]).forEach(x=>{if(x&&x.w==='home'){x.st=1;delete x.w}});return s}
 let S=blank();
 try{const j=localStorage.getItem(KEY);if(j)S=fromRaw(JSON.parse(j))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof putSlot==='function')putSlot()};
+// Salvar avisa quando o navegador recusa (armazenamento cheio) e quando a ficha passa de 1 milhão de caracteres, em vez de falhar calado.
+const save=()=>{let ok=true,n=0;try{const j=JSON.stringify(S);n=j.length;localStorage.setItem(KEY,j)}catch(e){ok=false}szWarn(ok,n);if(typeof putSlot==='function')putSlot()};
+function szWarn(ok,n){const w=document.getElementById('szw');if(!w)return;const big=n>1000000;w.hidden=ok&&!big;if(w.hidden)return;
+ w.textContent=!ok?'This sheet could not be saved on this device: the browser storage is full or blocked. Use “Copy sheet code” before closing the page.':`This sheet is large (${(n/1e6).toFixed(1)} MB). Long journals and pasted images make saving slow and can fill the browser storage; move old entries out or export a copy.`}
 // ---------- pathway switching (Permutability) ----------
 const GRP=[['Sefirah Castle','Lord of Mysteries',['Fool','Door','Error']],['Chaos Sea','God Almighty',['Visionary','Sun','Tyrant','White Tower','Hanged Man']],['River of Eternal Darkness','Eternal Darkness',['Darkness','Death','Twilight Giant']],['City of Calamity','Calamity of Destruction',['Demoness','Red Priest']],['Knowledge Moor','Demon of Knowledge',['Hermit','Paragon']],['Key of Light','Key of Light',['Wheel of Fortune']],['Brood Hive','Goddess of Origins',['Mother','Moon']],['Tenebrous World','Father of Devils',['Abyss','Chained']],['Nation of Disorder','The Anarchy',['Black Emperor','Justiciar']]];
 const grpOf=p=>GRP.find(g=>g[2].includes(p))||GRP[0];
@@ -366,9 +370,12 @@ function play(d){
   <div class="f2"><div><label for="ra">Attribute</label><select id="ra" data-rs="ra">${attrs.map(a=>`<option value="${a}" ${(S._r||{}).ra===a?'selected':''}>${a} ${d.fin(a)}</option>`).join('')}</select></div>
   <div><label for="rb">Ability</label><select id="rb" data-rs="rb"><option value="">— none —</option>${abils.map(a=>`<option value="${a}" ${(S._r||{}).rb===a?'selected':''}>${a} ${S.abil[a]}</option>`).join('')}</select></div>
   <div><label for="rd">Difficulty</label><select id="rd" data-rs="rd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+(S._r||{}).rd||6)?'selected':''}>${n}</option>`).join('')}</select></div>
-  <div><label for="rt">Successes needed</label><select id="rt" data-rs="rt">${[1,2,3,4,5,6,8,10].map(n=>`<option ${n===(+(S._r||{}).rt||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  <div><label for="rt">Successes needed</label><select id="rt" data-rs="rt">${[1,2,3,4,5,6,8,10].map(n=>`<option ${n===(+(S._r||{}).rt||1)?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label for="ro">Opposed roll</label><select id="ro" data-rs2="_ro"><option value="">Not opposed</option>${Array.from({length:11},(_,n)=>`<option value="${n}" ${String(n)===String(S._ro??'')?'selected':''}>Opponent: ${n} ${n===1?'success':'successes'}</option>`).join('')}</select></div></div>
   <div class="row"><span class="n">Bonus dice</span>${step('bon',S._bon||0)}</div>
   <label><input type="checkbox" id="rdet"> Spend 1 Determination (+1 automatic success)</label>
+  <label><input type="checkbox" data-ck="_xon" ${S._xon?'checked':''}> Extended roll: add each roll's successes toward a goal</label>
+  ${S._xon?`<div class="row xrow"><span class="n">Goal</span><select data-rs2="_xg" aria-label="Extended roll goal">${[3,4,5,6,7,8,10,12,15,20].map(n=>`<option ${n===(+S._xg||5)?'selected':''}>${n}</option>`).join('')}</select><span class="v" id="xacc">${S._xa||0}/${+S._xg||5}</span><button data-act="xreset">Start over</button></div>`:''}
   <div class="u-row u-mt10"><button class="pri" data-act="roll">Roll</button>${d.pts?`<button data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
   ${d.pts?`<div class="row"><span class="n sm">Spirituality on the Sequence roll (−1 difficulty each, max 3)</span>${step('spend',S._spend||0)}</div>`:''}
   <p class="sm" id="mods">${(()=>{const w=[...new Set([...mods(d,m,'Strength','attr').why,...mods(d,m,'Wisdom','attr').why,...mods(d,m,'Presence','attr').why,...md.why])];return w.length?'Applied automatically when they fit the roll: '+w.join(', ')+'.':'No condition or Stability penalties right now.'})()}</p>
@@ -476,7 +483,7 @@ function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<
   if(t==='B'){j=S.dmg.indexOf('B');if(j>=0){S.dmg[j]='L';continue}j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   if(t==='L'){j=S.dmg.indexOf('B');if(j<0)j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   S.log.unshift('☠ Aggravated damage past full Integrity: the character dies.');break}}
-function roll(pool,diff,target,auto,label){
+function roll(pool,diff,target,auto,label,form){
  const dice=d10s(pool);let s=0,ones=0;
  dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});const net=s+auto;
  S.sst=S.sst||{n:0,s:0,c:0};S.sst.n++;S.sst.s+=Math.max(0,net);if(net<=0&&ones)S.sst.c++;
@@ -484,11 +491,15 @@ function roll(pool,diff,target,auto,label){
  {const st=document.querySelector('.sstat');if(st)st.dataset.stale='1'}
  const g=net>target?'Perfect Success':net===target?'Common Success':net<=0?(ones?'Catastrophic Failure':'Failure'):target-net===1?'Partial Success':target-net===2?'Common Failure':'Severe Failure';
  $('#out').innerHTML=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')}</div>
-  <div class="res">${net} success${net===1?'':'es'} · ${g}</div><div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}. The GM has the final word on degrees.</div>`;
+  <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
  S.log.unshift(`${label}: ${dice.join(' ')} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);save();
  const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');
 }
+// Opposed and extended rolls: the sheet only keeps the count; the Narrator rules on ties and on what a Catastrophic Failure does to an extended roll.
+function xtra(net,ones){let h='';const o=S._ro;if(o!==undefined&&o!==null&&o!==''){const k=+o;h+=`<p class="opp"><b>Opposed:</b> <span>${net>k?`you win by ${net-k}`:net<k?`the opponent wins by ${k-net}`:'a tie, the Narrator decides'}</span> <span>(${net} against ${k})</span></p>`}
+ if(S._xon){const g=+S._xg||5;S._xa=(S._xa||0)+Math.max(0,net);const x=document.getElementById('xacc');if(x)x.textContent=`${S._xa}/${g}`;h+=`<p class="opp"><b>Extended roll:</b> ${S._xa} of ${g} successes.${S._xa>=g?' Goal reached.':''}${net<=0&&ones?' Catastrophic Failure: the Narrator decides whether the progress is lost.':''}</p>`}
+ return h}
 let _ovPrev=null;
 function overlay(html){if(!$('#ov').classList.contains('on'))_ovPrev=document.activeElement;$('#ovc').innerHTML=html;$('#ov').classList.add('on');
  const h=$('#ovc').querySelector('h2');if(h){h.id='ovh';$('#ov').setAttribute('aria-labelledby','ovh')}
@@ -770,6 +781,7 @@ function atkCard(d){const ws=weapons(),wi=S._wi??-1,cur=ws.find(x=>+x[0]===+wi)|
   <div><label>Sequence advantage</label><select data-rs2="_sa">${[0,1,2,3,4,5].map(n=>`<option ${n===(+S._sa||0)?'selected':''}>${n}</option>`).join('')}</select></div></div>
   <p class="sm">Sequence advantage: automatic successes equal to the gap in Sequence Points, while you suffer no penalty. Range outside the band: −2 dice with Bonus dice in Roll dice.</p>
   <div class="u-row"><button class="pri" data-act="attack">Attack</button><button data-act="defend">Defend (Dex + Dodge${sh[2]?' +'+sh[2]+' shield':''})</button></div><div id="aout"></div>
+  <div class="u-row u-mt8 rxrow"><label><input type="checkbox" data-ck="_rx" ${S._rx?'checked':''}> Reaction used this round</label><button data-act="newround">New round</button></div>
   <h3 class="u-mt12">Take a hit</h3>
   <p class="sm">Wearing ${esc(attire()[0])}: Armor ${['B','L','A'].map(t=>`${ar[t]||0} ${TN[t]}`).join(', ')}. Armor cancels damage successes, then Stamina (difficulty 6) erases levels.</p>
   <div class="f2"><div><label>Damage successes</label><select data-rs2="_is">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._is||1)?'selected':''}>${n}</option>`).join('')}</select></div>
@@ -1071,6 +1083,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='rndz'){S.rnd=0;render();return}
  if(act==='addctr'){S.ctr=S.ctr||[];S.ctr.push({n:'',v:1,m:1,r:'scene'});render();return}
  if(act==='ctrdn'||act==='ctrup'){const c=(S.ctr||[])[+ds.ci];if(c){c.v=Math.max(0,Math.min(+c.m||0,(+c.v||0)+(act==='ctrup'?1:-1)))}render();return}
+ if(act==='xreset'){S._xa=0;render();return}
+ if(act==='newround'){S._rx=false;render();return}
  if(act==='newscene'){ctrRefill(['scene']);S.log.unshift('New scene: per-scene uses refilled.');render();return}
  if(act==='interlude'){interludeDlg(d);return}
  if(act==='doint'){runInterlude(d);return}
@@ -1224,7 +1238,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const mo=mods(d,M(d),a,'attr',ab);diff=Math.min(10,diff+mo.diff);
   if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
   S._qr=[{a,b:ab,d:+$('#rd').value,t:+$('#rt').value},...(S._qr||[]).filter(x=>!(x.a===a&&x.b===ab))].slice(0,4);
-  roll(d.fin(a)+lv+(S._bon||0)-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`);
+  const fm=[`<span>${a} ${d.fin(a)}</span>`];if(ab)fm.push(`+ <span>${ab} ${lv}</span>`);if(S._bon)fm.push(`${S._bon>0?'+':'−'} <span>${Math.abs(S._bon)} bonus</span>`);if(phys)fm.push(`− <span>${phys} wound penalty</span>`);if(mo.dice)fm.push(`${mo.dice>0?'+':'−'} <span>${Math.abs(mo.dice)} from conditions</span>`);
+  roll(d.fin(a)+lv+(S._bon||0)-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '));
   if(auto)render()}
  if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
   let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}

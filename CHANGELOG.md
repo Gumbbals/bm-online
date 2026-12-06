@@ -2,6 +2,15 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v68 (2026-12-09)
+
+- Ficha, rolador: linha `.fml` com a conta da parada (itens 450 e 464); teste oposto `S._ro` com resultado líquido (275, 429); teste estendido `S._xon`/`S._xg`/`S._xa` com meta e recomeço (276, 430). Empate e Falha Catastrófica no estendido ficam com o Narrador.
+- Ficha, combate: `S._rx` “Reação gasta nesta rodada” e botão “Nova rodada” (280).
+- Ficha: `save()` deixa de falhar calado; `#szw` avisa quando o navegador recusa salvar e quando a ficha passa de 1 milhão de caracteres (416).
+- Busca (Ctrl+K): conferido que o texto das habilidades acha tipo de dano e condição (568). O servidor de teste (`build/audit/serve.js`) passou a comprimir com brotli 5 e guardar o resultado: o `caminhos.json` levava ~10 s por pedido e atrasava os testes.
+- `.github/dependabot.yml` para as Actions (967).
+- `build/t_v98.py`.
+
 ## bm-v67 (2026-12-09)
 
 - Ficha: `S.svis` liga e desliga a Visão Espiritual (registro e indicador no botão e em `#vit`); sem custo automático, que fica com a regra da habilidade.

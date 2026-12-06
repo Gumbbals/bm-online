@@ -1,32 +1,14 @@
 {
  "total": {
-  "pass": 31,
+  "pass": 22,
   "fail": 0
  },
  "suites": [
   {
-   "suite": "números vitais fixos",
-   "pass": 9,
-   "fail": 0,
-   "s": 10
-  },
-  {
-   "suite": "estatística e vibração",
-   "pass": 9,
+   "suite": "rolador e armazenamento",
+   "pass": 22,
    "fail": 0,
    "s": 14
-  },
-  {
-   "suite": "Sequências fixas",
-   "pass": 4,
-   "fail": 0,
-   "s": 12
-  },
-  {
-   "suite": "Visão Espiritual",
-   "pass": 9,
-   "fail": 0,
-   "s": 13
   }
  ],
  "falhas": []
