@@ -55,3 +55,8 @@ for _dp,_dn,_fn in _os.walk(_os.path.join(_os.path.dirname(_os.path.abspath(__fi
     for _n,_rx in _PAT:
       if _re.search(_rx,_t):_hits.append(f'{_n} em {_f}')
 print('PASS' if not _hits else 'FAIL','nenhum segredo no código do cliente',_hits[:3])
+
+# Nenhum teste com caminho absoluto desta máquina (quebrou o CI entre bm-v48 e bm-v55).
+import glob as _g
+_abs=[f for f in _g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'*.py'))+_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'audit','*.py')) if '/home/'+'claude' in open(f,encoding='utf8').read()]
+ok(not _abs,'testes sem caminho absoluto da máquina',_abs)

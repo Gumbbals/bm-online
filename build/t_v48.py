@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import json
 B='http://127.0.0.1:8790/'
 ok=lambda c,m,x='':print('PASS' if c else 'FAIL',m,x)
-C=json.load(open('/home/claude/bm-online/www/data/cam/idx.json'))
+C=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','www','data','cam','idx.json')))
 sun=next(c for c in C if c['en'].startswith('Sun'));q7=next(q for q in sun['seqs'] if q['n']==7)
 with sync_playwright() as p:
   b=p.chromium.launch();c=b.new_context(viewport={'width':1280,'height':900})
