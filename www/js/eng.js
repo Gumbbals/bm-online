@@ -388,6 +388,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T16:54',['Ficha mais segura: desfazer, travar e salvo','A safer sheet: undo, lock and saved status'],[
+  ['Ctrl+Z desfaz e Ctrl+Y refaz as últimas 20 mudanças da ficha; também há um botão Desfazer em “Opções”.','Ctrl+Z undoes and Ctrl+Y redoes the last 20 changes to the sheet; there is also an Undo button under “Options”.'],
+  ['“Travar construção” impede mudar atributos e habilidades sem querer durante o jogo, e um indicador discreto mostra há quanto tempo a ficha foi salva.','“Lock build” prevents changing attributes and abilities by accident during play, and a quiet indicator shows how long ago the sheet was saved.'],
+  ['Se algo falhar ao calcular uma aba, só aquela aba mostra um aviso; fichas com dados corrompidos abrem normalmente. Na impressão, dá para escolher o idioma sem trocar o da tela.','If something fails while calculating a tab, only that tab shows a notice; sheets with corrupted data open normally. When printing you can pick the language without changing the screen’s.']]],
  ['2026-12-06T16:42',['Rastreador do Mestre mais rápido','A faster GM tracker'],[
   ['Marque várias ameaças e aplique dano ou cura em todas de uma vez.','Select several threats and apply damage or healing to all of them at once.'],
   ['Cada ameaça pode ter um efeito com rodadas; ele conta sozinho a cada rodada nova e some ao acabar, com aviso.','Each threat can carry an effect with a number of rounds; it counts down on each new round and disappears with a notice when it ends.'],

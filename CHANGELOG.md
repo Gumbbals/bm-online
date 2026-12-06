@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v80 (2026-12-06)
+
+- Ficha: cada aba é calculada dentro de `try`; se falhar, só ela mostra o aviso com o erro, e as outras seguem (411). `fromRaw()` limpa listas com entradas vazias e campos de tipo errado, que derrubavam a ficha inteira (`inv:[null]`, `attr:null`, `bg:'x'`…).
+- Ficha: desfazer/refazer da ficha inteira com 20 estados (`UND`/`RED`, Ctrl+Z, Ctrl+Y, botão Desfazer) (209); “Travar construção” `S._lock` desliga os campos da aba Construção (210); indicador “Salvo há N s” `#svst` (208); idioma da impressão `#ppl` troca, imprime e volta (203).
+- `bm-test-fail` (só testes) força a falha de uma aba. `build/t_v109.py`.
+
 ## bm-v79 (2026-12-06)
 
 - Rastreador do Mestre: marcar ameaças e aplicar dano/cura em grupo (619); efeito com rodadas `ef`/`er` que conta a cada rodada nova e some com aviso (620); Desfazer com histórico de 30 passos (728); atalhos N, P e Ctrl+Z fora de campos de texto (722). No celular, o nome da ameaça ocupa a linha inteira em vez de ficar com duas letras.

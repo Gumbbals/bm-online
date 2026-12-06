@@ -1,15 +1,9 @@
 {
  "total": {
-  "pass": 117,
+  "pass": 159,
   "fail": 0
  },
  "suites": [
-  {
-   "suite": "sessão, rodadas e ordem",
-   "pass": 16,
-   "fail": 0,
-   "s": 9
-  },
   {
    "suite": "acessibilidade",
    "pass": 19,
@@ -17,16 +11,34 @@
    "s": 11
   },
   {
-   "suite": "impressão 9 pt",
-   "pass": 1,
+   "suite": "carregamento",
+   "pass": 17,
    "fail": 0,
-   "s": 3
+   "s": 21
   },
   {
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 13
+   "s": 12
+  },
+  {
+   "suite": "impressão 9 pt",
+   "pass": 1,
+   "fail": 0,
+   "s": 4
+  },
+  {
+   "suite": "números grandes e avanço",
+   "pass": 9,
+   "fail": 0,
+   "s": 6
+  },
+  {
+   "suite": "estatística e vibração",
+   "pass": 9,
+   "fail": 0,
+   "s": 4
   },
   {
    "suite": "títulos e origem",
@@ -35,28 +47,28 @@
    "s": 10
   },
   {
-   "suite": "sessão, pausa e vez",
-   "pass": 7,
+   "suite": "rolador e armazenamento",
+   "pass": 22,
    "fail": 0,
-   "s": 22
+   "s": 15
   },
   {
-   "suite": "planejamento do Mestre",
-   "pass": 14,
+   "suite": "Novidades, faixa e traduções",
+   "pass": 24,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "ficha segura",
+   "pass": 25,
    "fail": 0,
    "s": 20
   },
   {
-   "suite": "mesa ao vivo",
-   "pass": 28,
+   "suite": "cabeçalho, papel e CLS",
+   "pass": 19,
    "fail": 0,
-   "s": 48
-  },
-  {
-   "suite": "rastreador do Mestre",
-   "pass": 18,
-   "fail": 0,
-   "s": 10
+   "s": 49
   }
  ],
  "falhas": []

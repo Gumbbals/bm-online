@@ -265,3 +265,6 @@ header{overflow-x:clip}
 .stx{display:contents}#stmore{display:none;min-height:32px;font-size:var(--bm-fs-sm)}
 @media (max-width:700px){.strip .stx{display:none}.strip.open .stx{display:flex;flex-wrap:wrap;gap:6px;width:100%}#stmore{display:inline-flex;align-items:center}.strip.open #stmore{border-color:var(--gold);color:var(--gold)}}
 @media print{#stmore{display:none}}
+/* v80: ficha travada, indicador de salvo */
+.svst{opacity:.7;align-self:center;white-space:nowrap}.locked #lockb{border-color:var(--gold);color:var(--gold)}.lockn{margin:0 0 10px}
+@media (max-width:700px){.strip .svst{display:none}}

@@ -86,7 +86,7 @@ label{display:block;font-size:var(--bm-fs-sm);color:var(--soft);margin:8px 0 3px
 </header>
 <div class="strip"><div class="wrap">
   <nav class="tabs"><a href="#build" id="tb" aria-keyshortcuts="1">Build</a><a href="#play" id="tp" aria-keyshortcuts="2">Play</a><a href="#gear" id="tg" aria-keyshortcuts="3">Gear</a><a href="#mystic" id="tm" aria-keyshortcuts="4">Mysticism</a><a href="#journal" id="tj" aria-keyshortcuts="5">Journal</a><a href="#print" id="tq" aria-keyshortcuts="6">Print</a></nav>
-  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button type="button" id="stmore" aria-expanded="false" aria-controls="stx">Options</button><span class="stx" id="stx"><button data-act="bigv" id="bigvb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)">Big numbers</button><button data-act="bigb" id="bigbb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)" title="Larger buttons for a tablet on the table">Large buttons</button><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button></span>
+  <span class="vit" id="vit" aria-hidden="true"></span><span id="chips" style="display:contents"></span><button type="button" id="stmore" aria-expanded="false" aria-controls="stx">Options</button><span class="stx" id="stx"><button data-act="bigv" id="bigvb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)">Big numbers</button><button data-act="bigb" id="bigbb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)" title="Larger buttons for a tablet on the table">Large buttons</button><button data-act="rules" style="min-height:32px;font-size:var(--bm-fs-sm)">Rules</button><button data-act="lock" id="lockb" aria-pressed="false" style="min-height:32px;font-size:var(--bm-fs-sm)" title="Locks attributes, abilities and the Build tab while you play">Lock build</button><button data-act="undo" id="undob" style="min-height:32px;font-size:var(--bm-fs-sm)" title="Ctrl+Z">Undo</button></span><span id="svst" class="svst sm" aria-live="off"></span>
 </div></div>
 <h1 class="vh">Character sheet</h1>
 <main class="wrap">
@@ -131,11 +131,19 @@ const blank=()=>{const a={},b={},g={};Object.values(ATTR).flat().forEach(x=>a[x]
 // Carrega uma ficha salva (de qualquer versão) sem perder campos. Fichas anteriores à v2 somavam à mão,
 // em "extra", os ganhos de atributo das habilidades que agora são automáticos: perguntamos antes de mexer.
 function fromRaw(o){const old=!o||!o.sv||o.sv<2;const s=Object.assign(blank(),o||{});if(old){s.sv=2;s.efxMig=true}
+ // Listas com entradas vazias ou de tipo errado (código colado, versão antiga) não podem derrubar a ficha: ficam só os objetos.
+ const B0=blank();for(const k of Object.keys(s)){if(Array.isArray(B0[k])&&!Array.isArray(s[k]))s[k]=B0[k];else if(B0[k]&&typeof B0[k]==='object'&&!Array.isArray(B0[k])&&(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k])))s[k]=B0[k];if(Array.isArray(s[k])&&s[k].some(x=>x===null||x===undefined))s[k]=s[k].filter(x=>x!==null&&x!==undefined)}
  (Array.isArray(s.inv)?s.inv:[]).forEach(x=>{if(x&&x.w==='home'){x.st=1;delete x.w}});return s}
 let S=blank();
 try{const j=localStorage.getItem(KEY);if(j)S=fromRaw(JSON.parse(j))}catch(e){}
 // Salvar avisa quando o navegador recusa (armazenamento cheio) e quando a ficha passa de 1 milhão de caracteres, em vez de falhar calado.
-const save=()=>{let ok=true,n=0;try{const j=JSON.stringify(S);n=j.length;localStorage.setItem(KEY,j)}catch(e){ok=false}szWarn(ok,n);if(typeof putSlot==='function')putSlot()};
+// Desfazer e refazer da ficha inteira (item 209): até 20 estados anteriores na memória da aba; Ctrl+Z fora de campos de texto.
+const UND=[],RED=[];let _last=null,_svT=0;
+const save=()=>{let ok=true,n=0;try{const j=JSON.stringify(S);n=j.length;if(_last!==null&&j!==_last&&!save._undo){UND.push(_last);if(UND.length>20)UND.shift();RED.length=0}_last=j;localStorage.setItem(KEY,j)}catch(e){ok=false}szWarn(ok,n);if(ok){_svT=Date.now();svTick()}if(typeof putSlot==='function')putSlot()};
+// Indicador discreto de salvamento (item 208)
+function svTick(){const el=document.getElementById('svst');if(!el||!_svT)return;const s=Math.round((Date.now()-_svT)/1000);el.textContent=s<3?'Saved':s<60?`Saved ${s} s ago`:`Saved ${Math.round(s/60)} min ago`}
+setInterval(svTick,5000);
+function undoRedo(back){const from=back?UND:RED,to=back?RED:UND;if(!from.length)return false;to.push(JSON.stringify(S));const j=from.pop();try{S=fromRaw(JSON.parse(j))}catch(e){return false}save._undo=true;try{_last=j;render()}finally{save._undo=false}return true}
 function szWarn(ok,n){const w=document.getElementById('szw');if(!w)return;const big=n>1000000;w.hidden=ok&&!big;if(w.hidden)return;
  w.textContent=!ok?'This sheet could not be saved on this device: the browser storage is full or blocked. Use “Copy sheet code” before closing the page.':`This sheet is large (${(n/1e6).toFixed(1)} MB). Long journals and pasted images make saving slow and can fill the browser storage; move old entries out or export a copy.`}
 // ---------- pathway switching (Permutability) ----------
@@ -448,14 +456,19 @@ function render(){rungLog();
  V.forEach(x=>{const t=$('#t'+{build:'b',play:'p',gear:'g',mystic:'m',journal:'j',print:'q'}[x]);t.classList.toggle('on',v===x);const sec=$('#v'+x);sec.hidden=v!==x;if(v!==x)sec.innerHTML=''});
  $('#chips').innerHTML=`<span class="chip ${d.left<0?'bad':d.left===0?'ok':''}">Customization left <b>${d.left}</b></span>`+
   (d.warns.length?`<span class="chip bad" title="${esc(d.warns.join(' '))}">${d.warns.length} issue${d.warns.length>1?'s':''}</span>`:`<span class="chip ok">Sheet valid</span>`);
+ try{
+ {let tf=null;try{tf=localStorage.getItem('bm-test-fail')}catch(_){}if(tf&&tf===v)throw new Error('teste de falha')} // só os testes ligam isto
  if(v==='build'){$('#vbuild').innerHTML=build(d)+(d.warns.length?`<div class="card span"><h2>To fix</h2>${d.warns.map(w=>`<div class="warn">• ${esc(w)}</div>`).join('')}</div>`:'')}
  else if(v==='play')$('#vplay').innerHTML=play(d);
  else if(v==='gear'){$('#vgear').innerHTML=gear(d);invFilter()}
  else if(v==='journal'){$('#vjournal').innerHTML=journal();jrFilter()}
  else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
  else $('#vprint').innerHTML=printv(d);
+ }catch(e){console.error(e);$('#v'+v).innerHTML=`<div class="card span"><h2>Something on this tab could not be calculated</h2><p>Your data is saved. Try another tab, or use “Copy sheet code” and report the problem with it.</p><p class="sm">${esc(String(e&&e.message||e).slice(0,160))}</p></div>`}
  if(v!=='print')foldCards($('#v'+v),v);
  vitals(d);
+ document.documentElement.classList.toggle('locked',!!S._lock);{const lb=$('#lockb');if(lb)lb.setAttribute('aria-pressed',String(!!S._lock))}
+ if(S._lock&&v==='build'){const n=document.createElement('p');n.className='warn lockn';n.textContent='The build is locked while you play. Use “Lock build” again to edit.';$('#vbuild').prepend(n);$('#vbuild').querySelectorAll('input,select,textarea,button').forEach(x=>{if(!x.closest('.lockok'))x.disabled=true})}
  save();
 }
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
@@ -486,6 +499,8 @@ function foldCards(sec,v){if(!sec)return;let F={};try{F=JSON.parse(localStorage.
   const k=v+':'+t,c=h.parentElement,on=!!F[k];c.classList.toggle('folded',on);
   const b=document.createElement('button');b.type='button';b.className='fold';b.dataset.fold=k;b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?'Expand block':'Collapse block');h.appendChild(b)})}
 // Celular: a faixa fixa mostra só abas, vitais e avisos; os botões de exibição, Regras e idioma ficam atrás de “Opções” (a faixa ocupava ~30% da tela).
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
+ if(k==='z'&&!e.shiftKey){if(undoRedo(true))e.preventDefault()}else if(k==='y'||(k==='z'&&e.shiftKey)){if(undoRedo(false))e.preventDefault()}});
 document.addEventListener('click',e=>{const b=e.target.closest('#stmore');if(!b)return;const st=b.closest('.strip'),on=!st.classList.contains('open');st.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on))});
 document.addEventListener('click',e=>{const t=e.target.closest('.absum .abtx');if(t)t.classList.toggle('open')});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.absum .abtx')){e.preventDefault();e.target.classList.toggle('open')}});
@@ -715,7 +730,7 @@ function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.value
   <h3 class="u-mt8">Gear</h3><div class="sm u-ink">${lsd(S.cash||0)}${(S.inv||[]).length?' · '+S.inv.map(x=>esc(x.n)+((+x.q||1)>1?' ×'+x.q:'')).join(', '):''}${S.gear?' · '+esc(S.gear):''}</div>
   ${(S.art||[]).length?`<h3 class="u-mt8">Sealed Artifacts</h3><div class="sm u-ink">${S.art.map(x=>`${esc(x.n)} (Grade ${x.g}, Seq. ${x.q}) · Protocol: ${esc(x.p||'—')}`).join('<br>')}</div>`:''}
   ${S.bonds?`<h3 class="u-mt8">Bonds</h3><div class="sm u-ink">${esc(S.bonds)}</div>`:''}
-  <div class="noprint"><div class="u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><button class="pri" data-act="print">Print or save as PDF</button></div></div></div>`}
+  <div class="noprint"><div class="u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><label for="ppl">Language</label><select id="ppl" class="u-wauto"><option value="">Same as screen</option><option value="en">English</option><option value="pt">Português</option></select><button class="pri" data-act="print">Print or save as PDF</button></div></div></div>`}
 function interludeDlg(d){const m=M(d);
  overlay(`<h2>Interlude · session ${S.sess||1}</h2>
   ${(()=>{const n=(S.actl||[]).filter(a=>a&&a.at>(S._lint||0)).length;return n?`<p class="sm">Actings recorded this session: ${n}.</p>`:'<p class="sm">No acting recorded this session. Did you act out your role? Note it in the Acting log, on the Advancement card.</p>'})()}
@@ -1101,6 +1116,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
  if(act==='svis'){S.svis=!S.svis;S.log.unshift(S.svis?'Spirit Vision on.':'Spirit Vision off.');render();return}
+ if(act==='undo'){if(!undoRedo(true)&&$('#undob'))$('#undob').title='Nothing to undo';return}
+ if(act==='lock'){S._lock=!S._lock;render();return}
  if(act==='absum'){const on=!absum();try{localStorage.setItem('bm-absum',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('absum',on);document.querySelectorAll('.abtx').forEach(x=>{if(on)x.tabIndex=0;else x.removeAttribute('tabindex')});const bb=$('#absumb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='bigb'){let on=false;try{on=localStorage.getItem('bm-bigb')!=='1';localStorage.setItem('bm-bigb',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigb',on);const bb=$('#bigbb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='tintoff'){delete S.tint;render();return}
@@ -1133,7 +1150,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(r.s<=0&&r.ones)S.log[0]+=' (Stunned)';S.log.unshift('Suppress Pain: +1 Exhaustion.');render();
   const o=$('#out');if(o){o.innerHTML=r.html+`<div class="res">${esc(g)}</div><div class="sm">Suppress Pain · maximum Determination ${m.eff} ${m.eff===1?'die':'dice'} · difficulty ${df} · +1 Exhaustion. Aggravated boxes keep 1 die each.</div>`;o.scrollIntoView({block:'nearest'})}return}
  if(act==='painend'){S.supp=0;S.suppUsed=false;S.log.unshift('Scene ended: pain suppression cleared.');render();return}
- if(act==='print'){window.print();return}
+ if(act==='print'){// idioma da impressão independente da tela (item 203): troca, imprime e volta
+  const want=($('#ppl')||{}).value,cur=document.documentElement.lang==='pt-BR'?'pt':'en';
+  if(want&&want!==cur&&window.BM_setLang){window.BM_setLang(want);const back=()=>{window.removeEventListener('afterprint',back);window.BM_setLang(cur)};window.addEventListener('afterprint',back);setTimeout(()=>window.print(),50)}else window.print();return}
  if(act==='noemb'){S.emb='';render();return}
  if(act==='rest'){S.spi=d.spiM;render()}
  if(act==='rules'){rulesDlg();return}

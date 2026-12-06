@@ -162,6 +162,7 @@ put('Feito (bm-v75)',[385,387,603,626,627,677,678],'Campanha: cena atual, regras
 put('Feito (bm-v77)',[393,398,654,680,682],'Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py).')
 put('Feito (bm-v78)',[624,636,643,644,645,656,657,658,660,661,662,663],'Planejamento do Mestre: dez listas privadas com busca, estados, tags, aparições e soma de Transgressão (t_v107.py).')
 put('Feito (bm-v79)',[619,620,722,728],'Rastreador do Mestre: dano em grupo, efeitos que expiram por rodada, atalhos e desfazer (t_v108.py).')
+put('Feito (bm-v80)',[203,208,209,210,411],'Ficha: aba que falha não derruba as outras e dados corrompidos são limpos; desfazer/refazer; travar construção; salvo há N s; idioma da impressão (t_v109.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -202,6 +203,10 @@ JF={
  440:'Combate: o Ataque rola o acerto e, se houver sucessos líquidos, rola o dano à parte.',
  381:'Ficha ligada a uma campanha manda cada rolagem sozinha para o registro da mesa (app.js onRoll → store.addRoll).',
  673:'Registro da sessão com rolagens e eventos em ordem, com cópia em texto para o Discord (camp.js feed e registro em texto).',
+ 367:'Nome oficial em inglês ao lado do nome em português na ficha e no compêndio, opcional (bm-v72, t_v102.py).',
+ 370:'Ficha sem rolagem lateral em 360 px, conferida em todas as abas (bm-v73, varredura de transbordo e t_v103.py).',
+ 10:'Artes e banners com srcset de 640 px para celular (x.js art(), eng.js banner()).',
+ 29:'Topo com o avatar e o nome da conta e o idioma atual (PT/EN) sempre à vista.',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',
