@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 123,
+  "pass": 167,
   "fail": 0
  },
  "suites": [
@@ -20,13 +20,7 @@
    "suite": "impressão 9 pt",
    "pass": 1,
    "fail": 0,
-   "s": 3
-  },
-  {
-   "suite": "Novidades, faixa e traduções",
-   "pass": 24,
-   "fail": 0,
-   "s": 7
+   "s": 4
   },
   {
    "suite": "títulos e origem",
@@ -35,28 +29,22 @@
    "s": 10
   },
   {
-   "suite": "cartões de habilidade",
-   "pass": 15,
+   "suite": "Novidades, faixa e traduções",
+   "pass": 24,
    "fail": 0,
-   "s": 4
+   "s": 8
   },
   {
-   "suite": "Diário automático",
-   "pass": 9,
+   "suite": "rolador e armazenamento",
+   "pass": 22,
    "fail": 0,
-   "s": 12
+   "s": 16
   },
   {
-   "suite": "enquetes da mesa",
-   "pass": 12,
+   "suite": "ficha segura",
+   "pass": 25,
    "fail": 0,
-   "s": 19
-  },
-  {
-   "suite": "atributos com dez pontos",
-   "pass": 11,
-   "fail": 0,
-   "s": 3
+   "s": 22
   },
   {
    "suite": "dados de bônus por situação",
@@ -65,10 +53,28 @@
    "s": 13
   },
   {
+   "suite": "modos de cena",
+   "pass": 24,
+   "fail": 0,
+   "s": 5
+  },
+  {
    "suite": "pedido de rolagem",
    "pass": 8,
    "fail": 0,
    "s": 40
+  },
+  {
+   "suite": "cobertura, mira e ações",
+   "pass": 14,
+   "fail": 0,
+   "s": 9
+  },
+  {
+   "suite": "última sincronização",
+   "pass": 6,
+   "fail": 0,
+   "s": 12
   }
  ],
  "falhas": []

@@ -169,9 +169,16 @@ put('Feito (bm-v83)',[374,375,777],'Prévia das próximas Sequências com nomes 
 put('Feito (bm-v84)',[195,196],'Cartões de habilidade da Sequência atual em tamanho de baralho, com opção de imprimir só eles (t_v112.py).')
 put('Feito (bm-v85)',[667,701],'Enquetes entre jogadores na campanha, com voto pela reação de cada um (t_v113.py).')
 put('Feito (bm-v85)',[389,621],'Pedido de rolagem do Mestre para um ou todos, com parada sugerida; o jogador rola pela própria ficha (t_v114.py).')
+put('Feito (bm-v86)',[284,285,286],'Modos de cena na aba Jogo (Combate, Exploração, Social) com rolagens prontas das paradas usuais dos livros; o Combate esconde Interlúdio e Avanço (t_v117.py).')
+put('Feito (bm-v86)',[439],'Iniciativa Destreza + Iniciativa (cap. 8) como primeira rolagem do modo Combate (t_v117.py).')
+put('Feito (bm-v86)',[761],'Data e aparelho (navegador e sistema) da última sincronização na barra da ficha na nuvem (t_v118.py).')
+put('Feito (bm-v86)',[277,278],'Ações em combate do cap. 8 com teste e resultado de uma linha; proteção do alvo (Cobertura Parcial/Significativa na dificuldade, Camuflagem com d10 à parte) e Mirar +2 dados no rolador. Distância: cada arma tem alcance no cap. 7, sem modificador geral no livro (t_v119.py).')
+put('Feito (bm-v86)',[339,466],'Dificuldade da rolagem de Sequência pela tabela do cap. 5 (já passada 4, própria 6, acima 8, duas ou mais acima 10), escolhida no rolador (t_v119.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 341:'Ficha, rolagem de Sequência: Espiritualidade investida limitada pela reserva atual e por metade do máximo (Math.min no seqroll)',
+ 426:'Ficha, rolador: investimento de Espiritualidade na rolagem de Sequência, já descontado da reserva',
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
  127:'Ficha: compras com experiência guardadas (S.xph, lista "Comprado") e no registro, com desfazer',
  247:'Ficha, Perda de Controle: contador de Âncoras ativas (S.anch)',

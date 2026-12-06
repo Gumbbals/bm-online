@@ -349,8 +349,32 @@ const spentAny=()=>Object.values(S.attr).some(v=>v>1)||Object.values(S.abil).som
 const QR0=[{a:'Perception',b:'Investigation',d:6,t:1},{a:'Dexterity',b:'Athletics',d:6,t:1},{a:'Wisdom',b:'Occult',d:6,t:1}];
 const qSame=(x,y)=>x.a===y.a&&(x.b||'')===(y.b||'')&&+x.d===+y.d;
 const qrList=()=>{const P=S._qp||[],R=(S._qr&&S._qr.length?S._qr:QR0).filter(x=>!P.some(y=>qSame(x,y)));return [...P.map(x=>Object.assign({},x,{pin:1})),...R]};
+// Modos de mesa (284, 285, 286): rolagens prontas por tipo de cena, com as paradas que os livros mais usam
+// (Dexterity + Brawl/Melee/Firearms/Dodge; Perception + Initiative para perceber; Dexterity + Stealth; Manipulation + Subterfuge etc.).
+const QM={c:[['Dexterity','Initiative'],['Dexterity','Brawl'],['Dexterity','Melee'],['Dexterity','Firearms'],['Dexterity','Dodge'],['Perception','Initiative']],
+ e:[['Perception','Investigation'],['Perception','Initiative'],['Dexterity','Stealth'],['Intelligence','Investigation']],
+ s:[['Manipulation','Subterfuge'],['Presence','Expression'],['Manipulation','Intimidation'],['Presence','Etiquette'],['Perception','Empathy']]};
+// Cobertura e camuflagem do alvo (Livro de Regras, cap. 8): a cobertura soma na dificuldade do ataque;
+// a camuflagem faz o ataque falhar se um d10 à parte cair em 1–2 (Leve) ou 1–5 (Total).
+const CVR={'':['None',0,0],p:['Partial Cover (+1 difficulty)',1,0],s:['Significant Cover (+2 difficulty)',2,0],l:['Light Concealment (fails on 1–2 on a d10)',0,2],t:['Total Concealment (fails on 1–5 on a d10)',0,5]};
+// Ações de combate (cap. 8, tabela Ações de combate): parada e resultado de uma linha
+const CACT=[['Grapple','Strength','Athletics','Opposed by Strength + Athletics or Dexterity + Dodge. Target becomes Grappled.'],
+ ['Trip','Strength','Athletics','Opposed by Strength + Athletics or Dexterity + Dodge. Target becomes Prone.'],
+ ['Shove','Strength','Athletics','Opposed by Strength + Athletics or Dexterity + Dodge. 1.5 meters, plus 1.5 per extra success.'],
+ ['Disarm','Dexterity','Athletics','Opposed by the same roll from the target. The item falls, or flies 1.5 meters.'],
+ ['Steal','Dexterity','Sleight of Hand','Opposed by Perception + Initiative. Obtains the object; on a failure, the target notices.'],
+ ['Feint','Manipulation','Subterfuge','Opposed by Perception + Initiative. Target becomes Off-Guard against the next attack.'],
+ ['Taunt','Presence','Intimidation','Opposed by Wisdom + Empathy, range 9 meters. −2 dice on the target\'s attacks against others until their next turn.'],
+ ['Read Intentions','Perception','Empathy','Opposed by Manipulation + Subterfuge, range 7.5 meters. +1 die on defenses against that target.']];
+// Dificuldade da rolagem de Sequência (Livro de Regras, cap. 5, “A dificuldade da rolagem”)
+const SQD=[[4,'A Sequence already passed'],[6,'Your own Sequence'],[8,'A Sequence above, or a twisted use'],[10,'Two or more Sequences above']];
+const QMN={'':'All',c:'Combat',e:'Exploration',s:'Social'};
+function qmBar(d){const m=S._qm||'';const L=QM[m]||[];
+ return `<div class="qmbar" role="group" aria-label="Scene mode">${Object.entries(QMN).map(([k,v])=>`<button type="button" data-qm="${k}" aria-pressed="${m===k?'true':'false'}">${v}</button>`).join('')}</div>
+ ${L.length?`<div class="qrrow qmrow">${L.map(([a,b],i)=>`<button type="button" data-qmr="${i}"><span>${a}</span> + <span>${b}</span> · ${d.fin(a)+(+S.abil[b]||0)}</button>`).join('')}</div><p class="sm">${m==='c'?'Combat mode hides Interlude and Advancement until you switch back. ':''}Usual pairings in the books; if the scene calls for another Attribute, change it in Roll dice.</p>`:''}
+ ${m==='c'?`<details class="cact"><summary>Combat actions (Ch. 8)</summary>${CACT.map((x,i)=>`<div class="row cacr"><button type="button" data-cact="${i}"><span>${x[0]}</span></button><span class="sm">${x[1]} + ${x[2]}, difficulty 6. ${x[3]}</span></div>`).join('')}<p class="sm">Aim: no roll; +2 dice on the next ranged attack against the chosen target (mark it in Roll dice). Assist: no roll; the ally gets +2 dice on the next roll of the assisted task.</p></details>`:''}`}
 function qrCard(d){const q=qrList();
- return `<div class="card span qr"><h2>Quick rolls</h2><div class="qrrow">${q.map((x,i)=>`<span class="qrg"><button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button><button type="button" class="qpin" data-qp="${i}" aria-pressed="${x.pin?'true':'false'}" aria-label="${x.pin?'Unpin this roll':'Pin this roll'}" title="${x.pin?'Unpin this roll':'Pin this roll'}">${x.pin?'★':'☆'}</button></span>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
+ return `<div class="card span qr"><h2>Quick rolls</h2>${qmBar(d)}<div class="qrrow">${q.map((x,i)=>`<span class="qrg"><button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button><button type="button" class="qpin" data-qp="${i}" aria-pressed="${x.pin?'true':'false'}" aria-label="${x.pin?'Unpin this roll':'Pin this roll'}" title="${x.pin?'Unpin this roll':'Pin this roll'}">${x.pin?'★':'☆'}</button></span>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
   <p class="sm">One tap rolls the pool with your current conditions and penalties. Your last rolls replace these.</p><p class="sm">★ keeps a roll here for good (up to 8).</p><div id="qout" data-nolive></div></div>`}
 
 // Usos e cargas: contadores livres (cena, dia ou sem recarga). A Nova cena recarrega os de cena; o descanso, também os de dia.
@@ -404,11 +428,14 @@ function play(d){
   <div><label for="rt">Successes needed</label><select id="rt" data-rs="rt">${[1,2,3,4,5,6,8,10].map(n=>`<option ${n===(+(S._r||{}).rt||1)?'selected':''}>${n}</option>`).join('')}</select></div>
   <div><label for="ro">Opposed roll</label><select id="ro" data-rs2="_ro"><option value="">Not opposed</option>${Array.from({length:11},(_,n)=>`<option value="${n}" ${String(n)===String(S._ro??'')?'selected':''}>Opponent: ${n} ${n===1?'success':'successes'}</option>`).join('')}</select></div></div>
   <div class="row"><span class="n">Bonus dice</span>${step('bon',S._bon||0)}</div>
+  <div class="f2"><div><label for="rcv">Target protection (Ch. 8)</label><select id="rcv" data-rs2="_cv">${Object.entries(CVR).map(([k,v])=>`<option value="${k}" ${(S._cv||'')===k?'selected':''}>${v[0]}</option>`).join('')}</select></div>
+  <div style="align-self:end"><label><input type="checkbox" data-ck="_aim" ${S._aim?'checked':''}> Aimed last turn (+2 dice, ranged attack)</label></div></div>
   <label><input type="checkbox" id="rdet"> Spend 1 Determination (+1 automatic success)</label>
   <label><input type="checkbox" data-ck="_xon" ${S._xon?'checked':''}> Extended roll: add each roll's successes toward a goal</label>
   ${S._xon?`<div class="row xrow"><span class="n">Goal</span><select data-rs2="_xg" aria-label="Extended roll goal">${[3,4,5,6,7,8,10,12,15,20].map(n=>`<option ${n===(+S._xg||5)?'selected':''}>${n}</option>`).join('')}</select><span class="v" id="xacc">${S._xa||0}/${+S._xg||5}</span><button data-act="xreset">Start over</button></div>`:''}
   <div class="u-row u-mt10"><button class="pri" data-act="roll">Roll</button>${d.pts?`<button data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
-  ${d.pts?`<div class="row"><span class="n sm">Spirituality on the Sequence roll (−1 difficulty each, max 3)</span>${step('spend',S._spend||0)}</div>`:''}
+  ${d.pts?`<div class="row"><span class="n sm">Spirituality on the Sequence roll (−1 difficulty each, max 3)</span>${step('spend',S._spend||0)}</div>
+  <div class="row"><label for="rsq" class="n sm">Sequence roll: the effect is from (Ch. 5)</label><select id="rsq" data-rs2="_sqd">${SQD.map(([v,t])=>`<option value="${v}" ${v===(+S._sqd||6)?'selected':''}>${t} · difficulty ${v}</option>`).join('')}</select></div>`:''}
   <p class="sm" id="mods">${(()=>{const w=[...new Set([...mods(d,m,'Strength','attr').why,...mods(d,m,'Wisdom','attr').why,...mods(d,m,'Presence','attr').why,...md.why])];return w.length?'Applied automatically when they fit the roll: '+w.join(', ')+'.':'No condition or Stability penalties right now.'})()}</p>
   <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button data-act="copyd">Copy last roll for Discord</button><span class="sm" id="cpd"></span></div>
   <div id="out"></div></div>
@@ -418,13 +445,13 @@ function play(d){
  ${conds(d,m)}
  ${pstCard(d)}
  ${conv(d,m)}
- <div class="card"><h2>Interlude</h2><p class="sm">End of session: award digestion, subtract Transgression, record XP${S.xp?` (total ${S.xp})`:''}, roll Convergence and write the journal entry, in one step.</p><button class="pri" data-act="interlude">Run the Interlude</button></div>
+ <div class="card"${S._qm==='c'?' hidden':''}><h2>Interlude</h2><p class="sm">End of session: award digestion, subtract Transgression, record XP${S.xp?` (total ${S.xp})`:''}, roll Convergence and write the journal entry, in one step.</p><button class="pri" data-act="interlude">Run the Interlude</button></div>
  ${xpCard(d)}
  ${effCard(d)}
  ${formCard(d)}
  <div class="card span"><h2>Beyonder abilities</h2>${abilList(d)}</div>
 
- <div class="card span"><h2>Advancement</h2>${adv(d)}
+ <div class="card span"${S._qm==='c'?' hidden':''}><h2>Advancement</h2>${adv(d)}
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px">${d.seq===0?'<span class="sm">Sequence 0: there is no next potion.</span>':`<button class="pri" data-act="drink">Drink the ${d.seq===null?'first':'next'} potion</button>`}${S.prev?'<button data-act="undodrink">Undo the last potion</button>':''}</div></div>
  ${permCard(d)}${gooCard(d)}
  <div class="card"><h2>Roll log</h2><div class="log">${S.log.map((l,i)=>`<div class="logl"><span>${esc(l)}</span><button type="button" class="logcp" data-logcp="${i}" aria-label="Copy for Discord" title="Copy for Discord">⧉</button></div>`).join('')||'<span class="sm">No rolls yet.</span>'}</div></div>`;
@@ -1074,6 +1101,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.act==='autobuild'){if(spentAny())overlay(`<h2>Replace the current points?</h2><p>The suggested build overwrites the attributes, abilities and backgrounds already filled in. Name, archetype, advantages and Determination stay as they are.</p><div class="u-flex u-mt10"><button class="pri" data-act="autobuild2">Replace</button><button data-act="close">Cancel</button></div>`);else autoBuild();return}
  if(ds.act==='autobuild2'){close();autoBuild();return}
  if(ds.qp!==undefined){const x=qrList()[+ds.qp];if(!x)return;S._qp=S._qp||[];if(x.pin)S._qp=S._qp.filter(y=>!qSame(x,y));else if(S._qp.length<8)S._qp.push({a:x.a,b:x.b||'',d:+x.d,t:+(x.t||1)});render();return}
+ if(ds.qm!==undefined){S._qm=ds.qm||'';save();render();const b=document.querySelector(`[data-qm="${S._qm}"]`);if(b)b.focus();return}
+ if(ds.cact!==undefined){const x=CACT[+ds.cact];if(!x)return;S._r=Object.assign({},S._r,{ra:x[1],rb:x[2],rd:'6',rt:'1'});S._ro=S._ro??'';render();const rb=document.querySelector('[data-act="roll"]');if(rb){rb.scrollIntoView({block:'center'});rb.focus()}return}
+ if(ds.qmr!==undefined){const x=(QM[S._qm]||[])[+ds.qmr];if(!x)return;S._r=Object.assign({},S._r,{ra:x[0],rb:x[1],rd:'6',rt:'1'});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.dot){const [k,n]=ds.dot.split(':');let v=+ds.v;const cur=S[k][n];if(v===cur)v--;S[k][n]=Math.max(+ds.min,v);fitDmg();render();return}
  if(ds.st){const k=ds.st,d=+ds.d;
@@ -1322,11 +1352,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
   S._qr=[{a,b:ab,d:+$('#rd').value,t:+$('#rt').value},...(S._qr||[]).filter(x=>!(x.a===a&&x.b===ab))].slice(0,4);
   const fm=[`<span>${a} ${d.fin(a)}</span>`];if(ab)fm.push(`+ <span>${ab} ${lv}</span>`);if(S._bon)fm.push(`${S._bon>0?'+':'−'} <span>${Math.abs(S._bon)} bonus</span>`);if(phys)fm.push(`− <span>${phys} wound penalty</span>`);if(mo.dice)fm.push(`${mo.dice>0?'+':'−'} <span>${Math.abs(mo.dice)} from conditions</span>`);
-  roll(d.fin(a)+lv+(S._bon||0)-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '),mo.my);
-  if(auto)render()}
+  const cv=CVR[S._cv||'']||CVR[''];if(cv[1]){diff=Math.min(10,diff+cv[1]);note+=` (${cv[0].replace(/ \(.*$/,'')} +${cv[1]})`}
+  let aim=0;if(S._aim){aim=2;S._aim=0;fm.push('+ <span>2 Aim</span>')}
+  roll(d.fin(a)+lv+(S._bon||0)+aim-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '),mo.my);
+  if(cv[2]){const c=d10s(1)[0],miss=c<=cv[2];const h=`<p class="${miss?'warn':'sm'} cvck">${cv[0].replace(/ \(.*$/,'')}: d10 = ${c}. ${miss?'The attack fails automatically.':'The concealment did not stop it.'}</p>`;$('#out').insertAdjacentHTML('beforeend',h);const qo=document.getElementById('qout');if(qo)qo.insertAdjacentHTML('beforeend',h);S.log[0]+=` · ${cv[0].replace(/ \(.*$/,'')} d10 ${c}${miss?' → fails':''}`;save();const lg=document.querySelector('.log');if(lg&&lg.firstElementChild)lg.firstElementChild.textContent=S.log[0]}
+  if(aim){const k=document.querySelector('[data-ck="_aim"]');if(k)k.checked=false}
+  if(auto){const h=$('#out').innerHTML;render();const o2=$('#out');if(o2)o2.innerHTML=h}}
  if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
   let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
-  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,6-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`,'',mo.my)}
+  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,(+S._sqd||6)-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`,'',mo.my)}
  if(act==='export'){const code=JSON.stringify(S);overlay(`<h2>Sheet code</h2><textarea class="u-mh180" readonly>${esc(code)}</textarea><div class="u-flex u-mt10"><button class="pri" data-act="copy">Copy</button><button data-act="close">Close</button></div><div class="sm" id="cm"></div>`)}
  if(act==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#cm').textContent='Copied.',()=>$('#cm').textContent='Copy was blocked: select the text and copy it yourself.')}
  if(act==='import')overlay(`<h2>Load a sheet</h2><textarea class="u-mh180" id="imp" placeholder="Paste sheet code here"></textarea><div class="u-flex u-mt10"><button class="pri" data-act="doimp">Load</button><button data-act="close">Cancel</button></div><div class="warn" id="ie"></div>`);

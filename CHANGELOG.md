@@ -2,6 +2,15 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v86 (2026-12-06)
+
+- Ficha, aba Jogo: modos de cena em Rolagens rápidas (`S._qm`, `QM`): Combate (Destreza + Iniciativa, Briga, Armas Brancas, Armas de Fogo, Esquiva, Percepção + Iniciativa), Exploração, Social; o Combate esconde Interlúdio e Avanço (284, 285, 286, 439).
+- Ficha: ações em combate do cap. 8 (`CACT`) e proteção do alvo no rolador (`CVR`, `S._cv`): cobertura soma na dificuldade, camuflagem rola um d10 à parte; Mirar +2 dados no próximo ataque (`S._aim`) (277, 278).
+- Ficha: dificuldade da rolagem de Sequência pela tabela do cap. 5 (`SQD`, `S._sqd`) (339, 466).
+- Ficha: gastar Determinação no rolador não apaga mais o resultado da rolagem (o `render()` depois da rolagem trocava o `#out`).
+- Site: barra da ficha na nuvem mostra data e aparelho da última sincronização (`devName`, campo `dev`) (761).
+- `build/t_v117.py`, `t_v118.py`, `t_v119.py`.
+
 ## bm-v85 (2026-12-06)
 
 - Campanha: enquetes entre jogadores (`store.addPoll`, documento `rolls` com `kind:'poll'`, voto pela reação do próprio jogador) para data da próxima sessão e próximo destino (667, 701).
