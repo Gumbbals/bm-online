@@ -81,8 +81,10 @@ put('Feito (bm-v42)',[594,595],'Guias de ritual e de Características e Artefato
 put('Feito (bm-v43)',[262,457],'Rolagens rápidas fixas com ★ (até 8) no topo da aba Jogo')
 put('Feito (bm-v44)',[774,775],'build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas')
 put('Feito (bm-v45)',[140,646],'Diário: relação de cada pessoa e bloco de Organizações com cargo e relação')
+put('Feito (bm-v46)',[165],'Itens guardados em outro lugar, fora da carga')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',
  405:'Envio para a nuvem agrupado 1,2 s depois da última alteração',407:'Só a aba aberta é montada; Imprimir só é desenhada quando aberta',
  78:'Criação mostra Perfil, atributo primário e secundário do Caminho',88:'Passo da Sequência mostra as habilidades antes de confirmar',
  455:'Exportar o registro de rolagens (Copiar para o Discord, bm-v34)',

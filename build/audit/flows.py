@@ -18,7 +18,10 @@ async def main():
       if await p.locator('main button:has-text("Curioso")').count():await p.locator('main button:has-text("Curioso")').first.click();await p.wait_for_timeout(300)
       btn=p.locator('main button:has-text("Próximo"), main button:has-text("Criar ficha")')
       if not await btn.count():break
-      await btn.last.click();await p.wait_for_timeout(2500)
+      for _t in range(4):
+        try:await p.locator('main button:has-text("Próximo"), main button:has-text("Criar ficha")').last.click(timeout=8000);break
+        except Exception:await p.wait_for_timeout(700)
+      await p.wait_for_timeout(2500)
     n=await p.evaluate("Object.keys(JSON.parse(localStorage.getItem('bm-site-sheets')||'{}')).length")
     ok('criação guiada: cria a ficha',n==1 and '#/ficha/' in p.url,p.url)
     # 2. ficha: drink first potion

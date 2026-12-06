@@ -163,7 +163,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 162,"Checklist ""posso preparar a poção?"" que cruza fórmula conhecida com ingredientes no inventário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 163,"Dinheiro em libras, sólidos e pence com soma e conversão automática.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Já feito,,"Moeda em libras, soli e pence"
 164,"Registro de compras e vendas com data, útil para campanhas longas.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
-165,"Itens guardados em outro lugar (casa, banco, cofre) separados do que o personagem carrega.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
+165,"Itens guardados em outro lugar (casa, banco, cofre) separados do que o personagem carrega.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v46),,"Itens guardados em outro lugar, fora da carga"
 166,"Arrastar itens entre ""carregando"" e ""guardado"".","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 167,"Compartilhar um item com outro personagem da mesma campanha, com registro dos dois lados.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 168,"Item com campo de origem (""encontrado no porão da Rua Ironcross"") para o Diário puxar depois.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,

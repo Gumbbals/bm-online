@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T22:00',['Itens guardados fora da carga','Stored items outside the load'],[
+  ['Equipamento: marque um item como "Guardado em outro lugar" (casa, banco, cofre). Ele continua na lista e deixa de contar na carga.','Gear: mark an item as "Stored elsewhere" (home, bank, safe). It stays on the list and no longer counts toward the load.']]],
  ['2026-12-07T20:00',['Pessoas e organizações no Diário','People and organizations in the Journal'],[
   ['Cada pessoa do Diário pode ter uma relação (aliado, rival, inimigo, contato, quem deve a quem), e há um bloco novo de Organizações com cargo e relação com o grupo.','Each person in the Journal can have a relationship (ally, rival, enemy, contact, who owes whom), and a new Organizations block records rank and standing.']]],
  ['2026-12-07T18:00',['Ficha em português mais completa','A more complete Portuguese sheet'],[

@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v46 (2026-12-07)
+
+- Ficha, Equipamento: `inv[i].w` ("Com o personagem" / "Guardado em outro lugar"); itens guardados ficam fora da carga, dos espaços extras de recipiente e do aviso de Força mínima.
+- `build/audit/flows.py`: o clique em "Próximo" da criação tenta de novo se o botão for redesenhado (falha intermitente sob carga).
+- `build/t_v46.py`.
+
 ## bm-v45 (2026-12-07)
 
 - Ficha, Diário: relação em cada pessoa (`npc[i].r`) e bloco Organizações (`S.org`: nome, cargo, relação).
