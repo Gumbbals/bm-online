@@ -5,6 +5,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 ## bm-v79 (2026-12-06)
 
 - Rastreador do Mestre: marcar ameaças e aplicar dano/cura em grupo (619); efeito com rodadas `ef`/`er` que conta a cada rodada nova e some com aviso (620); Desfazer com histórico de 30 passos (728); atalhos N, P e Ctrl+Z fora de campos de texto (722). No celular, o nome da ameaça ocupa a linha inteira em vez de ficar com duas letras.
+- O rastreador saiu do `camp.js` para `thr.js`, carregado só para o Mestre (o `camp.js` tinha passado do orçamento de peso).
 - `build/t_v108.py`.
 
 ## bm-v78 (2026-12-06)
