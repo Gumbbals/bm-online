@@ -157,6 +157,7 @@ put('Feito (bm-v68)',[275,276,280,416,429,430,450,464,967],'Rolador da ficha: f�
 put('Feito (bm-v69)',[192,211,362,364,876],'Ficha: condições no cabeçalho, botões grandes, papel A4/Carta, cor da ficha; CLS < 0,1 guardado em teste (t_v99.py).')
 put('Feito (bm-v70)',[291,296,380],'Ficha: habilidades em Novas e Aprimoramentos e visão curta do texto (t_v100.py).')
 put('Feito (bm-v71)',[120,153,282,335,896],'Munição contada no Combate, com recarga e capacidade; atalhos de compartilhar e de campanha na ficha nova (t_v101.py). Botões −/+ e pontos de 48 px no modo “Botões grandes” (bm-v69, t_v99.py).')
+put('Feito (bm-v72)',[427,787],'Dados Míticos com cor própria; nome oficial em inglês opcional na ficha e no compêndio em PT (t_v102.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -193,6 +194,8 @@ JF={
  101:'Aba Equipamento: dinheiro em libras, sólidos e pence (1 libra = 20 sólidos = 240 pence), dinheiro inicial pelo antecedente Recursos.',
  905:'Auditoria do CSS: nenhum :hover mostra informação escondida; os quatro casos só aumentam a opacidade de algo já visível (bm-v71).',
  907:'O site não pinta fundos com cor de Caminho; o Caminho aparece pelo símbolo e pela arte (bm-v71).',
+ 469:'Rolagem de Sequência com os pontos de Sequência em botão próprio, separada das paradas de atributo (Jogo → Rolar dados).',
+ 440:'Combate: o Ataque rola o acerto e, se houver sucessos líquidos, rola o dano à parte.',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

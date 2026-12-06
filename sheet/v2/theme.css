@@ -250,10 +250,14 @@ header{overflow-x:clip}
 .tintrow input[type=color]{width:48px;height:32px;padding:0;border:1px solid var(--line);background:none}
 @media print{.card h2{border-left:0;padding-left:0}}
 /* v70: habilidades agrupadas e visão curta */
-.abgrp{margin:10px 0 2px;font-size:var(--bm-fs-xs,.75rem);color:var(--ink2,inherit);opacity:.8}
+.abgrp{margin:10px 0 2px;letter-spacing:.08em;font-size:var(--bm-fs-xs,.75rem);color:var(--ink2,inherit);opacity:.8}
 .absum .abtx{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .absum .abtx.open{display:block;-webkit-line-clamp:unset;line-clamp:unset}
 .absum .abtx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #absumb[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 @media print{.absum .abtx{display:block;-webkit-line-clamp:unset;line-clamp:unset}}
 .ammo b.bad{color:var(--bad,#d66)}
+/* v72: dados Míticos com cor própria */
+.d.my{box-shadow:0 0 0 2px #8f6bd6,0 0 10px rgba(143,107,214,.55)}.myl{color:#b9a0f0}
+/* v72: nome oficial em inglês ao lado do nome em português (opcional) */
+.oname{display:none}html[lang=pt-BR].ennm .oname{display:inline;font-size:.85em;opacity:.75;font-style:italic}html:not([lang=pt-BR]) .ennmt{display:none}

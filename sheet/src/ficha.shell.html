@@ -461,6 +461,7 @@ function render(){rungLog();
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('sstat')&&t.open&&t.dataset.stale){render();const n=document.querySelector('.sstat');if(n)n.open=true}},true);
 let _pv=null;
+try{if(localStorage.getItem('bm-ennames')==='1')document.documentElement.classList.add('ennm')}catch(e){}
 try{if(localStorage.getItem('bm-absum')==='1')document.documentElement.classList.add('absum')}catch(e){}
 try{if(localStorage.getItem('bm-bigb')==='1'){document.documentElement.classList.add('bigb');setTimeout(()=>{const bb=document.getElementById('bigbb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
 // Papel da impressão: A4 (padrão) ou Carta; a regra @page é trocada por uma <style> própria.
@@ -495,14 +496,16 @@ function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<
   if(t==='B'){j=S.dmg.indexOf('B');if(j>=0){S.dmg[j]='L';continue}j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   if(t==='L'){j=S.dmg.indexOf('B');if(j<0)j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   S.log.unshift('☠ Aggravated damage past full Integrity: the character dies.');break}}
-function roll(pool,diff,target,auto,label,form){
+function roll(pool,diff,target,auto,label,form,my){
  const dice=d10s(pool);let s=0,ones=0;
  dice.forEach(x=>{if(x>=diff)s+=x===10&&diff<10?2:1;if(x===1){s--;ones++}});const net=s+auto;
  S.sst=S.sst||{n:0,s:0,c:0};S.sst.n++;S.sst.s+=Math.max(0,net);if(net<=0&&ones)S.sst.c++;
  try{if(localStorage.getItem('bm-vib')==='1'&&navigator.vibrate)navigator.vibrate(25)}catch(e){}
  {const st=document.querySelector('.sstat');if(st)st.dataset.stale='1'}
  const g=net>target?'Perfect Success':net===target?'Common Success':net<=0?(ones?'Catastrophic Failure':'Failure'):target-net===1?'Partial Success':target-net===2?'Common Failure':'Severe Failure';
- $('#out').innerHTML=`<div class="dice">${dice.map(x=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}">${x}</span>`).join('')}</div>
+ // Dados Míticos (item 427): os últimos dados da parada levam a cor da Forma; como os dados são independentes, quais são os míticos não muda o resultado.
+ const myk=Math.min(dice.length,Math.max(0,my||0));
+ $('#out').innerHTML=`<div class="dice">${dice.map((x,i)=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}${i>=dice.length-myk?' my':''}"${i>=dice.length-myk?' title="Mythic die"':''}>${x}</span>`).join('')}</div>${myk?`<div class="sm myl">${myk} Mythic ${myk===1?'die':'dice'} from the Form</div>`:''}
   <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
  S.log.unshift(`${label}: ${dice.join(' ')} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);save();
@@ -563,9 +566,9 @@ function mods(d,m,a,kind,ab){ // kind: 'attr' or 'seq'
  const P2=S.pst||{};if(phys&&P2.si){dice-=2;why.push('Sick −2d')}if(phys&&P2.po){dice--;why.push('Poisoned −1d')}
  const ap=ab&&attire()[1][ab];if(ap){dice-=ap;why.push(`${attire()[0]} −${ap}d`)}
  if(S.rev1&&phys){const n=S.rev1===2?2:1;dice-=n;why.push(`After reverting −${n}d`)}
- const F=myth(d);if(F){const md=mythDice(d);if(a&&md[a]){dice+=md[a];why.push(`Mythic +${md[a]}d`)}if(kind==='seq'){dice+=F[5];why.push(`Form +${F[5]}d`)}}
+ const F=myth(d);let my=0;if(F){const md=mythDice(d);if(a&&md[a]){dice+=md[a];my+=md[a];why.push(`Mythic +${md[a]}d`)}if(kind==='seq'){dice+=F[5];my+=F[5];why.push(`Form +${F[5]}d`)}}
  if(kind==='seq'&&S.sus){diff+=S.sus;why.push(`Sustaining +${S.sus} diff`)}
- return {dice,diff,why};
+ return {dice,diff,why,my};
 }
 function addTrans(n,w){S.trans=(S.trans||0)+n;S.tsess=(S.tsess||0)+n;S.trl=[{n,w:w||'',at:Date.now()},...(S.trl||[])].slice(0,30);
  if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1;S.log.unshift('10 Transgression Points: back to 0, one rung down the Loss of Control Ladder, and a permanent Mark.')}}
@@ -626,8 +629,8 @@ function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Bey
  segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||{});if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
  for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
   h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
-  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h4 class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h4>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15 abtx"${absum()?' tabindex="0"':''}>${esc(a[3])}</div></div>`).join(''):''}).join('')}</details>`}});
- return `<div class="u-row abtools"><button data-act="absum" id="absumb" aria-pressed="${absum()}">Short view</button><span class="sm">Shows the first lines of each ability; click a text to read it all.</span></div>`+h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}
+  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15 abtx"${absum()?' tabindex="0"':''}>${esc(a[3])}</div></div>`).join(''):''}).join('')}</details>`}});
+ return `<div class="u-row abtools"><button data-act="absum" id="absumb" aria-pressed="${absum()}">Short view</button><span class="sm">Shows the first lines of each ability; click a text to read it all.</span><label class="ennmt"><input type="checkbox" id="ennm" ${(()=>{try{return localStorage.getItem('bm-ennames')==='1'}catch(e){return false}})()?'checked':''}> Show the official English name</label></div>`+h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}
 // ---------- gear view ----------
 function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
  const ovl=['Fine','Light overload: +1 difficulty on physical rolls, no running.','Heavy overload: +2 difficulty on physical rolls, −1 die on Dodge, 1 Exhaustion after each fight or long march.','Extreme overload: Immobilized, or drag yourself 1.5 m a round; Dexterity rolls fail.'][m.ov];
@@ -1263,11 +1266,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
   S._qr=[{a,b:ab,d:+$('#rd').value,t:+$('#rt').value},...(S._qr||[]).filter(x=>!(x.a===a&&x.b===ab))].slice(0,4);
   const fm=[`<span>${a} ${d.fin(a)}</span>`];if(ab)fm.push(`+ <span>${ab} ${lv}</span>`);if(S._bon)fm.push(`${S._bon>0?'+':'−'} <span>${Math.abs(S._bon)} bonus</span>`);if(phys)fm.push(`− <span>${phys} wound penalty</span>`);if(mo.dice)fm.push(`${mo.dice>0?'+':'−'} <span>${Math.abs(mo.dice)} from conditions</span>`);
-  roll(d.fin(a)+lv+(S._bon||0)-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '));
+  roll(d.fin(a)+lv+(S._bon||0)-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '),mo.my);
   if(auto)render()}
  if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
   let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
-  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,6-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`)}
+  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,6-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`,'',mo.my)}
  if(act==='export'){const code=JSON.stringify(S);overlay(`<h2>Sheet code</h2><textarea class="u-mh180" readonly>${esc(code)}</textarea><div class="u-flex u-mt10"><button class="pri" data-act="copy">Copy</button><button data-act="close">Close</button></div><div class="sm" id="cm"></div>`)}
  if(act==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#cm').textContent='Copied.',()=>$('#cm').textContent='Copy was blocked: select the text and copy it yourself.')}
  if(act==='import')overlay(`<h2>Load a sheet</h2><textarea class="u-mh180" id="imp" placeholder="Paste sheet code here"></textarea><div class="u-flex u-mt10"><button class="pri" data-act="doimp">Load</button><button data-act="close">Cancel</button></div><div class="warn" id="ie"></div>`);
@@ -1292,6 +1295,7 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
  if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
  if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
+ if(t.id==='ennm'){try{localStorage.setItem('bm-ennames',t.checked?'1':'0')}catch(e){}document.documentElement.classList.toggle('ennm',t.checked);return}
  if(t.id==='pps'){try{localStorage.setItem('bm-paper',t.value)}catch(e){}paper(t.value);return}
  if(t.id==='vibck'){try{localStorage.setItem('bm-vib',t.checked?'1':'0')}catch(e){}return}
  if(ds.actok!==undefined){const x=(S.actl||[])[+ds.actok];if(x){x.ok=t.checked;save()}return}

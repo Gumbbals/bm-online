@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v72 (2026-12-10)
+
+- Ficha: `mods()` devolve `my` (dados da Forma Mítica); `roll()` marca esses dados com `.d.my` e uma linha `.myl` (427).
+- Ficha e compêndio, interface PT: nome oficial em inglês ao lado da habilidade (`.oname`), opcional e compartilhado entre os dois (`bm-ennames`, classe `ennm`) (787).
+- Correção: os grupos Novas/Aprimoramentos usam `h3` (ou `h4` com vários Caminhos), para não pular nível de título (pego pela suíte completa local, `t_v90.py`).
+- `build/t_v102.py`.
+
 ## bm-v71 (2026-12-10)
 
 - Ficha, Combate: munição da arma de fogo no item do inventário (`am`, `amx`), ligada por `S._ammo` (desligada por padrão); Ataque gasta 1 e recusa sem munição; botões −1 e Recarregar (153, 282, 335).

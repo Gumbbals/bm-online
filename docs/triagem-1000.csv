@@ -425,7 +425,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 424,"Dificuldade com os atalhos 4, 6, 8 e 10 em botões, e campo livre para outras.",Rolador de dados (421–470),Rolagem,Já feito,,Dificuldades em botões
 425,"Modificadores de dados (+1d, −2d) separados de modificadores de dificuldade.",Rolador de dados (421–470),Rolagem,Já feito,,Dados bônus separados
 426,"Investimento de Espiritualidade no próprio rolador, com o desconto já feito na ficha.",Rolador de dados (421–470),Rolagem,A fazer,2,
-427,Dados Míticos com cor própria quando a Forma Mítica está ativa.,Rolador de dados (421–470),Rolagem,A fazer,2,
+427,Dados Míticos com cor própria quando a Forma Mítica está ativa.,Rolador de dados (421–470),Rolagem,Feito (bm-v72),,Dados Míticos com cor própria; nome oficial em inglês opcional na ficha e no compêndio em PT (t_v102.py).
 428,"Rerrolagem quando um poder permite, marcando a rolagem como refeita.",Rolador de dados (421–470),Rolagem,A fazer,2,
 429,Teste oposto com a rolagem dos dois lados e o resultado líquido.,Rolador de dados (421–470),Rolagem,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
 430,Teste estendido que soma sucessos de várias rolagens até a meta.,Rolador de dados (421–470),Rolagem,Feito (bm-v68),,"Rolador da ficha: fórmula da parada, teste oposto e estendido; marcador de reação; aviso de armazenamento; Dependabot das Actions (t_v98.py)."
@@ -438,7 +438,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 437,"Rolagem livre de dados comuns (1d6, 1d10, 2d20) para tabelas dos livros.",Rolador de dados (421–470),Rolagem,Feito (bm-v23),,"Rolador do compêndio: Repetir, histórico de 50 no aparelho, motivo, dados comuns; #/rolar"
 438,"Rolar direto nas tabelas dos livros (olhar 1d10, Estranheza, ganchos) com o resultado escrito.",Rolador de dados (421–470),Rolagem,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
 439,Rolagem de iniciativa com o modificador da ficha.,Rolador de dados (421–470),Rolagem,A fazer,2,
-440,"Dano rolado separado do acerto, quando a regra pede.",Rolador de dados (421–470),Rolagem,A fazer,2,
+440,"Dano rolado separado do acerto, quando a regra pede.",Rolador de dados (421–470),Rolagem,Já feito,,"Combate: o Ataque rola o acerto e, se houver sucessos líquidos, rola o dano à parte."
 441,Animação de dados curta (até 400 ms) e desligável.,Rolador de dados (421–470),Apresentação,Feito (bm-v26),,"Rolador: animação curta, setas na dificuldade, testes com dados fixos"
 442,Respeitar `prefers-reduced-motion` mostrando o resultado sem animação.,Rolador de dados (421–470),Apresentação,Já feito,,prefers-reduced-motion no rolador
 443,"Som de dados opcional, desligado por padrão.",Rolador de dados (421–470),Apresentação,Já feito,,Sem som (regra do projeto)
@@ -467,7 +467,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 466,Avisar quando a dificuldade escolhida não bate com a padrão da Sequência da habilidade.,Rolador de dados (421–470),Regras do rolador,A fazer,2,
 467,"Modo ""regra de casa"" para mesas que mudam a contagem de 1.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
 468,"Resultado com o efeito da habilidade por número de sucessos, quando a rolagem veio de uma habilidade.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
-469,"Teste de Sequência rolado com os pontos de Sequência, separado das paradas de atributo.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
+469,"Teste de Sequência rolado com os pontos de Sequência, separado das paradas de atributo.",Rolador de dados (421–470),Regras do rolador,Já feito,,"Rolagem de Sequência com os pontos de Sequência em botão próprio, separada das paradas de atributo (Jogo → Rolar dados)."
 470,"Testes unitários do rolador com sementes fixas para conferir sucessos, uns e Falha Catastrófica.",Rolador de dados (421–470),Regras do rolador,Feito (bm-v26),,"Rolador: animação curta, setas na dificuldade, testes com dados fixos"
 471,"Escada de Sequências 9 a 0 no topo de cada Caminho, clicável, com o nome nos dois idiomas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Escada de Sequências no compêndio
 472,"Cada Sequência com Espiritualidade, Integridade e tetos numa linha.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,"Compêndio: resumo da Sequência com Espiritualidade, Integridade, tetos e perfil"
@@ -785,7 +785,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 784,URL com prefixo de idioma (`/en/`) para páginas públicas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 785,"Detecção de idioma só como sugestão, nunca redirecionamento forçado.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,"Idioma do navegador só na 1ª visita, sem redirecionar"
 786,"Escolher idiomas diferentes para interface e para nomes de habilidade, para quem leu o romance em inglês.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-787,"Mostrar o nome oficial em inglês entre parênteses na interface PT, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+787,"Mostrar o nome oficial em inglês entre parênteses na interface PT, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v72),,Dados Míticos com cor própria; nome oficial em inglês opcional na ficha e no compêndio em PT (t_v102.py).
 788,Glossário pesquisável nos dois sentidos.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
 789,"Mensagens de erro traduzidas, inclusive as do Firebase.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 790,Textos de e-mail (recuperação de senha) nos dois idiomas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,

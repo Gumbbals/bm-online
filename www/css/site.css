@@ -656,3 +656,4 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .pc{border-left:3px solid var(--pc);padding-left:8px}.pcb{border-top:3px solid var(--pc)}
 @media (min-width:900px) and (min-height:600px){.sqbar{position:sticky;top:calc(62px + env(safe-area-inset-top,0px));z-index:5;background:var(--bm-night);padding-block:8px;border-bottom:1px solid var(--line)}body:has(.rmode) .sqbar{top:0}}
 .ntact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pulse{outline:3px solid var(--bm-gold);outline-offset:3px}
+.oname{display:none}.ennm .acard .oname{display:inline;font-size:.8em;font-weight:400;font-style:italic;opacity:.7}
