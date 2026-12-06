@@ -618,8 +618,12 @@ function journal(){const jr=S.jr||[],npc=S.npc||[];
    <textarea data-iv="jr:${i}:x" aria-label="Entry">${esc(x.x)}</textarea></div>`).join('')||'<p class="sm">No entries yet. The Interlude button on the Play tab adds one each session.</p>'}<p class="sm" id="jrnone" hidden>No entry matches the search.</p></div>
  <div class="card"><h2>People</h2>
   ${npc.map((x,i)=>`<div class="u-mb8"><div class="row"><input type="text" data-iv="npc:${i}:n" value="${esc(x.n)}" placeholder="Name" aria-label="Name"><button data-del="npc:${i}" aria-label="Remove">×</button></div>
-   <input type="text" data-iv="npc:${i}:x" value="${esc(x.x)}" placeholder="Who they are, what they want" aria-label="Notes"></div>`).join('')}
+   <input type="text" data-iv="npc:${i}:x" value="${esc(x.x)}" placeholder="Who they are, what they want" aria-label="Notes"><select data-iv="npc:${i}:r" aria-label="Relationship" class="u-mt4">${[['','Relationship'],['ally','Ally'],['rival','Rival'],['enemy','Enemy'],['contact','Contact'],['owes','Owes you'],['owed','You owe them']].map(([k,v])=>`<option value="${k}" ${(x.r||'')===k?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')}
   <button data-act="addnpc">+ Person</button></div>
+ <div class="card"><h2>Organizations</h2>
+  ${(S.org||[]).map((x,i)=>`<div class="u-mb8"><div class="row"><input type="text" data-iv="org:${i}:n" value="${esc(x.n||'')}" placeholder="Organization" aria-label="Organization"><button data-del="org:${i}" aria-label="Remove">×</button></div>
+   <div class="row u-mt4"><input type="text" data-iv="org:${i}:c" value="${esc(x.c||'')}" placeholder="Role or rank" aria-label="Role or rank"><select data-iv="org:${i}:s" aria-label="Standing">${[['','Standing'],['ally','Ally'],['contact','Contact'],['rival','Rival'],['enemy','Enemy']].map(([k,v])=>`<option value="${k}" ${(x.s||'')===k?'selected':''}>${v}</option>`).join('')}</select></div></div>`).join('')}
+  <button data-act="addorg">+ Organization</button></div>
  <div class="card"><h2>Clues and open questions</h2><textarea class="u-mh200" data-tx="clues">${esc(S.clues||'')}</textarea></div>
  <div class="card"><h2>Bonds</h2><textarea data-tx="bonds">${esc(S.bonds)}</textarea></div>`}
 // ---------- print view ----------
@@ -1016,6 +1020,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
+ if(act==='addorg'){S.org=S.org||[];S.org.push({n:'',c:'',s:''});render();return}
  if(act==='rndz'){S.rnd=0;render();return}
  if(act==='addctr'){S.ctr=S.ctr||[];S.ctr.push({n:'',v:1,m:1,r:'scene'});render();return}
  if(act==='ctrdn'||act==='ctrup'){const c=(S.ctr||[])[+ds.ci];if(c){c.v=Math.max(0,Math.min(+c.m||0,(+c.v||0)+(act==='ctrup'?1:-1)))}render();return}

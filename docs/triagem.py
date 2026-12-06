@@ -80,6 +80,7 @@ put('Feito (bm-v41)',[846],'Botão de ajuda contextual no Compêndio, Minhas fic
 put('Feito (bm-v42)',[594,595],'Guias de ritual e de Características e Artefatos Selados, com as tabelas do livro')
 put('Feito (bm-v43)',[262,457],'Rolagens rápidas fixas com ★ (até 8) no topo da aba Jogo')
 put('Feito (bm-v44)',[774,775],'build/scan_pt.js lista frases da ficha sem tradução; 29 traduzidas')
+put('Feito (bm-v45)',[140,646],'Diário: relação de cada pessoa e bloco de Organizações com cargo e relação')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  405:'Envio para a nuvem agrupado 1,2 s depois da última alteração',407:'Só a aba aberta é montada; Imprimir só é desenhada quando aberta',

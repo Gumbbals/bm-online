@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-07T20:00',['Pessoas e organizações no Diário','People and organizations in the Journal'],[
+  ['Cada pessoa do Diário pode ter uma relação (aliado, rival, inimigo, contato, quem deve a quem), e há um bloco novo de Organizações com cargo e relação com o grupo.','Each person in the Journal can have a relationship (ally, rival, enemy, contact, who owes whom), and a new Organizations block records rank and standing.']]],
  ['2026-12-07T18:00',['Ficha em português mais completa','A more complete Portuguese sheet'],[
   ['Uma varredura achou 29 frases da ficha que apareciam em inglês na versão em português (ritual, Escada, cura, condições, códigos). Todas traduzidas.','A scan found 29 sheet phrases that showed in English on the Portuguese version (ritual, Ladder, healing, conditions, codes). All translated.']]],
  ['2026-12-07T16:00',['Rolagens rápidas fixas','Pinned quick rolls'],[

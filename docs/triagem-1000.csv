@@ -138,7 +138,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 137,"Marcar quais Vantagens já foram usadas na sessão, quando elas têm uso limitado.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 138,"Idade, aparência e marcas físicas que mudam com a Semelhança e com o Distúrbio, em campo próprio.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 139,"Bloco de contatos e aliados com nome, ligação e o que devem ao personagem.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Já feito,,Bloco Pessoas no Diário
-140,"Bloco de organizações (Falcões da Noite, Punidores, Clube do Tarô) com cargo e reputação.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
+140,"Bloco de organizações (Falcões da Noite, Punidores, Clube do Tarô) com cargo e reputação.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,Feito (bm-v45),,Diário: relação de cada pessoa e bloco de Organizações com cargo e relação
 141,"Campo de nome honorífico para quem chega à Sequência 3, com aviso de que dizê-lo em voz alta tem consequência.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 142,Autoridades listadas na Sequência 2 com a regra de Autoridade do Livro de Regras no tooltip.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
 143,"Bloquear edição de valores calculados, com botão ""Ajuste manual"" que deixa um registro do motivo.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Construção,A fazer,4,
@@ -403,9 +403,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 402,"Separar os textos longos das habilidades dos números, e carregar os textos sob demanda.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 403,"Fontes em woff2 com subset latino, no lugar dos 472 KB de CSS de fontes.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 404,Cálculos refeitos só no bloco que mudou.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
-405,"Salvar com intervalo mínimo de 1 s, para não gravar a cada tecla.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
+405,"Salvar com intervalo mínimo de 1 s, para não gravar a cada tecla.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,Já feito,,"Envio para a nuvem agrupado 1,2 s depois da última alteração"
 406,Rolador carregado depois do resto da ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
-407,Aba Imprimir carregada só quando aberta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
+407,Aba Imprimir carregada só quando aberta.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,Já feito,,Só a aba aberta é montada; Imprimir só é desenhada quando aberta
 408,Cache dos dados de Caminho no Service Worker por versão.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 409,Medir o tempo até a ficha ficar interativa a cada deploy.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
 410,"Remover do HTML da ficha o que é usado só no PT ou só no EN, carregando o idioma escolhido.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,Feito (bm-v23),,"i18n da ficha dividido: i18n-ui.json (242 KB) primeiro, textos longos depois; ficha PT abre em ~1,6 s (antes ~6 s)"
@@ -644,7 +644,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 643,"NPCs com comportamento em uma linha, como as fichas dos Volumes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 644,Biblioteca de NPCs da campanha com busca e tags.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 645,NPC recorrente com histórico de aparições.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
-646,"Relação de NPCs com os personagens (aliado, rival, devedor).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
+646,"Relação de NPCs com os personagens (aliado, rival, devedor).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,Feito (bm-v45),,Diário: relação de cada pessoa e bloco de Organizações com cargo e relação
 647,Ameaças com a Forma Mítica pronta para Sequência 4 ou mais.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 648,Escalonar uma ameaça para outra Sequência com os valores recalculados.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 649,"Grupo de inimigos com iniciativa e Integridade compartilhadas, como opção.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
