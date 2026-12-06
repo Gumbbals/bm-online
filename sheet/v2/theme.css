@@ -236,3 +236,5 @@ header{overflow-x:clip}
 .bigv h2[data-v]{font-size:clamp(1.5rem,4.5vw,2.4rem);letter-spacing:.02em}.bigv .vit b{font-size:1.35em}@media print{.bigv h2[data-v]{font-size:inherit}}
 
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.svis.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.svtag{color:var(--gold);font-weight:600}

@@ -297,7 +297,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 296,Recolher o texto longo da habilidade e mostrar só a linha de custo e teste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
 297,"Marcar habilidades de uso limitado por cena ou por dia, com contador.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v32),,Usos e cargas: contadores por cena/dia com recarga na nova cena e no descanso
 298,Habilidades com duração mostram um temporizador de rodadas quando ativadas.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
-299,"Visão Espiritual com botão próprio e indicador ""ativa"", porque é usada o tempo todo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
+299,"Visão Espiritual com botão próprio e indicador ""ativa"", porque é usada o tempo todo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Feito (bm-v67),,Botão de Visão Espiritual com indicador de ativa
 300,"Adivinhação com o método escolhido (sonho, pêndulo, espelho) e a dificuldade da Sequência.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,Adivinhação
 301,"Investimento de Espiritualidade para reduzir dificuldade, com o limite de 3 e o piso 3 aplicados.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,Já feito,,"Planejador de Efeito Beyonder (investimento, piso 3)"
 302,"Efeitos Conjuntivos: escolher duas habilidades e calcular custo mínimo, dificuldade e limite de conjunções por turno.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Aba Misticismo: poderes,A fazer,3,
@@ -470,7 +470,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 469,"Teste de Sequência rolado com os pontos de Sequência, separado das paradas de atributo.",Rolador de dados (421–470),Regras do rolador,A fazer,2,
 470,"Testes unitários do rolador com sementes fixas para conferir sucessos, uns e Falha Catastrófica.",Rolador de dados (421–470),Regras do rolador,Feito (bm-v26),,"Rolador: animação curta, setas na dificuldade, testes com dados fixos"
 471,"Escada de Sequências 9 a 0 no topo de cada Caminho, clicável, com o nome nos dois idiomas.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Escada de Sequências no compêndio
-472,"Cada Sequência com Espiritualidade, Integridade e tetos numa linha.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
+472,"Cada Sequência com Espiritualidade, Integridade e tetos numa linha.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,"Compêndio: resumo da Sequência com Espiritualidade, Integridade, tetos e perfil"
 473,"Atuação de cada Sequência em destaque, antes das habilidades.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,"Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho"
 474,"Ingredientes de poção por Sequência, quando o Volume traz, marcados como cânone ou adaptação.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,"Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho"
 475,Rituais de avanço das Sequências 4 a 1.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,"Compêndio: poção (atuação, ingredientes) e ritual por Sequência, de data/fd.json, fechados por padrão; Relatar erro do Caminho"
@@ -484,7 +484,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 483,"Filtro de Caminhos por estilo: combate, investigação, social, suporte.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 484,Arte do Caminho no topo com crédito do artista.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 485,Símbolo do Caminho em SVG leve.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Já feito,,Símbolos SVG (sym.json)
-486,"Índice lateral fixo com as Sequências, no computador.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
+486,"Índice lateral fixo com as Sequências, no computador.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v66),,Índice de Sequências fixo no computador
 487,Link para a página do Volume em PDF onde o Caminho começa.,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,A fazer,5,
 488,Notas de tradução quando o nome oficial em português e em inglês divergem (Vidente/Seer).,"Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,Nome da Sequência no outro idioma em cada Sequência
 489,"Habilidades com âncora própria na URL, para compartilhar um poder específico no Discord.","Compêndio, Caminhos, Artefatos e Não Padrão (471–600)",Páginas de Caminho,Feito (bm-v25),,Link próprio por habilidade (#/compendio/caminhos/<C>/<Seq>/<slug>) com botão de copiar

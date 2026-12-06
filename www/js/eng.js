@@ -387,6 +387,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-09T06:00',['Visão Espiritual com botão próprio','Spirit Vision with its own button'],[
+  ['Ficha, aba Jogo: botão de Visão Espiritual que marca quando ela está ativa, também na faixa fixa do topo.','Sheet, Play tab: a Spirit Vision button that shows when it is active, also on the pinned top strip.']]],
+ ['2026-12-09T05:00',['Sequências sempre à mão no compêndio','Sequences always at hand in the compendium'],[
+  ['No computador, a linha do Caminho e das Sequências fica fixa sob o topo enquanto você lê as habilidades.','On a computer, the Pathway and Sequence row stays pinned under the top bar while you read the abilities.']]],
  ['2026-12-09T04:00',['A conta dos pontos na Construção','The points math on the Build tab'],[
   ['Ficha, Construção: uma linha mostra onde foram os pontos de customização (Determinação, Antecedentes, Atributos, Habilidades, Sequência, Vantagens) e quanto os Defeitos devolveram.','Sheet, Build: one line shows where the customization points went (Determination, Backgrounds, Attributes, Abilities, Sequence, Advantages) and how much Flaws gave back.']]],
  ['2026-12-09T03:00',['Estatística da sessão e vibração ao rolar','Session stats and vibration on roll'],[

@@ -268,6 +268,8 @@ header{overflow-x:clip}
 .bigv h2[data-v]{font-size:clamp(1.5rem,4.5vw,2.4rem);letter-spacing:.02em}.bigv .vit b{font-size:1.35em}@media print{.bigv h2[data-v]{font-size:inherit}}
 
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.svis.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.svtag{color:var(--gold);font-weight:600}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -541,7 +543,7 @@ function play(d){
  const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
  return `${qrCard(d)}
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
-  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button></div></div>
+  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button>${d.seq!==null?`<button data-act="svis" class="svis${S.svis?' on':''}" aria-pressed="${S.svis?'true':'false'}">Spirit Vision${S.svis?' · active':''}</button>`:''}</div></div>
   <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
  ${ctrCard()}
  <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
@@ -664,7 +666,7 @@ try{if(localStorage.getItem('bm-big')==='1'){document.documentElement.classList.
 function rungLog(){const r=S.rung||0,lg=(S.log&&S.log[0])||'';if(S._rp===undefined){S._rp=r;S._rl=lg;return}
  if(r>S._rp)S.rgl=[{r,w:lg&&lg!==S._rl?lg:'Changed by hand',at:Date.now()},...(S.rgl||[])].slice(0,20);S._rp=r;S._rl=lg}
 function vitals(d){const vt=$('#vit');const sp=S.spi??d.spiM,de=M(d).eff;
- if(vt)vt.innerHTML=`<b class="vn">${esc(S.name||'—')}</b><span data-v="int">Integrity <b>${d.free}/${d.integ}</b></span>${d.spiM?`<span data-v="spi">Spirituality <b>${sp}/${d.spiM}</b></span>`:''}<span data-v="det">Determination <b>${S.detT}/${de}</b></span>`;
+ if(vt)vt.innerHTML=`<b class="vn">${esc(S.name||'—')}</b><span data-v="int">Integrity <b>${d.free}/${d.integ}</b></span>${d.spiM?`<span data-v="spi">Spirituality <b>${sp}/${d.spiM}</b></span>`:''}<span data-v="det">Determination <b>${S.detT}/${de}</b></span>${S.svis?'<span class="svtag">Spirit Vision active</span>':''}`;
  const cur={int:d.free,spi:sp,det:S.detT},pv=_pv;_pv=cur;if(!pv)return;
  Object.keys(cur).forEach(k=>{if(pv[k]!==cur[k])document.querySelectorAll(`[data-v="${k}"]`).forEach(e=>{e.classList.remove('chg');void e.offsetWidth;e.classList.add('chg')})})}
 try{const hd=document.querySelector('header');if(hd&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const st=document.querySelector('.strip');if(st)st.classList.toggle('stuck',!es[0].isIntersecting)}).observe(hd)}catch(e){}
@@ -1270,6 +1272,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
+ if(act==='svis'){S.svis=!S.svis;S.log.unshift(S.svis?'Spirit Vision on.':'Spirit Vision off.');render();return}
  if(act==='bigv'){let on=false;try{on=localStorage.getItem('bm-big')!=='1';localStorage.setItem('bm-big',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('bigv',on);const bb=$('#bigvb');if(bb)bb.setAttribute('aria-pressed',String(on));return}
  if(act==='addact'){const i=$('#actn'),v=(i&&i.value||'').trim();if(!v){if(i)i.focus();return}S.actl=S.actl||[];S.actl.unshift({t:v.slice(0,160),at:Date.now(),ok:false});S.actl=S.actl.slice(0,40);render();return}
  if(act==='addorg'){S.org=S.org||[];S.org.push({n:'',c:'',s:''});render();return}

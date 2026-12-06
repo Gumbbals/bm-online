@@ -1,26 +1,32 @@
 {
  "total": {
-  "pass": 13,
+  "pass": 31,
   "fail": 0
  },
  "suites": [
   {
-   "suite": "criação com vários caminhos",
-   "pass": 6,
+   "suite": "números vitais fixos",
+   "pass": 9,
    "fail": 0,
-   "s": 31
+   "s": 10
   },
   {
-   "suite": "conta dos pontos",
-   "pass": 3,
+   "suite": "estatística e vibração",
+   "pass": 9,
    "fail": 0,
-   "s": 7
+   "s": 14
   },
   {
-   "suite": "distribuição sugerida",
+   "suite": "Sequências fixas",
    "pass": 4,
    "fail": 0,
-   "s": 78
+   "s": 12
+  },
+  {
+   "suite": "Visão Espiritual",
+   "pass": 9,
+   "fail": 0,
+   "s": 13
   }
  ],
  "falhas": []

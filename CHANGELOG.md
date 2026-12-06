@@ -2,6 +2,16 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v67 (2026-12-09)
+
+- Ficha: `S.svis` liga e desliga a Visão Espiritual (registro e indicador no botão e em `#vit`); sem custo automático, que fica com a regra da habilidade.
+- `build/t_v97.py`.
+
+## bm-v66 (2026-12-09)
+
+- Compêndio: `.sqbar` (seletor de Caminho e Sequências) fixa sob o topo em telas a partir de 900×600; no modo leitura, no topo da página.
+- `build/t_v96.py`.
+
 ## bm-v65 (2026-12-09)
 
 - Ficha, Construção: linha "Gastos" com `D().spent` por categoria e `disR` (Defeitos, até 7), a mesma conta do selo "Customização restante".
