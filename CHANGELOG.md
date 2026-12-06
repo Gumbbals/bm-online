@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v89 (2026-12-06)
+
+- Ficha: nome honorífico (`S.hon`, `authCard`) da Sequência 3 em diante (141).
+- Ficha: o diálogo de beber mostra o que muda (Integridade, Espiritualidade, habilidades da Sequência) (124).
+- `build/t_v123.py`: os 22 Caminhos, Sequência 9 à 0, com Integridade e Espiritualidade conferidas contra `data/cam/*.json` e tetos que não diminuem (241, 242, 243).
+
 ## bm-v88 (2026-12-06)
 
 - Criação guiada: o Próximo só barra com erro de regra do passo atual e abre a lista de pendências (66); aviso de Vantagens e Defeitos opcionais (67); “Por que este Caminho?” (`why`) vira a primeira entrada do Diário ao criar (113).

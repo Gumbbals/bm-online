@@ -1,32 +1,20 @@
 {
  "total": {
-  "pass": 83,
+  "pass": 71,
   "fail": 0
  },
  "suites": [
   {
+   "suite": "marcos do personagem",
+   "pass": 7,
+   "fail": 0,
+   "s": 6
+  },
+  {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 12
-  },
-  {
-   "suite": "Caminhos por grupo",
-   "pass": 9,
-   "fail": 0,
-   "s": 9
-  },
-  {
-   "suite": "nome repetido",
-   "pass": 5,
-   "fail": 0,
    "s": 11
-  },
-  {
-   "suite": "criação com vários caminhos",
-   "pass": 6,
-   "fail": 0,
-   "s": 34
   },
   {
    "suite": "impressão 9 pt",
@@ -35,22 +23,10 @@
    "s": 3
   },
   {
-   "suite": "nomes de NPC",
-   "pass": 9,
-   "fail": 0,
-   "s": 5
-  },
-  {
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
    "s": 13
-  },
-  {
-   "suite": "selos de Vantagens",
-   "pass": 8,
-   "fail": 0,
-   "s": 3
   },
   {
    "suite": "títulos e origem",
@@ -59,10 +35,22 @@
    "s": 10
   },
   {
-   "suite": "criação guiada: passos",
-   "pass": 12,
+   "suite": "Diário automático",
+   "pass": 9,
    "fail": 0,
-   "s": 31
+   "s": 11
+  },
+  {
+   "suite": "condições e digestão",
+   "pass": 11,
+   "fail": 0,
+   "s": 15
+  },
+  {
+   "suite": "Caminhos de 9 a 0",
+   "pass": 10,
+   "fail": 0,
+   "s": 24
   }
  ],
  "falhas": []

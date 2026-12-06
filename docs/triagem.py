@@ -182,9 +182,14 @@ put('Feito (bm-v88)',[66],'Criação guiada: o Próximo só fica barrado com err
 put('Feito (bm-v88)',[67],'Passo de antecedentes avisa que Vantagens e Defeitos são opcionais e ficam em branco (t_v122.py).')
 put('Feito (bm-v88)',[113],'Campo “Por que este Caminho?” no passo do Caminho, salvo como primeira entrada do Diário (t_v122.py).')
 put('Feito (bm-v88)',[84],'Cartão de Habilidades mostra as paradas comuns já somadas enquanto se distribui (t_v122.py).')
+put('Feito (bm-v89)',[241,242,243],'Teste que abre os 22 Caminhos da Sequência 9 à 0 e confere Integridade e Espiritualidade contra a tabela do Caminho e que os tetos de atributo não diminuem (t_v123.py).')
+put('Feito (bm-v89)',[141],'Campo de nome honorífico da Sequência 3 em diante, com a regra de invocação (cap. 6) e o gatilho de Estabilidade (cap. 9) (t_v123.py).')
+put('Feito (bm-v89)',[124],'O diálogo de beber mostra antes o que muda: Integridade, Espiritualidade e as habilidades da Sequência (t_v123.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 125:'Ficha: “Desfazer a última poção” (S.prev) desfaz o avanço a qualquer momento, sem prazo',
+ 142:'Ficha, cartão da Forma Mítica: Autoridades do Caminho listadas na Sequência 3 a 0 com alcance, usos, custo e a regra do cap. 5',
  111:'Ficha: Espiritualidade e Integridade são derivadas do Caminho a cada desenho (D()), então trocar de Caminho na criação já recalcula',
  117:'Ficha: o idioma é uma camada de tradução sobre o que foi desenhado (sheet/v2/i18n.js); trocar PT/EN não muda o personagem',
  346:'Ficha, beber a poção: o diálogo já mostra o risco de beber sem digerir (Absoluta abaixo de 60; Ingestão Apressada com 4 Pontos de Transgressão)',

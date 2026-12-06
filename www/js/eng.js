@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T20:24',['Antes de beber, veja o que muda','See what changes before you drink'],[
+  ['O diálogo de beber a próxima poção mostra a nova Integridade, a nova Espiritualidade e as habilidades da Sequência antes de você confirmar.','The drink-the-next-potion dialog shows the new Integrity, the new Spirituality and the Sequence abilities before you confirm.'],
+  ['Da Sequência 3 em diante, a aba Construção ganha um campo para o nome honorífico, com o lembrete do que acontece quando ele é dito.','From Sequence 3 on, the Build tab has a field for the honorific name, with a reminder of what happens when it is spoken.']]],
  ['2026-12-06T20:17',['Criação guiada mais clara','Clearer guided creation'],[
   ['O botão Próximo só segura você quando há um erro de regra no passo atual, e diz qual é. Vantagens e Defeitos aparecem como opcionais.','The Next button only holds you back when the current step has a rule error, and says which. Advantages and Flaws are marked as optional.'],
   ['No passo do Caminho, conte por que escolheu esse Caminho: o texto vira a primeira entrada do Diário. Na ficha, as paradas mais comuns já aparecem somadas enquanto você distribui os pontos.','On the Pathway step, write why you chose it: the text becomes the first Journal entry. On the sheet, the most common pools appear already added up while you spend points.']]],

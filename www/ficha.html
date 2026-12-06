@@ -572,6 +572,7 @@ function build(d){
  </div>
  ${multiCard(d)}
  ${efxCard(d)}
+ ${authCard(d)}
  <div class="card span"><h2>Attributes <span class="sm u-ffi">· 7 / 5 / 3 points, ranked automatically; extra points cost 5 each · max 5 at creation, 6 for the Supernatural Gift attribute</span></h2>
    <div class="abrow" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px"><button type="button" data-act="autobuild">Suggested build for this Pathway</button><span class="sm">Fills attributes, abilities and backgrounds following the Pathway’s profile. You can adjust everything after.</span></div>
   <div class="cols3">${attrCard}</div>
@@ -638,6 +639,11 @@ const CACT=[['Grapple','Strength','Athletics','Opposed by Strength + Athletics o
 // Dificuldade da rolagem de Sequência (Livro de Regras, cap. 5, “A dificuldade da rolagem”)
 const SQD=[[4,'A Sequence already passed'],[6,'Your own Sequence'],[8,'A Sequence above, or a twisted use'],[10,'Two or more Sequences above']];
 const QMN={'':'All',c:'Combat',e:'Exploration',s:'Social'};
+// Sequências 3 a 0: nome honorífico (item 141); as Autoridades e o alcance já estão no cartão da Forma Mítica (formCard)
+function authCard(d){if(d.seq===null||d.seq>3)return '';
+ return `<div class="card span authc"><h2>Honorific name</h2>
+  <textarea id="honn" data-tx="hon" class="u-mh56" maxlength="400" aria-label="Honorific name" placeholder="Three lines, in the style of the orthodox Churches">${esc(S.hon||'')}</textarea>
+  <p class="sm">Others can invoke you by this name in rituals (Ch. 6: two names give +2 dice on the incantation, three give +4 and a Stability roll). Hearing an honorific name spoken without authority is a Stability trigger at difficulty 8 (Ch. 9).</p></div>`}
 function qmBar(d){const m=S._qm||'';const L=QM[m]||[];
  return `<div class="qmbar" role="group" aria-label="Scene mode">${Object.entries(QMN).map(([k,v])=>`<button type="button" data-qm="${k}" aria-pressed="${m===k?'true':'false'}">${v}</button>`).join('')}</div>
  ${L.length?`<div class="qrrow qmrow">${L.map(([a,b],i)=>`<button type="button" data-qmr="${i}"><span>${a}</span> + <span>${b}</span> · ${d.fin(a)+(+S.abil[b]||0)}</button>`).join('')}</div><p class="sm">${m==='c'?'Combat mode hides Interlude and Advancement until you switch back. ':''}Usual pairings in the books; if the scene calls for another Attribute, change it in Roll dice.</p>`:''}
@@ -1269,11 +1275,14 @@ function drinkDlg(d){const cur=d.seq,nx=cur===null?9:cur-1;if(nx<0)return;const 
  const nIng=f?f.m.split('; ').length+f.s.split('; ').length:0,nGot=f?[...f.m.split('; ').map((_,i)=>got[key+'-m'+i]),...f.s.split('; ').map((_,i)=>got[key+'-s'+i])].filter(Boolean).length:0;
  const T=dgT(),dig=S.dig,rit=nx<=5;
  const ln=[];
+ // item 124: o que muda antes de confirmar
+ {const pw=P.find(p=>p[0]===origin())||P[0],pf=pw[1];ablNeed(NP);const NA=((ABL[NP]||{})[nx]||[]);
+  ln.push(['chg',`<b>What changes:</b> Integrity ${d.integ} → ${INT[pf][9-nx]} · Spirituality ${d.spiM} → ${SPI[pf][9-nx]}</p>${NA.length?`<p class="sm chg">Abilities of this Sequence: ${NA.map(a=>`<span>${esc(a[1])}</span>`).join(', ')}.`:''}`])}
  if(cur!==null){if(dig<60)ln.push(['bad',`Digestion ${dig}/${T}: below 60. Drinking now means immediate Absolute Loss of Control (rung 4).`]);else if(dig<T)ln.push(['warn',`Digestion ${dig}/${T}: not complete. Hasty Ingestion: 4 Transgression Points and a roll against Loss of Control.`]);else ln.push(['ok',`Digestion complete (${dig}/${T}).`])}
  if(f)ln.push([nGot<nIng?'warn':'ok',nGot<nIng?`Ingredients ticked: ${nGot} of ${nIng}. A missing or substituted ingredient makes it an impure potion (Hasty Ingestion; see Impure Potion for permanent effects).`:'All ingredients ticked.']);
  if(NP!==S.path){const m0=M(d);ln.push(['warn',`Pathway switch: ${S.path} → ${NP}. Maximum Determination roll (${m0.bi===5?0:m0.eff} dice) at difficulty 10; a failure still switches, with +2 Transgression Points and a new derangement.`])}
  if(rit)ln.push(['', `<label><input type="checkbox" id="d_rit" ${(S.ritd||{})[key]?'checked':''}> The advancement ritual is done</label><span class="sm">Skipping it: 4 Transgression Points, 40 digestion lost and a roll against Loss of Control.</span>`]);
- overlay(`<h2>Drink the ${esc(SEQ[NP][nx])} potion?</h2>${ln.map(x=>`<p class="${x[0]==='bad'?'warn':x[0]==='warn'?'warn':'sm'}" style="${x[0]==='ok'?'color:var(--ok)':''}">${x[1]}</p>`).join('')}
+ overlay(`<h2>Drink the ${esc(SEQ[NP][nx])} potion?</h2>${ln.map(x=>`<p class="${x[0]==='bad'?'warn':x[0]==='warn'?'warn':x[0]==='chg'?'chg':'sm'}" style="${x[0]==='ok'?'color:var(--ok)':''}">${x[1]}</p>`).join('')}
  ${cur!==null&&dig<T?`<label class="u-mt8"><input type="checkbox" id="d_gm"> The GM allows drinking before the digestion is complete</label>`:''}
  <p class="sm">You can undo this afterwards if it was a mistake.</p><div class="u-flex"><button class="pri" data-act="dodrink" ${cur!==null&&dig<T?'disabled':''}>Drink</button><button data-act="close">Cancel</button></div>`)}
 function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${NP}-${nx}`,f=(FD.F[NP]||{})[nx],got=S.got||{};
