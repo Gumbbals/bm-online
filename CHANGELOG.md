@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v82 (2026-12-06)
+
+- Ficha: entradas automáticas no Diário (`auto:1`) ao beber a poção (`doDrink`) e ao descer na Escada (`rungLog`), traduzidas com `BM_tr` no idioma da ficha; na primeira pintura, a entrada da Escada é traduzida assim que a tradução carrega, se não foi editada (177).
+- `build/t_v111.py`.
+
 ## bm-v81 (2026-12-06)
 
 - Acessibilidade: “Alto contraste” (`html.hc`, `bm-hc`) (814) e “Fonte de leitura fácil” com Atkinson Hyperlegible hospedada no site (`fonts/atkinson-*.woff2`, licença OFL em `fonts/ATKINSON-OFL.txt`; `html.easyf`, `bm-easyf`) (815); aplicados antes de desenhar a página, sem piscar. Tecla G abre o glossário fora de campos de texto (858). Página de Acessibilidade atualizada.

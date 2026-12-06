@@ -388,6 +388,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T17:01',['Diário anota avanços e a Escada','The Journal records advancement and the Ladder'],[
+  ['Ao beber a poção, o Diário ganha uma entrada com a nova Sequência e o que aconteceu; ao descer na Escada da Perda de Controle, também. As entradas saem no idioma da ficha e podem ser editadas.','When you drink a potion, the Journal gets an entry with the new Sequence and what happened; the same when you go down the Loss of Control Ladder. Entries use the sheet’s language and can be edited.']]],
  ['2026-12-06T16:58',['Alto contraste e fonte de leitura fácil','High contrast and easy-reading font'],[
   ['No rodapé: “Alto contraste” clareia o texto e reforça bordas e foco; “Fonte de leitura fácil” troca a letra do site pela Atkinson Hyperlegible. As duas ficam guardadas no aparelho.','In the footer: “High contrast” brightens text and strengthens borders and focus; “Easy-reading font” switches the site to Atkinson Hyperlegible. Both are saved on this device.'],
   ['A tecla G abre o glossário de qualquer página.','The G key opens the glossary from any page.']]],

@@ -175,7 +175,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 174,"Peso de itens místicos ignorado por padrão, para não punir quem joga sem regra de carga.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,A fazer,4,
 175,"Botão ""Equipar"" que coloca a arma no painel de ataques rápidos da aba Jogo.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Equipamento,Feito (bm-v55),,Botão Equipar leva a arma ao ataque rápido
 176,"Entradas por sessão com data, título e campo livre.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Já feito,,Sessões no Diário
-177,"Entradas automáticas curtas para eventos de regra: avanço de Sequência, Perda de Controle, novo pacto ou Artefato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
+177,"Entradas automáticas curtas para eventos de regra: avanço de Sequência, Perda de Controle, novo pacto ou Artefato.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v82),,"Diário com entradas automáticas no avanço de Sequência e na descida da Escada, no idioma da ficha (t_v111.py)."
 178,"Marcar PNJs, lugares e itens dentro do texto com @, criando links para o bloco de contatos ou inventário.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,
 179,Busca no Diário por palavra e por PNJ.,"Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,Feito (bm-v27),,"Diário: busca, fixar entrada, exportar em Markdown"
 180,"Diário privado e Diário compartilhado com a mesa, escolhido por entrada.","Ficha: Construção, Equipamento, Diário e Impressão (121–260)",Aba Diário,A fazer,4,

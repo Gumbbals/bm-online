@@ -483,7 +483,12 @@ try{paper(localStorage.getItem('bm-paper')||'a4')}catch(e){paper('a4')}
 try{if(localStorage.getItem('bm-big')==='1'){document.documentElement.classList.add('bigv');setTimeout(()=>{const bb=document.getElementById('bigvb');if(bb)bb.setAttribute('aria-pressed','true')},0)}}catch(e){}
 // Descidas na Escada: compara com o degrau da última renderização (S._rp) e guarda o motivo em S.rgl (até 20).
 function rungLog(){const r=S.rung||0,lg=(S.log&&S.log[0])||'';if(S._rp===undefined){S._rp=r;S._rl=lg;return}
- if(r>S._rp)S.rgl=[{r,w:lg&&lg!==S._rl?lg:'Changed by hand',at:Date.now()},...(S.rgl||[])].slice(0,20);S._rp=r;S._rl=lg}
+ if(r>S._rp){S.rgl=[{r,w:lg&&lg!==S._rl?lg:'Changed by hand',at:Date.now()},...(S.rgl||[])].slice(0,20);
+  // também no Diário (item 177), no idioma da ficha
+  let ln=`Loss of Control: down to ${RUNGS[r]?String(RUNGS[r][0]).replace(/^\d+ · /,""):r}.`;try{if(localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr)ln=window.BM_tr(ln)}catch(e){}S.jr=S.jr||[];const je={t:sessT(S.sess||1),x:ln,auto:1};S.jr.unshift(je);
+  // na primeira pintura a tradução ainda pode não ter carregado: traduz a entrada assim que ela chegar, se ninguém a editou
+  if(!window.BM_tr){const l0=ln;setTimeout(function fix(n){try{if(localStorage.getItem('bm-sheet-lang')!=='pt')return;if(!window.BM_tr){if(n<20)setTimeout(()=>fix(n+1),250);return}if(je.x===l0){je.x=window.BM_tr(l0);render()}}catch(e){}},250,0)}}
+ S._rp=r;S._rl=lg}
 // Condições ativas no cabeçalho fixo: as marcadas em Condições, Exaustão e os estados físicos.
 function cdTags(){const c=S.cnd||{},on=[...PHYS,...MENT].filter(x=>c[x[0]]).map(x=>x[0]);if(S.exh)on.push('Exhaustion '+S.exh);const P2=S.pst||{};if(P2.po)on.push('Poisoned');if(P2.si)on.push('Sick');
  return on.length?`<span class="cdtags">${on.map(x=>`<span class="cdtag">${esc(x)}</span>`).join('')}</span>`:''}
@@ -958,6 +963,9 @@ function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${
  const d2=D(),m=M(d2);S.mil=S.mil||[];S.mil.push({q:d2.seq,p:S.path,s:S.sess||1,t:Date.now()});
  if(loc&&S.rung<4){if(m.autoFail){S.rung++;out.push('Loss of Control: automatic failure, down one rung.')}else{const r=rollQ(m.eff,m.lod,'Loss of Control (potion)');html+=r.html;if(r.s>0)out.push('Roll against Loss of Control: held.');else{S.rung++;out.push('Roll against Loss of Control failed: down one rung, to '+RUNGS[S.rung][0]+'.')}}}
  out.unshift(`You are now Sequence ${d2.seq}: ${SEQ[S.path][d2.seq]}. Integrity ${d2.integ}, Spirituality ${d2.spiM}.`);
+ // Entrada automática no Diário (item 177): o avanço de Sequência fica registrado no idioma da ficha.
+ const trL=l=>{try{return localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr?window.BM_tr(l):l}catch(e){return l}};
+ S.jr=S.jr||[];S.jr.unshift({t:sessT(S.sess||1),x:out.map(trL).join('\n'),auto:1});
  S.log.unshift('Drank the potion: '+out.join(' '));render();
  if(S.rung<4)ceremony(d2);
  $('#ovc').innerHTML=`<h2>${esc(SEQ[S.path][d2.seq])}</h2>${html}${out.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">New abilities are on the Play tab. Their attribute gains are already on the sheet (Build tab).</p><button class="pri" data-act="close">Close</button>`}

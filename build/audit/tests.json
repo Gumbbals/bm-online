@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 102,
+  "pass": 82,
   "fail": 0
  },
  "suites": [
-  {
-   "suite": "guias e continuar lendo",
-   "pass": 27,
-   "fail": 0,
-   "s": 6
-  },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
    "s": 11
+  },
+  {
+   "suite": "não regredir",
+   "pass": 9,
+   "fail": 0,
+   "s": 12
   },
   {
    "suite": "impressão 9 pt",
@@ -23,28 +23,16 @@
    "s": 3
   },
   {
-   "suite": "não regredir",
+   "suite": "números grandes e avanço",
    "pass": 9,
    "fail": 0,
-   "s": 13
+   "s": 6
   },
   {
-   "suite": "apresentação e leitura",
-   "pass": 12,
+   "suite": "estatística e vibração",
+   "pass": 9,
    "fail": 0,
-   "s": 9
-  },
-  {
-   "suite": "acessibilidade e roteiro",
-   "pass": 10,
-   "fail": 0,
-   "s": 7
-  },
-  {
-   "suite": "desligar dicas",
-   "pass": 6,
-   "fail": 0,
-   "s": 3
+   "s": 4
   },
   {
    "suite": "títulos e origem",
@@ -53,10 +41,16 @@
    "s": 10
   },
   {
-   "suite": "contraste e fonte",
-   "pass": 13,
+   "suite": "Diário automático",
+   "pass": 5,
    "fail": 0,
-   "s": 11
+   "s": 9
+  },
+  {
+   "suite": "ficha segura",
+   "pass": 25,
+   "fail": 0,
+   "s": 20
   }
  ],
  "falhas": []
