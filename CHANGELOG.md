@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v59 (2026-12-08)
+
+- Ficha, Construção: fé opcional (`S.faith`) com as sete igrejas ortodoxas (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinário, Mãe Terra, Sol Ardente Eterno, Deus do Conhecimento e da Sabedoria, Deus do Combate) ou outra.
+- Retrato: aviso de crédito para arte de terceiros.
+- `build/t_v88.py`, `build/t_v89.py`.
+
 ## bm-v58 (2026-12-08)
 
 - Menu: fecha ao tocar fora, com Esc e ao trocar de página.

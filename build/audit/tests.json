@@ -1,59 +1,39 @@
 {
  "total": {
-  "pass": 97,
-  "fail": 1
+  "pass": 48,
+  "fail": 0
  },
  "suites": [
   {
-   "suite": "acessibilidade",
-   "pass": 19,
+   "suite": "FAQ, exportar e Grande Antigo",
+   "pass": 23,
    "fail": 0,
-   "s": 25
+   "s": 55
   },
   {
-   "suite": "dica da ficha nova",
-   "pass": 7,
+   "suite": "blocos recolhíveis",
+   "pass": 13,
    "fail": 0,
-   "s": 46
+   "s": 18
   },
   {
-   "suite": "início, glossário e erratas",
-   "pass": 42,
+   "suite": "distribuição sugerida",
+   "pass": 4,
    "fail": 0,
    "s": 83
   },
   {
-   "suite": "desligar dicas",
-   "pass": 6,
+   "suite": "crédito do retrato",
+   "pass": 3,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
-   "suite": "lembrete de Atuação",
+   "suite": "fé do personagem",
    "pass": 5,
    "fail": 0,
-   "s": 15
-  },
-  {
-   "suite": "menu e dicas de ícone",
-   "pass": 5,
-   "fail": 0,
-   "s": 4
-  },
-  {
-   "suite": "contagem de palavras",
-   "pass": 5,
-   "fail": 0,
-   "s": 9
-  },
-  {
-   "suite": "números grandes e avanço",
-   "pass": 8,
-   "fail": 1,
-   "s": 70
+   "s": 7
   }
  ],
- "falhas": [
-  "[números grandes e avanço] FAIL [pt] guia de avanço em cinco passos "
- ]
+ "falhas": []
 }

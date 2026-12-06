@@ -73,7 +73,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 72,"Lista de nacionalidades e regiões do mundo de LotM (Loen, Intis, Feynapotter, Lenburg, Ilhas do Mar de Sonia) com uma linha de contexto cada.",Criação guiada (61–120),Conceito,A fazer,4,
 73,"Escolha de época (Quinta Época, ano 1349–1350 por padrão) que muda só as sugestões de equipamento e profissão.",Criação guiada (61–120),Conceito,A fazer,4,
 74,"Lista de profissões vitorianas com as Habilidades que costumam ter, como sugestão, não regra.",Criação guiada (61–120),Conceito,A fazer,4,
-75,"Campo de igreja ou fé (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinaria…) que alimenta ganchos no Diário.",Criação guiada (61–120),Conceito,A fazer,4,
+75,"Campo de igreja ou fé (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinaria…) que alimenta ganchos no Diário.",Criação guiada (61–120),Conceito,Feito (bm-v59),,Campo de fé com as sete igrejas ortodoxas
 76,"Gerador de nome por região, usando listas de nomes reais do período, opcional.",Criação guiada (61–120),Conceito,Feito (bm-v55),,Sugestão de nome de Loen na criação guiada
 77,Distribuição de atributos com botões + e − e o teto de cada atributo escrito ao lado.,Criação guiada (61–120),Atributos e Habilidades,Já feito,,Atributos com −/+ e teto
 78,"Destacar o atributo primário e o secundário do Caminho escolhido, para o jogador entender por que o teto é maior.",Criação guiada (61–120),Atributos e Habilidades,Já feito,,"Criação mostra Perfil, atributo primário e secundário do Caminho"
@@ -113,7 +113,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 112,"Limpar habilidades de outro Caminho quando o jogador troca de Caminho no passo 4, avisando o que saiu.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 113,"Guardar a escolha de ""por que este Caminho"" no Diário automaticamente, como primeira entrada.",Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 114,"Retrato do personagem por upload com recorte quadrado e limite de 300 KB, sem imagem gerada.",Criação guiada (61–120),Detalhes que evitam erro,Já feito,,Retrato do personagem
-115,Aviso de que retratos enviados devem ter crédito quando forem arte de terceiros.,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
+115,Aviso de que retratos enviados devem ter crédito quando forem arte de terceiros.,Criação guiada (61–120),Detalhes que evitam erro,Feito (bm-v59),,Aviso de crédito ao usar arte de terceiros no retrato
 116,Exportar o rascunho em JSON para continuar em outro aparelho sem conta.,Criação guiada (61–120),Detalhes que evitam erro,Já feito,,Código da ficha (exportar/importar)
 117,Criação em PT ou EN sem trocar o personagem: o idioma muda só os textos.,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,
 118,Atalho para criar a partir de uma ficha de ameaça dos Volumes (NPC pronto que vira personagem).,Criação guiada (61–120),Detalhes que evitam erro,A fazer,4,

@@ -248,6 +248,7 @@ function build(d){
   <label for="c1">Who they are</label><input type="text" id="c1" data-tx="who" value="${esc(S.who)}">
   <label for="c2">What they want</label><input type="text" id="c2" data-tx="want" value="${esc(S.want)}">
   <label for="c3">What stops them</label><input type="text" id="c3" data-tx="stops" value="${esc(S.stops)}">
+  <label for="c4">Faith (optional)</label><select id="c4" data-sel="faith"><option value="">No faith or not declared</option>${['Evernight Goddess','Lord of Storms','God of Steam and Machinery','Earth Mother','Eternal Blazing Sun','God of Knowledge and Wisdom','God of Combat','Other faith'].map(f=>`<option value="${f}" ${S.faith===f?'selected':''}>${f}</option>`).join('')}</select>
  </div>
  <div class="card"><h2>Archetype and Determination</h2>
   <label for="a1">Archetype</label><select id="a1" data-sel="arch1">${archOpts(S.arch1)}</select>${trig(S.arch1)}
@@ -1284,7 +1285,7 @@ function peOut(size,q){const c=document.createElement('canvas');c.width=c.height
 function peFull(){const im=PE.img,m=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*m);c.height=Math.round(im.naturalHeight*m);
  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.82);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.82);return u}
 function picOpen(){PE={img:null,x:0,y:0,z:1,p:new Map(),d0:0,z0:1};
- overlay(`<h2>Character portrait</h2><p class="sm">Choose an image, then frame the face inside the circle. The circle becomes the icon of this sheet.</p>
+ overlay(`<h2>Character portrait</h2><p class="sm">Choose an image, then frame the face inside the circle. The circle becomes the icon of this sheet.</p><p class="sm pecred">If the image is someone else's art, credit the artist in the sheet's notes.</p>
  <div class="pe"><canvas id="pec" width="${PEN}" height="${PEN}" tabindex="0" role="img" aria-label="Portrait framing area"></canvas>
  <div class="pectl"><label for="pez">Zoom</label><input type="range" id="pez" min="1" max="5" step="0.01" value="1" disabled>
  <p class="sm" id="pem">${S.pic?'':'No image yet.'}</p>

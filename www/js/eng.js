@@ -387,6 +387,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-08T22:00',['Fé do personagem e crédito no retrato','Character faith and portrait credit'],[
+  ['Construção: campo de fé com as sete igrejas ortodoxas.','Build: a faith field with the seven orthodox churches.'],
+  ['Retrato: lembrete de creditar o artista quando a imagem for de outra pessoa.','Portrait: a reminder to credit the artist when the image is someone else\'s.']]],
  ['2026-12-08T21:00',['Menu e dicas mais à mão','Menu and tips closer at hand'],[
   ['O menu do celular fecha ao tocar fora ou com Esc.','The phone menu closes when you tap outside or press Esc.'],
   ['Botões só de ícone mostram o que fazem ao passar o mouse.','Icon-only buttons show what they do on hover.'],

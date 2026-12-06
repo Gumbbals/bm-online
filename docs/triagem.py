@@ -138,6 +138,8 @@ put('Feito (bm-v57)',[316],'Lembrete de Atuação no Interlúdio')
 put('Feito (bm-v58)',[904],'Menu fecha ao tocar fora, com Esc e ao trocar de página')
 put('Feito (bm-v58)',[859],'Botões só de ícone com dica ao passar o mouse')
 put('Feito (bm-v58)',[185],'Contagem de palavras do Diário escondida')
+put('Feito (bm-v59)',[75],'Campo de fé com as sete igrejas ortodoxas')
+put('Feito (bm-v59)',[115],'Aviso de crédito ao usar arte de terceiros no retrato')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
