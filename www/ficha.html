@@ -537,13 +537,15 @@ function build(d){
  const abilCard=Object.entries(ABIL).map(([g,list])=>{const r=d.bg[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const sig=d.sig.includes(a)?` <span class="tag" title="Signature ability">${d.sigRed?'−'+d.sigRed+' diff':'Signature'}</span>`:'';
    const lim=DANGER.includes(a)?dLim(d.seq,a):5;
-   return `<div class="row"><span class="n">${a}${sig}${bonusH(BN,a)}</span>${dots('abil:'+a,S.abil[a],5,0,lim)}</div>`}).join('')}</div>`}).join('');
+   // item 82: o motivo da trava de Misticismo, Ocultismo e Cosmologia (Livro de Regras, cap. 3)
+   const dz=DANGER.includes(a)&&lim<5?` <span class="tag dlk" tabindex="0" title="Dangerous knowledge: up to ${lim} for now. The limit is 3; 4 from Sequence 5 with a mentor, background or advantage (3 if another of these three is already above 3); 5 from Sequence 4 (Rulebook, Ch. 3).">max ${lim}</span>`:'';
+   return `<div class="row"><span class="n">${a}${sig}${dz}${bonusH(BN,a)}</span>${dots('abil:'+a,S.abil[a],5,0,lim)}</div>`}).join('')}</div>`}).join('');
  const CATN={phys:'Physical',soc:'Social',ment:'Mental',sup:'Supernatural'};
  const rng=it=>it.min===it.max?String(it.min):it.min+'–'+it.max;
  const advRow=(k,x,i)=>{const it=x.id?ADV.find(a=>a.en===x.id):null;const bad=it&&(isNaN(+x.c)||+x.c<it.min||+x.c>it.max);const gi=Math.max(0,+x.g||0);
   return `<div class="advrow"><div class="row">${it?`<span class="n an"><b>${esc(it.en)}</b></span>`:`<input type="text" data-li="${k}:${i}:n" value="${esc(x.n)}" placeholder="Custom name" aria-label="Name">`}${it&&it.gr?`<select data-gr="${k}:${i}" style="max-width:190px">${it.gr.map((g,j)=>`<option value="${j}" ${gi===j?'selected':''}>${esc(g.en||rng(g))}</option>`).join('')}</select>`:''}<input type="text" inputmode="numeric" data-li="${k}:${i}:c" value="${esc(x.c)}" style="width:56px${bad?';border-color:var(--bad)':''}" aria-label="Points"><button data-del="${k}:${i}" aria-label="Remove">×</button></div>
    ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
- const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c).map(a=>`<option value="${esc(a.en)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
+ const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c).map(a=>`<option value="${esc(a.en)}" title="${esc(a.d)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
  return `
  <div class="card"><h2>Table and concept</h2>
   <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
@@ -755,7 +757,7 @@ function adv(d){
  const curF=cur!==null?(FD.F[S.path]||{})[cur]:null;
  let h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">';
  h+=`<div><h3>Acting now${cur!==null?' · '+esc(d.name):''}</h3>`+(cur===null?'<p class="sm">No potion yet. Your first one is below.</p>':
-   curF?`<p>${curF.a==='—'?'<span class="sm">The canon gives no acting rule. Act out the role its name describes (Rulebook, Ch. 4).</span>':esc(curF.a)}</p>`:'<p class="sm">Beyond the formula tables (Sequence 4 and higher): use the Volume entry and the role’s name.</p>')+
+   curF?`<p>${curF.a==='—'?'<span class="sm">The canon gives no acting rule. Act out the role its name describes (Rulebook, Ch. 4).</span>':esc(curF.a)}</p>`+`<details class="sm drank"><summary>What you drank</summary><p><b>Main:</b> ${curF.m.split('; ').map(x=>`<span>${esc(x)}</span>`).join(', ')}</p><p><b>Supplementary:</b> ${curF.s.split('; ').map(x=>`<span>${esc(x)}</span>`).join(', ')}</p></details>`:'<p class="sm">Beyond the formula tables (Sequence 4 and higher): use the Volume entry and the role’s name.</p>')+
    `<h3 class="u-mt12">Digestion · ${S.dig}/${dgT()}${S.dig>=dgT()?' · ready to advance':''}</h3>
    <div class="u-bar"><div style="height:100%;width:${Math.min(100,S.dig/dgT()*100)}%;background:var(--gold)"></div></div>
    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${[-10,5,10,20].map(n=>`<button data-dg="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>

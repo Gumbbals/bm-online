@@ -192,9 +192,15 @@ put('Feito (bm-v90)',[388],'O Mestre trava a aba Construção das fichas da camp
 put('Feito (bm-v90)',[269],'Iniciativa (Destreza + Iniciativa) rolada no modo Combate da ficha vai para o registro da campanha como as outras rolagens (t_v117.py, t_v114.py).')
 put('Feito (bm-v91)',[382,383,391,392,625,634,635,637,344],'O Mestre manda a um jogador ou a todos: experiência, digestão por Atuação aprovada, item, pista, dano (Contundente, Fatal, Agravado) ou um degrau da Escada; o jogador aceita ou recusa na ficha e o aceito vai para o registro (t_v126.py).')
 put('Feito (bm-v91)',[632,633],'Resumo da sessão montado pelo registro: momentos marcados pelo Mestre com 🔥, Sucessos Perfeitos, Falhas Catastróficas, entregas aceitas e enquetes, editável antes de salvar (t_v126.py).')
+put('Feito (bm-v92)',[980],'Teste que abre as seis abas da ficha em 360 px e 1280 px, PT e EN, e confere que não há rolagem lateral nem erro de cálculo (t_v127.py).')
+put('Feito (bm-v92)',[82],'Misticismo, Ocultismo e Cosmologia mostram o máximo atual e o motivo da trava (Livro de Regras, cap. 3) (t_v127.py).')
+put('Feito (bm-v92)',[102],'“O que você bebeu”: ingredientes principais e suplementares da poção atual, no cartão de Avanço (t_v127.py).')
+put('Feito (bm-v92)',[98],'Cada Vantagem e Defeito da lista mostra a descrição ao passar o mouse; os escolhidos já mostram o efeito na ficha (t_v127.py).')
+put('Feito (bm-v92)',[987],'build/changelog_draft.py lista os commits desde a última versão do CHANGELOG para revisar antes de publicar.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
+ 112:'Ficha: as habilidades vêm do Caminho escolhido a cada desenho (segs/ABL), sem lista guardada; trocar de Caminho na criação já troca as habilidades',
  386:'Campanha: cada ficha da mesa mostra Integridade, Espiritualidade e Determinação resumidas (miniStats)',
  125:'Ficha: “Desfazer a última poção” (S.prev) desfaz o avanço a qualquer momento, sem prazo',
  142:'Ficha, cartão da Forma Mítica: Autoridades do Caminho listadas na Sequência 3 a 0 com alcance, usos, custo e a regra do cap. 5',

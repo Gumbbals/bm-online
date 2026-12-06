@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T20:45',['Detalhes da ficha','Sheet details'],[
+  ['Misticismo, Ocultismo e Cosmologia mostram o máximo permitido agora e, ao passar o mouse, o motivo. No Avanço, “O que você bebeu” lembra os ingredientes da poção atual.','Mysticism, Occult and Cosmology show the current maximum and, on hover, the reason. In Advancement, “What you drank” lists the current potion’s ingredients.'],
+  ['Na lista de Vantagens e Defeitos, cada opção mostra a descrição ao passar o mouse.','In the Advantages and Flaws list, each option shows its description on hover.']]],
  ['2026-12-06T20:39',['O Mestre manda, o jogador aceita','The GM sends, the player accepts'],[
   ['Na campanha, o Mestre pode mandar a um jogador ou a todos: experiência, digestão por uma Atuação aprovada, um item, uma pista, dano ou um degrau na Escada da Perda de Controle.','In a campaign, the GM can send one player or everyone: experience, digestion for an approved Acting, an item, a clue, damage or a rung down the Loss of Control Ladder.'],
   ['A ficha mostra o que chegou do Mestre com Aceitar e Recusar; o que for aceito entra na ficha e aparece no registro da mesa. O Mestre também monta o resumo da sessão pelo registro, com os momentos marcados com 🔥.','The sheet shows what came from the GM with Accept and Decline; what is accepted goes into the sheet and shows up in the table log. The GM can also build the session recap from the log, with the moments marked with 🔥.']]],

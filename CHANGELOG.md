@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v92 (2026-12-06)
+
+- Ficha: selo “máx. N” com o motivo da trava em Misticismo, Ocultismo e Cosmologia (82); “O que você bebeu” no Avanço (102); descrição das Vantagens e Defeitos no `title` das opções (98).
+- `build/t_v127.py` (seis abas em 360 e 1280 px, 980); `build/changelog_draft.py` (987).
+
 ## bm-v91 (2026-12-06)
 
 - Campanha: entregas do Mestre (`give[uid]` na campanha; `www/js/give.js`, carregado só para o Mestre); a ficha mostra “Do Mestre” com Aceitar/Recusar (`giveH`, `applyGive`, `S.gotG`; `bmGive` em `build/bridge.js`) (382, 383, 391, 392, 625, 634, 635, 637, 344).
