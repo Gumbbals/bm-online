@@ -73,3 +73,17 @@ for _dp,_dn,_fn in os.walk(_W):
       _p=os.path.normpath(os.path.join(_dp,_h))
       if not (os.path.exists(_p) or os.path.exists(os.path.join(_p,'index.html'))):_bad.append(os.path.relpath(os.path.join(_dp,_f),_W)+' -> '+_h)
 ok(not _bad,'páginas estáticas sem link quebrado',_bad[:5])
+
+# Arte: toda imagem em img/art e img/gal precisa estar registrada no índice da pasta (que alimenta os créditos), e todo
+# retrato de Caminho precisa ter entrada em ARTKEY (página de créditos). Arquivo solto, sem registro, barra o deploy (item 919).
+import json as _j3,re as _re3
+_I=os.path.join(_W,'img');_x=open(os.path.join(_W,'js','x.js'),encoding='utf8').read()
+_ak=set(_re3.findall(r":'([a-z]+)'",_x[_x.index('ARTKEY={'):_x.index('}',_x.index('ARTKEY={'))]))
+_art=_j3.load(open(os.path.join(_I,'art','index.json')));_gal={g['k'] for g in _j3.load(open(os.path.join(_I,'gal','index.json')))}
+_loose=[]
+for _f in os.listdir(os.path.join(_I,'art')):
+  if _f.endswith('.webp') and _re3.sub(r'-\d+\.webp$','',_f) not in _art:_loose.append('art/'+_f)
+for _f in os.listdir(os.path.join(_I,'gal')):
+  if _f.endswith('.webp') and _re3.sub(r'-\d+\.webp$','',_f) not in _gal:_loose.append('gal/'+_f)
+_nopw=[k for k in _art if k.startswith('pw_') and k[3:] not in _ak]
+ok(not _loose and not _nopw,'toda arte registrada e com crédito',(_loose[:5],_nopw[:5]))

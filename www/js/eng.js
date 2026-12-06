@@ -387,6 +387,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
+ ['2026-12-09T02:00',['Versão dos livros no rodapé','Book version in the footer'],[
+  ['Rodapé: "Livros versão 1.2 · Erratas" mostra qual versão o site segue e leva ao que mudou.','Footer: "Books version 1.2 · Errata" shows which version the site follows and leads to what changed.']]],
  ['2026-12-09T01:00',['Cada jogador com sua cor','Each player with their own colour'],[
   ['Campanha: cada jogador tem uma cor fixa no registro de rolagens, na lista de membros e nas fichas do painel do Mestre.','Campaign: each player has a fixed colour in the roll log, the member list and the sheets on the GM panel.'],
   ['Início: a carta do dia só carrega quando você chega até ela.','Home: the card of the day only loads when you scroll to it.']]],

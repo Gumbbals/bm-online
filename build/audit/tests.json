@@ -1,47 +1,21 @@
 {
  "total": {
-  "pass": 80,
-  "fail": 1
+  "pass": 52,
+  "fail": 0
  },
  "suites": [
   {
-   "suite": "Firebase sob demanda",
-   "pass": 8,
+   "suite": "acessibilidade e roteiro",
+   "pass": 10,
    "fail": 0,
-   "s": 33
-  },
-  {
-   "suite": "carregamento",
-   "pass": 16,
-   "fail": 1,
-   "s": 94
+   "s": 47
   },
   {
    "suite": "início, glossário e erratas",
    "pass": 42,
    "fail": 0,
-   "s": 67
-  },
-  {
-   "suite": "busca no inventário",
-   "pass": 3,
-   "fail": 0,
-   "s": 6
-  },
-  {
-   "suite": "cor por jogador",
-   "pass": 3,
-   "fail": 0,
-   "s": 34
-  },
-  {
-   "suite": "aviso e Discord da campanha",
-   "pass": 8,
-   "fail": 0,
-   "s": 35
+   "s": 69
   }
  ],
- "falhas": [
-  "[carregamento] FAIL revelação do dia aparece "
- ]
+ "falhas": []
 }

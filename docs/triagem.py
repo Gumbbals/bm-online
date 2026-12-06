@@ -146,6 +146,8 @@ put('Feito (bm-v60)',[71],'Exemplos de conceito tirados da obra')
 put('Feito (bm-v61)',[51],'Linha "Desde sua última visita" no início')
 put('Feito (bm-v61)',[366],'Transições e entrada de páginas em até 200 ms (efeitos disparados pela pessoa mantêm a duração)')
 put('Feito (bm-v62)',[725],'Cor estável por jogador no registro, nos membros e no painel')
+put('Feito (bm-v63)',[5],'Versão dos livros no rodapé, com link para as Erratas')
+put('Feito (bm-v63)',[919],'Toda arte registrada no índice com crédito, conferida em todo release e no CI')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  126:'Ficha, aba Construção: compra com experiência mostra o custo da tabela do Livro (xpCost) no botão antes de confirmar (verificado em 05/12/2026)',
@@ -171,6 +173,7 @@ JF={
  783:'lang do documento muda com o idioma; nomes no outro idioma marcados com lang no compêndio',
  48:'Tour de boas-vindas só na primeira visita, com passos e botão Pular (x.js tour)',
  640:'Modo sessão do painel esconde o menu, amplia os números e mantém a tela acesa: serve para o segundo monitor',
+ 820:'O site não usa captcha em nenhum fluxo',
  315:'Ficha, aba Misticismo: card "Atuando agora" com o método de atuação da Sequência, a Digestão e a perda de 10 por Ponto de Transgressão',
  617:'Painel de ameaças com iniciativa, ordenar, vez atual e rodada',
  504:'Tabelas do livro com busca e filtro por capítulo',510:'Planejador de Efeito Beyonder na ficha calcula a dificuldade (investimento, piso 3)',

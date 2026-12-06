@@ -23,3 +23,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(250)
   pg.click('#wxgo');pg.wait_for_timeout(200);ok(pg.locator('#wxo dd').count()==2,'clima e hora de Backlund sorteados')
   ok(not e2,'sem erros no gerador',e2[:2]);b.close()
+with sync_playwright() as p:
+  b=p.chromium.launch();pg=b.new_page()
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-lang','pt');localStorage.setItem('bm-tour-done','1')")
+  pg.goto(B+'index.html');pg.wait_for_selector('.bkver',timeout=15000)
+  ok('1.2' in pg.locator('.bkver').inner_text() and pg.locator('.bkver').get_attribute('href')=='#/erratas','versão dos livros no rodapé leva às Erratas');b.close()

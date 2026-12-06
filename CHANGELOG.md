@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v63 (2026-12-09)
+
+- Rodapé: versão dos livros (`LINKS.booksVer`) com link para as Erratas.
+- `build/t_data.py`: toda imagem de `img/art` e `img/gal` precisa estar no índice da pasta, e todo retrato de Caminho em `ARTKEY` (créditos); arquivo sem registro barra o deploy.
+
 ## bm-v62 (2026-12-09)
 
 - Campanha: `pcol(uid)` (FNV-1a com ângulo áureo) dá a cada jogador a mesma cor no registro de rolagens, nos membros e nas fichas do painel.

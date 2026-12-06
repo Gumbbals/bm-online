@@ -3,7 +3,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 2,"Card ""Sua próxima sessão"" para quem está numa campanha com data marcada, mostrando dia e hora no fuso do jogador.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v50),,"Linha ""Sua próxima sessão"" no início, no fuso do aparelho, sem carregar o Firebase"
 3,"Três portas claras no topo: Criar personagem, Abrir ficha, Sou Mestre. Nada mais acima da dobra.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v35),,"Três portas no início (Criar, Minhas fichas, Sou Mestre); guia Para o Mestre"
 4,"Uma frase de apresentação do jogo para quem nunca leu LotM, com link para ""O que é um Beyonder"" no compêndio.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v56),,"Frase de apresentação na home com link para ""O que é um Beyonder?"""
-5,"Contador discreto de versão dos livros (""Livro de Regras 1.1 · Vol. IV"") que leva às Erratas.","Início, navegação e estrutura (1–60)",Página inicial,A fazer,8,
+5,"Contador discreto de versão dos livros (""Livro de Regras 1.1 · Vol. IV"") que leva às Erratas.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v63),,"Versão dos livros no rodapé, com link para as Erratas"
 6,"Faixa de novidade que some depois de lida (guardada em `localStorage`), em vez de banner fixo.","Início, navegação e estrutura (1–60)",Página inicial,Já feito,,Ponto de novidade no rodapé (eng.newsUnseen)
 7,"Link direto para a pasta do Drive com os PDFs, separado por idioma.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v56),,Pastas dos PDFs separadas por idioma em Sobre e nas Perguntas frequentes
 8,"Bloco ""Apoie o projeto"" com Apoia.se para todos e LivePix só na interface em português.","Início, navegação e estrutura (1–60)",Página inicial,Feito (bm-v23),,LivePix só na interface PT; Apoia.se nas duas
@@ -818,7 +818,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 817,Tabelas com cabeçalho marcado para leitor de tela.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
 818,Erros de formulário anunciados e ligados ao campo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 819,"Tempo esgotado de sessão avisado antes, com opção de estender.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
-820,Captcha nunca no caminho do jogador comum.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+820,Captcha nunca no caminho do jogador comum.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,O site não usa captcha em nenhum fluxo
 821,Texto alternativo nas artes com descrição curta da cena.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 822,"Links com texto que diz para onde vão (nada de ""clique aqui"").","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,axe: link-name sem violações
 823,Teste de leitor de tela (NVDA e VoiceOver) na criação guiada.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -917,7 +917,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 916,"Esqueleto de carregamento nas listas, sem spinner girando sozinho.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 917,"Bordas e sombras consistentes por nível (cartão, diálogo).","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 918,"Ícones de um único conjunto, com o mesmo peso de traço.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
-919,"Arte sempre com crédito visível e nunca gerada por IA, conferida antes de cada deploy.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
+919,"Arte sempre com crédito visível e nunca gerada por IA, conferida antes de cada deploy.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Feito (bm-v63),,"Toda arte registrada no índice com crédito, conferida em todo release e no CI"
 920,"Uma arte por página, no máximo, fora do compêndio.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 921,"Favicon e ícone do app com o símbolo do projeto, nítidos em 16 px.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,favicon.svg
 922,Imagem de prévia de link padrão com o nome do projeto.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,img/og.jpg
