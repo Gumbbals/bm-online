@@ -388,6 +388,10 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T16:33',['Sessão nº, pausa e “é a sua vez”','Session number, pause and “your turn”'],[
+  ['Os jogadores veem o número da sessão, contado pela presença que o Mestre registra.','Players see the session number, counted from the attendance the GM records.'],
+  ['Na ordem de iniciativa, o Mestre pode ocultar um NPC e pausar a mesa; quem está com a ficha da vez vê “É a sua vez”.','In the initiative order the GM can hide an NPC and pause the table; whoever owns the sheet whose turn it is sees “It is your turn”.'],
+  ['Na campanha, o botão “Estou pronto para a sessão” avisa a mesa pelo registro.','In the campaign, the “I am ready for the session” button lets the table know through the log.']]],
  ['2026-12-06T16:16',['Mesa ao vivo nas campanhas','Live table in campaigns'],[
   ['O Mestre pode mostrar a cena atual, as regras da casa (com selo) e um link de música do YouTube ou do Spotify, que só abre quando o jogador clica.','The GM can show the current scene, house rules (with a seal) and a YouTube or Spotify music link that only opens when a player clicks it.'],
   ['Documentos para os jogadores (carta, recorte, bilhete) ficam guardados até o Mestre marcar “Revelar” e aparecem em papel envelhecido na campanha e na ficha.','Handouts for the players (letter, clipping, note) stay hidden until the GM ticks “Reveal”, then show on aged paper in the campaign and on the sheet.'],

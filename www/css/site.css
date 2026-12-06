@@ -666,3 +666,4 @@ body:has(.rmode) header.top,body:has(.rmode) footer.foot{display:none}.rmode #ca
 .handout .paper{margin-top:10px;padding:18px 20px;background:#efe4c8;color:#2b2116;border-radius:4px;box-shadow:inset 0 0 40px rgba(120,90,40,.35);font-family:var(--font-serif,Georgia,serif);font-style:italic;line-height:1.6}
 .handout .paper p{margin:0 0 .7em}
 .ordp ol{margin:6px 0 0;padding-left:1.4em}.ordp li.cur{color:var(--bm-gold);font-weight:600}.ordnow{margin:6px 0 0}
+.sessn{font-weight:600;color:var(--bm-gold)}.yourturn{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--bm-gold);background:rgba(201,162,74,.12);font-weight:600}.thh{grid-column:1/-1;margin:0}

@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v77 (2026-12-06)
+
+- Campanhas: total de sessões `A.n` da presença espelhado em `sessN` e mostrado como “Sessão nº” (398); NPC “Oculto dos jogadores” fora da ordem publicada (654); “Pausar a mesa” congela a vez e aparece para todos (682); “É a sua vez” quando a ficha ligada é a da vez, na campanha e na ficha (680); botão “Estou pronto para a sessão” no registro da mesa, com a regra atual (393).
+- Já existiam: rolagem da ficha ligada vai sozinha para o registro da campanha (381); registro da sessão em ordem, com exportação em texto (673).
+- `t_v84.py` sem depender do tour aparecer antes do clique. `build/t_v106.py`.
+
 ## bm-v76 (2026-12-06)
 
 - Peso: as Novidades além das 20 mais recentes saíram do `eng.js` (111 KB → 71 KB) para `data/news-old.json`, carregado só na página Novidades e guardado no pré-cache. `check_news.js` confere as duas partes. Orçamento do `camp.js` passa a 44 KB (cresceu com a mesa ao vivo).

@@ -379,7 +379,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 378,"Separar habilidade canônica de adaptação do sistema com selo, como pede o projeto.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 379,Link para o PDF na página exata da habilidade.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
 380,"Modo resumo que mostra só nome, custo e efeito de 3 sucessos.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Feito (bm-v70),,Ficha: habilidades em Novas e Aprimoramentos e visão curta do texto (t_v100.py).
-381,Enviar rolagem para o log da campanha com um clique.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+381,Enviar rolagem para o log da campanha com um clique.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Já feito,,Ficha ligada a uma campanha manda cada rolagem sozinha para o registro da mesa (app.js onRoll → store.addRoll).
 382,"Receber do Mestre dano, condições e Espiritualidade gasta, com confirmação.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 383,Mestre aprova digestão e experiência pela própria ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 384,"Avisos do Mestre aparecem no topo da ficha, não em pop-up.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v31),,Aviso do Mestre e link do canal no Discord no topo da campanha e da ficha vinculada
@@ -391,12 +391,12 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 390,Rolagem secreta enviada só ao Mestre.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 391,Itens entregues pelo Mestre caem direto no inventário.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 392,Pistas entregues pelo Mestre caem no Diário.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
-393,"Status ""pronto"" do jogador antes da sessão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+393,"Status ""pronto"" do jogador antes da sessão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v77),,"Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py)."
 394,"Ficha avisa quando o Mestre editou algo, com o que mudou.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 395,Sair da campanha sem perder a ficha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Já feito,,Sair da campanha mantém a ficha (leaveCampaign só limpa campaign/gm)
 396,Levar a ficha de uma campanha para outra com histórico.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 397,"Ficha com versão da campanha e versão pessoal, se o jogador quiser testar builds.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
-398,Contador de sessões ligado à campanha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
+398,Contador de sessões ligado à campanha.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v77),,"Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py)."
 399,"Chat curto da mesa só se a campanha não usar Discord, desligado por padrão.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,A fazer,6,
 400,"Link para o canal da campanha no Discord, se houver.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Integração da ficha com a campanha,Feito (bm-v31),,Aviso do Mestre e link do canal no Discord no topo da campanha e da ficha vinculada
 401,"Carregar os dados de um Caminho só quando ele é aberto, em vez de `ficha-data.js` inteiro (~1,47 MB).","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Desempenho da ficha,A fazer,1,
@@ -652,7 +652,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 651,Monstros e criaturas do mundo espiritual numa lista própria.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 652,"Nível de desafio estimado comparando Sequência média do grupo e da ameaça, só como orientação.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 653,Ficha de NPC imprimível em meio A4.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
-654,NPC visível ou oculto para os jogadores.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
+654,NPC visível ou oculto para os jogadores.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,Feito (bm-v77),,"Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py)."
 655,Retrato de NPC com crédito obrigatório para arte de terceiros.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",NPCs e ameaças,A fazer,6,
 656,"Lugares da campanha com descrição, NPCs presentes e segredos.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 657,Linha do tempo da campanha com datas do calendário de Loen.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
@@ -671,16 +671,16 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 670,Importar campanha exportada por outro Mestre.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mundo da campanha,A fazer,6,
 671,"Sincronização em tempo real pelo Firestore só dos campos que mudam em jogo (Integridade, Espiritualidade, condições).","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Descartado,,Campanha já acompanha as fichas ao vivo dentro da cota gratuita
 672,Indicador de quem está online na campanha.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-673,"Log da sessão com rolagens e eventos, em ordem.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
+673,"Log da sessão com rolagens e eventos, em ordem.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,"Registro da sessão com rolagens e eventos em ordem, com cópia em texto para o Discord (camp.js feed e registro em texto)."
 674,Reações simples no log (marcar uma rolagem como memorável).,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,"Reações no registro de rolagens (palmas, susto, dado, caveira, fogo), uma por membro"
 675,Mestre mostra uma imagem de cena para todos ao mesmo tempo.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 676,"Modo ""tela da mesa"" para projetar numa TV durante sessão presencial.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,Modo sessão (sess.js)
 677,Contador de iniciativa visível para todos na tela da mesa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Feito (bm-v75),,"Campanha: cena atual, regras da casa com selo, música por link externo e documento revelado na hora certa, na campanha e na ficha (t_v105.py)."
 678,"Música ambiente por link externo (YouTube, Spotify), sem hospedar áudio.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Feito (bm-v75),,"Campanha: cena atual, regras da casa com selo, música por link externo e documento revelado na hora certa, na campanha e na ficha (t_v105.py)."
 679,Ficha do jogador muda para modo combate quando o Mestre inicia o combate.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-680,Aviso de turno para o jogador da vez.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
+680,Aviso de turno para o jogador da vez.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Feito (bm-v77),,"Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py)."
 681,"Fila de ações declaradas antes da rolagem, para combates grandes.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
-682,Pausa da mesa: congela o rastreador de iniciativa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
+682,Pausa da mesa: congela o rastreador de iniciativa.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Feito (bm-v77),,"Campanha: sessão nº para os jogadores, NPC oculto na ordem, pausa da mesa, “é a sua vez”, status pronto (t_v106.py)."
 683,Reconexão sem perder o estado da sessão.,"Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 684,"Leitura e escrita do Firestore limitadas por sessão, para não estourar a cota gratuita.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,A fazer,6,
 685,"Escutar só a campanha aberta, não todas as do usuário.","Campanhas, ferramentas do Narrador e mesa ao vivo (601–740)",Mesa ao vivo,Já feito,,A campanha aberta é a única escutada ao vivo (watchCampaign por id); a lista usa leitura única

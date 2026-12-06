@@ -267,7 +267,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
   ${!o.local&&!ro?`<button class="btn ghost sm" type="button" id="pub" aria-pressed="${o.pub?'true':'false'}">${esc(o.pub?eng.e().pubStop:eng.e().pubBtn)}</button><button class="btn ghost sm" type="button" id="shw" aria-pressed="${o.pub&&o.show?'true':'false'}" ${o.pub?'':'hidden'}>${esc(o.pub&&o.show?soc.tx().showStop:soc.tx().showBtn)}</button>`:''}
   <span class="status" id="st" data-k="${ro?'':o.local?'local':'saved'}">${ro?'':esc(o.local?s.local:s.saved)}</span></div>
   ${ro?`<div class="notice">${esc(s.ro)}</div>`:''}<div id="cnb"></div><div id="fb"></div>`;
- if(!o.local&&o.campaign&&store.cloud()){import('./camp.js').then(m=>{try{addClean(store.watchCampaign(o.campaign,C=>{m.rememberNext(o.campaign,C);const b=$('#cnb',el);if(b)b.innerHTML=m.campNote(C)},()=>{}))}catch(e){}}).catch(()=>{})}
+ if(!o.local&&o.campaign&&store.cloud()){import('./camp.js').then(m=>{try{addClean(store.watchCampaign(o.campaign,C=>{m.rememberNext(o.campaign,C);const b=$('#cnb',el);if(b)b.innerHTML=m.campNote(C,o.name)},()=>{}))}catch(e){}}).catch(()=>{})}
  const st=$('#st',el);let timer=null,pending=null,curCamp=o.campaign||null,rev=o.rev??0,held=null;
  const okSt=()=>{qDel(id);st.className='status ok';st.dataset.k=o.local?'local':'saved';st.textContent=o.local?s.local:s.saved};
  const showConflict=()=>{if($('#cf',el))return;const box=document.createElement('div');box.className='notice bad';box.id='cf';box.setAttribute('role','alert');

@@ -1,14 +1,32 @@
 {
  "total": {
-  "pass": 91,
+  "pass": 100,
   "fail": 0
  },
  "suites": [
   {
+   "suite": "sessão, rodadas e ordem",
+   "pass": 16,
+   "fail": 0,
+   "s": 10
+  },
+  {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 12
+   "s": 11
+  },
+  {
+   "suite": "resumo e Linhas e Véus",
+   "pass": 4,
+   "fail": 0,
+   "s": 6
+  },
+  {
+   "suite": "impressão 9 pt",
+   "pass": 1,
+   "fail": 0,
+   "s": 3
   },
   {
    "suite": "não regredir",
@@ -17,8 +35,8 @@
    "s": 13
   },
   {
-   "suite": "impressão 9 pt",
-   "pass": 1,
+   "suite": "desligar dicas",
+   "pass": 6,
    "fail": 0,
    "s": 3
   },
@@ -35,16 +53,16 @@
    "s": 10
   },
   {
-   "suite": "Novidades, faixa e traduções",
-   "pass": 24,
+   "suite": "sessão, pausa e vez",
+   "pass": 7,
    "fail": 0,
-   "s": 8
+   "s": 23
   },
   {
    "suite": "mesa ao vivo",
    "pass": 28,
    "fail": 0,
-   "s": 45
+   "s": 46
   }
  ],
  "falhas": []
