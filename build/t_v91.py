@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-lang','{lang}');localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1')")
     pg.goto(B+'index.html');pg.wait_for_timeout(2000);ok(pg.locator('.nws').count()==0,f'[{lang}] primeira visita sem a lista')
     k=pg.evaluate("Object.keys(localStorage).find(k=>{try{return 'news' in JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return false}})")
-    pg.evaluate("k=>{const o=JSON.parse(localStorage.getItem(k));o.news='2026-12-08T20:00';localStorage.setItem(k,JSON.stringify(o))}",k)
+    pg.evaluate("k=>{const o=JSON.parse(localStorage.getItem(k));o.news='2026-12-06T04:23';localStorage.setItem(k,JSON.stringify(o))}",k)
     pg.reload();pg.wait_for_selector('.nws',timeout=15000);tx=pg.locator('.nws').inner_text()
     ok(w in tx and any(ch.isdigit() for ch in tx),f'[{lang}] linha com as novidades desde a última visita',tx[:120])
     pg.close()

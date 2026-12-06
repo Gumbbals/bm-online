@@ -261,3 +261,7 @@ header{overflow-x:clip}
 .d.my{box-shadow:0 0 0 2px #8f6bd6,0 0 10px rgba(143,107,214,.55)}.myl{color:#b9a0f0}
 /* v72: nome oficial em inglês ao lado do nome em português (opcional) */
 .oname{display:none}html[lang=pt-BR].ennm .oname{display:inline;font-size:.85em;opacity:.75;font-style:italic}html:not([lang=pt-BR]) .ennmt{display:none}
+/* Faixa fixa no celular: “Opções” guarda os botões secundários */
+.stx{display:contents}#stmore{display:none;min-height:32px;font-size:var(--bm-fs-sm)}
+@media (max-width:700px){.strip .stx{display:none}.strip.open .stx{display:flex;flex-wrap:wrap;gap:6px;width:100%}#stmore{display:inline-flex;align-items:center}.strip.open #stmore{border-color:var(--gold);color:var(--gold)}}
+@media print{#stmore{display:none}}

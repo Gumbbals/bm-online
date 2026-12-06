@@ -18,6 +18,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('[data-act=export]')&&0");
     btn=pg.query_selector('.strip button[data-act="rules"]')
     if btn:
+      if pg.locator('#stmore').is_visible():pg.click('#stmore');pg.wait_for_timeout(150)  # celular: Regras fica em Opções (bm-v73)
       btn.focus();btn.click();pg.wait_for_timeout(300)
       inside=pg.evaluate("document.getElementById('ov').contains(document.activeElement)");ok(inside,f'{lang}: foco vai para o diálogo')
       for _ in range(6):pg.keyboard.press('Tab')

@@ -87,3 +87,15 @@ for _f in os.listdir(os.path.join(_I,'gal')):
   if _f.endswith('.webp') and _re3.sub(r'-\d+\.webp$','',_f) not in _gal:_loose.append('gal/'+_f)
 _nopw=[k for k in _art if k.startswith('pw_') and k[3:] not in _ak]
 ok(not _loose and not _nopw,'toda arte registrada e com crédito',(_loose[:5],_nopw[:5]))
+
+# Novidades: cada entrada é [data, [título PT, EN], [[item PT, item EN], ...]] e a lista vem da mais nova para a mais antiga.
+# Um item fora desse formato vira lista de letras soltas na página Novidades (aconteceu no bm-v68 a v72).
+import subprocess as _sp4,json as _j4
+_nw=_j4.loads(_sp4.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'check_news.js'),os.path.join(_W,'js','eng.js')],capture_output=True,text=True).stdout or '{"n":0,"bad":["sem saída"]}')
+ok(_nw['n']>0 and not _nw['bad'],'Novidades no formato certo e em ordem',_nw['bad'][:5])
+
+# CHANGELOG sem data de versão no futuro (as datas são a do dia da publicação).
+import datetime as _dt5,re as _re5
+_hoje=(_dt5.datetime.now(_dt5.timezone.utc)-_dt5.timedelta(hours=3)).date().isoformat()
+_fut=[m for m in _re5.findall(r'^## (bm-v\d+ \((\d{4}-\d\d-\d\d)\))',open(os.path.join(os.path.dirname(_W),'CHANGELOG.md'),encoding='utf8').read(),_re5.M) if m[1]>_hoje]
+ok(not _fut,'CHANGELOG sem data no futuro',[m[0] for m in _fut][:3])

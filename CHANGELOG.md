@@ -2,33 +2,40 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
-## bm-v72 (2026-12-10)
+## bm-v73 (2026-12-06)
+
+- Novidades: as entradas do bm-v68 ao bm-v72 tinham os itens como `[PT, EN]` em vez de `[[PT, EN], ...]` e apareciam como letras soltas; corrigidas. As datas das Novidades e do CHANGELOG estavam adiantadas (até 10/12) e passaram à hora real do commit; quem guardou uma data adiantada como vista volta para a mais nova real. Guardas novas em `t_data.py` (`build/check_news.js`): formato, ordem e nenhuma data no futuro, também no CHANGELOG.
+- Ficha no celular (≤ 700 px): botão “Opções” guarda Números grandes, Botões grandes, Regras e idioma; a faixa fixa caiu de ~240 para ~190 px.
+- Ficha em PT: traduções que faltavam em armas (notas, alcance, tiros), Forma Mítica (estágios, linha de dados Míticos reescrita em partes), combate social, modificadores (Exaustão, Sobrecarga, Sustentando), “Nenhum dado.”, rolagens sem dados no registro e patamar sem poção. `i18n.js` traduz “rótulo (mod, mod)” por partes.
+- `build/t_v103.py`.
+
+## bm-v72 (2026-12-06)
 
 - Ficha: `mods()` devolve `my` (dados da Forma Mítica); `roll()` marca esses dados com `.d.my` e uma linha `.myl` (427).
 - Ficha e compêndio, interface PT: nome oficial em inglês ao lado da habilidade (`.oname`), opcional e compartilhado entre os dois (`bm-ennames`, classe `ennm`) (787).
 - Correção: os grupos Novas/Aprimoramentos usam `h3` (ou `h4` com vários Caminhos), para não pular nível de título (pego pela suíte completa local, `t_v90.py`).
 - `build/t_v102.py`.
 
-## bm-v71 (2026-12-10)
+## bm-v71 (2026-12-06)
 
 - Ficha, Combate: munição da arma de fogo no item do inventário (`am`, `amx`), ligada por `S._ammo` (desligada por padrão); Ataque gasta 1 e recusa sem munição; botões −1 e Recarregar (153, 282, 335).
 - Site: a dica da ficha recém-criada ganhou “Compartilhar ficha” (quando há `#pub`) e “Enviar ao Mestre (entrar numa campanha)” lado a lado (120).
 - Ficha, aba Imprimir: o bloco do botão de impressão usava `noprint` junto de `u-flex`, e o `u-flex` vencia; agora o `noprint` envolve o bloco e nada dele sai no papel (pego pelo `t_v72.py` no CI do bm-v70).
 - `build/t_v101.py`.
 
-## bm-v70 (2026-12-10)
+## bm-v70 (2026-12-06)
 
 - Ficha, habilidades da Sequência: grupos “Habilidades novas” e “Aprimoramentos” (`.abgrp`) (291); “Visão curta” (`bm-absum`, classe `absum`) recorta o texto em 3 linhas só com CSS, para a tradução continuar achando o texto inteiro; clique ou Enter abre (296, 380).
 - Dinheiro inicial em libras, sólidos e pence com a conversão já existia na aba Equipamento (101).
 - `build/t_v100.py`.
 
-## bm-v69 (2026-12-09)
+## bm-v69 (2026-12-06)
 
 - Ficha: condições ativas, Exaustão, Envenenado e Doente como etiquetas em `#vit` (364); botão “Botões grandes” (`bm-bigb`, classe `bigb`, 48 px) para tablet (362); papel A4 ou Carta na aba Imprimir (`bm-paper`, `<style id="pgsz">`) (192); cor da ficha `S.tint` só nos detalhes (nome, faixa e títulos) (211).
 - CLS medido abaixo de 0,1 em 390 e 1280 px nas páginas principais e guardado em teste (876). Imagens já tinham `width`/`height` e `loading="lazy"` (871, 872).
 - `build/t_v99.py`.
 
-## bm-v68 (2026-12-09)
+## bm-v68 (2026-12-06)
 
 - Ficha, rolador: linha `.fml` com a conta da parada (itens 450 e 464); teste oposto `S._ro` com resultado líquido (275, 429); teste estendido `S._xon`/`S._xg`/`S._xa` com meta e recomeço (276, 430). Empate e Falha Catastrófica no estendido ficam com o Narrador.
 - Ficha, combate: `S._rx` “Reação gasta nesta rodada” e botão “Nova rodada” (280).
@@ -37,57 +44,57 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - `.github/dependabot.yml` para as Actions (967).
 - `build/t_v98.py`.
 
-## bm-v67 (2026-12-09)
+## bm-v67 (2026-12-06)
 
 - Ficha: `S.svis` liga e desliga a Visão Espiritual (registro e indicador no botão e em `#vit`); sem custo automático, que fica com a regra da habilidade.
 - `build/t_v97.py`.
 
-## bm-v66 (2026-12-09)
+## bm-v66 (2026-12-06)
 
 - Compêndio: `.sqbar` (seletor de Caminho e Sequências) fixa sob o topo em telas a partir de 900×600; no modo leitura, no topo da página.
 - `build/t_v96.py`.
 
-## bm-v65 (2026-12-09)
+## bm-v65 (2026-12-06)
 
 - Ficha, Construção: linha "Gastos" com `D().spent` por categoria e `disR` (Defeitos, até 7), a mesma conta do selo "Customização restante".
 - `build/t_v95.py`.
 
-## bm-v64 (2026-12-09)
+## bm-v64 (2026-12-06)
 
 - Ficha: `S.sst` conta rolagens, sucessos e Falhas Catastróficas da sessão; `<details>` fechado no card da sessão, atualizado ao abrir; zera no Interlúdio.
 - Ficha: "Vibrar ao rolar" (`bm-vib`, desligado por padrão, `navigator.vibrate(25)`).
 - `build/t_v94.py`.
 
-## bm-v63 (2026-12-09)
+## bm-v63 (2026-12-06)
 
 - Rodapé: versão dos livros (`LINKS.booksVer`) com link para as Erratas.
 - `build/t_data.py`: toda imagem de `img/art` e `img/gal` precisa estar no índice da pasta, e todo retrato de Caminho em `ARTKEY` (créditos); arquivo sem registro barra o deploy.
 
-## bm-v62 (2026-12-09)
+## bm-v62 (2026-12-06)
 
 - Campanha: `pcol(uid)` (FNV-1a com ângulo áureo) dá a cada jogador a mesma cor no registro de rolagens, nos membros e nas fichas do painel.
 - Início: a seção "Hoje" só chama `eng.today` quando entra na tela (IntersectionObserver), poupando o Caminho do dia no primeiro carregamento do celular.
 - `build/t_v92.py`.
 
-## bm-v61 (2026-12-09)
+## bm-v61 (2026-12-06)
 
 - Início: `eng.newsSince()` e a linha "Desde sua última visita" (só para quem já viu alguma novidade); `homeContinue` passou a ser assíncrona.
 - `site.css`: transições da interface e a entrada das páginas em até 200 ms; efeitos que a pessoa dispara (dados rolando, cartas, cerimônia de avanço) mantêm a duração própria e respeitam "reduzir movimento".
 - `build/t_v91.py`.
 
-## bm-v60 (2026-12-08)
+## bm-v60 (2026-12-06)
 
 - Títulos: cartões de Guias como `h2`; ficha com `h1` visualmente escondido (`.vh`); axe `heading-order` e `page-has-heading-one` sem violações nas rotas conferidas.
 - Ficha, Construção: origem (`S.origin`: Loen, Intis, Feysac, Feynapotter, Lenburg, Masin, Segar, Arquipélago Rorsted, Continente Sul, outra) e exemplo de conceito no campo "Quem é".
 - `build/t_v90.py`.
 
-## bm-v59 (2026-12-08)
+## bm-v59 (2026-12-06)
 
 - Ficha, Construção: fé opcional (`S.faith`) com as sete igrejas ortodoxas (Deusa da Noite Eterna, Senhor das Tempestades, Deus do Vapor e Maquinário, Mãe Terra, Sol Ardente Eterno, Deus do Conhecimento e da Sabedoria, Deus do Combate) ou outra.
 - Retrato: aviso de crédito para arte de terceiros.
 - `build/t_v88.py`, `build/t_v89.py`.
 
-## bm-v58 (2026-12-08)
+## bm-v58 (2026-12-06)
 
 - Menu: fecha ao tocar fora, com Esc e ao trocar de página.
 - Botões só de ícone recebem `title` a partir do `aria-label` (observador único no `body`).
@@ -95,7 +102,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - Publicação mais curta, mesmo portão: `release.sh` com `FAST=1 ONLY="..."` (dados e suítes ligadas à mudança), pacote do plano B só com `PACK=1`; `run_tests.py` com `BM_ONLY` e jobs pelo número de CPUs; CI com a suíte dividida em 4 máquinas (`BM_SHARD`, uma suíte por vez em cada uma, para não haver disputa de CPU), cache do Playwright e cancelamento do run antigo quando chega push novo. Detalhes em `DEPLOY.md`.
 - `build/t_v53.py` sem espera fixa; `build/t_v86.py`, `build/t_v87.py`.
 
-## bm-v57 (2026-12-08)
+## bm-v57 (2026-12-06)
 
 - Ficha: botão "Números grandes" (`bm-big`, classe `bigv`) amplia os títulos de Integridade, Espiritualidade e Determinação.
 - `#/avancar`: guia de avanço em cinco passos (`info.js`), com link na página de Guias.
@@ -104,7 +111,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - `build/audit/run_tests.py`: suítes em paralelo (`BM_JOBS`, padrão 3).
 - `build/t_v83.py` a `build/t_v85.py`.
 
-## bm-v56 (2026-12-08)
+## bm-v56 (2026-12-06)
 
 - Início: frase de apresentação (`home.intro`, também no pré-render do herói) com link para a nova pergunta "O que é um Beyonder?" (`faq.json`, chave `beyonder`).
 - Livros: pastas da versão 1.2 por idioma (`LINKS.booksPT`, `LINKS.booksEN`) em Sobre e nas Perguntas frequentes.
@@ -115,21 +122,21 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - `build/t_data.py`: links relativos das páginas estáticas conferidos.
 - `build/t_v79.py`, `build/t_v81.py`.
 
-## bm-v55 (2026-12-08)
+## bm-v55 (2026-12-06)
 
 - `www/js/names.js`: nomes reais da época por região (Loen, Intis), sem personagens da obra; Gerador do compêndio sorteia 6 e copia ao clicar; criação guiada sugere um nome de Loen.
 - Inventário: "Equipar" nas armas (`S._wi`).
 - `#/treino` (`www/js/quiz.js`): dez perguntas sobre regras que a ficha automatiza, com explicação; link na página de Guias.
 - `build/t_v76.py` a `build/t_v78.py`.
 
-## bm-v54 (2026-12-08)
+## bm-v54 (2026-12-06)
 
 - Correção: "guardado em outro lugar" (bm-v46) gravava em `inv[i].w`, o mesmo campo do índice da arma. Arma carregada saía da carga e item guardado entrava na lista de armas. Agora o guardado é `st`; `fromRaw` migra `w:'home'` para `st:1`; `weapons()` só aceita índices válidos de `WPN`. Teste `build/t_v75.py` e `build/t_v46.py` atualizado.
 - Inventário: origem do item (`inv[i].o`), incluída na busca.
 - Dinheiro: campo "Para quê" e livro-caixa (`S.mny`, até 50, valor em pence com sinal e data), também para a renda semanal.
 - `build/t_v73.py` a `build/t_v75.py`.
 
-## bm-v53 (2026-12-08)
+## bm-v53 (2026-12-06)
 
 - Painel do Mestre: presença por sessão em módulo próprio (`www/js/att.js`, carregado só para o Mestre), documento `campaigns/{c}/gm/att` (`store.getAtt/setAtt`), até 60 sessões.
 - Ficha: `addTrans(n,motivo)` guarda a origem em `S.trl` (até 30); lista "De onde vieram os pontos" sob o contador.
@@ -137,7 +144,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - Ficha, impressão: rótulos de 9–11 px sobem para 12 px (9 pt) no papel.
 - `build/t_v69.py` a `build/t_v72.py`.
 
-## bm-v52 (2026-12-08)
+## bm-v52 (2026-12-05)
 
 - Ficha: faixa fixa com nome, Integridade, Espiritualidade e Determinação quando o topo sai da tela (`#vit`, IntersectionObserver); destaque de 0,5 s em `[data-v]` quando um desses valores muda.
 - Ficha, card de Avanço (aba Jogo): registro de Atuações (`S.actl`, até 40, data e aprovação do Mestre).
@@ -149,7 +156,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - Orçamento de `js/camp.js` passou de 35 KB para 40 KB (módulo carregado só nas rotas de campanha).
 - `build/t_v62.py` a `build/t_v68.py`.
 
-## bm-v51 (2026-12-08)
+## bm-v51 (2026-12-05)
 
 - Ficha: blocos recolhíveis (`foldCards`, botão `.fold` no título, estado em `bm-fold` por aba e título; escondido no assistente e na impressão).
 - Minhas fichas: etiquetas livres (`store.setTags`, até 6, sem mexer em `rev`) e filtro por etiqueta.
@@ -161,7 +168,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - `build/t_data.py`: varredura de segredos em `www/` (webhooks do Discord, tokens, chaves privadas).
 - `build/t_v54.py` a `build/t_v61.py`.
 
-## bm-v50 (2026-12-08)
+## bm-v50 (2026-12-05)
 
 - Campanha, painel do Mestre: busca (`#cq`) que filtra as fichas da mesa, as ameaças e as páginas da wiki (título e texto), reaplicada a cada redesenho (`cardsHook`); modo compacto (`#ccmp`, lembrado em `bm-gmcmp`) que esconde detalhes, barras extras e notas.
 - Início: linha "Sua próxima sessão" lida de `bm-next` no aparelho (gravado pela lista de campanhas, pela página da campanha e pela ficha numa campanha), sem carregar o Firebase no início.
@@ -169,115 +176,115 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - Criação guiada: a ficha nova abre na aba Jogo (`tab:'play'` na ponte) com uma dica dispensável, só na primeira abertura (`sessionStorage bm-new`).
 - `build/t_v50.py` a `build/t_v53.py`.
 
-## bm-v49 (2026-12-08)
+## bm-v49 (2026-12-05)
 
 - Campanha: nota do Mestre por personagem (`store.getPNotes/setPNotes`, documento `campaigns/{c}/gm/pnotes`, já restrito ao Mestre pela regra `gm/{doc}`), salva 0,9 s depois de digitar; o painel não redesenha o campo enquanto ele está em uso.
 - `build/t_v49.py`.
 
-## bm-v48 (2026-12-08)
+## bm-v48 (2026-12-05)
 
 - Campanha, painel de ameaças: "Do Caminho…" (Caminho + Sequência, de `cam/idx.json`) cria a ameaça com nome da Sequência, Integridade como máximo e a Espiritualidade na nota.
 - `build/t_v48.py`.
 
-## bm-v47 (2026-12-08)
+## bm-v47 (2026-12-05)
 
 - Guias `mundo` (premissa, palcos, facções, patamar de poder), `ameacas` (método de blocos, arquétipos, descontrolados, criaturas grandes, calibrar dificuldade, ameaças sem combate, fraquezas) e `seguranca` (tabela do Cap. 10 + link externo ao TTRPG Safety Toolkit; campo `ext` no guia).
 
-## bm-v46 (2026-12-07)
+## bm-v46 (2026-12-05)
 
 - Ficha, Equipamento: `inv[i].w` ("Com o personagem" / "Guardado em outro lugar"); itens guardados ficam fora da carga, dos espaços extras de recipiente e do aviso de Força mínima.
 - `build/audit/flows.py`: o clique em "Próximo" da criação tenta de novo se o botão for redesenhado (falha intermitente sob carga).
 - `build/t_v46.py`.
 
-## bm-v45 (2026-12-07)
+## bm-v45 (2026-12-05)
 
 - Ficha, Diário: relação em cada pessoa (`npc[i].r`) e bloco Organizações (`S.org`: nome, cargo, relação).
 - `build/t_v45.py`.
 
-## bm-v44 (2026-12-07)
+## bm-v44 (2026-12-05)
 
 - `build/scan_pt.js`: procura frases em inglês da ficha sem tradução (T, B, A ou N, inteiras ou por frase). 29 traduções novas em `pt_min.json` (ritual, Escada da Perda de Controle com o nome do degrau, cura de dano Agravado, condições, códigos). Criação guiada: os grupos de Caminhos (`fd.json`) são baixados ao abrir a criação, sem redesenhar o passo no meio de um clique (falha intermitente do teste de fluxos). Restam 2 prefixos montados em tempo de execução ("Drank the potion:"), que o tradutor resolve frase a frase.
 
-## bm-v43 (2026-12-07)
+## bm-v43 (2026-12-05)
 
 - Ficha, Rolagens rápidas: ★ fixa a parada (`S._qp`, até 8) no topo; `qrList` junta fixas + últimas sem repetir.
 - PT: traduções que faltavam no aviso de Conhecimento sem pontos e em "(untrained skill +1)".
 - `build/t_v44.py`.
 
-## bm-v42 (2026-12-07)
+## bm-v42 (2026-12-05)
 
 - `#/guia/ritual` (Cap. 6: Os seis passos, O alvo do ritual, Nomes honoríficos, Sacrifício, Suspender um ritual) e `#/guia/artefatos` (Lei da Indestrutibilidade; Cap. 7: itens místicos, origem, graus de perigo, Anatomia). Sete guias ao todo.
 
-## bm-v41 (2026-12-07)
+## bm-v41 (2026-12-05)
 
 - `#/guia/altas`: Escalas de alcance (Cap. 4), Ativação, duração e reversão, Autoridades, Escopo da Autoridade por Sequência (Cap. 5), Campanhas longas de ascensão (Cap. 10).
 - Ajuda contextual (`a.help`): Compêndio → guias; Minhas fichas → FAQ "Minha ficha sumiu"; campanha → guia Para o Mestre.
 - `build/t_v42.py`.
 
-## bm-v40 (2026-12-07)
+## bm-v40 (2026-12-05)
 
 - Ficha: `S.mil` registra cada poção (Sequência, Caminho, sessão, data); card "Marcos" no topo do Diário. O retrato salvo antes da poção não tem o marco, então "Desfazer" o remove.
 - `build/t_v41.py`.
 
-## bm-v39 (2026-12-07)
+## bm-v39 (2026-12-05)
 
 - Campanha: wiki da mesa (`C.wiki`, até 40 páginas de 4.000 caracteres) no próprio documento da campanha, que o Mestre já edita (sem mudança nas regras do Firestore). Lista em ordem alfabética, página com `[[Título]]` virando link (ou "página ainda não escrita"), edição e exclusão com confirmação só para o Mestre. Item 664, aprovado em `docs/decisoes-G.md`.
 - `build/t_v40.py`.
 
-## bm-v38 (2026-12-07)
+## bm-v38 (2026-12-05)
 
 - Criação guiada, passo Caminho: cartões em 9 grupos (`fd.json` G, carregado sem travar o passo); vizinhos e Permutabilidade (Seq. 4; grupo do Tolo, Seq. 3) no painel do Caminho escolhido.
 - `build/t_data.py`: orçamento de peso por arquivo (falha se algum passar do limite).
 - Decisões dos 12 itens "G" registradas em `docs/decisoes-G.md`.
 - `build/t_v39.py`.
 
-## bm-v37 (2026-12-07)
+## bm-v37 (2026-12-05)
 
 - Páginas estáticas dos Caminhos (`make_static.py`): botão de imprimir; `@media print` com fundo branco, sem cabeçalho, rodapé, índice e atalhos, uma Sequência por página e habilidades sem quebra. Arte com `height=451` (proporção real, sem pulo de layout).
 - `build/t_v35.py`: rolagens com instantes distintos (a ordem não depende de empate de horário).
 - `build/t_v38.py`.
 
-## bm-v36 (2026-12-07)
+## bm-v36 (2026-12-05)
 
 - `#/privacidade` (PT e EN): cita a cópia de segurança diária no navegador, a ausência de cookies de rastreio (motivo de não haver aviso de cookies), o que o navegador guarda e que relatórios de erro só saem quando a pessoa os copia.
 - `#/campanhas`: próxima sessão de cada campanha (`nextLine`).
 
-## bm-v35 (2026-12-06)
+## bm-v35 (2026-12-05)
 
 - Início: terceiro botão "Sou Mestre" (`#/campanhas`) e o link para os guias também no herói pré-renderizado (`prerender_hero.py` lê `cta3` e `guide` de `util.js`). Antes, o link da v28 só aparecia quando o herói não vinha pré-renderizado.
 - `#/guia/mestre`: tabelas do Cap. 10 (O ciclo da sessão, Amarrando as fichas à trama, Conduzindo interlúdios, Recompensas e consequências, Fechando arcos).
 - `build/t_data.py` não confere `erratas.json` (que registra a própria troca de termo).
 
-## bm-v34 (2026-12-06)
+## bm-v34 (2026-12-05)
 
 - Campanha: botão "Copiar para o Discord" no registro da mesa (`feedText`): cabeçalho com campanha e data, rolagens da mais antiga para a mais nova (traduzidas em PT), cortando as mais antigas para ficar abaixo de 2.000 caracteres.
 - `data/erratas.json`: item planejado para os Volumes I e II em PT ("selamento" → "selagem").
 - `build/t_v35.py`.
 
-## bm-v33 (2026-12-06)
+## bm-v33 (2026-12-05)
 
 - Campanha: campo `next` (instante em ms, UTC) marcado pelo Mestre (`datetime-local`); `nextLine` mostra a data por extenso no fuso do aparelho de quem vê, no topo da campanha e da ficha vinculada. Some 3 h depois do horário.
 - Acessibilidade: as áreas de tabela com rolagem lateral (`.tw`, `.tblw`) recebem foco pelo teclado (`tabindex=0`, `role=region`, rótulo). Com isso, a varredura axe (WCAG 2.2 AA) dá 0 violações em todas as rotas, em PT e EN, a 360 e 1440 px.
 - `build/audit/crawl.py` cobre também `#/faq`, `#/guia`, `#/glossario`, `#/erratas`, `#/versao`, tabelas, escudo e novidades.
 
-## bm-v32 (2026-12-06)
+## bm-v32 (2026-12-05)
 
 - Ficha, aba Jogo: card "Usos e cargas" (`S.ctr`: nome, atual, máximo, recarga por cena/dia/nenhuma). "Nova cena" recarrega os de cena (registrado no log); `rest()` recarrega os de cena e, no descanso longo, também os de dia. Só contagem, sem aplicar regra.
 - `build/t_v33.py`.
 
-## bm-v31 (2026-12-06)
+## bm-v31 (2026-12-05)
 
 - Paragon: retrato `img/art/pw_paragon-{320,640}.webp`, a partir da carta enviada pelo dono (Reddit): recorte dentro da moldura e acima do título, restos de ornamento nos cantos removidos por inpainting clássico (OpenCV, sem IA generativa), contraste local leve, nitidez e vinheta. `ARTKEY` e `make_static.py` incluem o Paragon. Crédito atualizado em `#/creditos` (autor ainda não confirmado).
 - Campanha: campos `notice` (até 400 caracteres) e `link` (só `https://discord.com|discord.gg|discordapp.com`), editados no painel do Mestre com salvamento automático; `campNote` mostra os dois no topo da campanha e da ficha vinculada (`watchCampaign`). Sem mudança nas regras do Firestore.
 - `build/t_v32.py`.
 
-## bm-v30 (2026-12-06)
+## bm-v30 (2026-12-05)
 
 - `toast(m,{label,fn})`: aviso com botão (7 s). Arquivar e excluir em Minhas fichas oferecem "Desfazer" (desarquiva / restaura da lixeira).
 - Compêndio: A−/A+ (−1 a +2) e "Linhas espaçadas" no texto das habilidades (`bm-read`).
 - `build/t_v31.py`.
 
-## bm-v29 (2026-12-06)
+## bm-v29 (2026-12-05)
 
 **Ficha**
 - Aba Jogo: card de sessão logo abaixo das rolagens rápidas (que seguem visíveis sem rolar no celular), com nota (`S.snote`, vai para o campo do Interlúdio e é limpa ao concluir), número da sessão e contador de rodadas (`S.rnd`, zera em "Novo combate" e no Interlúdio). Não imprime.
@@ -290,14 +297,14 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 **Testes**
 - `build/t_v29.py`, `build/t_v30.py`.
 
-## bm-v28 (2026-12-06)
+## bm-v28 (2026-12-05)
 
 - `#/guia` e `#/guia/<pocao|perda|troca>` (more.js): intro curta + tabelas do Livro de Regras achadas por capítulo e título em inglês (não por posição). Link no início ("Novo no sistema?"), no rodapé e na busca. Rewrites do Hosting para `/faq` e `/guia`.
 - Início: "Continuar lendo o compêndio" (`bm-lastread`).
 - Tabelas: `th scope="row"` sem o estilo de cabeçalho (correção da v26).
 - `build/t_v28.py`.
 
-## bm-v27 (2026-12-06)
+## bm-v27 (2026-12-05)
 
 **Ficha**
 - Diário: busca por título e texto (`#jrq`, filtro na tela), fixar entrada (`p:true`, aparece primeiro sem mudar a ordem guardada) e exportar em Markdown (entradas e pessoas).
@@ -315,7 +322,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 - `build/t_data.py` (sem navegador): Sequências 9 a 0 em ordem, Espiritualidade e Integridade crescentes, habilidades com PT e EN, paridade das tabelas PT/EN, termo proibido, índice da busca, fórmulas e grupos.
 - `build/t_v27.py`.
 
-## bm-v26 (2026-12-06)
+## bm-v26 (2026-12-05)
 
 **Fichas**
 - Arquivar e desarquivar (`store.archiveSheet`, campo `archived`, local e nuvem, sem mexer em `rev` nem nos dados). Seção "Arquivadas" recolhida; Exportar todas inclui as arquivadas.
@@ -396,7 +403,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 **Testes**
 - `build/t_more.py` (42 asserções). Suíte completa: 185 ok.
 
-## bm-v22 (2026-12-02)
+## bm-v22 (2026-12-01)
 
 **Compêndio**
 - Aba Tabelas: as 236 tabelas do Livro de Regras (PT e EN), por capítulo, com busca e filtro (`data/tables-*.json`, extraídas por `build/book_tables.py`). Sugestão da comunidade no Discord.

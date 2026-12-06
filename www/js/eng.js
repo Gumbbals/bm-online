@@ -387,161 +387,177 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 
 // ---------- novidades ----------
 const NEWS=[
- ['2026-12-10T18:00',['Dados Míticos e nome oficial em inglês','Mythic dice and official English names'],['Com a Forma de Criatura Mítica ativa, os dados que ela soma aparecem com cor própria no rolador. Em português, a ficha e o compêndio podem mostrar o nome oficial em inglês ao lado de cada habilidade (opção “Nome em inglês”).','With the Mythic Creature Form active, the dice it adds show in their own color in the roller. In Portuguese, the sheet and the compendium can show the official English name next to each ability (the “English name” option).']],
- ['2026-12-10T12:00',['Munição no Combate','Ammunition in Combat'],['Com uma arma de fogo no Combate, marque “Contar munição”: cada Ataque gasta um tiro, há um botão para recarregar e a capacidade fica no próprio item. Ao terminar a criação, a ficha nova traz atalhos para compartilhar e para entrar na campanha do Mestre.','With a firearm in Combat, tick “Count ammunition”: each Attack spends a round, there is a Reload button and the capacity is kept on the item. When you finish creating a character, the new sheet offers shortcuts to share it and to join your GM’s campaign.']],
- ['2026-12-10T06:00',['Habilidades em Novas e Aprimoramentos, com visão curta','Abilities split into New and Enhancements, with a short view'],['Na ficha, as habilidades de cada Sequência aparecem separadas em novas e aprimoramentos, como nos Volumes. O botão “Visão curta” mostra só as primeiras linhas de cada uma; clique no texto para ler inteiro.','On the sheet, each Sequence’s abilities are split into new abilities and enhancements, as in the Volumes. The “Short view” button shows only the first lines of each; click a text to read it all.']],
- ['2026-12-09T18:00',['Condições no topo, botões grandes e papel Carta','Conditions on top, large buttons and Letter paper'],['A barra fixa da ficha mostra as condições ativas. O botão “Botões grandes” facilita jogar num tablet na mesa. Na aba Imprimir dá para escolher A4 ou Carta, e cada ficha pode ter uma cor própria nos detalhes.','The sheet’s sticky bar shows active conditions. The “Large buttons” toggle makes playing on a tablet at the table easier. The Print tab lets you choose A4 or Letter, and each sheet can have its own accent color.']],
- ['2026-12-09T12:00',['Rolador com fórmula, teste oposto e estendido','Roller with formula, opposed and extended rolls'],['Na ficha, o resultado mostra a conta da parada (atributo, habilidade, bônus, ferimentos e condições). Dá para marcar os sucessos do oponente num teste oposto e somar rolagens num teste estendido até uma meta. O combate ganhou o marcador “Reação gasta nesta rodada”, e a ficha avisa quando o navegador não consegue salvar.','On the sheet, the result shows how the pool adds up (attribute, ability, bonus, wounds and conditions). You can enter the opponent’s successes for an opposed roll and add rolls toward a goal for an extended roll. Combat gained a “Reaction used this round” marker, and the sheet warns when the browser cannot save.']],
- ['2026-12-09T06:00',['Visão Espiritual com botão próprio','Spirit Vision with its own button'],[
+ ['2026-12-06T16:00',['Correções nas Novidades e na ficha em português','Fixes to News and to the Portuguese sheet'],[
+  ['As cinco últimas Novidades apareciam como letras soltas; agora mostram o texto inteiro, e as datas passam a ser as da publicação real.','The last five News entries showed as stray letters; they now show the full text, and dates are the real publication dates.'],
+  ['Ficha no celular: a faixa fixa do topo ficou mais baixa; Números grandes, Botões grandes, Regras e idioma ficam em “Opções”.','Sheet on phones: the sticky top bar is shorter; Big numbers, Large buttons, Rules and language sit under “Options”.'],
+  ['Ficha em português: armas, Forma Mítica, combate social, modificadores da rolagem e rolagens sem dados estavam em inglês e foram traduzidos.','Portuguese sheet: weapons, Mythic Form, social combat, roll modifiers and rolls with no dice were still in English and are now translated.']]],
+ ['2026-12-06T06:05',['Dados Míticos e nome oficial em inglês','Mythic dice and official English names'],[
+  ['Ficha, rolador: com a Forma de Criatura Mítica ativa, os dados que ela soma aparecem com cor própria.','Sheet, roller: with the Mythic Creature Form active, the dice it adds show in their own color.'],
+  ['Ficha e compêndio em português: a opção “Nome em inglês” mostra o nome oficial em inglês ao lado de cada habilidade.','Sheet and compendium in Portuguese: the “English name” option shows the official English name next to each ability.']]],
+ ['2026-12-06T05:57',['Munição no Combate','Ammunition in Combat'],[
+  ['Ficha, Combate: com uma arma de fogo, marque “Contar munição”; cada Ataque gasta um tiro, há o botão Recarregar e a capacidade fica no próprio item.','Sheet, Combat: with a firearm, tick “Count ammunition”; each Attack spends a round, there is a Reload button and the capacity is kept on the item.'],
+  ['Ao terminar a criação, a ficha nova traz atalhos para compartilhar e para entrar na campanha do Mestre.','When you finish creating a character, the new sheet offers shortcuts to share it and to join your GM’s campaign.']]],
+ ['2026-12-06T05:52',['Habilidades em Novas e Aprimoramentos, com visão curta','Abilities split into New and Enhancements, with a short view'],[
+  ['Ficha: as habilidades de cada Sequência aparecem separadas em novas e aprimoramentos, como nos Volumes.','Sheet: each Sequence’s abilities are split into new abilities and enhancements, as in the Volumes.'],
+  ['O botão “Visão curta” mostra só as primeiras linhas de cada habilidade; clique no texto para ler inteiro.','The “Short view” button shows only the first lines of each ability; click a text to read it all.']]],
+ ['2026-12-06T05:50',['Condições no topo, botões grandes e papel Carta','Conditions on top, large buttons and Letter paper'],[
+  ['Ficha: a faixa fixa do topo mostra as condições ativas.','Sheet: the sticky top bar shows active conditions.'],
+  ['O botão “Botões grandes” facilita jogar num tablet na mesa.','The “Large buttons” toggle makes playing on a tablet at the table easier.'],
+  ['Aba Imprimir: escolha entre A4 e Carta. Cada ficha também pode ter uma cor própria nos detalhes.','Print tab: choose A4 or Letter. Each sheet can also have its own accent color.']]],
+ ['2026-12-06T05:45',['Rolador com fórmula, teste oposto e estendido','Roller with formula, opposed and extended rolls'],[
+  ['Ficha, rolador: o resultado mostra a conta da parada (atributo, habilidade, bônus, ferimentos e condições).','Sheet, roller: the result shows how the pool adds up (attribute, ability, bonus, wounds and conditions).'],
+  ['Teste oposto com os sucessos do oponente e teste estendido somando rolagens até uma meta.','Opposed rolls against the opponent’s successes, and extended rolls adding up toward a goal.'],
+  ['Combate: marcador “Reação gasta nesta rodada”. A ficha também avisa quando o navegador não consegue salvar.','Combat: a “Reaction used this round” marker. The sheet also warns when the browser cannot save.']]],
+ ['2026-12-06T05:34',['Visão Espiritual com botão próprio','Spirit Vision with its own button'],[
   ['Ficha, aba Jogo: botão de Visão Espiritual que marca quando ela está ativa, também na faixa fixa do topo.','Sheet, Play tab: a Spirit Vision button that shows when it is active, also on the pinned top strip.']]],
- ['2026-12-09T05:00',['Sequências sempre à mão no compêndio','Sequences always at hand in the compendium'],[
+ ['2026-12-06T05:33',['Sequências sempre à mão no compêndio','Sequences always at hand in the compendium'],[
   ['No computador, a linha do Caminho e das Sequências fica fixa sob o topo enquanto você lê as habilidades.','On a computer, the Pathway and Sequence row stays pinned under the top bar while you read the abilities.']]],
- ['2026-12-09T04:00',['A conta dos pontos na Construção','The points math on the Build tab'],[
+ ['2026-12-06T05:22',['A conta dos pontos na Construção','The points math on the Build tab'],[
   ['Ficha, Construção: uma linha mostra onde foram os pontos de customização (Determinação, Antecedentes, Atributos, Habilidades, Sequência, Vantagens) e quanto os Defeitos devolveram.','Sheet, Build: one line shows where the customization points went (Determination, Backgrounds, Attributes, Abilities, Sequence, Advantages) and how much Flaws gave back.']]],
- ['2026-12-09T03:00',['Estatística da sessão e vibração ao rolar','Session stats and vibration on roll'],[
+ ['2026-12-06T05:10',['Estatística da sessão e vibração ao rolar','Session stats and vibration on roll'],[
   ['Ficha, aba Jogo: estatística da sessão (rolagens, média de sucessos, Falhas Catastróficas), escondida até você abrir; zera no Interlúdio.','Sheet, Play tab: session stats (rolls, average successes, Catastrophic Failures), hidden until you open it; resets at the Interlude.'],
   ['Vibração curta ao rolar, no celular, desligada por padrão.','A short vibration on roll, on phones, off by default.']]],
- ['2026-12-09T02:00',['Versão dos livros no rodapé','Book version in the footer'],[
+ ['2026-12-06T05:00',['Versão dos livros no rodapé','Book version in the footer'],[
   ['Rodapé: "Livros versão 1.2 · Erratas" mostra qual versão o site segue e leva ao que mudou.','Footer: "Books version 1.2 · Errata" shows which version the site follows and leads to what changed.']]],
- ['2026-12-09T01:00',['Cada jogador com sua cor','Each player with their own colour'],[
+ ['2026-12-06T04:50',['Cada jogador com sua cor','Each player with their own colour'],[
   ['Campanha: cada jogador tem uma cor fixa no registro de rolagens, na lista de membros e nas fichas do painel do Mestre.','Campaign: each player has a fixed colour in the roll log, the member list and the sheets on the GM panel.'],
   ['Início: a carta do dia só carrega quando você chega até ela.','Home: the card of the day only loads when you scroll to it.']]],
- ['2026-12-09T00:00',['O que mudou desde a sua última visita','What changed since your last visit'],[
+ ['2026-12-06T04:43',['O que mudou desde a sua última visita','What changed since your last visit'],[
   ['Início: quem volta vê numa linha quantas novidades saíram e qual é a mais recente.','Home: returning visitors see in one line how many updates came out and which is the latest.'],
   ['Transições da interface em até 200 ms.','Interface transitions run in 200 ms or less.']]],
- ['2026-12-08T23:00',['Origem do personagem e títulos em ordem','Character origin and headings in order'],[
+ ['2026-12-06T04:40',['Origem do personagem e títulos em ordem','Character origin and headings in order'],[
   ['Construção: de onde o personagem vem (Loen, Intis, Feysac e outros) e exemplos de conceito tirados da obra.','Build: where the character comes from (Loen, Intis, Feysac and others) and concept examples from the novels.'],
   ['Leitores de tela: títulos em ordem em todas as páginas e um título principal na ficha.','Screen readers: headings in order on every page and a main heading on the sheet.']]],
- ['2026-12-08T22:00',['Fé do personagem e crédito no retrato','Character faith and portrait credit'],[
+ ['2026-12-06T04:35',['Fé do personagem e crédito no retrato','Character faith and portrait credit'],[
   ['Construção: campo de fé com as sete igrejas ortodoxas.','Build: a faith field with the seven orthodox churches.'],
   ['Retrato: lembrete de creditar o artista quando a imagem for de outra pessoa.','Portrait: a reminder to credit the artist when the image is someone else\'s.']]],
- ['2026-12-08T21:00',['Menu e dicas mais à mão','Menu and tips closer at hand'],[
+ ['2026-12-06T04:24',['Menu e dicas mais à mão','Menu and tips closer at hand'],[
   ['O menu do celular fecha ao tocar fora ou com Esc.','The phone menu closes when you tap outside or press Esc.'],
   ['Botões só de ícone mostram o que fazem ao passar o mouse.','Icon-only buttons show what they do on hover.'],
   ['Diário: contagem de palavras escondida num recolhível.','Journal: word count tucked away in a collapsible.']]],
- ['2026-12-08T20:00',['Números grandes, guia de avanço e dicas sob controle','Big numbers, an advancement guide and tips under control'],[
+ ['2026-12-06T04:23',['Números grandes, guia de avanço e dicas sob controle','Big numbers, an advancement guide and tips under control'],[
   ['Ficha: botão "Números grandes" deixa Integridade, Espiritualidade e Determinação legíveis do outro lado da mesa.','Sheet: a "Big numbers" button makes Integrity, Spirituality and Determination readable across the table.'],
   ['Novo guia "Como avançar de Sequência", em cinco passos.','New guide "How to advance a Sequence", in five steps.'],
   ['Rodapé: "Desligar as dicas" esconde ajudas e apresentações de uma vez.','Footer: "Turn tips off" hides help and introductions at once.'],
   ['Interlúdio: lembra de anotar a Atuação da sessão.','Interlude: reminds you to log the session\'s Acting.']]],
- ['2026-12-08T18:00',['Apresentação, acessibilidade e roteiro','Introduction, accessibility and roadmap'],[
+ ['2026-12-06T04:00',['Apresentação, acessibilidade e roteiro','Introduction, accessibility and roadmap'],[
   ['Início: uma frase sobre o jogo para quem nunca leu Lord of the Mysteries, com "O que é um Beyonder?".','Home: one sentence about the game for anyone who never read Lord of the Mysteries, with "What is a Beyonder?".'],
   ['Livros em PDF com pasta própria para cada idioma.','PDF books with a folder for each language.'],
   ['Novas páginas: Acessibilidade (o que já funciona, o que falta e como relatar) e Roteiro (o que já foi feito e o que falta).','New pages: Accessibility (what works, what is missing and how to report) and Roadmap (what is done and what is left).'],
   ['Compêndio: leitura em sépia, cabeçalho fixo em tabelas longas e, no Gerador, clima e hora do dia em Backlund.','Compendium: sepia reading, sticky headers on long tables and, in the Generator, weather and time of day in Backlund.'],
   ['Datas com o mês por extenso.','Dates with the month spelled out.']]],
- ['2026-12-08T16:00',['Nomes de NPC, Equipar e treino de regras','NPC names, Equip and rules practice'],[
+ ['2026-12-06T00:54',['Nomes de NPC, Equipar e treino de regras','NPC names, Equip and rules practice'],[
   ['Compêndio, Gerador: nomes de NPC da época para Loen e Intis; na criação, botão para sugerir um nome.','Compendium, Generator: period NPC names for Loen and Intis; in creation, a button to suggest a name.'],
   ['Inventário: botão Equipar nas armas, que vai direto para o ataque rápido.','Inventory: an Equip button on weapons, straight to the quick attack.'],
   ['Novo treino de regras com dez perguntas e a explicação de cada resposta (Guias).','New rules practice with ten questions and the explanation of each answer (Guides).']]],
- ['2026-12-08T14:00',['Correção no inventário, origem dos itens e livro-caixa','Inventory fix, item origins and a ledger'],[
+ ['2026-12-06T00:28',['Correção no inventário, origem dos itens e livro-caixa','Inventory fix, item origins and a ledger'],[
   ['Correção: armas carregadas voltaram a contar na carga, e itens guardados em outro lugar não aparecem mais como arma.','Fix: carried weapons count toward load again, and items stored elsewhere no longer show up as weapons.'],
   ['Inventário: campo opcional "de onde veio" em cada item, que a busca também encontra.','Inventory: an optional "where it came from" field on each item, which search also finds.'],
   ['Dinheiro: "para quê" em cada gasto ou ganho e um livro-caixa com datas.','Money: a "what for" note on each expense or gain, and a dated ledger.']]],
- ['2026-12-08T12:00',['Presença, Transgressão e Escada com motivo','Attendance, and reasons for Transgression and the Ladder'],[
+ ['2026-12-06T00:05',['Presença, Transgressão e Escada com motivo','Attendance, and reasons for Transgression and the Ladder'],[
   ['Painel do Mestre: presença por sessão, só o Mestre vê.','GM panel: attendance per session, only the GM sees it.'],
   ['Ficha: cada Ponto de Transgressão guarda de onde veio (troca de Caminho, Artefato, ritual, à mão).','Sheet: each Transgression Point keeps where it came from (pathway switch, Artifact, ritual, by hand).'],
   ['Ficha: cada descida na Escada da Perda de Controle fica registrada com data e motivo.','Sheet: each step down the Loss of Control Ladder is recorded with date and reason.'],
   ['Impressão da ficha sem letra menor que 9 pt.','Printed sheet never uses type below 9 pt.']]],
- ['2026-12-08T10:00',['Atuações, Digestão no painel e segurança da mesa','Actings, Digestion on the panel and table safety'],[
+ ['2026-12-05T23:41',['Atuações, Digestão no painel e segurança da mesa','Actings, Digestion on the panel and table safety'],[
   ['Ficha: registro de Atuações com data e caixa "Aprovada pelo Mestre", no card de Avanço.','Sheet: Acting log with dates and an "Approved by the GM" box, in the Advancement card.'],
   ['Painel do Mestre: Digestão de cada personagem, quem está pronto para avançar e quantas Atuações esperam conferência.','GM panel: each character\'s Digestion, who is ready to advance and how many Actings wait to be checked.'],
   ['Campanha: resumo da última sessão e Linhas e Véus da mesa, visíveis para todos os jogadores.','Campaign: last-session recap and the table\'s Lines and Veils, visible to every player.'],
   ['Ficha: nome, Integridade, Espiritualidade e Determinação ficam à vista ao rolar a página, com um destaque rápido quando mudam.','Sheet: name, Integrity, Spirituality and Determination stay in view as you scroll, with a quick highlight when they change.'],
   ['Notas do Mestre: botão que marca a hora. Apagar campanha pede o nome dela; as fichas dos jogadores ficam.','GM notes: a button that stamps the time. Deleting a campaign asks for its name; players keep their sheets.']]],
- ['2026-12-08T08:00',['Ficha arrumável, etiquetas e modo leitura','Tidy sheet, tags and reading mode'],[
+ ['2026-12-05T23:17',['Ficha arrumável, etiquetas e modo leitura','Tidy sheet, tags and reading mode'],[
   ['Ficha: cada bloco tem um botão para recolher; o que você recolhe fica assim neste aparelho.','Sheet: every block has a collapse button; what you collapse stays that way on this device.'],
   ['Minhas fichas: etiquetas livres ("principal", "one-shot") e filtro por etiqueta.','My sheets: free tags ("main", "one-shot") and a tag filter.'],
   ['Compêndio: trilha "Compêndio › Caminhos › Caminho › Sequência" e modo leitura sem topo e com largura confortável.','Compendium: a "Compendium › Pathways › Pathway › Sequence" trail and a reading mode without the top bar and with a comfortable width.'],
   ['Modo sessão: lembrete de pausa opcional (60, 90 ou 120 minutos), desligado por padrão e sem som.','Session mode: optional break reminder (60, 90 or 120 minutes), off by default and silent.'],
   ['Criação guiada avisa quando você já tem um personagem com o mesmo nome.','Guided creation warns when you already have a character with the same name.'],
   ['Leitores de tela: as caixas de Integridade dizem quantas estão livres e o tipo de cada dano.','Screen readers: the Integrity boxes say how many are free and the type of each damage.']]],
- ['2026-12-08T06:00',['Mesa mais fácil de conduzir','Running the table, made easier'],[
+ ['2026-12-05T22:52',['Mesa mais fácil de conduzir','Running the table, made easier'],[
   ['Painel do Mestre: busca por personagem, NPC (ameaças) ou página da wiki, e modo compacto que mostra só nomes e Integridade.','GM panel: search by character, NPC (threats) or wiki page, and a compact mode that shows only names and Integrity.'],
   ['Início: "Sua próxima sessão" com dia e hora no seu fuso, para quem está numa campanha com data marcada.','Home: "Your next session" with day and time in your time zone, for players in a campaign with a date set.'],
   ['Campanhas encerradas podem ser arquivadas pelo Mestre e reabertas depois; fichas, wiki e notas ficam guardadas.','The GM can archive a finished campaign and reopen it later; sheets, wiki and notes stay saved.'],
   ['Ao terminar a criação guiada, a ficha abre na aba Jogo com uma dica de como rolar.','After guided creation, the sheet opens on the Play tab with a tip on how to roll.']]],
- ['2026-12-08T04:00',['Nota do Mestre em cada personagem','GM note on each character'],[
+ ['2026-12-05T22:31',['Nota do Mestre em cada personagem','GM note on each character'],[
   ['Painel do Mestre: cada ficha da mesa tem um campo de nota rápida ("devendo resposta sobre o pacto") que só o Mestre vê.','GM panel: each sheet at the table has a quick note field ("owes an answer about the pact") that only the GM sees.']]],
- ['2026-12-08T02:00',['Ameaça a partir de um Caminho','Threat from a Pathway'],[
+ ['2026-12-05T22:15',['Ameaça a partir de um Caminho','Threat from a Pathway'],[
   ['Painel do Mestre: "Do Caminho…" adiciona uma ameaça com o nome da Sequência escolhida, a Integridade e a Espiritualidade dela, prontas para ajustar.','GM panel: "From a Pathway…" adds a threat with the chosen Sequence\'s name, Integrity and Spirituality, ready to adjust.']]],
- ['2026-12-08T00:00',['Mais três guias','Three more guides'],[
+ ['2026-12-05T21:58',['Mais três guias','Three more guides'],[
   ['Guias novos com as tabelas do livro: "Mundo e facções", "Montando ameaças" e "Segurança de mesa", este com link para o TTRPG Safety Toolkit. Agora são dez.','New guides with the book tables: "The world and its factions", "Building threats" and "Table safety", the last with a link to the TTRPG Safety Toolkit. There are ten now.']]],
- ['2026-12-07T22:00',['Itens guardados fora da carga','Stored items outside the load'],[
+ ['2026-12-05T21:40',['Itens guardados fora da carga','Stored items outside the load'],[
   ['Equipamento: marque um item como "Guardado em outro lugar" (casa, banco, cofre). Ele continua na lista e deixa de contar na carga.','Gear: mark an item as "Stored elsewhere" (home, bank, safe). It stays on the list and no longer counts toward the load.']]],
- ['2026-12-07T20:00',['Pessoas e organizações no Diário','People and organizations in the Journal'],[
+ ['2026-12-05T21:17',['Pessoas e organizações no Diário','People and organizations in the Journal'],[
   ['Cada pessoa do Diário pode ter uma relação (aliado, rival, inimigo, contato, quem deve a quem), e há um bloco novo de Organizações com cargo e relação com o grupo.','Each person in the Journal can have a relationship (ally, rival, enemy, contact, who owes whom), and a new Organizations block records rank and standing.']]],
- ['2026-12-07T18:00',['Ficha em português mais completa','A more complete Portuguese sheet'],[
+ ['2026-12-05T21:00',['Ficha em português mais completa','A more complete Portuguese sheet'],[
   ['Uma varredura achou 29 frases da ficha que apareciam em inglês na versão em português (ritual, Escada, cura, condições, códigos). Todas traduzidas.','A scan found 29 sheet phrases that showed in English on the Portuguese version (ritual, Ladder, healing, conditions, codes). All translated.']]],
- ['2026-12-07T16:00',['Rolagens rápidas fixas','Pinned quick rolls'],[
+ ['2026-12-05T20:41',['Rolagens rápidas fixas','Pinned quick rolls'],[
   ['Aba Jogo: a ★ ao lado de uma rolagem rápida deixa a parada fixa no topo (até 8); as outras continuam sendo as suas últimas rolagens.','Play tab: the ★ next to a quick roll keeps that pool pinned at the top (up to 8); the others are still your latest rolls.'],
   ['Ficha em português: o aviso de Conhecimento sem pontos e a marca de perícia sem treino agora aparecem traduzidos.','Portuguese sheet: the no-points Knowledge warning and the untrained skill mark are now translated.']]],
- ['2026-12-07T14:00',['Guias de ritual e de Artefatos Selados','Ritual and Sealed Artifact guides'],[
+ ['2026-12-05T20:23',['Guias de ritual e de Artefatos Selados','Ritual and Sealed Artifact guides'],[
   ['Dois guias novos com as tabelas do livro: "Como se faz um ritual" (os seis passos, alvo, nome honorífico, sacrifício, suspender) e "Características e Artefatos Selados" (origem, graus de perigo, Efeito, Defeito e Protocolo).','Two new guides with the book tables: "How to perform a ritual" (the six steps, target, honorific name, sacrifice, suspending) and "Characteristics and Sealed Artifacts" (origin, danger grades, Effect, Flaw and Protocol).']]],
- ['2026-12-07T12:00',['Guia de Sequências altas e ajuda em cada tela','High Sequences guide and help on each screen'],[
+ ['2026-12-05T20:05',['Guia de Sequências altas e ajuda em cada tela','High Sequences guide and help on each screen'],[
   ['Novo guia "Sequências altas na mesa": alcance dos poderes, Forma Mítica, Autoridades e campanhas de ascensão, com as tabelas do livro.','New "High Sequences at the table" guide: reach of powers, Mythical Form, Authorities and ascension campaigns, with the book tables.'],
   ['Um botão "?" no topo do Compêndio, de Minhas fichas e da campanha leva direto à ajuda daquela tela.','A "?" button at the top of the Compendium, My sheets and the campaign leads straight to that screen\'s help.']]],
- ['2026-12-07T10:00',['Marcos do personagem','Character milestones'],[
+ ['2026-12-05T19:49',['Marcos do personagem','Character milestones'],[
   ['Cada poção bebida fica registrada no Diário: Sequência, Caminho, sessão e data. Desfazer a poção apaga o marco junto.','Every potion you drink is recorded in the Journal: Sequence, Pathway, session and date. Undoing the potion removes the milestone too.']]],
- ['2026-12-07T08:00',['Wiki da mesa','Table wiki'],[
+ ['2026-12-05T19:32',['Wiki da mesa','Table wiki'],[
   ['Campanha: o Mestre escreve páginas sobre lugares, pessoas e fatos, e todos da mesa leem. [[Título]] liga uma página à outra.','Campaign: the GM writes pages about places, people and facts, and everyone at the table reads them. [[Title]] links one page to another.']]],
- ['2026-12-07T05:00',['Caminhos por grupo na criação','Pathways by group in creation'],[
+ ['2026-12-05T19:14',['Caminhos por grupo na criação','Pathways by group in creation'],[
   ['Criação guiada: os 22 Caminhos aparecem nos 9 grupos, com o título do Grande Antigo de cada um; o Caminho escolhido mostra os vizinhos e a partir de que Sequência dá para trocar.','Guided creation: the 22 Pathways appear in their 9 groups, with each group\'s Great Old One title; the chosen Pathway shows its neighbors and from which Sequence a switch is possible.']]],
- ['2026-12-07T03:00',['Imprimir um Caminho inteiro','Print a whole Pathway'],[
+ ['2026-12-05T18:56',['Imprimir um Caminho inteiro','Print a whole Pathway'],[
   ['As páginas públicas dos Caminhos (os 22, em PT e EN) ganharam "Imprimir este Caminho": papel branco, uma Sequência por página e nenhuma habilidade cortada ao meio.','The public Pathway pages (all 22, in PT and EN) now have "Print this Pathway": white paper, one Sequence per page and no ability split in half.']]],
- ['2026-12-07T01:00',['Privacidade mais clara e próxima sessão na lista','Clearer privacy page and next session in the list'],[
+ ['2026-12-05T18:40',['Privacidade mais clara e próxima sessão na lista','Clearer privacy page and next session in the list'],[
   ['Privacidade: explica a cópia diária das fichas (só no seu navegador) e por que não há aviso de cookies: o site não usa cookies de rastreio.','Privacy: explains the daily sheet backup (only in your browser) and why there is no cookie banner: the site uses no tracking cookies.'],
   ['Campanhas: a lista mostra a data da próxima sessão de cada mesa, no seu horário.','Campaigns: the list shows each table\'s next session date, in your own time.']]],
- ['2026-12-06T23:00',['Guia para o Mestre e "Sou Mestre" no início','GM guide and "I am the GM" on the home page'],[
+ ['2026-12-05T18:24',['Guia para o Mestre e "Sou Mestre" no início','GM guide and "I am the GM" on the home page'],[
   ['Novo guia "Para o Mestre", com as tabelas do capítulo 10 (ciclo da sessão, interlúdios, recompensas, fechamento de arcos) e um resumo do que a campanha do site oferece.','New "For the GM" guide, with the chapter 10 tables (session cycle, interludes, rewards, closing arcs) and a summary of what the site\'s campaigns offer.'],
   ['O início agora tem três caminhos claros: criar personagem, minhas fichas e Sou Mestre, além do link para os guias.','The home page now has three clear paths: create a character, my sheets and I am the GM, plus a link to the guides.']]],
- ['2026-12-06T21:00',['Registro da mesa para o Discord','Table log for Discord'],[
+ ['2026-12-05T18:08',['Registro da mesa para o Discord','Table log for Discord'],[
   ['Campanha: "Copiar para o Discord" copia as rolagens em ordem, com o nome da campanha e a data, já no tamanho de uma mensagem do Discord.','Campaign: "Copy for Discord" copies the rolls in order, with the campaign name and date, already sized for a Discord message.'],
   ['Erratas: a troca de "selamento" por "selagem" nos Volumes I e II em português entrou na lista da próxima revisão.','Errata: replacing "selamento" with "selagem" in the Portuguese Volumes I and II is now on the list for the next revision.']]],
- ['2026-12-06T19:00',['Próxima sessão no seu horário','Next session in your own time'],[
+ ['2026-12-05T17:53',['Próxima sessão no seu horário','Next session in your own time'],[
   ['O Mestre marca a data da próxima sessão na campanha; cada jogador vê o dia e a hora no fuso do próprio aparelho, no topo da campanha e da ficha.','The GM sets the date of the next session in the campaign; each player sees the day and time in their own device\'s time zone, at the top of the campaign and of the sheet.']]],
- ['2026-12-06T17:00',['Usos e cargas na aba Jogo','Uses and charges on the Play tab'],[
+ ['2026-12-05T17:33',['Usos e cargas na aba Jogo','Uses and charges on the Play tab'],[
   ['Conte usos por cena ou por dia, cargas de talismã e munição. "Nova cena" recarrega os de cena; o descanso recarrega também os de dia. A ficha só registra: a regra continua com a mesa.','Track uses per scene or per day, talisman charges and ammunition. "New scene" refills the per-scene ones; a rest also refills the per-day ones. The sheet only keeps count: the rule stays with the table.']]],
- ['2026-12-06T15:00',['Retrato do Paragon e aviso do Mestre','Paragon portrait and GM notice'],[
+ ['2026-12-05T17:18',['Retrato do Paragon e aviso do Mestre','Paragon portrait and GM notice'],[
   ['O Caminho do Paragon ganhou retrato, como os outros 21. A arte veio da comunidade; se é sua, fale conosco no Discord.','The Paragon Pathway now has a portrait, like the other 21. The art came from the community; if it is yours, tell us on Discord.'],
   ['Campanhas: o Mestre escreve um aviso para a mesa e põe o link do canal no Discord. Os dois aparecem no topo da campanha e das fichas vinculadas, sem pop-up.','Campaigns: the GM writes a notice for the table and adds the Discord channel link. Both show at the top of the campaign and of linked sheets, with no pop-up.']]],
- ['2026-12-06T12:00',['Desfazer e leitura ajustável','Undo and adjustable reading'],[
+ ['2026-12-05T17:02',['Desfazer e leitura ajustável','Undo and adjustable reading'],[
   ['Arquivou ou excluiu uma ficha sem querer? O aviso traz "Desfazer" por alguns segundos.','Archived or deleted a sheet by mistake? The notice offers "Undo" for a few seconds.'],
   ['Compêndio: aumente ou diminua o texto das habilidades e espace as linhas; a escolha fica lembrada.','Compendium: make ability text larger or smaller and widen the line spacing; your choice is remembered.']]],
- ['2026-12-06T10:00',['Nota da sessão, rodadas e fichas em ordem','Session note, rounds and sorted sheets'],[
+ ['2026-12-05T16:48',['Nota da sessão, rodadas e fichas em ordem','Session note, rounds and sorted sheets'],[
   ['Aba Jogo: nota da sessão logo abaixo das rolagens rápidas, que o Interlúdio passa para o Diário, e um contador de rodadas para quem joga sem campanha online.','Play tab: a session note right below quick rolls, which the Interlude moves to the Journal, and a round counter for tables playing without an online campaign.'],
   ['Minhas fichas: ordene por edição, nome ou Sequência; a escolha fica lembrada.','My sheets: sort by last edit, name or Sequence; your choice is remembered.'],
   ['Equipamento: busca no inventário quando ele passa de 12 itens. Novas entradas do Diário nascem no idioma da ficha ("Sessão 3").','Gear: inventory search once it passes 12 items. New Journal entries are titled in the sheet language ("Session 3").']]],
- ['2026-12-06T07:00',['Guias com as tabelas do livro e "continuar lendo"','Guides with the book tables and "continue reading"'],[
+ ['2026-12-05T16:33',['Guias com as tabelas do livro e "continuar lendo"','Guides with the book tables and "continue reading"'],[
   ['Guias: como funciona uma poção, como funciona a Perda de Controle e troca de caminho, cada um com as tabelas do Livro de Regras que regem o assunto.','Guides: how a potion works, how Loss of Control works and switching Pathways, each with the Rulebook tables that govern the topic.'],
   ['O início lembra o último Caminho e Sequência que você leu no compêndio.','The home page remembers the last Pathway and Sequence you read in the compendium.'],
   ['Tabelas: a primeira coluna volta a ser lida em texto normal.','Tables: the first column reads as normal text again.']]],
- ['2026-12-06T04:00',['Diário com busca, conta mais clara e "selagem" em todo o site','Searchable journal, clearer account page and consistent terms'],[
+ ['2026-12-05T16:18',['Diário com busca, conta mais clara e "selagem" em todo o site','Searchable journal, clearer account page and consistent terms'],[
   ['Diário da ficha: busca por palavra, fixar uma entrada no topo e exportar tudo em Markdown.','Sheet journal: search by word, pin an entry to the top and export everything as Markdown.'],
   ['Conta: quantas fichas estão na conta e quantas só neste aparelho, com um botão para baixar todas.','Account: how many sheets are in your account and how many only on this device, with a button to download them all.'],
   ['Perda de Controle: aviso discreto a um degrau do Descontrole Absoluto; no degrau 4, a ficha lembra que o personagem passa ao Narrador, sem travar nada.','Loss of Control: a quiet warning one rung from Absolute Loss of Control; at rung 4 the sheet notes the character passes to the Narrator, without locking anything.'],
   ['Textos em português usam "selagem", o termo do sistema, em todos os Caminhos.','Portuguese texts now use the system term "selagem" across every Pathway.'],
   ['Busca: o Caminho da Roda da Fortuna abria a página do Tolo. Corrigido.','Search: the Wheel of Fortune Pathway opened the Fool page. Fixed.']]],
- ['2026-12-06T01:00',['Arquivar fichas, rolar nas tabelas e relatório de erro completo','Archive sheets, roll on tables and a fuller error report'],[
+ ['2026-12-05T16:04',['Arquivar fichas, rolar nas tabelas e relatório de erro completo','Archive sheets, roll on tables and a fuller error report'],[
   ['Minhas fichas: arquive personagens mortos ou aposentados sem apagar nada. Eles ficam em "Arquivadas" e entram no Exportar todas.','My sheets: archive dead or retired characters without deleting anything. They stay under "Archived" and are included in Export all.'],
   ['Tabelas do livro com 1d10 ganharam um botão de rolar que marca a linha sorteada.','Book tables with a 1d10 column now have a roll button that highlights the result.'],
   ['"Reportar erro" copia também a versão do site, o navegador, o tamanho da tela e os últimos erros da página, sem nenhum dado pessoal.','"Report a problem" now also copies the site version, browser, screen size and the page\'s last errors, with no personal data.'],
   ['Ficha: as teclas 1 a 6 trocam de aba quando você não está digitando. A aba do navegador mostra o símbolo do Caminho.','Sheet: keys 1 to 6 switch tabs when you are not typing. The browser tab shows the Pathway symbol.'],
   ['Rolador: animação mais curta e setas do teclado para mudar a dificuldade. Ficha compartilhada mostra quando foi atualizada.','Roller: shorter animation and arrow keys to change the difficulty. Shared sheets show when they were last updated.']]],
- ['2026-12-05T22:00',['Poção e ritual no compêndio, busca mais rápida e cópia de segurança diária','Potion and ritual in the compendium, faster search and daily backup'],[
+ ['2026-12-05T15:48',['Poção e ritual no compêndio, busca mais rápida e cópia de segurança diária','Potion and ritual in the compendium, faster search and daily backup'],[
   ['Compêndio: cada Sequência mostra a poção (método de atuação, ingredientes principais e suplementares) ou o ritual de avanço, fechados por padrão para quem não quer spoiler, e o grupo do Caminho com os vizinhos e a regra de Permutabilidade.','Compendium: each Sequence shows its potion (acting method, main and supplementary ingredients) or advancement ritual, closed by default for anyone avoiding spoilers, plus the Pathway group with its neighbors and the Permutability rule.'],
   ['Cada habilidade tem um link próprio: copie e cole no Discord para mostrar aquele poder.','Every ability has its own link: copy it and paste it on Discord to show that power.'],
   ['Busca (Ctrl K) abre na hora, destaca o termo e entende "seq 5 espelho" para filtrar pela Sequência.','Search (Ctrl K) opens instantly, highlights the term and understands "seq 5 mirror" to filter by Sequence.'],
   ['Minhas fichas: uma cópia de segurança por dia das fichas deste aparelho, dos últimos 7 dias, que se restaura como cópias sem substituir nada; e um aviso quando o espaço do navegador estiver quase cheio.','My sheets: one backup a day of the sheets on this device, for the last 7 days, restored as copies without replacing anything; and a warning when the browser storage is almost full.'],
   ['O nome do personagem aparece no título da aba do navegador.','The character name shows in the browser tab title.']]],
- ['2026-12-05T19:00',['Perguntas frequentes, Grande Antigo revisado e backup das fichas','FAQ, revised Great Old One and sheet backup'],[
+ ['2026-12-05T15:19',['Perguntas frequentes, Grande Antigo revisado e backup das fichas','FAQ, revised Great Old One and sheet backup'],[
   ['Perguntas frequentes com as dúvidas que mais aparecem no Discord, respondidas como o autor respondeu lá.','FAQ with the questions that come up most on Discord, answered the way the author answered them there.'],
   ['Grande Antigo: a ficha oferece o ritual revisado que o autor anunciou no Discord (30 sucessos, +1 dado por Âncora viva, Falha Catastrófica corta o progresso pela metade, novo teste em grande momento da história) e um modo sandbox para testar fichas sem o ritual. A regra do livro continua sendo o padrão.','Great Old One: the sheet offers the revised ritual the author announced on Discord (30 successes, +1 die per living Anchor, a Catastrophic Failure halves the progress, another roll on a major story beat) and a sandbox mode to test builds without the ritual. The book rule stays the default.'],
   ['Minhas fichas: Exportar todas num arquivo, Importar esse arquivo de volta (sempre como fichas novas) e filtro quando a lista passa de seis fichas.','My sheets: Export all to one file, Import that file back (always as new sheets) and a filter once the list has more than six sheets.'],
   ['A ficha reabre na última aba que você usou; uma ficha pronta abre direto em Jogo.','The sheet reopens on the last tab you used; a finished sheet opens straight on Play.'],
   ['Integridade na metade ou menos ganha alerta em cor e em texto; no celular, os campos de número abrem o teclado numérico e a roda do mouse não muda valores sem querer.','Integrity at half or less gets a colour and text alert; on phones, number fields open the numeric keypad, and the mouse wheel no longer changes values by accident.'],
   ['Todos os dados da ficha e do rolador são sorteados com o gerador criptográfico do navegador.','Every die on the sheet and the roller is drawn with the browser’s cryptographic generator.']]],
- ['2026-12-05T15:00',['Continuar de onde parou, glossário e erratas no site','Pick up where you left off, glossary and errata on the site'],[
+ ['2026-12-05T14:54',['Continuar de onde parou, glossário e erratas no site','Pick up where you left off, glossary and errata on the site'],[
   ['Início: "Continue de onde parou" abre a última ficha, mostra as três mais recentes e lembra a criação guiada inacabada.','Home: "Pick up where you left off" opens your last sheet, shows the three most recent ones and reminds you of an unfinished guided creation.'],
   ['Glossário PT↔EN com os termos oficiais (Defeito/Flaw, selagem, Determinação e os nomes de Caminhos e Sequências), com busca nos dois idiomas.','PT↔EN glossary with the official terms (Defeito/Flaw, selagem/sealing, Determination and every Pathway and Sequence name), searchable in both languages.'],
   ['Página de Erratas com as correções dos livros, o que já está nos PDFs e o que vem na próxima revisão.','Errata page with the book corrections: what is already in the PDFs and what comes in the next revision.'],
@@ -550,7 +566,7 @@ const NEWS=[
   ['Busca: acha pelo nome nos dois idiomas ("Seer" acha o Vidente) e lembra as últimas 5 buscas.','Search: finds names in both languages ("Vidente" finds the Seer) and remembers your last 5 searches.'],
   ['Endereços diretos como /fichas e /compendio/caminhos/Fool funcionam, e os links antigos com # continuam iguais.','Direct addresses like /fichas and /compendio/caminhos/Fool now work, and old links with # still do.'],
   ['A ficha em português abre bem mais rápido: os textos longos das habilidades chegam logo depois.','The sheet in Portuguese opens much faster: long ability texts arrive right after.']]],
- ['2026-12-02T00:30',['Tabelas do livro, personagens prontos e ficha que funciona sem internet','Rulebook tables, ready-made characters and a sheet that works offline'],[
+ ['2026-12-01T22:06',['Tabelas do livro, personagens prontos e ficha que funciona sem internet','Rulebook tables, ready-made characters and a sheet that works offline'],[
   ['Compêndio → Tabelas: as 236 tabelas do Livro de Regras num lugar só, por capítulo, com busca por qualquer palavra. Pedido da comunidade no Discord.','Compendium → Tables: all 236 Rulebook tables in one place, by chapter, searchable by any word. Requested by the community on Discord.'],
   ['22 personagens prontos, um por Caminho: em Minhas fichas → Personagem pronto. Cada um vem com nome, conceito, arquétipo e os pontos já distribuídos.','22 ready-made characters, one per Pathway: My sheets → Ready-made character. Each comes with a name, a concept, an archetype and points already spent.'],
   ['Ficha na nuvem sem internet: as mudanças ficam guardadas no aparelho e sobem sozinhas quando a conexão volta.','Cloud sheets offline: changes are kept on your device and sync by themselves when you are back online.'],
@@ -636,6 +652,9 @@ const NEWS=[
   ['Todas as vantagens e desvantagens do livro para escolher, e a opção de criar as suas.','Every advantage and disadvantage from the book to pick from, plus your own custom ones.'],
   ['Apoia.se e LivePix para quem quiser apoiar o projeto.','Apoia.se and LivePix for those who want to support the project.']]],
 ];
+// Até o bm-v72 as Novidades tinham datas adiantadas (até 10/12/2026). Quem guardou uma delas como “vista” volta para a mais nova real,
+// senão as próximas novidades ficariam marcadas como vistas até essa data.
+try{const p0=prof();if(p0.news&&p0.news>NEWS[0][0]){p0.news=NEWS[0][0];save()}}catch(e){}
 export const newsUnseen=()=>prof().news<NEWS[0][0];
 // Novidades desde a última visita (só para quem já viu alguma; quem chega pela primeira vez não recebe a lista toda).
 export const newsSince=()=>{const v=prof().news;return v?NEWS.filter(n=>n[0]>v):[]};
