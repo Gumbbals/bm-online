@@ -213,6 +213,8 @@ export async function deleteCampaign(c){
 // Enquete (itens 667 e 701): um documento do registro com até 5 opções; o voto usa a chave rx do próprio membro, já permitida pela regra.
 export async function addPoll(campId,q,opts){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:'',kind:'poll',opts:opts.slice(0,5).map(x=>String(x).slice(0,80)),text:String(q).slice(0,300),at:FB.serverTimestamp()})}
 // Item 666: Diário da mesa
+export async function getCampaign(id){need();const d=await FB.getDoc(FB.doc(db,'campaigns',id));return d.exists()?{id,...d.data()}:null}
+export async function listJournal(campId){need();const q=await FB.getDocs(FB.query(FB.collection(db,'campaigns',campId,'journal'),FB.orderBy('at','asc')));return q.docs.map(d=>({...d.data(),at:tms(d.data().at)}))}
 export function watchJournal(campId,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'journal'),FB.orderBy('at','desc'),FB.limit(40)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
 export async function addJournal(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'journal'),{uid:U.uid,name:U.name,char:String(char||'').slice(0,80),text:String(text).slice(0,2000),at:FB.serverTimestamp()})}
 export async function delJournal(campId,jid){need();await FB.deleteDoc(FB.doc(db,'campaigns',campId,'journal',jid))}

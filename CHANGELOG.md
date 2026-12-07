@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v152 (2026-12-07)
+
+- Pedir rolagem: escolher “Todos” ou um jogador só (`req.to`, `req.tn`); os outros veem para quem é, sem o botão de rolar (pedido do dono).
+- Exportar e importar campanha em JSON (`xcamp.js`, `getCampaign`, `listJournal`) (669, 670).
+- Guia “Seu primeiro Mestre” com o Cenário 1 do Livro de Regras (954).
+- `build/t_v168.py`.
+
 ## bm-v151 (2026-12-07)
 
 - Ameaças: Sequência de cada ameaça (`sq`) e orçamento do encontro pelo Livro de Regras, cap. 10, Calibrando a dificuldade (652).

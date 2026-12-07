@@ -10,7 +10,7 @@ const GV=()=>L==='pt'?{h:'Mandar para um jogador',sub:'O jogador aceita ou recus
 // Respostas ao pedido de rolagem (item 432): a última rolagem de cada jogador depois do pedido, com o atributo (e a habilidade) pedidos
 function rq(bx,C,rolls){const r0=C&&C.req;if(!r0||!r0.a){bx.innerHTML='';return}
  const want=[r0.a,r0.ab].filter(Boolean),seen=new Set(),L2=[];
- (rolls||[]).forEach(r=>{if(seen.has(r.uid)||r.kind||(+r.at||0)<(+r0.at||0)-5e3)return;const tx=String(r.text||'');if(!want.every(w=>tx.includes(w)))return;seen.add(r.uid);L2.push(r)});
+ (rolls||[]).forEach(r=>{if(seen.has(r.uid)||(r0.to&&r.uid!==r0.to)||r.kind||(+r.at||0)<(+r0.at||0)-5e3)return;const tx=String(r.text||'');if(!want.every(w=>tx.includes(w)))return;seen.add(r.uid);L2.push(r)});
  bx.innerHTML=L2.length?`<p class="sm muted" style="margin:8px 0 4px">${esc(L==='pt'?'Respostas':'Answers')} (${L2.length})</p><div class="rqgrid">${L2.map(r=>`<div class="pc" style="--pc:var(--gold)"><b>${esc(r.char||r.name||'')}</b><span class="trw sm">${esc(r.text)}</span></div>`).join('')}</div>`:`<p class="sm muted" style="margin-top:8px">${esc(L==='pt'?'Ninguém rolou ainda.':'Nobody has rolled yet.')}</p>`;
  if(L==='pt')loadTr().then(tr=>bx.querySelectorAll('.trw').forEach(x=>{x.textContent=tr(x.textContent)})).catch(()=>{})}
 
@@ -57,7 +57,7 @@ const SX=()=>L==='pt'?{sec:'Rolagens secretas',secN:'Nenhuma rolagem secreta.',x
  pX:'Tap the X-card',pXh:'Tells the GM without saying who.',pXok:'The GM was told, without your name.',pXn:'What bothered you (optional, also anonymous)',
  pA:'Talk to the GM',pAq:'Question',pAi:'Interlude action (buy, research, train)',pAt:'Write here',pAs:'Send',pAok:'Sent to the GM.',mine:'Your messages',wait:'Waiting for the GM',okd:'Approved',nod:'Declined',ans:'Reply'};
 const denied=e=>/permission|insufficient/i.test(String(e&&(e.code||e.message)||''));
-export function gmExtras(box,{id,store,addClean}){if(!box)return;const s=SX();import('./clog.js').then(m=>m.mount(box,{id,store,addClean})).catch(()=>{});
+export function gmExtras(box,{id,store,addClean}){if(!box)return;const s=SX();import('./clog.js').then(m=>m.mount(box,{id,store,addClean})).catch(()=>{});import('./xcamp.js').then(m=>m.exportBtn(box,{id,store})).catch(()=>{});
  box.innerHTML=`<h3 style="margin-top:14px">${esc(s.x)}</h3><div id="gxx" aria-live="assertive"></div><h3 style="margin-top:14px">${esc(s.sec)}</h3><div id="gxs" class="sm"></div><h3 style="margin-top:14px">${esc(s.ask)}</h3><div id="gxa"></div>`;
  const $=q=>box.querySelector(q),err=k=>e=>{if(denied(e))$(k).innerHTML=`<p class="sm muted">${esc(s.rules)}</p>`};
  addClean(store.watchX(id,L2=>{$('#gxx').innerHTML=L2.length?L2.map(x=>`<div class="notice bad" style="margin:6px 0"><b>${esc(s.xMsg)}</b>${x.note?`<p style="margin:4px 0 0">${esc(x.note)}</p>`:''}<div class="row" style="margin-top:6px"><span class="sm muted">${esc(fmtDate(x.at))}</span><button type="button" class="btn ghost sm" data-gxd="${esc(x.id)}">${esc(s.xOk)}</button></div></div>`).join(''):`<p class="sm muted">${esc(s.xN)}</p>`},err('#gxx')));

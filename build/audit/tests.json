@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 108,
+  "pass": 120,
   "fail": 0
  },
  "suites": [
@@ -29,28 +29,28 @@
    "s": 10
   },
   {
-   "suite": "sessão, pausa e vez",
-   "pass": 7,
+   "suite": "excluir campanha e tablet",
+   "pass": 15,
    "fail": 0,
-   "s": 25
+   "s": 32
   },
   {
-   "suite": "mesa ao vivo",
-   "pass": 28,
+   "suite": "imagem de cena",
+   "pass": 21,
    "fail": 0,
-   "s": 50
-  },
-  {
-   "suite": "registro e diagnóstico",
-   "pass": 19,
-   "fail": 0,
-   "s": 27
+   "s": 55
   },
   {
    "suite": "orçamento e ações declaradas",
    "pass": 20,
    "fail": 0,
-   "s": 48
+   "s": 51
+  },
+  {
+   "suite": "exportar campanha e pedido a um jogador",
+   "pass": 30,
+   "fail": 0,
+   "s": 47
   }
  ],
  "falhas": []
