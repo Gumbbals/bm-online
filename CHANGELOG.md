@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v137 (2026-12-07)
+
+- Acessibilidade: descrição curta das 34 artes (`artAlt`, opção `desc` em `pathArt` e `sceneArt`) (821).
+- `build/t_v155.py`.
+
 ## bm-v136 (2026-12-07)
 
 - Compêndio e ficha: “[Adaptation: …]” separado do texto canônico, com selo (`adp` em `comp.js`, `ablTx` na ficha) (378, 249).

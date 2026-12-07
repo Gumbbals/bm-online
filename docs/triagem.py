@@ -297,6 +297,7 @@ put('Feito (bm-v134)',[161],'Aba Misticismo: “Fórmulas de poção conhecidas�
 put('Feito (bm-v135)',[166],'Inventário da ficha em dois grupos, “Com o personagem” e “Guardado em outro lugar”, com contagem; arrastar pela alça ⠿ muda o item de grupo (o seletor de cada item continua para teclado e celular). build/t_v153.py.')
 put('Feito (bm-v135)',[167],'Na campanha, cada item tem “Dar”: escolhe-se outro jogador; o item sai do inventário e fica no registro de quem deu (“Deu X para Y”); quem recebe vê em “De outros personagens”, aceita ou recusa, e o item entra com a origem e no registro. A entrega fica na própria entrada do jogador em members (tx), sem regra nova.')
 put('Feito (bm-v136)',[378,249],'As 352 habilidades com “[Adaptation: …]” nos Volumes mostram a adaptação num bloco à parte, com selo “Adaptação”, separado do texto canônico: no compêndio e na aba Jogo da ficha (em português, o texto é traduzido antes de separar). build/t_v154.py.')
+put('Feito (bm-v137)',[821],'As 34 artes (22 dos Caminhos, 10 dos capítulos e 2 capas) têm descrição curta da cena em PT e EN (artAlt em x.js), usada onde a imagem é conteúdo: compêndio, créditos, resultado do teste de Caminho e estados vazios; nos botões que já têm o nome, a arte segue decorativa (alt vazio). build/t_v155.py.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

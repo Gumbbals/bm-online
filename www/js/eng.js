@@ -317,7 +317,7 @@ export async function quiz(el){const s=e();const {S}=await core();let ans=[];con
   const rank=Object.entries(sc).sort((a,b)=>b[1]-a[1]||((order.indexOf(a[0])+seed)%22)-((order.indexOf(b[0])+seed)%22));
   const top=rank[0][0],also=rank.slice(1,3).map(x=>x[0]);const p=prof();p.quiz=top;save();ev('quiz');
   const auth=((S.AUTH||{})[top]||{})[L==='pt'?'pt':'en']||'';const s9=N(S.SEQ[top][9]);
-  el.innerHTML=`<div class="qz-r" style="--acc:var(--p-${ARTKEY[top]||'paragon'},var(--gold))"><div class="qz-art">${pathArt(top,{cls:'',sizes:'(max-width:700px) 60vw, 320px',alt:''})||`<span class="tc-noart">${sym(top)}</span>`}</div>
+  el.innerHTML=`<div class="qz-r" style="--acc:var(--p-${ARTKEY[top]||'paragon'},var(--gold))"><div class="qz-art">${pathArt(top,{cls:'',sizes:'(max-width:700px) 60vw, 320px',desc:true})||`<span class="tc-noart">${sym(top)}</span>`}</div>
    <div><p class="muted">${esc(s.quizR)}</p><h1 tabindex="-1">${esc(pathName(top))}</h1>${auth?`<p class="lead">${esc(auth)}</p>`:''}
    <div class="row"><a class="btn" href="#/criar/${encodeURIComponent(top)}">${esc(s.quizMake(s9))}</a><a class="btn ghost" href="#/compendio/caminhos/${encodeURIComponent(top)}">${esc(s.cardRead)}</a></div>
    <div class="row"><button class="btn ghost sm" type="button" id="qzs">${esc(s.quizShare)}</button><button class="btn ghost sm" type="button" id="qza">${esc(s.quizAgain)}</button></div>
