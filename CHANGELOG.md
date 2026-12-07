@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v122 (2026-12-06)
+
+- Campanha: ficha validada pelo Mestre com data (`valid` na campanha) (224).
+
 ## bm-v121 (2026-12-06)
 
 - Rastreador: fichas de NPC para imprimir em meio A4 (`#npcpr`, `body.prnpc`) (108, 250, 653).

@@ -73,3 +73,17 @@ with sync_playwright() as p:
   ok(pg.evaluate("window._printed")==1 and pg.locator('#npcpr .npcc').count()==2,'imprime uma ficha por NPC com nome (sem as linhas vazias)')
   ok(pg.locator('#npcpr .npcc').first.locator('.npb').count()==7,'Integridade em caixas para marcar')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 224: ficha validada pelo Mestre
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'gm1',displayName:'GM',email:'m@t'}))")
+  pg.goto(B+'index.html#/campanhas');pg.wait_for_timeout(1000)
+  r=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Tingen','');await s.updateCampaign(id,{members:{gm1:{name:'GM'}}});const sid=await s.createSheet({name:'Klein',path:'Fool',seq:9,tier:'Low Sequence'},{sv:2,name:'Klein',path:'Fool',tier:'Low Sequence'},'cloud');await s.attachSheet(sid,{id,name:'Tingen',gm:'gm1'});return {id,sid}})()")
+  pg.goto(B+'index.html#/campanha/'+r['id']);pg.wait_for_selector('[data-vld]',timeout=15000)
+  pg.click('[data-vld]');pg.wait_for_timeout(1500)
+  ok('Validada pelo Mestre em' in pg.locator('#cards').text_content(),'selo com a data no cartão da ficha')
+  pg.goto(B+'index.html#/ficha/'+r['sid']);pg.wait_for_timeout(3500)
+  ok(pg.locator('.vldp .vld').count()==1,'a ficha mostra o selo de validada')
+  ok(not errs,'sem erros',errs[:2]);b.close()
