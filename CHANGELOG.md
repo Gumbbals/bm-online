@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v102 (2026-12-06)
+
+- Forma Mítica: Proficiência Mítica nas Habilidades-assinatura (`MYS`) e Transbordo com dados que explodem (307, 342).
+- Fabricar item místico (Cap. 7) com parcelas de Espiritualidade (156, 312).
+- `build/t_v137.py`; orçamento de `ficha.html` 420 KB e `i18n-ui.json` 320 KB (regras novas da ficha).
+
 ## bm-v101 (2026-12-06)
 
 - Rolador: efeitos múltiplos e conjuntivos (Cap. 5), Sequências Vantajosas (Cap. 8) (302, 303, 340).
