@@ -50,3 +50,14 @@ with sync_playwright() as p:
   ok(first==K[1],'depois de recarregar, o cartão escolhido vem primeiro',first)
   pg.click('[data-act="clay"]');pg.click('[data-act="creset"]');pg.wait_for_timeout(200);ok(pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).cord") is None,'voltar ao padrão')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 145, 146: versões automáticas a cada avanço, comparação e restauração
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1280,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-lang','en');localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Sun',tier:'Low Sequence',det:4,detT:4,vers:[{at:Date.UTC(2026,10,1),seq:9,name:'C',d:{sv:2,name:'C',path:'Sun',tier:'Low Sequence',det:2,detT:2}}]}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_selector('[data-act="vers"]',timeout=15000)
+  pg.click('[data-act="vers"]');pg.wait_for_selector('.verr');pg.evaluate("document.querySelector('.verr').open=true");pg.wait_for_timeout(100)
+  t=pg.locator('.verr').text_content();ok('Maximum Determination' in t and 'change' in t,'compara a versão com a ficha atual, campo a campo',t[:160])
+  pg.click('[data-act="verres"]');pg.wait_for_timeout(300);st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))")
+  ok(st['det']==2 and len(st['vers'])==2,'restaurar volta os números e guarda a ficha de antes como nova versão',(st['det'],len(st['vers'])))
+  ok(not errs,'sem erros',errs[:2]);b.close()

@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 51,
+  "pass": 65,
   "fail": 0
  },
  "suites": [
@@ -29,10 +29,16 @@
    "s": 9
   },
   {
-   "suite": "barra inferior",
-   "pass": 17,
+   "suite": "condições e digestão",
+   "pass": 11,
    "fail": 0,
-   "s": 12
+   "s": 14
+  },
+  {
+   "suite": "barra inferior",
+   "pass": 20,
+   "fail": 0,
+   "s": 13
   }
  ],
  "falhas": []

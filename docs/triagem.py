@@ -260,6 +260,7 @@ put('Feito (bm-v117)',[30],'Celular (até 640 px): barra inferior fixa com 4 íc
 put('Feito (bm-v118)',[893],'Ficha no toque: deslizar para os lados troca de aba, fora de campos, tabelas roláveis e dados (t_v142.py).')
 put('Feito (bm-v118)',[902],'No toque, o campo em foco sobe para o meio da tela quando o teclado abre (site e ficha), e a barra inferior se esconde com o teclado aberto (t_v142.py).')
 put('Feito (bm-v119)',[213],'Aba Jogo: “Ordem dos cartões” abre a lista dos cartões com setas para subir e descer; a ordem fica guardada em cada ficha e “Voltar ao padrão” desfaz (t_v142.py).')
+put('Feito (bm-v120)',[146,145],'Ficha: uma versão automática é guardada antes de cada avanço de Sequência (as 5 últimas, sem imagens nem histórico); em “Versões”, cada uma mostra o que mudou desde então, campo a campo, e pode ser restaurada; a ficha de antes da restauração vira outra versão (t_v142.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
