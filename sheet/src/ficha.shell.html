@@ -592,7 +592,7 @@ function render(){rungLog();wmark();
  else if(v==='play'){$('#vplay').innerHTML=play(d);cardOrder()}
  else if(v==='gear'){$('#vgear').innerHTML=gear(d);invFilter()}
  else if(v==='journal'){$('#vjournal').innerHTML=journal();jrFilter()}
- else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
+ else if(v==='mystic')$('#vmystic').innerHTML=mystic(d)+kfCard();
  // item 194: “Ficha em branco” imprime a mesma ficha sem os dados do personagem, para quem joga no papel
  else if(S._pblank)$('#vprint').innerHTML=printBlank();
  else $('#vprint').innerHTML=printv(d);
@@ -1135,6 +1135,7 @@ function formCard(d){if(d.seq===null||d.seq>6)return '';
   ${S.mcf?`<div class="wound">${Array.from({length:st[2]},(_,i)=>`<span class="box ${i<(S.mbox||0)?'A':''}" style="border-style:dashed">${i<(S.mbox||0)?'×':''}</span>`).join('')}</div><p class="sm">Mythic Boxes take damage first and vanish when you revert. Mythic dice are added to rolls with those attributes; Sequence dice to Sequence rolls.${S.upk?` Upkeep so far: +${S.upk} to Loss of Control rolls this session.`:''}</p>
    <div class="u-row"><button data-act="upkeep">Upkeep a round (1 Spirituality)</button><button class="pri" data-act="revert">Revert</button><button data-act="frevert">Forced reversion</button></div>`
   :`<button class="pri" data-act="mcfon">Assume the form (3 Spirituality, Sequence roll difficulty 6)</button>`}<div id="fout"></div>
+  <div class="u-row u-mt8 sm mfprow">${S.icoM?`<img class="mfpic" src="${S.icoM}" alt="">`:''}<button type="button" data-pic="open" data-pm="1">${S.icoM?'Change the form portrait':'Portrait for the form'}</button><span class="sm">Shown in place of the portrait while the form is active.</span></div>
   ${d.seq<=3?`<h3 class="u-mt14">Authority</h3>
   <p class="sm">Scope at Sequence ${d.seq}: radius ${esc(sc[0])} · ${esc(sc[1])} · up to ${esc(sc[2])} · ${sc[3]>9?'unlimited uses':sc[3]+' uses per scene'} · ${sc[4]?sc[4]+' Spirituality':'no cost'}${S.auu?` · used ${S.auu} this scene`:''}.</p>
   <select data-rs2="_au" aria-label="Authority">${[...new Set(own.flatMap(p=>AUTH[p].split(', ')))].map(a=>`<option ${a===S._au?'selected':''}>${esc(a)}</option>`).join('')}</select>
@@ -1299,6 +1300,12 @@ function pstCard(d){const p=S.pst||{};
   <div class="u-row u-mt10"><button class="pri" data-act="pround">Next round</button>${p.bl?'<button data-act="staunch">Staunch (Dex + Medicine)</button>':''}${p.bu?'<button data-act="putout">Put out the flames</button>':''}</div><div id="pout"></div>
   <p class="sm">Next round applies Bleeding (Stamina + Survival to resist), Burning, and Poisoned (Stamina vs the poison to shake it off).</p></div>`}
 // ---------- mysticism view ----------
+// Item 161: fórmulas de poção que o personagem conhece, separadas do que ele carrega (o inventário diz se a poção está com ele)
+function kfCard(){const K=S.kf||[],PS=Object.keys(SEQ),fp=S._kfp&&SEQ[S._kfp]?S._kfp:S.path,f2=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const inv=n=>{const w=f2(n);return !!w&&(S.inv||[]).some(x=>f2(x.n).includes(w))};
+ return `<div class="card span kfc"><h2>Known potion formulas</h2><p class="sm">Formulas the character knows, apart from what they carry. A potion counts as carried when an inventory item has its name.</p>
+ ${K.length?K.map((x,i)=>{const nm=(SEQ[x.p]||[])[x.n]||'',f=(FD.F[x.p]||{})[x.n],has=inv(nm);return `<div class="kfr"><div class="u-row" style="justify-content:space-between"><b>${esc(x.p)} Pathway · Sequence ${x.n}: ${esc(nm)}</b><span class="tag${has?' kfok':''}">${has?'Potion in the inventory':'Formula only'}</span><button data-del="kf:${i}" aria-label="Remove">×</button></div>${f?`<details class="sm"><summary>Ingredients</summary><p><b>Main:</b> ${esc(f.m)}</p><p><b>Supplementary:</b> ${esc(f.s)}</p></details>`:''}</div>`}).join(''):'<p class="sm">No formulas written down yet.</p>'}
+ <div class="u-row u-mt8"><select id="kfp" data-rs2="_kfp" aria-label="Pathway">${PS.map(p=>`<option value="${esc(p)}" ${p===fp?'selected':''}>${esc(p)} Pathway</option>`).join('')}</select><select id="kfn" data-rs2="_kfn" aria-label="Sequence">${(SEQ[fp]||[]).map((n,j)=>n?`<option value="${j}" ${String(S._kfn)===String(j)?'selected':''}>${j}: ${esc(n)}</option>`:'').join('')}</select><button data-act="kfadd">Add formula</button></div></div>`}
 function mystic(d){const D2=S.dv||{},q=+(D2.q||0),meth=D2.m||'cards',red=Math.min(3,(D2.sim?1:0)+(+D2.red||0)),up=(+D2.anti||0)+(D2.gn?2:0),dd=Math.min(10,Math.max(3,DIVQ[q][1]-red)+up);
  const at='Wisdom',ab=meth==='sleep'?'Mysticism':'Occult',pool=d.fin(at)+S.abil[ab];
  const R=S.rt||{},g=GAP[+R.gap||0],tg=RTGT[+R.tg||0],sc=SAC[+R.sac||0],stp=R.st||0,names=+R.nm||1,cost=g[4];
@@ -1427,6 +1434,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  // Item 180: cada entrada do Diário é privada; “Share with the table” manda uma cópia ao Diário da mesa da campanha
  if(act==='jrshare'){const x=(S.jr||[])[+ds.js];if(!x||!String(x.x||'').trim())return;parent.postMessage({bmSheet:1,jshare:{x:((x.t?x.t+'\n\n':'')+x.x).slice(0,2000),c:S.name||''}},'*');x.sh=Date.now();render();return}
+ if(act==='kfadd'){const p=$('#kfp').value,n=+$('#kfn').value;S.kf=S.kf||[];if(SEQ[p]&&!S.kf.some(x=>x.p===p&&x.n===n))S.kf.push({p,n});render();return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
  if(act==='svis'){S.svis=!S.svis;S.log.unshift(S.svis?'Spirit Vision on.':'Spirit Vision off.');render();return}
@@ -1706,10 +1714,10 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
 
 // ---------- portrait and icon ----------
 const PEN=320;let PE=null;
-function picUI(){const b=$('#avb');if(!b)return;b.classList.toggle('has',!!S.ico);
+function picUI(){const b=$('#avb');if(!b)return;const IC=(S.mcf&&S.icoM)||S.ico;b.classList.toggle('has',!!IC);b.classList.toggle('mfav',!!(S.mcf&&S.icoM));
  // item 148: retrato com moldura e o símbolo do Caminho no canto
  if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}
- const sv=S.ico&&_SYM&&_SYM[S.path];b.innerHTML=S.ico?`<img src="${S.ico}" alt="">${sv?`<span class="avsym" aria-hidden="true"><svg viewBox="${sv[0]}">${sv[1]}</svg></span>`:''}`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';
+ const sv=IC&&_SYM&&_SYM[S.path];b.innerHTML=IC?`<img src="${IC}" alt="">${sv?`<span class="avsym" aria-hidden="true"><svg viewBox="${sv[0]}">${sv[1]}</svg></span>`:''}`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';
  b.setAttribute('aria-label',S.ico?'Change the portrait':'Add a portrait');b.title=S.ico?'Change the portrait':'Add a portrait'}
 function peBase(){return Math.max(PEN/PE.img.naturalWidth,PEN/PE.img.naturalHeight)}
 function peClamp(){if(!PE.img)return;const s=peBase()*PE.z,w=PE.img.naturalWidth*s,h=PE.img.naturalHeight*s;const mx=(w-PEN)/2,my=(h-PEN)/2;PE.x=Math.max(-mx,Math.min(mx,PE.x));PE.y=Math.max(-my,Math.min(my,PE.y))}
@@ -1724,12 +1732,13 @@ function peOut(size,q){const c=document.createElement('canvas');c.width=c.height
  g.imageSmoothingQuality='high';g.drawImage(PE.img,size/2-w/2+PE.x*k,size/2-h/2+PE.y*k,w,h);let u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);return u}
 function peFull(){const im=PE.img,m=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*m);c.height=Math.round(im.naturalHeight*m);
  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.82);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.82);return u}
-function picOpen(){PE={img:null,x:0,y:0,z:1,p:new Map(),d0:0,z0:1};
- overlay(`<h2>Character portrait</h2><p class="sm">Choose an image, then frame the face inside the circle. The circle becomes the icon of this sheet.</p><p class="sm pecred">If the image is someone else's art, credit the artist in the sheet's notes.</p>
+// item 149: m = retrato da Forma de Criatura Mítica (S.picM, S.icoM), que entra no lugar do retrato enquanto a forma está ativa
+function picOpen(m){PE={img:null,x:0,y:0,z:1,p:new Map(),d0:0,z0:1,m:!!m};const P0=m?S.picM:S.pic;
+ overlay(`<h2>${m?'Mythical Creature Form portrait':'Character portrait'}</h2><p class="sm">Choose an image, then frame the face inside the circle. The circle becomes the icon of this sheet.</p><p class="sm pecred">If the image is someone else's art, credit the artist in the sheet's notes.</p>
  <div class="pe"><canvas id="pec" width="${PEN}" height="${PEN}" tabindex="0" role="img" aria-label="Portrait framing area"></canvas>
  <div class="pectl"><label for="pez">Zoom</label><input type="range" id="pez" min="1" max="5" step="0.01" value="1" disabled>
- <p class="sm" id="pem">${S.pic?'':'No image yet.'}</p>
- <div class="pebt"><button class="pri" data-pic="file">Choose image</button>${/[?&]embed=1/.test(location.search)?'<button data-pic="gal">Pick from the gallery</button>':''}<button data-pic="save" id="pesave" disabled>Save portrait</button>${S.pic?'<button data-pic="rm">Remove portrait</button>':''}<button data-act="close">Cancel</button></div>
+ <p class="sm" id="pem">${P0?'':'No image yet.'}</p>
+ <div class="pebt"><button class="pri" data-pic="file">Choose image</button>${/[?&]embed=1/.test(location.search)?'<button data-pic="gal">Pick from the gallery</button>':''}<button data-pic="save" id="pesave" disabled>Save portrait</button>${P0?'<button data-pic="rm">Remove portrait</button>':''}<button data-act="close">Cancel</button></div>
  <input type="file" id="pef" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div></div><div id="pegal" hidden></div>`);
  const c=$('#pec');
  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);PE.p.set(e.pointerId,[e.clientX,e.clientY]);if(PE.p.size===2){const [a,b]=[...PE.p.values()];PE.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);PE.z0=PE.z}});
@@ -1741,14 +1750,14 @@ function picOpen(){PE={img:null,x:0,y:0,z:1,p:new Map(),d0:0,z0:1};
  $('#pez').addEventListener('input',e=>{PE.z=+e.target.value;peDraw()});
  $('#pef').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const m=$('#pem');if(!/^image\//.test(f.type)){m.textContent='That file is not an image.';return}if(f.size>15*1048576){m.textContent='That image is too large. The limit is 15 MB.';return}
   const r=new FileReader();r.onload=()=>peLoad(r.result,null);r.readAsDataURL(f)});
- peDraw();if(S.pic)peLoad(S.pic,S.icp)}
+ peDraw();if(P0)peLoad(P0,m?S.icpM:S.icp)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(!b)return;const a=b.dataset.pic;
- if(a==='open')picOpen();
+ if(a==='open')picOpen(b.dataset.pm==='1');
  if(a==='file')$('#pef').click();
  if(a==='gal'){const g=$('#pegal');if(!g.hidden){g.hidden=true;return}g.hidden=false;if(!g.dataset.ok){g.innerHTML='<p class="sm">…</p>';fetch('img/gal/index.json').then(r=>r.json()).then(L=>{g.dataset.ok='1';g.innerHTML='<p class="sm">Official character art. Pick one, then frame it.</p><div class="pegrid">'+L.filter(x=>x.t==='c').map(x=>`<button data-pic="pick" data-k="${esc(x.k)}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img src="img/gal/${esc(x.k)}-200.webp" alt="" loading="lazy"></button>`).join('')+'</div>'}).catch(()=>{g.innerHTML='<p class="sm">The gallery could not be loaded.</p>'})}}
  if(a==='pick'){peLoad('img/gal/'+b.dataset.k+'-560.webp',{x:0,y:0,z:1,face:.19});$('#pegal').hidden=true;$('#pec').focus()}
- if(a==='rm'){S.pic='';S.ico='';S.icp=null;close();render()}
- if(a==='save'&&PE&&PE.img){peClamp();S.ico=peOut(160,.86);S.pic=peFull();S.icp={x:PE.x/PEN,y:PE.y/PEN,z:PE.z};close();render()}});
+ if(a==='rm'){if(PE&&PE.m){S.picM='';S.icoM='';S.icpM=null}else{S.pic='';S.ico='';S.icp=null}close();render()}
+ if(a==='save'&&PE&&PE.img){peClamp();const ic=peOut(160,.86),pc=peFull(),cp={x:PE.x/PEN,y:PE.y/PEN,z:PE.z};if(PE.m){S.icoM=ic;S.picM=pc;S.icpM=cp}else{S.ico=ic;S.pic=pc;S.icp=cp}close();render()}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 addEventListener('hashchange',render);
 // Atalhos 1 a 6 trocam de aba quando o foco não está num campo de texto ou número

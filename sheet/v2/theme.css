@@ -318,3 +318,6 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 .res.rbig{font-size:clamp(26px,5vw,34px);text-align:center;margin:10px 0 4px}
 .rdet{margin-top:4px}.rdet>summary{cursor:pointer;color:var(--soft);text-align:center;list-style-position:inside;min-height:32px;padding:6px 0}
 .rsym{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.3em;color:var(--gold)}.rsym svg{width:100%;height:100%;fill:currentColor}
+/* Item 149: retrato da Forma de Criatura Mítica */
+.mfpic{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}.mfprow{align-items:center;gap:8px}#avb.mfav{box-shadow:0 0 0 2px var(--gold)}
+.kfr{border-top:1px solid var(--line);padding:8px 0}.kfr .tag.kfok{border-color:var(--ok,#9fd1ae);color:var(--ok,#9fd1ae)}

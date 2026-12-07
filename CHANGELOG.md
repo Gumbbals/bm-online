@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v134 (2026-12-06)
+
+- Ficha: retrato da Forma de Criatura Mítica (`S.picM`, `S.icoM`) (149); fórmulas de poção conhecidas (`S.kf`, `kfCard`) (161).
+- `build/t_v152.py`.
+
 ## bm-v133 (2026-12-06)
 
 - Campanha de exemplo (`www/js/demo.js`) (855, 727); one-shot com personagens prontos (`www/js/osh.js`, campo `oneshot`, `members.<uid>.pg`) (608).
