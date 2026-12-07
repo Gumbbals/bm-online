@@ -17,7 +17,8 @@ export async function viewCampaigns(el,_,c){const s=t().camps;const inv=(_&&_[0]
   <form class="panel" id="fc"><h3>${esc(s.create)}</h3><label class="f">${esc(s.cname)}<input type="text" id="cn" maxlength="80" required></label><label class="f">${esc(s.cdesc)}<input type="text" id="cd" maxlength="300"></label><button class="btn" type="submit">${esc(s.create)}</button></form>
   <form class="panel" id="fj"><h3>${esc(s.join)}</h3><label class="f">${esc(s.code)}<input type="text" id="jc" maxlength="12" autocapitalize="characters" autocomplete="off" style="letter-spacing:.25em;text-transform:uppercase"></label><p class="err" id="je"></p><button class="btn ghost" type="submit">${esc(s.joinGo)}</button></form>
  </div>
- <div class="grid">${act.length?act.map(cardC).join(''):emptyState('camps')}</div>${arc.length?`<details class="arcd"><summary>${esc(AR().l(arc.length))}</summary><div class="grid">${arc.map(cardC).join('')}</div></details>`:''}`;
+ <div class="grid">${act.length?act.map(cardC).join(''):emptyState('camps')}</div>${arc.length?`<details class="arcd"><summary>${esc(AR().l(arc.length))}</summary><div class="grid">${arc.map(cardC).join('')}</div></details>`:''}${list.some(x=>x.demo)?'':`<p class="sm" style="margin-top:18px"><button type="button" class="link" id="cdemo">${esc(L==='pt'?'Criar uma campanha de exemplo para testar o painel do Mestre':'Create an example campaign to try the GM panel')}</button></p>`}`;
+ {const db=$('#cdemo',el);if(db)db.onclick=async()=>{db.disabled=true;try{const m=await import('./demo.js');location.hash='#/campanha/'+await m.demoCampaign(c.store)}catch(x){console.warn(x);toast(t().err);db.disabled=false}}}
  {let iv='';try{iv=sessionStorage.getItem('bm-inv')||''}catch(e){}if(iv){$('#jc',el).value=iv;try{sessionStorage.removeItem('bm-inv')}catch(e){}setTimeout(()=>{if(el.isConnected)$('#fj',el).requestSubmit()},50)}}
  $('#fc',el).onsubmit=async e=>{e.preventDefault();const n=$('#cn',el).value.trim();if(!n)return;const b=e.submitter;if(b)b.disabled=true;
   try{const id=await c.store.createCampaign(n,$('#cd',el).value.trim());dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'camp'}}));location.hash='#/campanha/'+id}catch(x){console.error(x);toast(t().sheet.err);if(b)b.disabled=false}};
@@ -82,7 +83,7 @@ export function campNote(C,me){if(!C)return '';const n=(C.notice||'').trim(),l=o
  return `<div class="notice cnote">${nx?`<span>${nx}</span>`:''}${n?`<span><b>${esc(CN().from)}:</b> ${esc(n)}</span>`:''}${l?` <a class="btn ghost sm" href="${esc(l)}" target="_blank" rel="noopener">${esc(CN().open)}</a>`:''}</div>`+lv}
 export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=t().camps;if(!gate(el,c))return;const u=c.store.user();
  el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
- let C=null,first=true,sheets=[],rolls=[],older=[],olderMore=false,mySheets=null,SE=null,fresh=new Set();
+ let OS=null,C=null,first=true,sheets=[],rolls=[],older=[],olderMore=false,mySheets=null,SE=null,fresh=new Set();
  const gm=()=>C&&C.gm===u.uid;
  const unC=c.store.watchCampaign(id,x=>{C=x;rememberNext(id,C);if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();rqRes();members();cards();wiki();if(ATT)ATT.redraw()}},
   e=>{console.warn(e);el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`});
@@ -91,7 +92,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   el.innerHTML=`<div class="head"><div><a class="btn ghost sm" href="#/campanhas">← ${esc(sc.title)}</a><div class="kick" style="margin-top:14px" id="role"></div><h1 id="cn"></h1><p class="sub" id="cd"></p></div><div class="row" style="align-items:flex-end"><a class="btn ghost sm help" href="#/guia/mestre" aria-label="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}" title="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}">?</a><div id="codebox"></div>${sess.button()}</div></div>
   <div id="cnote"></div>
   <div class="side"><div>
-   ${gm()?`<div class="row cardh"><h2 style="margin:0 auto 0 0">${esc(s.sheets)}</h2><input type="search" id="cq" placeholder="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}" aria-label="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}"><button class="btn ghost sm" type="button" id="ccmp" aria-pressed="false">${esc(L==='pt'?'Compacto':'Compact')}</button></div><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
+   ${gm()?`<div class="row cardh"><h2 style="margin:0 auto 0 0">${esc(s.sheets)}</h2><input type="search" id="cq" placeholder="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}" aria-label="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}"><button class="btn ghost sm" type="button" id="ccmp" aria-pressed="false">${esc(L==='pt'?'Compacto':'Compact')}</button></div><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div><div id="osh"></div></div>`}
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
    <div class="panel wiki" style="margin-top:22px" id="wiki"></div><div class="panel" style="margin-top:22px" id="tjr"></div>
    <div class="panel" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.feed)}</h3><span class="row" style="gap:6px"><button class="btn ghost sm" type="button" id="pnew" aria-expanded="false">${esc(PL().b)}</button><button class="btn ghost sm" type="button" id="flog">${esc(L==='pt'?'Copiar para o Discord':'Copy for Discord')}</button></span></div>
@@ -112,9 +113,11 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   pf.onsubmit=async e=>{e.preventDefault();const q=$('#pq',el).value.trim(),o=$('#po',el).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!q||o.length<2){$('#pst',el).textContent=PL().bad;return}
    try{await c.store.addPoll(id,q,o);$('#pq',el).value='';$('#po',el).value='';$('#pst',el).textContent='';pf.hidden=true;pb.setAttribute('aria-expanded','false')}catch(x){console.warn(x);$('#pst',el).textContent=t().sheet.err}}}}
   {const beat=()=>{if(document.hidden||!C)return;c.store.updateCampaign(id,gm()?{gmOn:Date.now()}:{['members.'+u.uid+'.on']:Date.now()}).catch(()=>{})};beat();const iv=setInterval(beat,12e4),iv2=setInterval(()=>{if(C)members()},6e4);c.addClean(()=>{clearInterval(iv);clearInterval(iv2)})}
+  if(!gm())import('./osh.js').then(m=>{OS=m.mount($('#osh',el),{id,c,C:()=>C})}).catch(e=>console.warn(e));
   import('./tjr.js').then(m=>{const un=m.mount($('#tjr',el),{id,c,gm});if(un)c.addClean(un)}).catch(e=>console.warn(e));
   if(gm())import('./inv.js').then(m=>{const un=m.mount($('#invbox',el),{id,c,C:()=>C});if(un)c.addClean(un)}).catch(e=>console.warn(e));
   if(gm())import('./rec.js').then(m=>m.gmPanel($('#recbox',el),{id,C,store:c.store})).catch(e=>console.warn(e));
+  if(OS)OS.render();
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getPNotes(id).then(m=>{PN=m||{};cards()}).catch(e=>console.warn(e));

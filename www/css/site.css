@@ -740,3 +740,5 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 /* Itens 605 e 606: convite e pedidos de entrada */
 .ivr{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ivr li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);padding-top:8px}
 .ivcf{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;margin:12px 0 0;min-width:0}.ivcf legend{padding:0 6px;font-weight:600}.ivp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin-top:6px}
+/* Item 608: personagens prontos do one-shot */
+.osl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.osl li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:10px}.osl li>div{min-width:0;flex:1 1 220px}
