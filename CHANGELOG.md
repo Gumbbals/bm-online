@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v144 (2026-12-07)
+
+- Treino de regras: tutorial interativo de um teste (`tut` em `quiz.js`) (951).
+- `build/t_v160.py`.
+
 ## bm-v143 (2026-12-07)
 
 - Preferências da conta em qualquer aparelho (`www/js/prefs.js`, `getPrefs`/`setPrefs`) (752); compêndio avisa texto ainda sem tradução (782); trilha de leitura por papel (958).

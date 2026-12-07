@@ -309,6 +309,7 @@ put('Feito (bm-v142)',[205],'Painel do Mestre: “Imprimir todas” abre #/impri
 put('Feito (bm-v143)',[752],'Preferências da conta valem em qualquer aparelho (www/js/prefs.js, users/{uid}/meta/prefs, que a regra já restringe ao dono): idioma, tema, som, nomes em inglês, dicas, marca d’água, detalhes da rolagem, vibração e conteúdo avançado. Ao entrar, o lado mais recente ganha; depois, cada mudança sobe sozinha, sem gravar se nada mudou. build/t_v159.py.')
 put('Feito (bm-v143)',[782],'Compêndio: habilidade sem texto no idioma da pessoa mostra o texto do outro idioma com o selo “Ainda sem tradução” (e lang certo para leitores de tela); hoje todas as 2.085 têm os dois idiomas, e o teste simula a falta.')
 put('Feito (bm-v143)',[958],'Compêndio → Livros: “Por onde começar a ler”, com trilhas para Jogador, Mestre e quem cria homebrew, ligando direto aos capítulos do Livro de Regras e aos Volumes III e IV que já estão no site.')
+put('Feito (bm-v144)',[951],'Treino de regras abre com “Seu primeiro teste, passo a passo”: monta a parada (Atributo + Habilidade), escolhe a dificuldade com o nome de cada faixa e rola; cada dado vem explicado (sucesso, 10 vale dois, 1 anula, não alcançou) e o resultado usa as mesmas contas da ficha, com a Falha Catastrófica (Livro de Regras, cap. 2). build/t_v160.py.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
