@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 53,
+  "pass": 80,
   "fail": 0
  },
  "suites": [
@@ -29,16 +29,22 @@
    "s": 10
   },
   {
-   "suite": "cor por jogador",
-   "pass": 3,
+   "suite": "dicas da criação",
+   "pass": 7,
    "fail": 0,
-   "s": 8
+   "s": 18
+  },
+  {
+   "suite": "desfazer, revisão e sem conexão",
+   "pass": 19,
+   "fail": 0,
+   "s": 32
   },
   {
    "suite": "nuvem fora do ar",
-   "pass": 16,
+   "pass": 20,
    "fail": 0,
-   "s": 38
+   "s": 46
   }
  ],
  "falhas": []

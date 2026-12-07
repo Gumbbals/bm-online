@@ -44,3 +44,24 @@ with sync_playwright() as p:
     ok(len(bx)==2 and bx[1]>bx[0]+300,T+' no computador, uma ao lado da outra',bx)
     c.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# Item 205: imprimir várias fichas da campanha de uma vez
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt')")
+  def login(uid,name,where='#/fichas'):
+    pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.setItem('FAKEAUTH',JSON.stringify({{uid:'{uid}',displayName:'{name}',email:'{uid}@t'}}))")
+    pg.goto(B+'index.html'+where);pg.wait_for_timeout(900)
+  login('u_gm','Mestre')
+  r=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Mesa','');const cs=await s.myCampaigns();return {id,code:cs.find(x=>x.id===id).code}})()")
+  for uid,nm in (('u_p1','Lane'),('u_p2','Liam')):
+    login(uid,nm);pg.evaluate(f"""(async()=>{{const s=await import('/js/store.js');const sid=await s.createSheet({{name:'{nm}',seq:9}},{{sv:2,name:'{nm}',path:'Moon',tier:'Low Sequence'}},'cloud');const cid=await s.joinCampaign('{r['code']}');const cs=await s.myCampaigns();await s.attachSheet(sid,cs.find(x=>x.id===cid))}})()""")
+  login('u_gm','Mestre','#/campanha/'+r['id']);pg.wait_for_selector('#prtall:not([hidden])',timeout=15000)
+  pg.click('#prtall');pg.wait_for_selector('#prgo:not([disabled])',timeout=20000);pg.wait_for_timeout(1500)
+  hs=pg.evaluate("[...document.querySelectorAll('.prl iframe.frame')].map(f=>f.getBoundingClientRect().height)")
+  ok(len(hs)==2 and min(hs)>600,'Imprimir todas abre as fichas na aba de impressão, cada uma com a altura inteira (205)',hs)
+  ok(pg.frame_locator('.prl iframe.frame').first.locator('header').first.is_hidden(),'sem o cabeçalho da ficha dentro da impressão')
+  pg.emulate_media(media='print');pg.wait_for_timeout(300)
+  ok(pg.locator('header.top').is_hidden() and pg.locator('#prgo').is_hidden(),'na impressão, só as fichas (sem o topo do site nem o botão)')
+  ok(not errs,'sem erros',errs[:2]);b.close()

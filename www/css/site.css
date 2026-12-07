@@ -759,3 +759,6 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 .cdown{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;padding:8px max(16px,env(safe-area-inset-left,0px));background:rgba(var(--bm-bad-rgb),.16);border-bottom:1px solid rgba(var(--bm-bad-rgb),.5);font-size:var(--bm-fs-sm);text-align:center}.cdown .x{background:none;border:0;color:inherit;font-size:20px;min-height:32px;cursor:pointer}
 /* Item 215: fichas lado a lado */
 .sbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}.sbsc{min-width:0}.sbh{font-size:var(--bm-fs-lg);margin:0 0 8px}.cmpk{display:inline-flex;gap:6px;align-items:center;margin-top:6px}
+/* Item 205: várias fichas para imprimir */
+.prl{display:grid;gap:18px}.prs{min-width:0}.prs .frame{width:100%}
+@media print{body:has(.prl) header.top,body:has(.prl) .foot,body:has(.prl) .crumb,body:has(.prl) #crumb,body:has(.prl) .bnav,body:has(.prl) .noprint,body:has(.prl) #toast{display:none!important}.prs{break-after:page;page-break-after:always}.prs:last-child{break-after:auto}.prl .frame{border:0}}

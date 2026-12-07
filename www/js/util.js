@@ -137,7 +137,7 @@ export function devName(){const u=navigator.userAgent||'';const b=/Edg\//.test(u
 export const fmtDate=ms=>{if(!ms)return '';try{return new Date(ms).toLocaleString(L==='pt'?'pt-BR':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
 
 // Ficha incorporada (iframe com ponte postMessage)
-export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,onRoll,onReady,onShare,onGiveItem}){
+export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,onRoll,onReady,onShare,onGiveItem,autoH=false}){
  try{localStorage.setItem('bm-sheet-lang',L)}catch(e){}
  box.innerHTML=`<div class="framewrap"><div class="frameload"><span class="spin"></span></div><iframe class="frame${wiz?' wiz':''}" title="Beyonder sheet" src="ficha.html?embed=1"></iframe></div>`;
  const f=box.querySelector('iframe');let alive=true,ready=false;const q=[];
@@ -145,14 +145,14 @@ export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,on
  const post=m=>{try{f.contentWindow.postMessage(m,'*')}catch(e){}};
  const send=m=>{if(m&&m.bmFocus!==undefined){focus=m.bmFocus}if(!ready){if(m&&m.bmFocus===undefined)q.push(m);return}post(m)};
  const h=e=>{if(!alive||e.source!==f.contentWindow)return;const m=e.data;if(!m||!m.bmSheet)return;
-  if(m.ready){ready=true;post({bmLang:L});post({bmLoad:data||{},focus,wiz,tab});q.splice(0).forEach(post)}
+  if(m.ready){ready=true;post({bmLang:L});post({bmLoad:data||{},focus,wiz,tab,autoH});q.splice(0).forEach(post)}
   if(m.undone===false)toast(t().wiz.noUndo);
   if(m.loaded){box.querySelector('.frameload')?.remove();if(onReady)onReady(m.info)}
   if(m.state&&onState)onState(m.state,m.info);
   if(m.roll&&onRoll)onRoll(m.roll,m.char);
   if(m.jshare&&onShare)onShare(m.jshare);
   if(m.giveItem&&onGiveItem)onGiveItem(m.giveItem);
-  if(m.h&&wiz){f.style.height=m.h+'px'}};
+  if(m.h&&(wiz||autoH)){f.style.height=m.h+'px'}};
  addEventListener('message',h);
  return {frame:f,send,destroy(){alive=false;removeEventListener('message',h)}};
 }

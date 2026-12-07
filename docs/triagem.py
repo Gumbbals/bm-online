@@ -305,6 +305,7 @@ put('Feito (bm-v140)',[93],'Ficha, “Múltiplos caminhos”: aviso com o custo 
 put('Feito (bm-v140)',[107],'Criação guiada: o primeiro uso de cada termo do Glossário essencial do Livro de Regras (Sequência, Atuação, Digestão, Efeito Beyonder, Autoridade, Artefato Selado etc.) vira um termo sublinhado que abre a definição do próprio livro, com a fonte; Esc fecha (www/js/gls.js).')
 put('Feito (bm-v141)',[851],'Quando a gravação de uma ficha falha com a internet ligada (nuvem do Firebase fora do ar), aparece uma linha no topo dizendo que nada se perde e que a ficha sobe sozinha; ela some na primeira gravação que der certo. build/t_v158.py.')
 put('Feito (bm-v141)',[215],'Painel do Mestre: caixa “Comparar” em cada ficha da campanha; com duas marcadas, “Abrir lado a lado” abre #/lado/a/b com as duas fichas, uma ao lado da outra no computador e uma embaixo da outra no celular, só leitura (nada é salvo).')
+put('Feito (bm-v142)',[205],'Painel do Mestre: “Imprimir todas” abre #/imprimir com as fichas da campanha (até 12) na aba de impressão, cada uma com a altura inteira e sem o cabeçalho; o botão Imprimir só libera quando todas carregaram e sai uma ficha por página, sem o topo do site. build/t_v158.py.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

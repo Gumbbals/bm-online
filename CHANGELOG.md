@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v142 (2026-12-07)
+
+- Imprimir várias fichas da campanha (`www/js/prt.js`, rota `#/imprimir`, modo `autoH` da ficha embutida) (205).
+
 ## bm-v141 (2026-12-07)
 
 - Linha de aviso quando a nuvem não responde com a internet ligada (`bm-cloud-down` e `bm-cloud-up`, `#cdown`) (851).
