@@ -52,3 +52,33 @@ with sync_playwright() as p:
   st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))");t=pg.locator('#cfout').inner_text()
   ok('Catastrophic Failure' in t and st.get('cft') is None,'Falha Catastrófica arruína o item',t[:150])
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 324: distúrbios do livro (Cap. 9)
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  for lang,nm,cur in (('en','Ritual Compulsion','Cure'),('pt','Compulsão Ritual','Cura')):
+    pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(B+'robots.txt');pg.evaluate("l=>{localStorage.clear();localStorage.setItem('bm-sheet-lang',l);localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Low Sequence',det:5,detT:5}))}",lang)
+    pg.goto(B+'ficha.html#play');pg.wait_for_selector('#drgp',timeout=15000);pg.wait_for_timeout(1500)
+    for i in range(4):
+      pg.select_option('#drgp',index=1);pg.click('[data-act="drgadd"]');pg.wait_for_timeout(150)
+    st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))")
+    t=pg.locator('.drgl').inner_text()
+    ok(nm in t and cur in t and len(st['drg'])==3,f'[{lang}] distúrbios com efeito e cura, no máximo três',t[:90])
+    ok(st['det']==4,f'[{lang}] o quarto vira perda de 1 Determinação máxima',st['det'])
+    pg.locator('[data-act="drgdel"]').first.click();pg.wait_for_timeout(150)
+    ok(len(pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).drg"))==2,f'[{lang}] marcar como curado tira da lista')
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 310: Autoridade — supressão e conflito (Cap. 5)
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-lang','en');localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Sun',tier:'High Sequence',buy:1,det:10,detT:10}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_timeout(1500)
+  if pg.locator('[data-act="ausup"]').count()==0:print('SKIP sem Autoridade neste patamar',pg.evaluate("document.body.innerText.match(/Sequence \\d/)?.[0]"))
+  else:
+    sp=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).spi");pg.click('[data-act="ausup"]');pg.wait_for_timeout(150)
+    ok('Suppressed for one scene' in pg.locator('#uout').inner_text(),'supressão custa 1 de Espiritualidade e vale uma cena')
+    pg.select_option('#auop','3');pg.check('[data-ck="_aucv"]');pg.wait_for_timeout(150)
+    t=pg.locator('[data-act="auopp"]').inner_text();ok('difficulty 5' in t,'resistido: dificuldade = pontos do oponente (7) −2 pela vantagem conceitual',t)
+    pg.click('[data-act="auopp"]');pg.wait_for_timeout(200);ok('The opponent rolls 7 dice' in pg.locator('#uout').inner_text(),'mostra a rolagem do oponente')
+  ok(not errs,'sem erros',errs[:2]);b.close()

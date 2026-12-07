@@ -1,15 +1,9 @@
 {
  "total": {
-  "pass": 106,
+  "pass": 80,
   "fail": 0
  },
  "suites": [
-  {
-   "suite": "usos e cargas",
-   "pass": 10,
-   "fail": 0,
-   "s": 5
-  },
   {
    "suite": "acessibilidade",
    "pass": 19,
@@ -17,10 +11,16 @@
    "s": 11
   },
   {
-   "suite": "impressão 9 pt",
-   "pass": 1,
+   "suite": "diário, conta e Perda de Controle",
+   "pass": 17,
    "fail": 0,
-   "s": 3
+   "s": 17
+  },
+  {
+   "suite": "motivo da descida",
+   "pass": 7,
+   "fail": 0,
+   "s": 6
   },
   {
    "suite": "não regredir",
@@ -29,40 +29,22 @@
    "s": 12
   },
   {
-   "suite": "arma e item guardado",
-   "pass": 5,
+   "suite": "impressão 9 pt",
+   "pass": 1,
    "fail": 0,
    "s": 3
-  },
-  {
-   "suite": "dados Míticos e nome em inglês",
-   "pass": 10,
-   "fail": 0,
-   "s": 8
   },
   {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
-   "s": 10
-  },
-  {
-   "suite": "cobertura, mira e ações",
-   "pass": 14,
-   "fail": 0,
-   "s": 7
+   "s": 9
   },
   {
    "suite": "Forma Mítica e fabricação",
-   "pass": 11,
-   "fail": 0,
-   "s": 10
-  },
-  {
-   "suite": "conjunções, olhar e vantagem",
    "pass": 22,
    "fail": 0,
-   "s": 22
+   "s": 18
   }
  ],
  "falhas": []

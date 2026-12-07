@@ -231,6 +231,8 @@ put('Feito (bm-v101)',[340],'Sequências Vantajosas no rolador (Livro de Regras,
 put('Feito (bm-v101)',[266],'Descansos registram no histórico o que curaram por tipo de dano (Contundente, Fatal, Agravado) e a duração do descanso de um adulto (Livro de Regras, Cap. 2) (t_v136.py).')
 put('Feito (bm-v102)',[307,342],'Forma de Criatura Mítica (Livro de Regras, Cap. 5): as duas Habilidades-assinatura de cada perfil ganham −1 de dificuldade nas Formas Incompletas e −2 da Completa em diante; com o Atributo em 10, os Dados Míticos explodem (Transbordo), só no primeiro Atributo do perfil na Sequência 3 e em todos da 2 em diante (t_v137.py).')
 put('Feito (bm-v102)',[312,156],'Cartão “Fabricar um item místico” (Livro de Regras, Cap. 7): categoria com dificuldade, alvo e custo da tabela, Espiritualidade paga em parcelas de até metade da reserva por teste, Falha Catastrófica devolve dano Fatal; o item pronto vai ao inventário com usos e a Espiritualidade investida (t_v137.py).')
+put('Feito (bm-v103)',[324],'Distúrbios do Livro de Regras (Cap. 9) na aba Jogo: escolhidos da lista, cada um com efeito e cura no idioma da ficha; no máximo três, o quarto vira 1 ponto permanente de perda de Determinação máxima; “Curado” tira da lista; notas livres continuam (t_v137.py).')
+put('Feito (bm-v103)',[310],'Autoridades (Livro de Regras, Cap. 5): supressão de alvo do próprio Caminho de Sequência igual ou mais fraca (falha por definição, 1 de Espiritualidade, uma cena) e teste resistido de Pontos de Sequência contra outra Autoridade, com −2 pela vantagem conceitual direta (t_v137.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

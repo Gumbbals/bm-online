@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v103 (2026-12-06)
+
+- Distúrbios do livro com efeito e cura (`DRG`, EN e PT dos dois Livros de Regras) (324).
+- Autoridade: supressão e conflito de Autoridades (310).
+- Ficha com patamar desconhecido volta para Sequência Baixa em vez de quebrar.
+
 ## bm-v102 (2026-12-06)
 
 - Forma Mítica: Proficiência Mítica nas Habilidades-assinatura (`MYS`) e Transbordo com dados que explodem (307, 342).
