@@ -22,17 +22,17 @@ function block(b,i,chn){
  if(b.k==='table'){const d6=/^d6$/i.test(String(b.r[0][0]).replace(/\*/g,'').trim());
   return `<div class="tw" tabindex="0" role="region"><table class="t lt"><thead><tr>${b.r[0].map(h=>`<th scope="col">${inl(h.replace(/\*\*/g,''))}</th>`).join('')}</tr></thead><tbody>${b.r.slice(1).map(r=>`<tr>${r.map((c,j)=>j===0?`<th scope="row">${inl(c)}</th>`:`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${d6?`<p><button type="button" class="btn ghost sm" data-d6="${i}">${esc(S().roll)}</button> <span class="sm" aria-live="polite" data-d6o="${i}"></span></p>`:''}`}
  return ''}
-export async function view(box,arg,c,arg2){const s=S(),lg=PT()?'pt':'en';
- let idx;try{idx=IDX[lg]||(IDX[lg]=await get('i'+lg,`data/rb/${lg}-idx.json`))}catch(e){console.warn(e);box.innerHTML=`<p class="notice bad">${esc(s.err)}</p>`;return}
+export async function view(box,arg,c,arg2,book='rb'){const s=S(),lg=PT()?'pt':'en',R=book==='v3'?'vol3':'regras',src=book==='v3'?'Volume III':s.src;
+ let idx;try{idx=IDX[book+lg]||(IDX[book+lg]=await get(book+'i'+lg,`data/${book}/${lg}-idx.json`))}catch(e){console.warn(e);box.innerHTML=`<p class="notice bad">${esc(s.err)}</p>`;return}
  const ix=Math.max(0,Math.min(idx.length-1,arg!==undefined&&arg!==''?+arg||0:1));let C;
- try{C=await get(lg+ix,`data/rb/${lg}-${ix}.json`)}catch(e){console.warn(e);box.innerHTML=`<p class="notice bad">${esc(s.err)}</p>`;return}
- const chn=(C.t.match(/^((CHAPTER|CAPÍTULO|APPENDIX|APÊNDICE)\s+[0-9A-Z]+)/i)||[])[1]||C.t;const kick=`${s.src} · ${chn.replace(/^CHAPTER/i,PT()?'Cap.':'Ch.').replace(/^CAPÍTULO/i,'Cap.')}`;
- box.innerHTML=`<div class="npw"><nav class="nptoc" aria-label="${esc(s.toc)}"><h3>${esc(s.toc)}</h3><ol>${idx.map((x,i)=>`<li><a href="#/compendio/regras/${i}" ${i===ix?'aria-current="page"':''}>${esc(x.t)}</a></li>`).join('')}</ol></nav>
+ try{C=await get(book+lg+ix,`data/${book}/${lg}-${ix}.json`)}catch(e){console.warn(e);box.innerHTML=`<p class="notice bad">${esc(s.err)}</p>`;return}
+ const chn=(C.t.match(/^((CHAPTER|CAPÍTULO|APPENDIX|APÊNDICE)\s+[0-9A-Z]+)/i)||[])[1]||C.t;const kick=`${src} · ${chn.replace(/^CHAPTER/i,PT()?'Cap.':'Ch.').replace(/^CAPÍTULO/i,'Cap.')}`;
+ box.innerHTML=`<div class="npw"><nav class="nptoc" aria-label="${esc(s.toc)}"><h3>${esc(s.toc)}</h3><ol>${idx.map((x,i)=>`<li><a href="#/compendio/${R}/${i}" ${i===ix?'aria-current="page"':''}>${esc(x.t)}</a></li>`).join('')}</ol></nav>
   <article class="prose npc rbc"><p class="kick">${esc(kick)}</p><h2>${esc(C.t)}</h2>
-  ${idx[ix].h.length?`<details class="rbin" open><summary>${esc(s.inch)}</summary><ol>${idx[ix].h.map(h=>`<li><a href="#/compendio/regras/${ix}/s-${slug(h)}">${esc(h.replace(/\*/g,''))}</a></li>`).join('')}</ol></details>`:''}
+  ${idx[ix].h.length?`<details class="rbin" open><summary>${esc(s.inch)}</summary><ol>${idx[ix].h.map(h=>`<li><a href="#/compendio/${R}/${ix}/s-${slug(h)}">${esc(h.replace(/\*/g,''))}</a></li>`).join('')}</ol></details>`:''}
   <input type="search" class="rbq" placeholder="${esc(s.q)}" aria-label="${esc(s.q)}"><p class="sm muted rbn" aria-live="polite"></p>
   <div class="rbb">${C.b.map((b,i)=>block(b,i,kick)).join('')}</div>
-  <p class="row" style="justify-content:space-between;margin-top:24px">${ix>0?`<a href="#/compendio/regras/${ix-1}">← ${esc(idx[ix-1].t)}</a>`:'<span></span>'}${ix<idx.length-1?`<a href="#/compendio/regras/${ix+1}">${esc(idx[ix+1].t)} →</a>`:''}</p></article></div>`;
+  <p class="row" style="justify-content:space-between;margin-top:24px">${ix>0?`<a href="#/compendio/${R}/${ix-1}">← ${esc(idx[ix-1].t)}</a>`:'<span></span>'}${ix<idx.length-1?`<a href="#/compendio/${R}/${ix+1}">${esc(idx[ix+1].t)} →</a>`:''}</p></article></div>`;
  if(arg2){const t=box.querySelector('#'+CSS.escape(arg2));if(t){t.scrollIntoView({block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}
  const q=box.querySelector('.rbq'),nn=box.querySelector('.rbn');let tm;
  q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let n=0;
@@ -40,6 +40,6 @@ export async function view(box,arg,c,arg2){const s=S(),lg=PT()?'pt':'en';
   nn.textContent=w?(n?s.hits(n):s.none):''},180)});
  if(box.dataset.rbl)return;box.dataset.rbl='1';
  box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rbl){const m=location.hash.match(/^#\/compendio\/regras\/(\d+)/);const u=location.href.split('#')[0]+`#/compendio/regras/${m?m[1]:ix}/${b.dataset.rbl}`;if(await copy(u))toast(S().copied);return}
+  if(b.dataset.rbl){const m=location.hash.match(/^#\/compendio\/(?:regras|vol3)\/(\d+)/);const u=location.href.split('#')[0]+`#/compendio/${R}/${m?m[1]:ix}/${b.dataset.rbl}`;if(await copy(u))toast(S().copied);return}
   if(b.dataset.d6!==undefined){const a=new Uint32Array(1);crypto.getRandomValues(a);const n=1+a[0]%6;const o=box.querySelector(`[data-d6o="${b.dataset.d6}"]`);if(o)o.textContent=S().rolled(n);
    const tb=b.closest('p').previousElementSibling;if(tb)tb.querySelectorAll('tbody tr').forEach((r,i)=>r.classList.toggle('hitr',i===n-1))}})}

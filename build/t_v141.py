@@ -33,3 +33,32 @@ with sync_playwright() as p:
   ok(link.count()>=1,'leva à seção certa do capítulo 6',link.count())
   if link.count():link.first.click();pg.wait_for_timeout(1500);ok(pg.evaluate("document.activeElement&&document.activeElement.id")=='s-lei-da-convergencia','abre a seção com foco')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# Volume III: capítulos de regras (criação, uso e contenção)
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  for lang in ('pt','en'):
+    pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','{lang}')")
+    pg.goto(B+'index.html#/compendio/vol3/4');pg.wait_for_selector('.rbc h2',timeout=20000)
+    h=pg.locator('.rbc h2').inner_text();ok(('CREATING' in h) if lang=='en' else ('CRIAÇÃO' in h),f'[{lang}] capítulo 2 do Volume III (criação)',h)
+    ok(pg.locator('.rbc .kick').text_content().startswith('Volume III'),f'[{lang}] selo do Volume III')
+    ok(pg.locator('.nptoc li').count()==7,f'[{lang}] só os capítulos de regras (o catálogo fica na aba Artefatos)')
+    pg.close()
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 526, 527: criar Artefato Selado com as regras do Volume III
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('bm-site-sheets',JSON.stringify({Lg:{name:'Audrey',path:'Visionary',seq:9,tier:'Low Sequence',sum:{},data:{name:'Audrey'},v:1,rev:0,created:Date.now(),updated:Date.now()}}))")
+  pg.goto(B+'index.html#/compendio/gerador');pg.wait_for_selector('#gcr',timeout=15000);pg.click('#gcr summary')
+  pg.select_option('#gcq','5');pg.wait_for_timeout(200)
+  ok(pg.locator('#gr [aria-pressed="true"]').inner_text()=='2','Característica de Sequência 5: Grau 2')
+  pg.select_option('#gorg','s');pg.select_option('#gsq','8');pg.wait_for_timeout(200)
+  t=pg.locator('#gband').inner_text();ok('Armadilha' in t,'selador 3 Sequências atrás: Armadilha',t)
+  ok(pg.locator('#art').inner_text().count('+')>=1,'Armadilha: dois Defeitos')
+  pg.check('#gpar');pg.wait_for_timeout(200);ok('Suja' in pg.locator('#gband').inner_text(),'Paragon conta uma faixa mais limpa')
+  pg.select_option('#gsq','2');pg.uncheck('#gpar');pg.wait_for_timeout(200);ok('Limpa' in pg.locator('#gband').inner_text(),'selador 3+ à frente: Limpa')
+  pg.fill('#gnm','Relógio de Bolso');pg.fill('#geff','Para o tempo por um segundo');pg.click('#gadd');pg.wait_for_selector('#gpick');pg.select_option('#gpick','Lg');pg.wait_for_timeout(800)
+  a=pg.evaluate("JSON.parse(localStorage.getItem('bm-site-sheets')).Lg.data.art")
+  ok(a and a[-1]['n']=='Relógio de Bolso' and a[-1]['g']==2 and a[-1]['q']==5 and a[-1]['f'] and a[-1]['p'],'vai para o cartão de Artefatos da ficha com Grau, Defeito e Protocolo',a[-1:] if a else a)
+  ok(not errs,'sem erros',errs[:2]);b.close()

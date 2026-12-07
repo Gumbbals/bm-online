@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 56,
+  "pass": 80,
   "fail": 0
  },
  "suites": [
@@ -11,8 +11,8 @@
    "s": 11
   },
   {
-   "suite": "campanha",
-   "pass": 7,
+   "suite": "não regredir",
+   "pass": 9,
    "fail": 0,
    "s": 13
   },
@@ -23,10 +23,10 @@
    "s": 3
   },
   {
-   "suite": "não regredir",
+   "suite": "nomes de NPC",
    "pass": 9,
    "fail": 0,
-   "s": 12
+   "s": 5
   },
   {
    "suite": "títulos e origem",
@@ -35,14 +35,8 @@
    "s": 10
   },
   {
-   "suite": "campanhas recrutando",
-   "pass": 8,
-   "fail": 0,
-   "s": 8
-  },
-  {
-   "suite": "dicas da criação",
-   "pass": 7,
+   "suite": "Livro de Regras",
+   "pass": 37,
    "fail": 0,
    "s": 18
   }

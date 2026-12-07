@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v124 (2026-12-06)
+
+- Compêndio: Volume III, capítulos de regras (`www/data/v3/`, aba `vol3`, `build/rb_to_site.py ... v3`).
+- Gerador: criar Artefato Selado com Grau e Limpeza da Selagem do Volume III, e mandar para a ficha (526, 527).
+
 ## bm-v123 (2026-12-06)
 
 - Campanhas recrutando: vitrine pública (`www/js/rec.js`, rota `#/recrutamento`, coleção `recruit/{c}`) com painel do Mestre (611, 716, 717, 835, 944).

@@ -267,6 +267,7 @@ put('Feito (bm-v122)',[224],'Campanha: o Mestre valida cada ficha com um botão;
 put('Feito (bm-v123)',[611,944],'Página pública “Campanhas recrutando” (#/recrutamento, link no rodapé): o Mestre publica a campanha com idioma, horário, vagas e link do Discord, e tira quando quiser; filtro por idioma (t_v143.py, regras recruit/{c} com teste).')
 put('Feito (bm-v123)',[716,717],'Recrutamento por vagas com os Caminhos que faltam no grupo e a Sequência máxima de entrada dos personagens novos (t_v143.py).')
 put('Feito (bm-v123)',[835],'Cada campanha da vitrine pública tem “Relatar abuso”, que abre o relato de problemas do site (t_v143.py).')
+put('Feito (bm-v124)',[526,527],'Compêndio, Gerador de Artefato: “Criar um Artefato Selado” com as regras do Volume III, Cap. 2: origem (fusão natural ou selagem), Grau pela Sequência da Característica, Limpeza da Selagem pela distância até o selador (Limpa, Padrão, Suja, Armadilha; Paragon uma faixa acima) mudando Defeitos e cláusulas e avisando quando o Defeito fica forte demais; nome, Efeito Principal e “Adicionar a uma ficha” (t_v141.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
