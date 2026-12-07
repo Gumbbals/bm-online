@@ -75,7 +75,8 @@ async function version(el){const s=T();let v='?',sz='?';
  const loc=(()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith('bm')).reduce((t,k)=>t+(localStorage.getItem(k)||'').length,0)}catch(e){return 0}})();
  el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${esc(s.vT)}</h1>
   <table class="t lt"><tbody><tr><th scope="row">${esc(s.vV)}</th><td><code>${esc(v)}</code></td></tr><tr><th scope="row">${esc(s.vC)}</th><td>${esc(sz)}</td></tr><tr><th scope="row">${esc(s.vL)}</th><td>${esc((loc/1024).toFixed(0))} KB</td></tr><tr><th scope="row">${esc(s.vN)}</th><td>${navigator.onLine?esc(s.on):esc(s.off)}</td></tr></tbody></table>
-  <p><a class="btn ghost" href="#/novidades">${esc(s.eNews)}</a> <a class="btn ghost" href="#/erratas">${esc(s.eT)}</a></p></article>`}
+  <p><a class="btn ghost" href="#/novidades">${esc(s.eNews)}</a> <a class="btn ghost" href="#/erratas">${esc(s.eT)}</a></p></article>`
+ import('./off.js').then(m=>{const d=document.createElement('section');d.className='panel';d.style.marginTop='16px';const ar=el.querySelector('article');if(ar){ar.append(d);m.mount(d)}}).catch(()=>{})}
 
 // ---------- cópia de segurança diária das fichas deste aparelho (IndexedDB, guarda 7 dias) ----------
 // Só as fichas locais (as da conta já ficam na nuvem). Guarda o estado da primeira visita do dia, para desfazer um erro feito hoje. Restaurar sempre cria fichas novas; nunca substitui nenhuma.

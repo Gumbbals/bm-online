@@ -1,6 +1,8 @@
 // Conta: quantas fichas há em cada lugar, baixar todas (saiu de app.js) e excluir a conta (item 749).
 import {$,esc,L,t,toast} from './util.js';
 export function panel(el,{store}){
+ // Itens 884 e 885: uso offline neste aparelho, logo abaixo das fichas
+ {const ac=$('#acst',el);if(ac&&!$('#offb',el)){const d=document.createElement('div');d.id='offb';d.className='offb';d.style.marginTop='16px';ac.after(d);import('./off.js').then(m=>m.mount(d)).catch(()=>{})}}
  // Quantas fichas há em cada lugar, e um arquivo com todas (o mesmo formato que Minhas fichas importa)
  const AC=L==='pt'?{cloud:n=>n===1?'1 ficha na conta':`${n} fichas na conta`,dev:n=>n===1?'1 ficha só neste aparelho':`${n} fichas só neste aparelho`,devNote:'Fichas só no aparelho somem se os dados do navegador forem apagados. Em Minhas fichas, use “Enviar para minha conta”.',dl:'Baixar todas as fichas (JSON)',go:'Minhas fichas'}
   :{cloud:n=>n===1?'1 sheet in your account':`${n} sheets in your account`,dev:n=>n===1?'1 sheet only on this device':`${n} sheets only on this device`,devNote:'Sheets only on this device are lost if the browser data is cleared. In My sheets, use “Send to my account”.',dl:'Download all sheets (JSON)',go:'My sheets'};

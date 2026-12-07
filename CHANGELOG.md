@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v147 (2026-12-07)
+
+- Uso offline neste aparelho em Conta e `#/versao`: tamanho da cópia, Caminhos para guardar e limpar só o cache (`off.js`) (884, 885).
+- Ordem de iniciativa para o OBS com fundo transparente, `#/obs/<campanha>` (`obs.js`) (690).
+- Endereços legíveis `#/caminhos/<nome>/sequencia-N` (973).
+- Triagem: 27 itens descartados com motivo (homebrews sem conteúdo no repositório, páginas de PDF que os dados não trazem, itens que dependem do 711).
+- `build/t_v162.py`.
+
 ## bm-v146 (2026-12-07)
 
 - Mesa ao vivo: imagem de cena com crédito (`sceneImg`, `sceneCr`, `okImg`) (675); documento agendado para a próxima sessão (`handNext`, `att.js`) (708); fila de avanços pendentes (`advq` em `give.js`, `advOk`) (707).
