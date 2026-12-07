@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v110 (2026-12-06)
+
+- Ficha entra no modo Combate quando o Mestre mostra a iniciativa (`bmCombat`) (679).
+- Campanha: quem está online (`members.<uid>.on`, `gmOn`), com teste de regras (672).
+
 ## bm-v109 (2026-12-06)
 
 - Campanha: esconder o degrau da Escada dos jogadores (`hideR`, `bmHideR` em `build/bridge.js`) (698).

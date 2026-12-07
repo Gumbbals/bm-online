@@ -244,6 +244,8 @@ put('Feito (bm-v108)',[148],'Retrato da ficha com moldura dourada dupla e o sím
 put('Feito (bm-v108)',[138],'Campo próprio na aba Jogo para idade, aparência e marcas físicas que mudaram com a Semelhança, os distúrbios ou o Estigma Corporal (t_v139.py).')
 put('Feito (bm-v109)',[696],'Ficha: a Dádiva Não Padrão lembra as Linhas e Véus do Volume IV (Cap. 18) quando toca em sexualidade e desejo (Patriarca, Primogênito do Caos), doença e corpo (Segunda Lei, Primogênito do Caos, Semelhança 6 ou mais) ou sacrifício humano (Sequência 4 ou acima) (t_v139.py).')
 put('Feito (bm-v109)',[698],'Campanha: o Mestre marca “Esconder dos jogadores o degrau da Escada da Perda de Controle”; a ficha do jogador troca o degrau por um aviso e as mensagens dizem só que desceu um degrau secreto; o Mestre continua vendo tudo (t_v139.py).')
+put('Feito (bm-v110)',[679],'Quando o Mestre mostra a ordem de iniciativa aos jogadores, a ficha ligada à campanha vai sozinha para o modo Combate, com aviso; ao esconder a ordem, volta ao modo de antes; escolher outro modo à mão desliga o automático (t_v139.py).')
+put('Feito (bm-v110)',[672],'Campanha: ponto verde ao lado de quem está com a campanha aberta agora (sinal a cada 2 minutos, só com a aba visível, vale por 3 minutos), sem regra nova no Firestore: cada um grava só a própria chave (t_v139.py, rules_test).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

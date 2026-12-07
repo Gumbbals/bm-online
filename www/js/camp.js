@@ -109,6 +109,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   {const pb=$('#pnew',el),pf=$('#pform',el);if(pb&&pf){pb.onclick=()=>{pf.hidden=!pf.hidden;pb.setAttribute('aria-expanded',String(!pf.hidden));if(!pf.hidden)$('#pq',el).focus()};
   pf.onsubmit=async e=>{e.preventDefault();const q=$('#pq',el).value.trim(),o=$('#po',el).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!q||o.length<2){$('#pst',el).textContent=PL().bad;return}
    try{await c.store.addPoll(id,q,o);$('#pq',el).value='';$('#po',el).value='';$('#pst',el).textContent='';pf.hidden=true;pb.setAttribute('aria-expanded','false')}catch(x){console.warn(x);$('#pst',el).textContent=t().sheet.err}}}}
+  {const beat=()=>{if(document.hidden||!C)return;c.store.updateCampaign(id,gm()?{gmOn:Date.now()}:{['members.'+u.uid+'.on']:Date.now()}).catch(()=>{})};beat();const iv=setInterval(beat,12e4),iv2=setInterval(()=>{if(C)members()},6e4);c.addClean(()=>{clearInterval(iv);clearInterval(iv2)})}
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getPNotes(id).then(m=>{PN=m||{};cards()}).catch(e=>console.warn(e));
@@ -172,7 +173,9 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   $('#codebox',el).innerHTML=gm()?`<div><div class="kick">${esc(s.code)}</div><div class="row" style="margin-top:6px"><span class="code">${esc(C.code)}</span><button class="btn ghost sm" id="cc" type="button">${esc(s.copy)}</button><button class="btn ghost sm" id="ccl" type="button">${esc(L==='pt'?'Copiar link de convite':'Copy invite link')}</button></div></div>`:'';{const b=$('#ccl',el);if(b)b.onclick=async()=>{await copy(base()+'#/campanhas/'+encodeURIComponent(C.code));toast(L==='pt'?'Link de convite copiado':'Invite link copied')}}
   const cc=$('#cc',el);if(cc)cc.onclick=async()=>{if(await copy(C.code))toast(s.copied);else toast(t().copyFail)}}
  function members(){const m=Object.entries(C.members||{});const box=$('#mem',el);if(!box)return;
-  box.innerHTML=`<div class="mem"><span>${esc(C.gmName||'')} <span class="badge">${esc(sc.gm)}</span></span></div>`+(m.length?m.map(([k,v])=>`<div class="mem pc" style="--pc:${pcol(k)}"><span>${esc(v.name||'?')}${k===u.uid?` <span class="muted sm">(${esc(s.you)})</span>`:''}</span>${gm()?`<button class="btn bad sm" data-kick="${esc(k)}" type="button">${esc(s.kick)}</button>`:''}</div>`).join(''):`<p class="empty">${esc(s.noMembers)}</p>`)}
+  // item 672: quem está com a campanha aberta agora (sinal a cada 2 min; vale por 3 min)
+  const on=t0=>t0&&Date.now()-t0<18e4?`<span class="ondot" title="${L==='pt'?'Online agora':'Online now'}"><span class="sr">${L==='pt'?'online agora':'online now'}</span></span>`:'';
+  box.innerHTML=`<div class="mem"><span>${on(C.gmOn)}${esc(C.gmName||'')} <span class="badge">${esc(sc.gm)}</span></span></div>`+(m.length?m.map(([k,v])=>`<div class="mem pc" style="--pc:${pcol(k)}"><span>${on(v.on)}${esc(v.name||'?')}${k===u.uid?` <span class="muted sm">(${esc(s.you)})</span>`:''}</span>${gm()?`<button class="btn bad sm" data-kick="${esc(k)}" type="button">${esc(s.kick)}</button>`:''}</div>`).join(''):`<p class="empty">${esc(s.noMembers)}</p>`)}
  let PN={},pnT,cardsHook=null,ATT=null;
  let gvApi=null,pUn=null;c.addClean(()=>{if(pUn)pUn()});
  function cards(){if(gvApi)gvApi.to();const box=$('#cards',el);if(!box)return;if(box.contains(document.activeElement)&&document.activeElement.classList.contains('pn'))return;const mem=C.members||{};const list=sheets.filter(x=>mem[x.owner]);

@@ -62,3 +62,31 @@ with sync_playwright() as p:
   pg.evaluate("()=>{const f=document.querySelector('iframe.frame');f.contentWindow.postMessage({bmHideR:true},'*')}");pg.wait_for_timeout(500)
   ok(fr.locator('.hidr').count()==1 and fr.locator('select[data-rs2="rung"]').count()==0,'com a opção, a ficha do jogador esconde o degrau')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 679: combate do Mestre põe a ficha no modo Combate (mensagem do site para a ficha no iframe)
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','en')")
+  pg.goto(B+'index.html#/fichas');pg.wait_for_timeout(1000)
+  sid=pg.evaluate("(async()=>{const s=await import('/js/store.js');return await s.createSheet({name:'C',path:'Sun',seq:9,tier:'Low Sequence'},{sv:2,name:'C',path:'Sun',tier:'Low Sequence',_qm:'s'},'local')})()")
+  pg.goto(B+'index.html#/ficha/'+sid);pg.wait_for_selector('iframe.frame',timeout=15000);pg.wait_for_timeout(2000)
+  fr=pg.frame_locator('iframe.frame');fr.locator('#tp').click();pg.wait_for_timeout(600)
+  send=lambda v:pg.evaluate("v=>document.querySelector('iframe.frame').contentWindow.postMessage({bmCombat:v},'*')",v)
+  send(True);pg.wait_for_timeout(500)
+  ok(fr.locator('[data-qm="c"]').get_attribute('aria-pressed')=='true' and 'The Narrator started combat' in fr.locator('.qr').inner_text(),'o Mestre começa o combate: ficha vai para o modo Combate')
+  send(False);pg.wait_for_timeout(500)
+  ok(fr.locator('[data-qm="s"]').get_attribute('aria-pressed')=='true','fim do combate: volta ao modo de antes (Social)')
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 672: quem está online na campanha
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'gm1',displayName:'Mestre',email:'m@t'}))")
+  pg.goto(B+'index.html#/campanhas');pg.wait_for_timeout(1000)
+  cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Tingen','');await s.updateCampaign(id,{members:{p1:{name:'Klein',on:Date.now()},p2:{name:'Old Neil',on:Date.now()-36e5}}});return id})()")
+  pg.goto(B+'index.html#/campanha/'+cid);pg.wait_for_selector('#mem .mem',timeout=15000);pg.wait_for_timeout(1500)
+  ok(pg.locator('#mem .ondot').count()==2,'Mestre (aberto agora) e Klein aparecem online; Old Neil, não',pg.locator('#mem').inner_text()[:120])
+  cs=pg.evaluate("(async n=>{const s=await import('/js/store.js');return (await s.myCampaigns()).find(x=>x.id===n)})('"+cid+"')")
+  ok(cs and cs.get('gmOn') and abs(cs['gmOn']-pg.evaluate('Date.now()'))<60000,'abrir a campanha marca o sinal de online')
+  ok(not errs,'sem erros',errs[:2]);b.close()

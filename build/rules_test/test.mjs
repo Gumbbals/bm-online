@@ -37,6 +37,8 @@ await t('estranho não lê a campanha',assertFails(getDoc(doc(A,'campaigns/c1'))
 await t('jogador entra (só a própria chave)',assertSucceeds(updateDoc(doc(A,'campaigns/c1'),{'members.alice':true})));
 await t('jogador não mexe no nome',assertFails(updateDoc(doc(Bo,'campaigns/c1'),{name:'X'})));
 await t('jogador não adiciona outro',assertFails(updateDoc(doc(Bo,'campaigns/c1'),{'members.mallory':true})));
+await t('jogador marca que está online (item 672)',assertSucceeds(updateDoc(doc(A,'campaigns/c1'),{'members.alice':{name:'Alice',on:Date.now()}})));
+await t('jogador não marca outro como online',assertFails(updateDoc(doc(A,'campaigns/c1'),{'members.bob.on':Date.now()})));
 await t('Mestre muda o nome',assertSucceeds(updateDoc(doc(G,'campaigns/c1'),{name:'Nova'})));
 await t('Mestre não troca o código',assertFails(updateDoc(doc(G,'campaigns/c1'),{code:'ZZZ999'})));
 await t('criar campanha com membros prontos é recusado',assertFails(setDoc(doc(A,'campaigns/c2'),{name:'C',gm:'alice',code:'Q',members:{bob:true}})));

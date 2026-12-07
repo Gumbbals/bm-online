@@ -30,6 +30,8 @@
   // item 388: o Mestre trava a Construção durante a sessão (campo lockB da campanha); não fica salvo na ficha
   if(m.bmGmLock!==undefined){window.BM_gmLock=!!m.bmGmLock;render()}
   if(m.bmHideR!==undefined){window.BM_hideR=!!m.bmHideR;render()}
+  // item 679: quando o Mestre mostra a ordem de iniciativa, a ficha do jogador vai para o modo Combate; ao acabar, volta ao modo de antes
+  if(m.bmCombat!==undefined){const on=!!m.bmCombat;if(on&&!window.BM_cb&&S._qm!=='c'){S._qmPrev=S._qm||'';S._qm='c';S._qmAuto=1}else if(!on&&window.BM_cb&&S._qmAuto){S._qm=S._qmPrev||'';S._qmAuto=0}window.BM_cb=on;render()}
   if(Array.isArray(m.bmGive)){window.BM_give=m.bmGive.slice(-40);render()}
   // Pedido de rolagem do Mestre (itens 389 e 621): abre o rolador com a parada pedida e rola
   if(m.bmRoll&&typeof m.bmRoll==='object'){const q=m.bmRoll;if(location.hash!=='#play')location.hash='#play';render();

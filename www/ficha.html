@@ -713,7 +713,7 @@ function turnH(){const T=S._tu||{};if((T.rnd??-1)!==(S.rnd||0)){S._tu={rnd:S.rnd
  return `<div class="turnbar" role="group" aria-label="This turn"><span class="sm">This turn:</span>${L.map(([k,t])=>`<button type="button" data-tu="${k}" aria-pressed="${U[k]?'true':'false'}" class="${U[k]?'used':''}">${U[k]?'✓ ':''}${t}</button>`).join('')}<button type="button" data-tu="new" class="sm">New turn</button></div><p class="sm">A complex action takes the whole turn, with no movement. Free actions: whatever the scene tolerates.</p>`}
 function qmBar(d){const m=S._qm||'';const L=QM[m]||[];
  return `<div class="qmbar" role="group" aria-label="Scene mode">${Object.entries(QMN).map(([k,v])=>`<button type="button" data-qm="${k}" aria-pressed="${m===k?'true':'false'}">${v}</button>`).join('')}</div>
- ${L.length?`<div class="qrrow qmrow">${L.map(([a,b],i)=>`<button type="button" data-qmr="${i}"><span>${a}</span> + <span>${b}</span> · ${d.fin(a)+(+S.abil[b]||0)}</button>`).join('')}</div><p class="sm">${m==='c'?'Combat mode hides Interlude and Advancement until you switch back. ':''}Usual pairings in the books; if the scene calls for another Attribute, change it in Roll dice.</p>`:''}
+ ${L.length?`<div class="qrrow qmrow">${L.map(([a,b],i)=>`<button type="button" data-qmr="${i}"><span>${a}</span> + <span>${b}</span> · ${d.fin(a)+(+S.abil[b]||0)}</button>`).join('')}</div><p class="sm">${m==='c'&&S._qmAuto?'<b>The Narrator started combat.</b> ':''}${m==='c'?'Combat mode hides Interlude and Advancement until you switch back. ':''}Usual pairings in the books; if the scene calls for another Attribute, change it in Roll dice.</p>`:''}
  ${m==='c'?turnH():''}
  ${m==='c'?`<details class="cact"><summary>Combat actions (Ch. 8)</summary>${CACT.map((x,i)=>`<div class="row cacr"><button type="button" data-cact="${i}"><span>${x[0]}</span></button><span class="sm">${x[1]} + ${x[2]}, difficulty 6. ${x[3]}</span></div>`).join('')}<p class="sm">Aim: no roll; +2 dice on the next ranged attack against the chosen target (mark it in Roll dice). Assist: no roll; the ally gets +2 dice on the next roll of the assisted task.</p></details>`:''}`}
 function qrCard(d){const q=qrList();
@@ -1556,7 +1556,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.qp!==undefined){const x=qrList()[+ds.qp];if(!x)return;S._qp=S._qp||[];if(x.pin)S._qp=S._qp.filter(y=>!qSame(x,y));else if(S._qp.length<8)S._qp.push({a:x.a,b:x.b||'',d:+x.d,t:+(x.t||1)});render();return}
  if(ds.gva!==undefined||ds.gvd!==undefined){const id=ds.gva??ds.gvd,g=(window.BM_give||[]).find(x=>x.id===id);if(!g)return;S.gotG=[...(S.gotG||[]),id].slice(-80);if(ds.gva!==undefined)applyGive(g);fitDmg();render();return}
  if(ds.tu){const U=S._tu=S._tu||{rnd:S.rnd||0};if(ds.tu==='new'){U.a=false;U.m=false;U.n=(U.n||0)+1}else U[ds.tu]=!U[ds.tu];render();const b=document.querySelector(`[data-tu="${ds.tu}"]`);if(b)b.focus();return}
- if(ds.qm!==undefined){S._qm=ds.qm||'';save();render();const b=document.querySelector(`[data-qm="${S._qm}"]`);if(b)b.focus();return}
+ if(ds.qm!==undefined){S._qm=ds.qm||'';S._qmAuto=0;save();render();const b=document.querySelector(`[data-qm="${S._qm}"]`);if(b)b.focus();return}
  if(ds.cact!==undefined){const x=CACT[+ds.cact];if(!x)return;S._r=Object.assign({},S._r,{ra:x[1],rb:x[2],rd:'6',rt:'1'});S._ro=S._ro??'';render();const rb=document.querySelector('[data-act="roll"]');if(rb){rb.scrollIntoView({block:'center'});rb.focus()}return}
  if(ds.qmr!==undefined){const x=(QM[S._qm]||[])[+ds.qmr];if(!x)return;S._r=Object.assign({},S._r,{ra:x[0],rb:x[1],rd:'6',rt:'1'});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
@@ -1988,6 +1988,8 @@ fitDmg();render();
   // item 388: o Mestre trava a Construção durante a sessão (campo lockB da campanha); não fica salvo na ficha
   if(m.bmGmLock!==undefined){window.BM_gmLock=!!m.bmGmLock;render()}
   if(m.bmHideR!==undefined){window.BM_hideR=!!m.bmHideR;render()}
+  // item 679: quando o Mestre mostra a ordem de iniciativa, a ficha do jogador vai para o modo Combate; ao acabar, volta ao modo de antes
+  if(m.bmCombat!==undefined){const on=!!m.bmCombat;if(on&&!window.BM_cb&&S._qm!=='c'){S._qmPrev=S._qm||'';S._qm='c';S._qmAuto=1}else if(!on&&window.BM_cb&&S._qmAuto){S._qm=S._qmPrev||'';S._qmAuto=0}window.BM_cb=on;render()}
   if(Array.isArray(m.bmGive)){window.BM_give=m.bmGive.slice(-40);render()}
   // Pedido de rolagem do Mestre (itens 389 e 621): abre o rolador com a parada pedida e rola
   if(m.bmRoll&&typeof m.bmRoll==='object'){const q=m.bmRoll;if(location.hash!=='#play')location.hash='#play';render();
