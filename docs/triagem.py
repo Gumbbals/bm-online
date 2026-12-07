@@ -238,6 +238,7 @@ put('Feito (bm-v104)',[31],'Compêndio, aba “Por livro”: Livro de Regras, Vo
 put('Feito (bm-v105)',[818,926,939],'Entrar e criar conta: o erro aparece embaixo do campo que o causou, com aria-invalid, aria-describedby e role=alert, e o foco vai para o campo; o e-mail digitado fica ao trocar entre entrar e criar conta (t_v138.py).')
 put('Feito (bm-v105)',[938],'Âncoras internas (#id, não rotas) rolam até o alvo, suave só sem “reduzir movimento”, levam o foco e não mudam a rota (t_v138.py).')
 put('Feito (bm-v106)',[607],'Campanha: “Copiar como modelo” (só o Mestre) cria uma campanha nova com descrição, wiki, Linhas e Véus, regras da casa, link do Discord, música e os documentos do Mestre (notas, ameaças, plano), sem jogadores, sessões nem rolagens (t_v138.py).')
+put('Feito (bm-v107)',[618,641],'Rastreador do Mestre: “Do Volume IV…” põe na iniciativa as ameaças prontas da Tabela 17.1 com Integridade, Espiritualidade, parada principal e poderes; as dos Volumes I e II já entravam por “Do Caminho…” (t_v138.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v107 (2026-12-06)
+
+- Rastreador: ameaças do Volume IV (Tabela 17.1) com um clique, atrás de Conteúdo avançado (`thr.js`) (618, 641).
+
 ## bm-v106 (2026-12-06)
 
 - Campanha: Copiar como modelo (`copyCamp` em `give.js`) (607).

@@ -63,3 +63,18 @@ with sync_playwright() as p:
   r=pg.evaluate("(async n=>{const s=await import('/js/store.js');const cs=await s.myCampaigns();const c=cs.find(x=>x.id===n);const nt=await s.getGm(n,'notes');return {name:c&&c.name,members:c&&Object.keys(c.members||{}).length,lines:c&&c.lines,wiki:c&&c.wiki&&c.wiki.length,notes:nt&&nt.text}})('"+nid+"')")
   ok(r['name']=='Tingen (modelo)' and r['members']==0 and r['lines']=='aranhas' and r['wiki']==1 and r['notes']=='segredo','modelo leva wiki, Linhas e notas do Mestre, sem jogadores',r)
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 618, 641: ameaças do Volume IV na iniciativa
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-adv','1');localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','en');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'gm1',displayName:'GM',email:'m@t'}))")
+  pg.goto(B+'index.html#/campanhas');pg.wait_for_timeout(1000)
+  cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');return await s.createCampaign('Backlund','')})()")
+  pg.goto(B+'index.html#/campanha/'+cid);pg.wait_for_selector('[data-tv4]',timeout=20000)
+  pg.click('[data-tv4]');pg.wait_for_selector('.tv4s',timeout=10000);n=pg.locator('.tv4s option').count()
+  ok(n>=8,'lista as ameaças da Tabela 17.1',n)
+  pg.select_option('.tv4s',index=1);pg.click('[data-tv4go]');pg.wait_for_timeout(1500)
+  th=pg.evaluate("(async n=>{const s=await import('/js/store.js');return await s.getThreats(n)})('"+cid+"')")
+  L=(th or {}).get('list',[]);ok(L and L[-1]['n']=='Alms Monk' and L[-1]['m']==9 and 'Eternal Aeon' in L[-1]['o'],'ameaça entra com Integridade e Espiritualidade da tabela',L[-1:] if L else th)
+  ok(not errs,'sem erros',errs[:2]);b.close()

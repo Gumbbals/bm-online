@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 74,
+  "pass": 76,
   "fail": 0
  },
  "suites": [
@@ -11,22 +11,10 @@
    "s": 11
   },
   {
-   "suite": "campanha",
-   "pass": 7,
+   "suite": "não regredir",
+   "pass": 9,
    "fail": 0,
-   "s": 13
-  },
-  {
-   "suite": "arquivar campanha",
-   "pass": 6,
-   "fail": 0,
-   "s": 5
-  },
-  {
-   "suite": "apagar campanha",
-   "pass": 6,
-   "fail": 0,
-   "s": 3
+   "s": 12
   },
   {
    "suite": "impressão 9 pt",
@@ -35,22 +23,22 @@
    "s": 3
   },
   {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 12
-  },
-  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
    "s": 10
   },
   {
-   "suite": "abas da conta e livros",
-   "pass": 21,
+   "suite": "rastreador do Mestre",
+   "pass": 18,
    "fail": 0,
    "s": 11
+  },
+  {
+   "suite": "abas da conta e livros",
+   "pass": 24,
+   "fail": 0,
+   "s": 16
   }
  ],
  "falhas": []
