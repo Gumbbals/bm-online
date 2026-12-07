@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 100,
+  "pass": 78,
   "fail": 0
  },
  "suites": [
@@ -8,7 +8,7 @@
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 11
+   "s": 12
   },
   {
    "suite": "não regredir",
@@ -23,28 +23,22 @@
    "s": 3
   },
   {
-   "suite": "modos de cena",
-   "pass": 30,
-   "fail": 0,
-   "s": 6
-  },
-  {
    "suite": "títulos e origem",
    "pass": 5,
-   "fail": 0,
-   "s": 9
-  },
-  {
-   "suite": "resultado em destaque",
-   "pass": 16,
    "fail": 0,
    "s": 10
   },
   {
-   "suite": "tutorial de um teste",
-   "pass": 20,
+   "suite": "entregas do Mestre",
+   "pass": 23,
    "fail": 0,
-   "s": 16
+   "s": 63
+  },
+  {
+   "suite": "imagem de cena",
+   "pass": 21,
+   "fail": 0,
+   "s": 56
   }
  ],
  "falhas": []

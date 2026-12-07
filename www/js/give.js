@@ -16,7 +16,15 @@ function rq(bx,C,rolls){const r0=C&&C.req;if(!r0||!r0.a){bx.innerHTML='';return}
 
 export function mount(box,{id,store,C,sheets}){if(!box)return null;const $=q=>box.querySelector(q);
  box.innerHTML=`<h3 style="margin-top:14px">${esc(GV().h)}</h3><p class="sm muted" style="margin:0 0 6px">${esc(GV().sub)}</p><div class="row gvf"><select id="gvto" aria-label="${esc(GV().to)}"></select><select id="gvk" aria-label="${esc(GV().k)}">${Object.entries(GV().K).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><input type="text" id="gvv" maxlength="300" aria-label="${esc(GV().v)}" placeholder="${esc(GV().v)}"></div><input type="text" id="gvw" maxlength="80" placeholder="${esc(GV().w)}" aria-label="${esc(GV().w)}"><div class="row" style="margin-top:6px"><button class="btn sm" type="button" id="gvgo">${esc(GV().go)}</button></div>`;
- function to(){const x=$('#gvto');if(!x)return;const cur=x.value,seen=new Set();const ow=sheets().filter(h=>h.owner&&!seen.has(h.owner)&&seen.add(h.owner));
+ // Item 707: fila de avanços. Fichas com a poção digerida (100) aparecem aqui; “Aprovar” manda ao jogador, pelo mesmo canal das
+ // entregas, o aviso de que pode beber a próxima poção, e a ficha sai da fila até mudar de Sequência.
+ box.insertAdjacentHTML('beforeend','<div id="advq"></div>');
+ function advq(){const q=$('#advq');if(!q)return;const pt=L==='pt',ok=C().advOk||{},L2=sheets().filter(h=>h.owner&&h.data&&(+h.data.dig||0)>=100&&h.seq!==null&&h.seq!==undefined&&+h.seq>0&&ok[h.id]!==+h.seq);
+  q.innerHTML=`<h4 style="margin:14px 0 6px">${pt?'Avanços pendentes':'Pending advancements'}</h4>${L2.length?`<ul class="ivr">${L2.map(h=>`<li><span>${esc(h.name||'—')} <small class="muted">· ${pt?'pronto para a Sequência':'ready for Sequence'} ${+h.seq-1}</small></span><button type="button" class="btn sm" data-adv="${esc(h.id)}">${pt?'Aprovar':'Approve'}</button></li>`).join('')}</ul>`:`<p class="sm muted">${pt?'Ninguém com a poção digerida agora.':'Nobody has a digested potion right now.'}</p>`}`}
+ box.addEventListener('click',async e=>{const b=e.target.closest('[data-adv]');if(!b)return;const h=sheets().find(x=>x.id===b.dataset.adv);if(!h)return;b.disabled=true;const pt=L==='pt',n=+h.seq-1,at=Date.now();
+  const G=Object.assign({},C().give||{});G[h.owner]=[...(G[h.owner]||[]),{id:'adv'+at.toString(36),k:'clue',v:pt?`Avanço aprovado pelo Mestre: ${h.name||''} pode beber a poção da Sequência ${n}.`:`Advancement approved by the GM: ${h.name||''} may drink the Sequence ${n} potion.`,w:'',at}].slice(-20);
+  try{await store.updateCampaign(id,{give:G,['advOk.'+h.id]:+h.seq});toast(pt?'Avanço aprovado e avisado ao jogador.':'Advancement approved and sent to the player.')}catch(x){console.warn(x);toast(t().sheet.err);b.disabled=false}});
+ function to(){advq();const x=$('#gvto');if(!x)return;const cur=x.value,seen=new Set();const ow=sheets().filter(h=>h.owner&&!seen.has(h.owner)&&seen.add(h.owner));
   x.innerHTML=ow.length?`<option value="*">${esc(GV().all)}</option>`+ow.map(h=>`<option value="${esc(h.owner)}">${esc(h.name||'')}${h.ownerName?' · '+esc(h.ownerName):''}</option>`).join(''):`<option value="">${esc(GV().none)}</option>`;if(cur&&[...x.options].some(o=>o.value===cur))x.value=cur}
  $('#gvk').onchange=()=>{const k=$('#gvk').value,v=$('#gvv');v.type=['item','clue'].includes(k)?'text':'number';v.hidden=k==='rung';if(v.type==='number'&&!v.value)v.value='1'};$('#gvk').onchange();
  $('#gvgo').onclick=async()=>{const to_=$('#gvto').value,k=$('#gvk').value,v=$('#gvv').value.trim(),w=$('#gvw').value.trim().slice(0,80);if(!to_)return;
@@ -24,7 +32,7 @@ export function mount(box,{id,store,C,sheets}){if(!box)return null;const $=q=>bo
   const sh=sheets(),us=to_==='*'?[...new Set(sh.map(h=>h.owner).filter(Boolean))]:[to_];const G=Object.assign({},C().give||{});const at=Date.now();
   us.forEach((u,i)=>{G[u]=[...(G[u]||[]),{id:at.toString(36)+i+Math.random().toString(36).slice(2,6),k,v:k==='rung'?'':(['item','clue'].includes(k)?v.slice(0,300):String(Math.max(0,Math.min(99,Math.floor(+v||0))))),w,at}].slice(-20)});
   try{await store.updateCampaign(id,{give:G});toast(GV().ok);$('#gvv').value=['item','clue'].includes(k)?'':'1';$('#gvw').value=''}catch(x){console.warn(x);toast(t().sheet.err)}};
- to();return {to,rq}}
+ to();return {to:()=>{to();advq()},rq}}
 
 // Resumo da sessão (itens 632 e 633): rolagens das últimas 12 horas que o Mestre marcou com 🔥, Sucessos Perfeitos, Falhas Catastróficas,
 // o que o Mestre mandou e foi aceito, e o resultado das enquetes. O Mestre edita o texto antes de salvar.

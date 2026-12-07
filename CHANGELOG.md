@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v146 (2026-12-07)
+
+- Mesa ao vivo: imagem de cena com crédito (`sceneImg`, `sceneCr`, `okImg`) (675); documento agendado para a próxima sessão (`handNext`, `att.js`) (708); fila de avanços pendentes (`advq` em `give.js`, `advOk`) (707).
+- `build/t_v161.py`.
+
 ## bm-v145 (2026-12-07)
 
 - Ficha: tour opcional de 5 passos, só por convite (`stour`, `bm-stour`) (848).
