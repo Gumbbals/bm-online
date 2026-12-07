@@ -543,6 +543,8 @@ function render(){rungLog();
  else if(v==='gear'){$('#vgear').innerHTML=gear(d);invFilter()}
  else if(v==='journal'){$('#vjournal').innerHTML=journal();jrFilter()}
  else if(v==='mystic')$('#vmystic').innerHTML=mystic(d);
+ // item 194: “Ficha em branco” imprime a mesma ficha sem os dados do personagem, para quem joga no papel
+ else if(S._pblank)$('#vprint').innerHTML=printBlank();
  else $('#vprint').innerHTML=printv(d);
  }catch(e){console.error(e);$('#v'+v).innerHTML=`<div class="card span"><h2>Something on this tab could not be calculated</h2><p>Your data is saved. Try another tab, or use “Copy sheet code” and report the problem with it.</p><p class="sm">${esc(String(e&&e.message||e).slice(0,160))}</p></div>`}
  if(v!=='print')foldCards($('#v'+v),v);
@@ -811,12 +813,22 @@ function journal(){const jr=S.jr||[],npc=S.npc||[];
  <div class="card"><h2>Clues and open questions</h2><textarea class="u-mh200" data-tx="clues">${esc(S.clues||'')}</textarea></div>
  <div class="card"><h2>Bonds</h2><textarea data-tx="bonds">${esc(S.bonds)}</textarea></div>`}
 // ---------- print view ----------
+// Ficha em branco para jogar no papel (item 194): mesmos blocos da impressão, com bolinhas e linhas vazias
+function printBlank(){const O=n=>'<span class="pbo">'+'○'.repeat(n)+'</span>',ln='<span class="pbl"></span>';
+ return `<div><div class="card span pv pblank">
+  <div class="cols3"><div><small>Name</small>${ln}</div><div><small>Player</small>${ln}</div><div><small>Pathway · Sequence</small>${ln}</div></div>
+  <div class="stat">${['Integrity','Spirituality','Determination','Digestion','Transgression','Convergence'].map(k=>`<div><small>${k}</small><b>&nbsp;</b></div>`).join('')}</div>
+  <div class="cols3 u-mt10">${Object.entries(ATTR).map(([g,l])=>`<div><h3>${g}</h3>${l.map(a=>`<div class="row"><span class="n">${a}</span>${O(10)}</div>`).join('')}</div>`).join('')}</div>
+  <div class="cols3 u-mt10">${Object.entries(ABIL).map(([g,l])=>`<div><h3>${g}</h3>${l.map(a=>`<div class="row"><span class="n">${a}</span>${O(5)}</div>`).join('')}</div>`).join('')}</div>
+  <div class="cols3 u-mt10"><div><h3>Backgrounds</h3>${BG.map(b=>`<div class="row"><span class="n">${b}</span>${O(5)}</div>`).join('')}</div><div><h3>Archetype</h3>${ln}${ln}<h3 class="u-mt8">Advantages and disadvantages</h3>${ln}${ln}${ln}</div><div><h3>Integrity</h3><div class="wound">${Array.from({length:15},()=>'<span class="box" style="width:26px;height:26px"></span>').join('')}</div><h3 class="u-mt8">Gear</h3>${ln}${ln}${ln}</div></div>
+  <h3 class="u-mt8">Beyonder abilities</h3>${ln.repeat(6)}<h3 class="u-mt8">Notes</h3>${ln.repeat(5)}
+  <div class="noprint"><div class="u-mt14 u-flex"><label><input type="checkbox" data-ck="_pblank" checked> Blank sheet</label><button class="pri" data-act="print">Print or save as PDF</button></div></div></div></div>`}
 function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.values(ABIL).flat().filter(a=>S.abil[a]>0);
  const A=(ABL[S.path]||{})[d.seq]||[];
  // Cartões das habilidades da Sequência atual, em tamanho de baralho (63 × 88 mm), para recortar (itens 195 e 196)
  const cards=S._pcards&&A.length?`<div class="card span pcardsw"><h2 class="noprint">Ability cards</h2><div class="pcards">${A.map(a=>`<div class="pcard"><div class="pch"><b>${esc(a[1])}</b><span class="tag">${a[0]==='N'?'New':'Enhanced'}</span></div><div class="pcs sm">${esc(S.path)} · Sequence ${d.seq}${a[2]?' · '+esc(a[2]):''}</div><div class="pct">${esc(a[3])}</div></div>`).join('')}</div></div>`:'';
  return (S._pcards&&S._ponly&&A.length?'<div class="ponly">':'<div>')+`<div class="card span pv">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${S.pic?`<img class="pvpic" src="${S.pic}" alt="">`:''}<div class="u-f1 u-mw0"><h2 class="u-fs-xl u-m0">${esc(S.name||'Unnamed')}</h2><div class="sm">${esc(S.who)}</div></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${S.pic?`<img class="pvpic" src="${S.pic}" alt="">`:''}<div class="u-f1 u-mw0"><h2 class="u-fs-xl u-m0">${S._pblank?'&nbsp;':esc(S.name||'Unnamed')}</h2><div class="sm">${esc(S.who)}</div></div>
   <div class="u-tr"><b class="cz">${esc(S.path)} · ${esc(d.name)}</b><div class="sm">${d.seq===null?'No potion':'Sequence '+d.seq} · ${esc(S.tier)}${S.player?' · Player '+esc(S.player):''}</div></div></div>
   <div class="stat"><div><small>Integrity</small><b>${d.integ}</b></div><div><small>Spirituality</small><b>${d.spiM}</b></div><div><small>Determination</small><b>${m.eff}/${S.det}</b></div><div><small>Digestion</small><b>${S.dig}/${dgT()}</b></div><div><small>Transgression</small><b>${S.trans}</b></div><div><small>Convergence</small><b>${m.cv}</b></div></div>
   <div class="cols3 u-mt10">${Object.entries(ATTR).map(([g,l])=>`<div><h3>${g}</h3>${l.map(a=>`<div class="row"><span class="n">${a}</span><b>${d.fin(a)}</b></div>`).join('')}</div>`).join('')}</div>
@@ -829,7 +841,7 @@ function printv(d){const m=M(d),attrs=Object.values(ATTR).flat(),ab=Object.value
   <h3 class="u-mt8">Gear</h3><div class="sm u-ink">${lsd(S.cash||0)}${(S.inv||[]).length?' · '+S.inv.map(x=>esc(x.n)+((+x.q||1)>1?' ×'+x.q:'')).join(', '):''}${S.gear?' · '+esc(S.gear):''}</div>
   ${(S.art||[]).length?`<h3 class="u-mt8">Sealed Artifacts</h3><div class="sm u-ink">${S.art.map(x=>`${esc(x.n)} (Grade ${x.g}, Seq. ${x.q}) · Protocol: ${esc(x.p||'—')}`).join('<br>')}</div>`:''}
   ${S.bonds?`<h3 class="u-mt8">Bonds</h3><div class="sm u-ink">${esc(S.bonds)}</div>`:''}
-  <div class="noprint"><div class="u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><label><input type="checkbox" data-ck="_pcards" ${S._pcards?'checked':''}> Ability cards</label><label><input type="checkbox" data-ck="_ponly" ${S._ponly?'checked':''} ${S._pcards?'':'disabled'}> Only the cards</label><label for="ppl">Language</label><select id="ppl" class="u-wauto"><option value="">Same as screen</option><option value="en">English</option><option value="pt">Português</option></select><button class="pri" data-act="print">Print or save as PDF</button></div></div></div>${cards}</div>`}
+  <div class="noprint"><div class="u-mt14 u-flex"><label for="pps">Paper</label><select id="pps" class="u-wauto">${[['a4','A4'],['letter','Letter']].map(([v,l])=>`<option value="${v}" ${((()=>{try{return localStorage.getItem('bm-paper')}catch(e){return null}})()||'a4')===v?'selected':''}>${l}</option>`).join('')}</select><label><input type="checkbox" data-ck="_pblank" ${S._pblank?'checked':''}> Blank sheet</label><label><input type="checkbox" data-ck="_pcards" ${S._pcards?'checked':''} ${S._pblank?'disabled':''}> Ability cards</label><label><input type="checkbox" data-ck="_ponly" ${S._ponly?'checked':''} ${S._pcards?'':'disabled'}> Only the cards</label><label for="ppl">Language</label><select id="ppl" class="u-wauto"><option value="">Same as screen</option><option value="en">English</option><option value="pt">Português</option></select><button class="pri" data-act="print">Print or save as PDF</button></div></div></div>${cards}</div>`}
 function interludeDlg(d){const m=M(d);
  overlay(`<h2>Interlude · session ${S.sess||1}</h2>
   ${(()=>{const n=(S.actl||[]).filter(a=>a&&a.at>(S._lint||0)).length;return n?`<p class="sm">Actings recorded this session: ${n}.</p>`:'<p class="sm">No acting recorded this session. Did you act out your role? Note it in the Acting log, on the Advancement card.</p>'})()}

@@ -293,3 +293,4 @@ header{overflow-x:clip}
 .qmbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.qmbar button[aria-pressed=true]{border-color:var(--gold);background:rgba(var(--bm-gold-rgb),.12);color:var(--gold)}.qmrow{margin-bottom:6px}.card[hidden]{display:none!important}
 .bonb.neg{color:var(--bad);border-color:var(--bad);background:transparent}
 .gmgive{border-color:var(--gold)}.gvrow{gap:8px;flex-wrap:wrap;align-items:center}
+.pblank .pbo{letter-spacing:.12em;font-size:15px;white-space:nowrap}.pblank .pbl{display:block;border-bottom:1px solid currentColor;opacity:.5;height:22px;margin:2px 0}.pblank small{display:block}

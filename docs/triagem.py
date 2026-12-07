@@ -205,10 +205,13 @@ put('Feito (bm-v94)',[692],'Cartão X anônimo: o jogador toca e o Mestre recebe
 put('Feito (bm-v94)',[703,704],'Jogadores mandam perguntas e ações de interlúdio ao Mestre; o Mestre responde, aprova ou recusa, e o jogador vê a resposta (t_v129.py).')
 put('Feito (bm-v94)',[737],'Job “rules” no CI roda build/rules_test/test.mjs no emulador do Firestore a cada push e confere que www/firestore.rules é o arquivo testado; a publicação espera esse job.')
 put('Feito (bm-v94)',[984],'Pull requests do próprio repositório ganham um canal de pré-visualização do Firebase Hosting (expira em 7 dias), com o link no PR.')
+put('Feito (bm-v95)',[194],'Aba Imprimir: “Ficha em branco” com atributos, habilidades e antecedentes em bolinhas, caixas de Integridade e linhas para preencher no papel (t_v130.py).')
+put('Feito (bm-v95)',[585,586],'build/qa_abilities.py: lista as habilidades sem custo, teste nem dificuldade e as dificuldades fora da régua 4/6/8/10 (com lista de exceções aprovadas); relatório em docs/qa-habilidades.md (t_v130.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
  112:'Ficha: as habilidades vêm do Caminho escolhido a cada desenho (segs/ABL), sem lista guardada; trocar de Caminho na criação já troca as habilidades',
+ 154:'Ficha: a Armadura da roupa e do equipamento cancela sucessos de dano antes do Vigor, na absorção da aba Jogo (armor(t))',
  789:'Site: erros do Firebase Auth traduzidos em PT e EN (util.js, auth/invalid-credential, auth/too-many-requests e outros)',
  386:'Campanha: cada ficha da mesa mostra Integridade, Espiritualidade e Determinação resumidas (miniStats)',
  125:'Ficha: “Desfazer a última poção” (S.prev) desfaz o avanço a qualquer momento, sem prazo',

@@ -388,6 +388,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T21:04',['Ficha em branco para imprimir','Blank sheet to print'],[
+  ['Na aba Imprimir, marque “Ficha em branco” para imprimir a ficha vazia, com bolinhas e linhas, para quem joga no papel.','On the Print tab, tick “Blank sheet” to print an empty sheet, with dots and lines, for paper play.']]],
  ['2026-12-06T20:59',['Rolagem secreta, Cartão X e perguntas ao Mestre','Secret rolls, X-card and questions to the GM'],[
   ['Na ficha, marque “Rolagem secreta” para que só o Mestre veja o resultado. O Mestre também pode rolar em segredo na página da campanha.','On the sheet, tick “Secret roll” so only the GM sees the result. The GM can also roll in secret on the campaign page.'],
   ['Na campanha, o jogador pode mandar perguntas e ações de interlúdio ao Mestre, que responde ali mesmo, e tocar no Cartão X: o Mestre recebe o aviso sem saber quem foi.','In a campaign, players can send questions and interlude actions to the GM, who answers right there, and tap the X-card: the GM gets the alert without knowing who it was.']]],

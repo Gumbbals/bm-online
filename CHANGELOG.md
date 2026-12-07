@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v95 (2026-12-06)
+
+- Ficha, Imprimir: “Ficha em branco” (`S._pblank`, `printBlank`) (194).
+- `build/qa_abilities.py` e `docs/qa-habilidades.md` (585, 586).
+- `build/rules_test/test.mjs`: o “estranho” dos testes novos é `mallory` (a `alice` entra na campanha num teste anterior); o job `rules` do bm-v94 falhou por isso e segurou a publicação.
+- `build/t_v130.py`.
+
 ## bm-v94 (2026-12-06)
 
 - Regras do Firestore (precisam ser coladas no console): subcoleções `secret` (rolagens secretas: autor e Mestre), `xcard` (Cartão X sem uid: só o Mestre lê) e `asks` (perguntas e ações de interlúdio: autor e Mestre; só o Mestre responde). Testes novos em `build/rules_test/test.mjs`.

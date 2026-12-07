@@ -64,7 +64,8 @@ await t('meta do usuário: só o dono',assertFails(getDoc(doc(Bo,'users/alice/me
 await env.withSecurityRulesDisabled(async c=>{const d=c.firestore();await setDoc(doc(d,'campaigns/c1/secret/s1'),{uid:'bob',text:'segredo'});await setDoc(doc(d,'campaigns/c1/asks/a1'),{uid:'bob',text:'posso comprar?'});await setDoc(doc(d,'campaigns/c1/xcard/x1'),{at:1})});
 await t('membro cria rolagem secreta própria',assertSucceeds(setDoc(doc(Bo,'campaigns/c1/secret/s2'),{uid:'bob',text:'x'})));
 await t('ninguém cria rolagem secreta em nome de outro',assertFails(setDoc(doc(Bo,'campaigns/c1/secret/s3'),{uid:'gm',text:'x'})));
-await t('estranho não cria rolagem secreta',assertFails(setDoc(doc(A,'campaigns/c1/secret/s4'),{uid:'alice',text:'x'})));
+const M=db('mallory');
+await t('estranho não cria rolagem secreta',assertFails(setDoc(doc(M,'campaigns/c1/secret/s4'),{uid:'mallory',text:'x'})));
 await t('Mestre lê a rolagem secreta',assertSucceeds(getDoc(doc(G,'campaigns/c1/secret/s1'))));
 await t('autor lê a própria rolagem secreta',assertSucceeds(getDoc(doc(Bo,'campaigns/c1/secret/s1'))));
 await t('Mestre lista as rolagens secretas',assertSucceeds(getDocs(collection(G,'campaigns/c1/secret'))));
@@ -74,7 +75,7 @@ await t('Mestre cria rolagem secreta própria',assertSucceeds(setDoc(doc(G,'camp
 await t('jogador não lê a rolagem secreta do Mestre',assertFails(getDoc(doc(Bo,'campaigns/c1/secret/g1'))));
 await t('Cartão X: membro envia sem nome',assertSucceeds(setDoc(doc(Bo,'campaigns/c1/xcard/x2'),{at:2})));
 await t('Cartão X: não aceita uid',assertFails(setDoc(doc(Bo,'campaigns/c1/xcard/x3'),{at:3,uid:'bob'})));
-await t('Cartão X: estranho não envia',assertFails(setDoc(doc(A,'campaigns/c1/xcard/x4'),{at:4})));
+await t('Cartão X: estranho não envia',assertFails(setDoc(doc(M,'campaigns/c1/xcard/x4'),{at:4})));
 await t('Cartão X: jogador não lê',assertFails(getDoc(doc(Bo,'campaigns/c1/xcard/x1'))));
 await t('Cartão X: Mestre lê',assertSucceeds(getDocs(collection(G,'campaigns/c1/xcard'))));
 await t('pergunta: membro envia a própria',assertSucceeds(setDoc(doc(Bo,'campaigns/c1/asks/a2'),{uid:'bob',text:'oi'})));

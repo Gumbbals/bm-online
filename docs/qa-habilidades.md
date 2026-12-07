@@ -1,0 +1,288 @@
+# Qualidade das habilidades
+
+2085 habilidades lidas de sheet/src/data/ABL.js.
+
+## Sem custo, teste nem dificuldade no texto (277)
+
+- Fool 8: Control of Bodily Reactions
+- Fool 7: Hardened Paper
+- Fool 7: Paper Figurine Substitute
+- Fool 6: Magician Enhancements
+- Fool 6: Body, Voice, and Scent Remodeling
+- Fool 5: Air Bullets, Flame Jumping, and Damage Transfer
+- Fool 5: Illusion Creation
+- Fool 4: Threads and Marionettes
+- Fool 4: Enhanced Flame Jumping
+- Fool 4: Illusion Creation
+- Fool 4: Marionette Substitution
+- Fool 3: Stable Mythical Creature Form
+- Fool 3: Incipient Authority of History
+- Fool 2: Scholar of Yore Enhancement
+- Fool 2: Complete Mythical Creature Form
+- Fool 2: Miracle Accumulation
+- Fool 0: Integrity and Indestructibility
+- Fool 0: Perfection of Previous Abilities
+- Fool 0: Uniqueness of the Fool and Complete Accommodation
+- Door 4: Traveler's Door
+- Door 3: Stable Mythical Creature Form
+- Door 3: Hidden Spaces as Cages
+- Door 2: Complete Mythical Creature Form
+- Door 2: Symbolization
+- Door 1: Full Sealing
+- Door 1: Full Replication
+- Door 1: Conceptual Immortality
+- Door 0: Integrity and Indestructibility
+- Door 0: Symbolic Replication and Uniqueness
+- Door 0: Authority of Doors
+- Error 7: Deception
+- Error 3: Stable Mythical Creature Form
+- Error 1: Conceptual Immortality
+- Error 0: Integrity and Indestructibility
+- Error 0: Uniqueness of Error and Divine Avatars
+- Visionary 8: Body Language Reading
+- Visionary 5: Dream Concealment
+- Visionary 4: Dragon Scales
+- Visionary 0: Mythical Creature Form
+- Visionary 0: Bestowal and Anchoring
+- Sun 3: Notarization and Purification
+- Sun 0: Inextinguishable Light
+- Sun 0: Bestowal and Anchoring
+- Tyrant 9: Sailor's Weaknesses
+- Tyrant 8: Body of the Sea and Illusory Scales
+- Tyrant 6: Aquatic Affinity
+- Tyrant 6: Air Cushion
+- Tyrant 5: Physical and Social Enhancement
+- Tyrant 5: Aquatic Affinity
+- Tyrant 4: Illusory Scales
+- Tyrant 3: Mythical Creature Form
+- Tyrant 3: Lightning Forest
+- Tyrant 2: Mythical Creature Form
+- Tyrant 2: Angelic Gale
+- Tyrant 1: Climatic Incarnation
+- Tyrant 1: Conceptual Immortality
+- Tyrant 1: Ocean of Lightning
+- Tyrant 0: Uniqueness of the Tyrant
+- Tyrant 0: Divine Lightning
+- Tyrant 0: Cataclysmic Acceleration
+- Hanged Man 8: Mystical Knowledge
+- Hanged Man 6: Flesh Mantle
+- Hanged Man 4: Black Armor
+- Hanged Man 3: Mythical Creature Form
+- Hanged Man 3: Cellular Resurgence
+- Hanged Man 3: Cult of Silence
+- Hanged Man 2: Mythical Creature Form
+- Hanged Man 1: Shadow of the Sun
+- Hanged Man 1: Burden of Sin
+- Hanged Man 0: Hanged Man's Uniqueness
+- Hanged Man 0: True Corruption
+- Hanged Man 0: Creating Darkness
+- Hanged Man 0: Divine Shepherding
+- Hanged Man 0: Bearing the Sin
+- White Tower 8: Voracious Reading
+- White Tower 6: Scene Reconstruction
+- White Tower 6: Universal Erudition
+- White Tower 5: Mentorship
+- White Tower 4: Demigod Constitution
+- White Tower 4: Mystic Arts
+- White Tower 3: Analysis and Imitation
+- White Tower 2: Largely Conceptual Body
+- White Tower 2: Self-Simulation
+- White Tower 1: Conceptual Immortality
+- White Tower 0: Full Omniscience
+- White Tower 0: White Tower's Uniqueness
+- Darkness 9: Sleepless Eyes
+- Darkness 6: Dream Invasion
+- Darkness 5: Dream Invasion
+- Darkness 5: Requiem
+- Darkness 4: Demigod Constitution
+- Darkness 3: Mythical Creature Form
+- Darkness 3: Dominion of the Night
+- Darkness 2: Largely Conceptual Body
+- Darkness 2: Complete Mythical Creature Form
+- Darkness 1: Conceptual Immortality
+- Darkness 1: Archangel's Physical Enhancement
+- Darkness 1: Authority of Misfortune
+- Darkness 1: Angelic Nightmare World
+- Darkness 0: Divine Concealment
+- Darkness 0: Absolute Mythical Creature Form
+- Darkness 0: Darkness's Uniqueness
+- Darkness 0: Misfortune and Catastrophe
+- Death 6: Spirit Body Exchange
+- Death 5: Corpse Animation
+- Death 5: Cadaveric Resistance
+- Death 4: Corpse Animation
+- Death 3: Cyclical Immortality
+- Death 3: Withering Wind
+- Death 3: Partial Fusion with the Underworld
+- Death 1: Conceptual Immortality
+- Death 0: Pathway Suppression
+- Death 0: Uniqueness of Eternal Sleep
+- Twilight Giant 9: Spirituality
+- Twilight Giant 9: Giant's Endurance
+- Twilight Giant 5: Supernatural Resistance
+- Twilight Giant 5: Dawn Weapons
+- Twilight Giant 5: Damage Transfer
+- Twilight Giant 4: Giant's Physique
+- Twilight Giant 4: Dawn Weapons
+- Twilight Giant 3: Dawn Weapons
+- Twilight Giant 3: Protection
+- Twilight Giant 3: Supernatural Resistance
+- Twilight Giant 2: Mythical Creature Form
+- Twilight Giant 2: Hurricane of Light
+- Twilight Giant 2: Dawn Weapons and Protection
+- Twilight Giant 1: Conceptual Immortality
+- Twilight Giant 0: Pathway Suppression
+- Twilight Giant 0: Uniqueness of the Last Twilight
+- Red Priest 9: Spirituality
+- Red Priest 9: Ritualistic Magic
+- Red Priest 8: Prolonged Hunter's Wrath
+- Red Priest 7: Spirit Vision
+- Red Priest 7: Pyrokinesis (Conjure Flames)
+- Red Priest 7: Pyrokinesis (Area of Effect and Delayed Explosions)
+- Red Priest 7: Pyrokinesis (Enchantment and Igneous Infusion)
+- Red Priest 7: Giant Fireball
+- Red Priest 7: Fire Resistance
+- Red Priest 5: Pyrokinesis
+- Red Priest 4: Pyrokinesis
+- Red Priest 4: Reaping
+- Red Priest 4: Incomplete Mythical Creature Form
+- Red Priest 3: Chain of Command
+- Red Priest 2: Pyrokinesis and Flame Transformation
+- Red Priest 2: Chain of Command, Living Steel, and Weapon Enhancement
+- Red Priest 2: Weakness Investigation and Reaping
+- Red Priest 1: Pyrokinesis
+- Red Priest 1: Living Steel
+- Red Priest 1: Conquered Soldiers
+- Red Priest 0: Fog of War
+- Red Priest 0: Uniqueness of War
+- Red Priest 0: Granting of Characteristics and Potions
+- Demoness 9: Spirituality
+- Demoness 8: Shadow Concealment
+- Demoness 7: Instigation
+- Demoness 7: Featherfall
+- Demoness 6: Cocoon
+- Demoness 5: Black Magic
+- Demoness 4: Plague
+- Demoness 4: Mirrors and Frost
+- Demoness 3: Plague and Mythical Creature Form
+- Demoness 3: Mirror Self
+- Demoness 3: Hidden Resurrection
+- Demoness 2: Plague
+- Demoness 1: Mirror World
+- Demoness 1: End of Fate
+- Demoness 0: Mirror World
+- Demoness 0: Petrification
+- Demoness 0: Uniqueness of Calamity
+- Hermit 5: Scroll Crafting
+- Hermit 5: Creation of Personal Spells
+- Hermit 4: Scroll Crafting
+- Hermit 4: Switching Between Interchangeable Pathways
+- Hermit 3: Dominion of the Constellations
+- Hermit 3: Eyes of Mystery Prying
+- Hermit 2: Integrity
+- Hermit 2: Dominion of the Constellations
+- Hermit 1: Body of Information
+- Hermit 0: Body of Information
+- Hermit 0: Divine Backup Copy
+- Hermit 0: Uniqueness of the Hermit
+- Paragon 7: Dating by Spiritual Residue
+- Paragon 4: Celestial Calculation
+- Paragon 4: Sequence Concealment
+- Paragon 4: Interchangeable Pathway Switching
+- Paragon 2: Matter Transmutation
+- Paragon 2: Alchemy of Life
+- Paragon 1: Mythical Creature Form
+- Paragon 1: Conceptual Body
+- Paragon 0: Conceptual Body
+- Paragon 0: Transmutation and Alchemy of Life
+- Paragon 0: Authority of Civilization
+- Paragon 0: Paragon Uniqueness
+- Black Emperor 6: Connection
+- Black Emperor 4: Spirituality
+- Black Emperor 0: Complete Accommodation of the Uniqueness
+- Black Emperor 0: Mythical Creature Form and Divine Immortality
+- Black Emperor 0: Sovereign Resurrection
+- Black Emperor 0: Bestowal of Characteristics and Formulas
+- Justiciar 7: Recognition and Supernatural Intuition
+- Justiciar 4: Spirituality
+- Justiciar 2: Complete Mythical Creature Form
+- Justiciar 0: Complete Accommodation of the Uniqueness
+- Justiciar 0: Mythical Creature Form and Divine Immortality
+- Justiciar 0: Divine Kingdom of the Brass Pillar
+- Mother 7: Treatments
+- Mother 6: Spirituality
+- Mother 6: Seed Catalysis
+- Mother 6: Soul Suture
+- Mother 6: Malleable Flesh
+- Mother 5: Spirituality
+- Mother 4: Healing
+- Mother 4: Hybridization
+- Mother 3: Spirituality
+- Mother 3: Mythical Creature Form
+- Mother 3: Artificial Life Creation
+- Mother 2: Spirituality
+- Mother 2: Evil Spirit Transformation
+- Mother 2: Gender Transition
+- Mother 2: Body of Soil
+- Mother 1: Spirituality
+- Mother 1: Mythical Creature Form
+- Mother 0: Uniqueness of the Mother
+- Mother 0: True Form
+- Mother 0: Earth
+- Mother 0: Partial Life and Death
+- Moon 8: Spirituality
+- Moon 7: Claw of Corrosion
+- Moon 6: Spirituality
+- Moon 5: Spirituality
+- Moon 5: Claw of Corrosion
+- Moon 2: Spirituality
+- Moon 2: Moonlight Spectral Form
+- Moon 2: Wings of Darkness
+- Moon 1: Mythical Creature Form
+- Moon 1: Gender Transition
+- Moon 0: Uniqueness of the Moon
+- Moon 0: Absolute Healing and Potions
+- Chained 7: Bullet Resistance
+- Chained 7: Repel Light
+- Chained 6: Spirituality
+- Chained 6: Integrity
+- Chained 6: Bullet Resistance
+- Chained 6: Dismemberment and Recomposition
+- Chained 5: Cadaverous Body
+- Chained 4: Possession
+- Chained 3: Spirituality
+- Chained 3: Conceptual Chains
+- Chained 3: Wraith Body
+- Chained 2: Spirituality
+- Chained 2: Immortality of Rancor
+- Chained 1: Immortality of Rancor
+- Chained 0: Mythical Creature Form
+- Chained 0: Divine Immortality
+- Chained 0: Absolute Authority of Curses
+- Abyss 6: Spirituality
+- Abyss 5: Devil Spells
+- Abyss 4: Incomplete Mythical Creature Form
+- Abyss 3: Spirituality
+- Abyss 3: Danger Premonition
+- Abyss 2: Spirituality
+- Abyss 2: Mythical Creature Form
+- Abyss 1: Mythical Creature Form
+- Abyss 1: Seed of Malice
+- Abyss 0: Mythical Creature Form
+- Abyss 0: Danger Premonition
+- Abyss 0: Supreme Dominion of Desire
+- Wheel of Fortune 8: Spirituality
+- Wheel of Fortune 7: Spirituality
+- Wheel of Fortune 6: Spirituality
+- Wheel of Fortune 5: Spirituality
+- Wheel of Fortune 4: Inevitable Victory
+- Wheel of Fortune 2: Spirituality
+- Wheel of Fortune 1: Spirituality
+- Wheel of Fortune 1: Mythical Creature Form
+- Wheel of Fortune 0: Uniqueness
+- Wheel of Fortune 0: Eternal Cycle
+
+## Dificuldade fora da régua 4/6/8/10 (0)
+
+Não é erro por si só: testes opostos e tabelas próprias podem pedir outra dificuldade. Conferir no Volume e, se estiver certo, pôr em EXC.
+
