@@ -247,6 +247,9 @@ put('Feito (bm-v109)',[698],'Campanha: o Mestre marca “Esconder dos jogadores 
 put('Feito (bm-v110)',[679],'Quando o Mestre mostra a ordem de iniciativa aos jogadores, a ficha ligada à campanha vai sozinha para o modo Combate, com aviso; ao esconder a ordem, volta ao modo de antes; escolher outro modo à mão desliga o automático (t_v139.py).')
 put('Feito (bm-v110)',[672],'Campanha: ponto verde ao lado de quem está com a campanha aberta agora (sinal a cada 2 minutos, só com a aba visível, vale por 3 minutos), sem regra nova no Firestore: cada um grava só a própria chave (t_v139.py, rules_test).')
 put('Feito (bm-v111)',[143,144],'Ficha, aba Construção: cartão “Ajuste manual” para Integridade e Espiritualidade máxima; o valor do livro só muda com um motivo, que fica registrado com a data e no histórico, e o cartão da aba Jogo ganha o selo amarelo “manual” para o Mestre ver o que fugiu da regra; “Voltar ao livro” desfaz (t_v140.py).')
+put('Feito (bm-v112)',[534],'Compêndio, aba Livro de Regras: o livro inteiro capítulo por capítulo (gerado dos Google Docs EN e PT por build/rb_to_site.py), com as Leis do Divino e Características Beyonder e Singularidades em seções com link próprio; busca global (Ctrl K) acha as seções (t_v141.py).')
+put('Feito (bm-v112)',[506],'Caixas “Na mesa · exemplo” do Livro de Regras ficam recolhidas, abrindo com um clique; as outras caixas (Erro comum, Nota do Narrador, Referência rápida) ficam à vista (t_v141.py).')
+put('Feito (bm-v112)',[910],'Leitura do compêndio (Livro de Regras, Volume IV) limitada a 75 caracteres por linha, sem rolagem lateral em 360 px (t_v141.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

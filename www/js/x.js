@@ -112,6 +112,7 @@ async function index(){if(IDX)return IDX;const B=await fetch('data/busca.json').
  const PN={};for(const [pk,pt,en] of B.p){PN[pk]=[pt,en];out.push({t:'p',pt,en,href:`#/compendio/caminhos/${encodeURIComponent(pk)}`,pk})}
  const SN={};for(const [pk,n,pt,en] of B.s){const c=PN[pk]||[pk,pk];SN[pk+n]=[pt,en];out.push({t:'s',pt:`${pt} · ${c[0]}, Sequência ${n}`,en:`${en} · ${c[1]}, Sequence ${n}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${n}`,pk,n})}
  for(const [pk,n,pt,en,sl] of B.a){const c=PN[pk]||[pk,pk],q=SN[pk+n]||['',''];out.push({t:'a',pt,en,dpt:`${q[0]} · ${c[0]}`,den:`${q[1]} · ${c[1]}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${n}/${sl}`,pk,n})}
+ {const sl=v=>'s-'+String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);for(const [i,pt,en] of (B.g||[]))out.push({t:'g',pt:pt.replace(/\*/g,''),en:en.replace(/\*/g,''),i,spt:sl(pt),sen:sl(en)})}
  for(const [k,id,pt,en] of (B.r||[]))out.push({t:'r',pt:(id?id+' ':'')+pt,en:(id?id+' ':'')+en,href:`#/compendio/artefatos/${k}`});
  IDX=out;return out}
 // texto das habilidades, na mesma ordem do índice (caminhos.json), carregado sob demanda
@@ -139,7 +140,7 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
   if(pages.length)res.push({h:s.cmdGo},...pages.slice(0,v?6:11));
   if(v.length>=2){const T=s.tasks.filter(([h,l,dd,kw])=>fold(l+' '+kw).includes(v)).map(([h,l,dd])=>({l,d:dd,href:'#/'+h}));if(T.length)res.push({h:s.cmdHow},...T.slice(0,4))}
   const tok=++stok;items=res.slice();sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render();
-  if(v.length>=2||sn!=null){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[],RA=[];for(const it of I){if(it.t==='r'){if(sn==null&&v&&RA.length<6&&(fold(it.pt).includes(v)||fold(it.en).includes(v)))RA.push({l:L==='pt'?it.pt:it.en,href:it.href});continue}if(sn!=null&&(it.t==='p'||it.n!==sn))continue;const name=L==='pt'?it.pt:it.en;const hit=!v||fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
+  if(v.length>=2||sn!=null){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[],RA=[],RG=[];for(const it of I){if(it.t==='g'){if(sn==null&&v&&RG.length<6&&fold(L==='pt'?it.pt:it.en).includes(v))RG.push({l:L==='pt'?it.pt:it.en,href:`#/compendio/regras/${it.i}/${L==='pt'?it.spt:it.sen}`});continue}if(it.t==='r'){if(sn==null&&v&&RA.length<6&&(fold(it.pt).includes(v)||fold(it.en).includes(v)))RA.push({l:L==='pt'?it.pt:it.en,href:it.href});continue}if(sn!=null&&(it.t==='p'||it.n!==sn))continue;const name=L==='pt'?it.pt:it.en;const hit=!v||fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
     if(it.t==='p'&&hit)P.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='s'&&hit)Q.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='a'&&v&&hit&&A.length<12)A.push({l:name,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit});
@@ -149,6 +150,7 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
     if(X){let k=0;for(const it of I){if(it.t!=='a')continue;const tx=X[k++];if(A.length>=12)break;if(sn!=null&&it.n!==sn)continue;if(A.some(a=>a.href===it.href))continue;if(tx&&fold(L==='pt'?tx[0]:tx[1]).includes(v))A.push({l:L==='pt'?it.pt:it.en,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit:false})}}}
    A.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
    if(P.length)res.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)res.push({h:s.cmdSeqs},...Q.slice(0,sn!=null&&!v?22:6));if(A.length)res.push({h:s.cmdAbl},...A.slice(0,8));
+   if(RG.length)res.push({h:L==='pt'?'Livro de Regras':'Rulebook'},...RG);
    if(RA.length)res.push({h:L==='pt'?'Artefatos':'Artifacts'},...RA);
    // item 23: as fichas da própria pessoa também entram na busca
    if(v&&sn==null){try{if(!SH)SH=await (await import('./store.js')).listSheets();if(tok!==stok)return;const F=SH.filter(x=>!x.trashed&&fold(x.name||'').includes(v)).slice(0,5).map(x=>({l:x.name,href:'#/ficha/'+encodeURIComponent(x.id)}));if(F.length)res.push({h:L==='pt'?'Suas fichas':'Your sheets'},...F)}catch(e){}}}
