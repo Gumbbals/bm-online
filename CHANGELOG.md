@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v111 (2026-12-06)
+
+- Ficha: ajuste manual com motivo para Integridade e Espiritualidade máxima (`S.ovr`), selo amarelo (143, 144).
+- `build/t_v140.py`.
+
 ## bm-v110 (2026-12-06)
 
 - Ficha entra no modo Combate quando o Mestre mostra a iniciativa (`bmCombat`) (679).

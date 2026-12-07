@@ -348,6 +348,8 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 @media print{#wmk{display:none}}
 #avb{position:relative}#avb.has{border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(var(--bm-night-rgb),.9),0 0 0 4px var(--gold)}
 #avb .avsym{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:rgba(var(--bm-night-rgb),.85);color:var(--gold);display:grid;place-items:center}#avb .avsym svg{width:16px;height:16px}
+.ovrt{display:inline-block;font-size:11px;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:#d9b44a;color:#1b1406;vertical-align:middle;text-transform:none}
+.ovrr{padding:6px 0;border-top:1px solid var(--line)}.ovrr.on{background:rgba(217,180,74,.12);border-left:3px solid #d9b44a;padding-left:8px}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -526,7 +528,9 @@ function D(){
  const efxOn=efxAll.filter(e=>!(S.efxOff||{})[e.key]&&!(S.efxAsk||[]).includes(e.key));
  const efx=a=>efxOn.filter(e=>e.a===a).reduce((t,e)=>t+e.n,0);
  const fin=a=>S.attr[a]+inc(a)+efx(a)+(+S.ex[a]||0);
- const integ=seq===null?6:INT[prof][9-seq],spiM=seq===null?0:SPI[prof][9-seq];
+ // itens 143 e 144: valor calculado só muda por “Ajuste manual”, com motivo registrado e marcado em amarelo para o Mestre
+ const integB=seq===null?6:INT[prof][9-seq],spiB=seq===null?0:SPI[prof][9-seq],ov=k=>{const o=(S.ovr||{})[k];return o&&Number.isFinite(+o.v)?Math.max(0,Math.min(20,+o.v)):null};
+ const integ=ov('integ')??integB,spiM=ov('spiM')??spiB;
  const sigRed=pts>=9?3:pts>=6?2:pts>=3?1:0;
  // allocations
  const rankCost=(groups,allot,val,base)=>{const used=Object.entries(groups).map(([k,v])=>[k,v.reduce((s,x)=>s+val[x]-base,0)]).sort((a,b)=>b[1]-a[1]);
@@ -550,7 +554,7 @@ function D(){
  if(S.gift&&!S.giftA)warns.push('Choose the attribute for Supernatural Gift.');
  {const a=bnA(),q=bnSeq();if(a){if(q===null)warns.push('Non-Standard Boon · use an even number of points from 2 to 20 (Volume IV, Ch. 3)');else{if(q<=7&&S.det<10-q)warns.push(`Non-Standard Boon · from Sequence 7 on, maximum Determination must be at least ${10-q} (Volume IV, Ch. 3)`);if(!NSP.some(x=>x[0]===S.bnp))warns.push('Non-Standard Boon · choose the pathway of the Boon');if((S.bnr||0)<10-q)warns.push(`Non-Standard Boon · Resemblance starts at ${10-q} for Sequence ${q} (Volume IV, Table 3.3)`)}}}
  ['adv','dis'].forEach(k=>S[k].forEach(x=>{const it=x.id&&ADV.find(a=>a.en===x.id);if(it&&(+x.c<it.min||+x.c>it.max||isNaN(+x.c)))warns.push(`Out of range · ${it.en} · ${it.min===it.max?it.min+(it.min===1?' point':' points'):it.min+'–'+it.max+' points'}`)}));
- return {T,pts,seq,pw,prof,pri,sec,sig:[s1,s2],sigRed,ceil,inc,efx,efxAll,efxOn,fin,integ,spiM,ag,bg,bgTot,bgCost,spent,disR,left,free,cond,warns,
+ return {T,pts,seq,pw,prof,pri,sec,sig:[s1,s2],sigRed,ceil,inc,efx,efxAll,efxOn,fin,integ,spiM,integB,spiB,ag,bg,bgTot,bgCost,spent,disR,left,free,cond,warns,
    name:seq===null?'Ordinary human':S.goo&&seq===0?'Great Old One':SEQ[S.path][seq]};
 }
 // ---------- widgets ----------
@@ -633,6 +637,7 @@ function build(d){
  <div class="card"><h2>Backgrounds · ${d.bgTot}/${d.T.bg}${d.bgCost?` <span class="warn">+${d.bgCost} pts</span>`:''}</h2>
   ${BG.map(b=>`<div class="row"><span class="n">${b}${b==='Resources'?`<div class="sm">${MONEY[S.bg[b]]} (start / week)</div>`:''}</span>${dots('bg:'+b,S.bg[b],5)}</div>`).join('')}
   <div class="sm">Drinking a potion grants Spirituality 1 for free.</div></div>
+ ${ovrCard(d)}
  <div class="card"><h2>Advantages and Disadvantages</h2>${list('adv','Advantages (cost)')}<div style="height:10px"></div>${list('dis','Disadvantages (points back, max 7)')}</div>
  <div class="card"><h2>Bonds and notes</h2>
   <label for="bd">Bonds and first-scene goal</label><textarea id="bd" data-tx="bonds">${esc(S.bonds)}</textarea>
@@ -740,7 +745,7 @@ function play(d){
   <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button>${d.seq!==null?`<button data-act="svis" class="svis${S.svis?' on':''}" aria-pressed="${S.svis?'true':'false'}">Spirit Vision${S.svis?' · active':''}</button>`:''}</div></div>
   <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="wmck" ${wmOn()?'checked':''}> Pathway watermark</label><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
  ${ctrCard()}
- <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
+ <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${ovT('integ')}${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
   <div class="cond">${d.cond[1]}${pen?` · −${pen} dice on physical rolls`:''}${pen0>pen?` <span class="sm">(pain suppressed: ${pen0-pen} of ${pen0})</span>`:''}</div><div class="sm">${d.cond[3]}${allB&&d.cond[2]?' Bashing pain: −1 die less while every filled box is Bashing.':''}</div>${anyA?`<p class="sm agrh">Aggravated damage does not heal on its own. A long rest heals Aggravated levels equal to half of Stamina, rounded up, once no Lethal is left; a short rest turns leftover Lethal healing into Aggravated healing (Ch. 2).</p>`:''}${brink?`<p class="warn">${brink}</p>`:''}<div class="sm">Once per scene, Suppress Pain: roll maximum Determination (difficulty 6 Bruised or Wounded, 7 Badly Wounded, 8 Crippled or On the Brink); each success removes 1 die of penalty until the scene ends, and each Aggravated box holds 1 die; then 1 Exhaustion. Catastrophic Failure: Stunned. Click a box to cycle it: empty → B → L → A.</div>
   ${pen0||d.free<=0?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button class="pri" data-act="pain" ${S.suppUsed?'disabled':''}>Suppress Pain (${M(d).eff} ${M(d).eff===1?'die':'dice'}, difficulty ${painDiff(d)})</button>${S.suppUsed?'<span class="sm">Used this scene.</span>':''}${S.suppUsed||S.supp?'<button data-act="painend">End scene</button>':''}</div>`:''}
@@ -749,7 +754,7 @@ function play(d){
    <span class="u-f1"></span><button data-heal="B">Heal 1 B</button><button data-heal="L">Heal 1 L</button><button data-heal="A">Heal 1 A</button></div>
   <p class="sm">Overflow: extra Bashing turns a box to Lethal, extra Lethal to Aggravated. Aggravated past full Integrity kills.</p>
   <div class="u-row"><button data-act="srest">Short rest</button><button data-act="lrest">Long rest</button></div></div>
- <div class="card"><h2 data-v="spi">Spirituality · ${spiCur}/${d.spiM}</h2>
+ <div class="card"><h2 data-v="spi">Spirituality · ${spiCur}/${d.spiM}${ovT('spiM')}</h2>
   <div class="pips">${Array.from({length:d.spiM},(_,i)=>`<button class="pip ${i<spiCur?'f':''}" data-pip="spi:${i+1}" aria-label="Spirituality ${i+1}"></button>`).join('')||'<span class="sm">No Spirituality before the potion.</span>'}</div>
   <p class="sm">Spend up to ${Math.floor(d.spiM/2)} on one casting. Refills with rest (Spirituality background ${S.bg.Spirituality}).</p><button data-act="rest">Refill</button></div>
  <div class="card"><h2 data-v="det">Determination · ${S.detT}/${m.eff}</h2>
@@ -1094,6 +1099,12 @@ function gazeC(){const g=S.gaze;return `<div class="card gzc"><h2>Gaze of the Ou
   <div class="u-row u-mt8"><button data-act="gzday">A day passed: −1 temporary Determination</button><button data-act="gzend">Concealed: it stops</button></div>`:''}
   <div class="u-row u-mt8"><button data-act="gaze">Roll the gaze (1d10)</button></div><div id="gzout" aria-live="polite"></div></div>`}
 const rgN=()=>window.BM_hideR?'a rung the Narrator keeps secret':RUNGS[S.rung][0];
+const OVN={integ:'Integrity boxes',spiM:'Maximum Spirituality'};
+const ovT=k=>{const o=(S.ovr||{})[k];return o?` <span class="ovrt" title="${esc(o.why||'')}">manual</span>`:''};
+function ovrCard(d){const O=S.ovr||{};const row=(k,b)=>{const o=O[k];return `<div class="ovrr${o?' on':''}"><div class="row"><span class="n">${OVN[k]}</span><span class="v">book ${b}${o?` · <b>manual ${o.v}</b>`:''}</span></div>
+  ${o?`<p class="sm"><b>Reason:</b> <span>${esc(o.why||'—')}</span> · <span>${esc(new Date(o.at).toLocaleDateString(_lc()))}</span></p><button data-act="ovclr" data-k="${k}">Back to the book</button>`
+  :`<div class="u-row"><input type="text" inputmode="numeric" id="ov-${k}" class="u-sq44" aria-label="${OVN[k]}: new value" placeholder="${b}"><input type="text" id="ovw-${k}" maxlength="140" class="u-f1" aria-label="Reason" placeholder="Reason (e.g. Grade 2 artifact, house rule)"><button data-act="ovset" data-k="${k}">Adjust</button></div>`}</div>`};
+ return `<div class="card"><h2>Manual adjustment${Object.keys(O).length?' · '+Object.keys(O).length:''}</h2><p class="sm">Calculated values follow the books. When the table needs another number, adjust it here with a reason: it shows in yellow so the Narrator sees what departs from the rules.</p>${row('integ',d.integB)}${row('spiM',d.spiB)}</div>`}
 function resem(){const a=bnA();if(!a&&!(S.bnr>0))return '';const r=S.bnr||0,P=NSP.find(x=>x[0]===S.bnp);
  return `<div class="card rsm"><h2>Resemblance · ${r}/10</h2>
   <p class="sm">${P?`Bestower: ${esc(P[1])} · ${esc(P[0])} Pathway`:'Choose the pathway of the Boon among the Advantages on the Build tab.'}</p>
@@ -1828,6 +1839,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(auto){const h=$('#out').innerHTML;render();const o2=$('#out');if(o2)o2.innerHTML=h}}
  if(act==='ausup'){const cur=S.spi??d.spiM;if(cur<1){$('#uout').innerHTML='<p class="warn">No Spirituality left to suppress.</p>';return}S.spi=cur-1;S.log.unshift('Authority suppression: 1 target of your pathway at an equal or weaker Sequence fails by definition for one scene (Rulebook, Ch. 5).');render();$('#uout').innerHTML='<p>Suppressed for one scene: −1 Spirituality.</p>';return}
  if(act==='auopp'){const op=+(S._auop??d.seq),df=Math.max(3,Math.min(10,10-op-(S._aucv?2:0)));roll(d.pts,df,1,0,`Opposed Authority against Sequence ${op}${S._aucv?', conceptual advantage':''}`,'',0);const o=$('#uout');if(o)o.innerHTML=$('#out')?$('#out').innerHTML+'<p class="sm">The opponent rolls '+(10-op)+' dice against difficulty '+Math.max(3,Math.min(10,d.pts))+'. More successes imposes the decree; the loser loses the Spirituality spent and the use for the scene; a tie leaves the concept undefined for a scene.</p>':'';return}
+ if(act==='ovset'){const k=ds.k,v=parseInt(($('#ov-'+k)||{}).value,10),w=(($('#ovw-'+k)||{}).value||'').trim();if(!Number.isFinite(v)||v<0||v>20){$('#ov-'+k).focus();return}
+  if(!w){const x=$('#ovw-'+k);x.setAttribute('aria-invalid','true');x.focus();return}S.ovr=Object.assign(S.ovr||{},{[k]:{v,why:w.slice(0,140),at:Date.now()}});S.log.unshift(`Manual adjustment: ${OVN[k]} ${v} (${w.slice(0,80)}).`);fitDmg();render();return}
+ if(act==='ovclr'){const k=ds.k;if(S.ovr){delete S.ovr[k];if(!Object.keys(S.ovr).length)delete S.ovr}S.log.unshift(`Manual adjustment removed: ${OVN[k]} back to the book.`);fitDmg();render();return}
  if(act==='drgadd'){const v=$('#drgp').value;if(v==='')return;S.drg=S.drg||[];const r=DRG[+v];
   if(S.drg.length>=3){S.det=Math.max(1,S.det-1);S.detT=Math.min(S.detT,S.det);S.log.unshift(`Fourth derangement (${r[0]}): replaced by 1 permanent point of maximum Determination loss (Rulebook, Ch. 9).`)}
   else{S.drg.push(+v);S.log.unshift(`Derangement: ${r[0]} (Rulebook, Ch. 9).`)}render();return}

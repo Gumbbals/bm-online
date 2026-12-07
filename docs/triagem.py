@@ -246,6 +246,7 @@ put('Feito (bm-v109)',[696],'Ficha: a Dádiva Não Padrão lembra as Linhas e V�
 put('Feito (bm-v109)',[698],'Campanha: o Mestre marca “Esconder dos jogadores o degrau da Escada da Perda de Controle”; a ficha do jogador troca o degrau por um aviso e as mensagens dizem só que desceu um degrau secreto; o Mestre continua vendo tudo (t_v139.py).')
 put('Feito (bm-v110)',[679],'Quando o Mestre mostra a ordem de iniciativa aos jogadores, a ficha ligada à campanha vai sozinha para o modo Combate, com aviso; ao esconder a ordem, volta ao modo de antes; escolher outro modo à mão desliga o automático (t_v139.py).')
 put('Feito (bm-v110)',[672],'Campanha: ponto verde ao lado de quem está com a campanha aberta agora (sinal a cada 2 minutos, só com a aba visível, vale por 3 minutos), sem regra nova no Firestore: cada um grava só a própria chave (t_v139.py, rules_test).')
+put('Feito (bm-v111)',[143,144],'Ficha, aba Construção: cartão “Ajuste manual” para Integridade e Espiritualidade máxima; o valor do livro só muda com um motivo, que fica registrado com a data e no histórico, e o cartão da aba Jogo ganha o selo amarelo “manual” para o Mestre ver o que fugiu da regra; “Voltar ao livro” desfaz (t_v140.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -259,6 +260,8 @@ JF={
  403:'Fontes locais em woff2 com subconjunto latino (16 a 26 KB cada, www/fonts), sem CSS de fontes externo.',
  408:'Service worker com cache versionado (bm-vN): os dados de Caminho baixados ficam no cache da versão e trocam a cada publicação.',
  874:'Firebase num pacote só com Auth e Firestore (vendor/firebase.js), baixado sob demanda só quando a pessoa entra ou abre campanha (t_lazyfb.py).',
+ 745:'O site mostra aos outros só o nome de exibição (conta, campanha, perfil público); o e-mail nunca aparece para outros jogadores.',
+ 755:'Perfil público desligado por padrão: só aparece com o link depois que a pessoa liga (soc.profilePanel, “Perfil público”).',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',
