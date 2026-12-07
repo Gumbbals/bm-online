@@ -261,6 +261,8 @@ put('Feito (bm-v118)',[893],'Ficha no toque: deslizar para os lados troca de aba
 put('Feito (bm-v118)',[902],'No toque, o campo em foco sobe para o meio da tela quando o teclado abre (site e ficha), e a barra inferior se esconde com o teclado aberto (t_v142.py).')
 put('Feito (bm-v119)',[213],'Aba Jogo: “Ordem dos cartões” abre a lista dos cartões com setas para subir e descer; a ordem fica guardada em cada ficha e “Voltar ao padrão” desfaz (t_v142.py).')
 put('Feito (bm-v120)',[146,145],'Ficha: uma versão automática é guardada antes de cada avanço de Sequência (as 5 últimas, sem imagens nem histórico); em “Versões”, cada uma mostra o que mudou desde então, campo a campo, e pode ser restaurada; a ficha de antes da restauração vira outra versão (t_v142.py).')
+put('Feito (bm-v121)',[250,653],'Rastreador do Mestre: “Imprimir fichas de NPC” gera fichas simples (nome, Integridade em caixas para marcar, parada e poderes nas notas, iniciativa, espaço para notas) em meio A4, duas por folha; só os marcados, ou todos (t_v142.py).')
+put('Feito (bm-v121)',[108],'NPC rápido para o Mestre: no rastreador, “Adicionar”, “Do Caminho…” (Sequência e Integridade do Caminho) e “Do Volume IV…” criam o NPC sem conceito nem Vantagens; a ficha simples sai em meio A4 (t_v138.py, t_v142.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

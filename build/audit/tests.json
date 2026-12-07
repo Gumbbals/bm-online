@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 65,
+  "pass": 75,
   "fail": 0
  },
  "suites": [
@@ -29,16 +29,16 @@
    "s": 9
   },
   {
-   "suite": "condições e digestão",
-   "pass": 11,
+   "suite": "rastreador do Mestre",
+   "pass": 18,
    "fail": 0,
-   "s": 14
+   "s": 9
   },
   {
    "suite": "barra inferior",
-   "pass": 20,
+   "pass": 23,
    "fail": 0,
-   "s": 13
+   "s": 15
   }
  ],
  "falhas": []

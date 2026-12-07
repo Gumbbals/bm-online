@@ -717,3 +717,8 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 }
 @media print{.bnav{display:none!important}}
 .kbd .bnav{display:none!important}.kbd{padding-bottom:0!important}
+#npcpr{display:none}
+@media print{body.prnpc>*:not(#npcpr){display:none!important}body.prnpc #npcpr{display:block}body.prnpc{background:#fff!important;color:#000!important;padding:0!important}
+ .npcc{height:128mm;box-sizing:border-box;padding:8mm 10mm;border-bottom:1px dashed #888;break-inside:avoid;font:11pt/1.4 Georgia,serif;color:#000}.npcc:nth-child(2n){break-after:page;border-bottom:0}
+ .npcc h2{font-size:16pt;margin:0 0 4mm}.npb{display:inline-block;width:5mm;height:5mm;border:1px solid #000;margin:0 1mm 1mm 0;vertical-align:middle}.npl{margin:2mm 0}.npn{border-bottom:1px solid #999;height:24mm}
+ @page{size:A4;margin:8mm}}

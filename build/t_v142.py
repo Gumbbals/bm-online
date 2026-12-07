@@ -61,3 +61,15 @@ with sync_playwright() as p:
   pg.click('[data-act="verres"]');pg.wait_for_timeout(300);st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))")
   ok(st['det']==2 and len(st['vers'])==2,'restaurar volta os números e guarda a ficha de antes como nova versão',(st['det'],len(st['vers'])))
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 250, 653: fichas de NPC em meio A4
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';window.print=()=>{window._printed=(window._printed||0)+1}")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'gm1',displayName:'GM',email:'m@t'}))")
+  pg.goto(B+'index.html#/campanhas');pg.wait_for_timeout(1000)
+  cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Tingen','');await s.setThreats(id,{list:[{n:'Cultista',ini:'5',m:7,d:0,o:'Faca'},{n:'Lobo',ini:'',m:6,d:0,o:''},{n:'',m:8}],turn:0,round:1});return id})()")
+  pg.goto(B+'index.html#/campanha/'+cid);pg.wait_for_selector('[data-tprint]',timeout=15000);pg.click('[data-tprint]');pg.wait_for_timeout(300)
+  ok(pg.evaluate("window._printed")==1 and pg.locator('#npcpr .npcc').count()==2,'imprime uma ficha por NPC com nome (sem as linhas vazias)')
+  ok(pg.locator('#npcpr .npcc').first.locator('.npb').count()==7,'Integridade em caixas para marcar')
+  ok(not errs,'sem erros',errs[:2]);b.close()
