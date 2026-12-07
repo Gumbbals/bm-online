@@ -166,6 +166,17 @@ export async function deleteCampaign(c){
 // Enquete (itens 667 e 701): um documento do registro com até 5 opções; o voto usa a chave rx do próprio membro, já permitida pela regra.
 export async function addPoll(campId,q,opts){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:'',kind:'poll',opts:opts.slice(0,5).map(x=>String(x).slice(0,80)),text:String(q).slice(0,300),at:FB.serverTimestamp()})}
 export async function addRoll(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:char||'',text:String(text).slice(0,600),at:FB.serverTimestamp()})}
+// Rolagens secretas, Cartão X e perguntas ao Mestre (bm-v94): subcoleções com regras próprias (www/firestore.rules)
+export async function addSecret(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'secret'),{uid:U.uid,name:U.name,char:char||'',text:String(text).slice(0,600),at:FB.serverTimestamp()})}
+export function watchSecret(campId,all,cb,err){need();const col=FB.collection(db,'campaigns',campId,'secret');const q=all?FB.query(col,FB.orderBy('at','desc'),FB.limit(30)):FB.query(col,FB.where('uid','==',U.uid),FB.limit(30));
+ return FB.onSnapshot(q,s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()})).sort((a,b)=>b.at-a.at)),e=>{console.warn(e);if(err)err(e)})}
+export async function sendX(campId,note){need();const o={at:FB.serverTimestamp()};if(note)o.note=String(note).slice(0,200);await FB.addDoc(FB.collection(db,'campaigns',campId,'xcard'),o)}
+export function watchX(campId,cb,err){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'xcard'),FB.orderBy('at','desc'),FB.limit(20)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>{console.warn(e);if(err)err(e)})}
+export async function delSub(campId,sub,id){need();await FB.deleteDoc(FB.doc(db,'campaigns',campId,sub,id))}
+export async function addAsk(campId,text,kind,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'asks'),{uid:U.uid,name:U.name,char:char||'',kind:kind||'q',text:String(text).slice(0,1000),at:FB.serverTimestamp()})}
+export function watchAsks(campId,all,cb,err){need();const col=FB.collection(db,'campaigns',campId,'asks');const q=all?FB.query(col,FB.orderBy('at','desc'),FB.limit(40)):FB.query(col,FB.where('uid','==',U.uid),FB.limit(40));
+ return FB.onSnapshot(q,s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()})).sort((a,b)=>b.at-a.at)),e=>{console.warn(e);if(err)err(e)})}
+export async function replyAsk(campId,id,reply,st){need();await FB.updateDoc(FB.doc(db,'campaigns',campId,'asks',id),{reply:String(reply).slice(0,1000),st:st||'ok'})}
 export function watchRolls(campId,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'rolls'),FB.orderBy('at','desc'),FB.limit(60)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
 export async function getNotes(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','notes'));return d.exists()?d.data().text||'':''}
 export async function setNotes(campId,text){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','notes'),{text})}

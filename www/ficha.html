@@ -735,6 +735,7 @@ function play(d){
   <div style="align-self:end"><label><input type="checkbox" data-ck="_aim" ${S._aim?'checked':''}> Aimed last turn (+2 dice, ranged attack)</label></div></div>
   <label><input type="checkbox" id="rdet"> Spend 1 Determination (+1 automatic success)</label>
   <label><input type="checkbox" data-ck="h1" ${S.h1?'checked':''}> House rule: 1s do not cancel successes</label>
+  <label><input type="checkbox" data-ck="_sec" ${S._sec?'checked':''}> Secret roll: in a campaign, only the GM sees it</label>
   <label><input type="checkbox" data-ck="_xon" ${S._xon?'checked':''}> Extended roll: add each roll's successes toward a goal</label>
   ${S._xon?`<div class="row xrow"><span class="n">Goal</span><select data-rs2="_xg" aria-label="Extended roll goal">${[3,4,5,6,7,8,10,12,15,20].map(n=>`<option ${n===(+S._xg||5)?'selected':''}>${n}</option>`).join('')}</select><span class="v" id="xacc">${S._xa||0}/${+S._xg||5}</span><button data-act="xreset">Start over</button></div>`:''}
   <div class="u-row u-mt10"><button class="pri" data-act="roll">Roll</button>${d.pts?`<button data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
@@ -873,6 +874,7 @@ function hit(t,n){const F=typeof myth==='function'?myth(D()):null;for(let k=0;k<
   if(t==='L'){j=S.dmg.indexOf('B');if(j<0)j=S.dmg.indexOf('L');if(j>=0){S.dmg[j]='A';continue}}
   S.log.unshift('☠ Aggravated damage past full Integrity: the character dies.');break}}
 function roll(pool,diff,target,auto,label,form,my){
+ if(S._sec&&!/^🔒 /.test(label))label='🔒 '+label;
  roll.last=[pool,diff,target,auto,label,form,my];
  // item 467: regra de casa em que o 1 não anula sucesso (S.h1); a Falha Catastrófica continua sendo nenhum sucesso com algum 1
  const dice=d10s(pool);let s=0,ones=0;

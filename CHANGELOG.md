@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v94 (2026-12-06)
+
+- Regras do Firestore (precisam ser coladas no console): subcoleções `secret` (rolagens secretas: autor e Mestre), `xcard` (Cartão X sem uid: só o Mestre lê) e `asks` (perguntas e ações de interlúdio: autor e Mestre; só o Mestre responde). Testes novos em `build/rules_test/test.mjs`.
+- Campanha: área do Mestre com Cartão X, rolagens secretas e perguntas (`gmExtras`), área do jogador “Falar com o Mestre” e “Tocar no Cartão X” (`player`), em `give.js`; respostas ao pedido de rolagem passaram para `give.js` (orçamento do `camp.js`).
+- Ficha: “Rolagem secreta” no rolador (`S._sec`, prefixo 🔒 no registro, enviado a `secret` por `app.js`); Mestre: “Secreta: só eu vejo” no rolador da campanha (390, 431, 453, 622, 692, 703, 704).
+- CI: job `rules` (emulador, 737) antes da publicação; canal de pré-visualização em pull requests (984).
+- `build/t_v129.py`.
+
 ## bm-v93 (2026-12-06)
 
 - Site: tema Papel (`html.paper` em `www/css/tokens.css`, tokens claros incluindo `--p-*` e `--bm-*-rgb`) e botão Tema no rodapé (Noite, Papel, Sistema; `bm-theme`), aplicado antes do primeiro desenho em `index.html` (912, 913).

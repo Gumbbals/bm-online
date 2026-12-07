@@ -787,9 +787,9 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 786,"Escolher idiomas diferentes para interface e para nomes de habilidade, para quem leu o romance em inglês.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 787,"Mostrar o nome oficial em inglês entre parênteses na interface PT, opcional.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v72),,Dados Míticos com cor própria; nome oficial em inglês opcional na ficha e no compêndio em PT (t_v102.py).
 788,Glossário pesquisável nos dois sentidos.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,#/glossario a partir do dicionário N da ficha
-789,"Mensagens de erro traduzidas, inclusive as do Firebase.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-790,Textos de e-mail (recuperação de senha) nos dois idiomas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
-791,"Páginas legais (privacidade, termos) nos dois idiomas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
+789,"Mensagens de erro traduzidas, inclusive as do Firebase.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Já feito,,"Site: erros do Firebase Auth traduzidos em PT e EN (util.js, auth/invalid-credential, auth/too-many-requests e outros)"
+790,Textos de e-mail (recuperação de senha) nos dois idiomas.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v93),,"E-mail de recuperação de senha no idioma do site (auth.languageCode pt-BR ou en, modelos padrão do Firebase)."
+791,"Páginas legais (privacidade, termos) nos dois idiomas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v93),,"Página de Termos de uso em PT e EN, ao lado da Privacidade, com link no rodapé (t_v128.py)."
 792,"LivePix mostrado só na interface PT, Apoia.se nas duas.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,Feito (bm-v23),,LivePix só na interface PT; Apoia.se nas duas
 793,Canal certo do Discord por idioma (Announcements / Avisos) nos links do site.,"Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
 794,"Revisor nativo em inglês listado nos créditos, se houver.","Contas, dados, idiomas e acessibilidade (741–860)",Idiomas PT/EN,A fazer,7,
@@ -910,8 +910,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 909,"Cinzel só nos títulos e EB Garamond no texto, como os livros.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,Cinzel + EB Garamond
 910,Largura de leitura de 65 a 75 caracteres no compêndio.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 911,"Ornamentos vitorianos em SVG leve, usados com moderação.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
-912,Tema claro (papel) e escuro (noite de Backlund) com o mesmo contraste.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
-913,Tema segue o sistema por padrão.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
+912,Tema claro (papel) e escuro (noite de Backlund) com o mesmo contraste.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Feito (bm-v93),,"Tema Papel (claro) com os mesmos papéis de cor do Noite e contraste conferido pelo axe nas rotas principais; botão Tema no rodapé com Noite, Papel e Sistema (segue o aparelho). O padrão continua Noite, a identidade do B&M (t_v128.py)."
+913,Tema segue o sistema por padrão.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Feito (bm-v93),,"Tema Papel (claro) com os mesmos papéis de cor do Noite e contraste conferido pelo axe nas rotas principais; botão Tema no rodapé com Noite, Papel e Sistema (segue o aparelho). O padrão continua Noite, a identidade do B&M (t_v128.py)."
 914,"Moldura da ficha inspirada na ficha em PDF dos livros, para a pessoa reconhecer.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 915,"Estados vazios com uma frase e um botão (""Nenhuma ficha ainda. Criar personagem"").","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,Estados vazios (emptyState)
 916,"Esqueleto de carregamento nas listas, sem spinner girando sozinho.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,

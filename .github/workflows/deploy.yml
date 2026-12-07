@@ -42,8 +42,26 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with: {name: 'resultados-dos-testes-${{ matrix.shard }}', path: build/audit/tests-*.json}
+  # Item 737: as regras do Firestore (www/firestore.rules) testadas no emulador a cada push. As regras não são publicadas
+  # pelo CI: o dono cola o arquivo no console; o teste garante que o arquivo colado está certo.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v7
+        with: {node-version: '22'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: Regras iguais às do site
+        run: diff www/firestore.rules build/rules_test/firestore.rules
+      - name: Emulador do Firestore
+        working-directory: build/rules_test
+        run: |
+          npm install --no-audit --no-fund
+          npx -y firebase-tools@13 emulators:exec --only firestore --project demo-bm "node test.mjs"
   deploy:
-    needs: test
+    needs: [test, rules]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -54,4 +72,20 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97 }}
           projectId: bm-online-cbd97
           channelId: live
+          entryPoint: www
+  # Item 984: cada pull request do próprio repositório ganha um canal de pré-visualização do Firebase (expira em 7 dias),
+  # com o link comentado no PR, para conferir antes de publicar na main.
+  preview:
+    needs: test
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions: {contents: read, pull-requests: write, checks: write}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97 }}
+          projectId: bm-online-cbd97
+          expires: 7d
           entryPoint: www

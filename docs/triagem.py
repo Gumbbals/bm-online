@@ -200,6 +200,11 @@ put('Feito (bm-v92)',[987],'build/changelog_draft.py lista os commits desde a ú
 put('Feito (bm-v93)',[912,913],'Tema Papel (claro) com os mesmos papéis de cor do Noite e contraste conferido pelo axe nas rotas principais; botão Tema no rodapé com Noite, Papel e Sistema (segue o aparelho). O padrão continua Noite, a identidade do B&M (t_v128.py).')
 put('Feito (bm-v93)',[791],'Página de Termos de uso em PT e EN, ao lado da Privacidade, com link no rodapé (t_v128.py).')
 put('Feito (bm-v93)',[790],'E-mail de recuperação de senha no idioma do site (auth.languageCode pt-BR ou en, modelos padrão do Firebase).')
+put('Feito (bm-v94)',[390,431,453,622],'Rolagem secreta: da ficha (marcar “Rolagem secreta”) e do rolador do Mestre, guardada em campaigns/{c}/secret, que só o autor e o Mestre leem (t_v129.py; regras em www/firestore.rules).')
+put('Feito (bm-v94)',[692],'Cartão X anônimo: o jogador toca e o Mestre recebe o aviso sem nome nem uid; “Visto” tira o aviso (t_v129.py).')
+put('Feito (bm-v94)',[703,704],'Jogadores mandam perguntas e ações de interlúdio ao Mestre; o Mestre responde, aprova ou recusa, e o jogador vê a resposta (t_v129.py).')
+put('Feito (bm-v94)',[737],'Job “rules” no CI roda build/rules_test/test.mjs no emulador do Firestore a cada push e confere que www/firestore.rules é o arquivo testado; a publicação espera esse job.')
+put('Feito (bm-v94)',[984],'Pull requests do próprio repositório ganham um canal de pré-visualização do Firebase Hosting (expira em 7 dias), com o link no PR.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -289,7 +294,7 @@ JF={
 for n,e in JF.items():
   if n not in S:S[n]=('Já feito',e)
 # ---------- Descartado / fora do código ----------
-D={394:'O Mestre não edita a ficha do jogador: a regra do Firestore só deixa o dono escrever, então não há edição do Mestre para avisar',119:'Mede tempo por passo: conta como rastreio; restrição "nenhum rastreador"',222:'Ler campos de PDF exige pdf.js (~400 KB) só para importar',847:'Vídeo precisa ser gravado pelo dono, fora do site',964:'App Check usa reCAPTCHA de terceiros; conflita com "sem captcha" e "sem rastreador"',
+D={742:'Entrar com Discord exige servidor para gerar token personalizado do Firebase (o Firebase Auth não tem provedor Discord); o site é estático, sem Cloud Functions',743:'Depende do login com Discord (742)',750:'Sair de todos os aparelhos exige o Admin SDK (revogar tokens) num servidor; o site é estático',751:'A lista de sessões ativas não existe no SDK do cliente do Firebase; exigiria servidor',962:'As regras do Firestore não escondem campos de um documento; quem lê a ficha pública recebe o documento inteiro. O link usa o id da ficha, não o do usuário',975:'Hospedagem estática não gera a prévia (Open Graph) por campanha; a prévia é a do site',394:'O Mestre não edita a ficha do jogador: a regra do Firestore só deixa o dono escrever, então não há edição do Mestre para avisar',119:'Mede tempo por passo: conta como rastreio; restrição "nenhum rastreador"',222:'Ler campos de PDF exige pdf.js (~400 KB) só para importar',847:'Vídeo precisa ser gravado pelo dono, fora do site',964:'App Check usa reCAPTCHA de terceiros; conflita com "sem captcha" e "sem rastreador"',
    996:'Organização da comunidade, não é código',999:'Processo do dono (revisão trimestral)',1000:'Regra de triagem, aplicada a todos os itens',948:'Evento da comunidade, organizado no Discord',949:'Agenda da comunidade, organizada no Discord'}
 for n,e in D.items():S[n]=('Descartado',e)
 # Itens G: decididos em 05/12/2026 (ver docs/decisoes-G.md)

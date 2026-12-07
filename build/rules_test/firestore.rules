@@ -42,6 +42,29 @@ service cloud.firestore {
       match /gm/{doc} {
         allow read, write: if signed() && camp(c).gm == me();
       }
+      // Rolagens secretas (itens 390, 431, 453, 622): só quem rolou e o Mestre leem.
+      match /secret/{r} {
+        allow read: if signed() && (camp(c).gm == me() || resource.data.uid == me());
+        allow create: if signed() && inCamp(c) && request.resource.data.uid == me()
+                      && request.resource.data.text is string && request.resource.data.text.size() <= 600;
+        allow delete: if signed() && camp(c).gm == me();
+      }
+      // Cartão X anônimo (item 692): qualquer membro envia sem nome nem uid; só o Mestre lê e apaga.
+      match /xcard/{x} {
+        allow read, delete: if signed() && camp(c).gm == me();
+        allow create: if signed() && inCamp(c) && request.resource.data.keys().hasOnly(['at', 'note'])
+                      && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 200));
+      }
+      // Perguntas e ações de interlúdio para o Mestre (itens 703, 704): o autor e o Mestre leem; o Mestre responde.
+      match /asks/{a} {
+        allow read: if signed() && (camp(c).gm == me() || resource.data.uid == me());
+        allow create: if signed() && inCamp(c) && request.resource.data.uid == me()
+                      && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+                      && !('reply' in request.resource.data) && !('st' in request.resource.data);
+        allow update: if signed() && camp(c).gm == me()
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply', 'st']);
+        allow delete: if signed() && (camp(c).gm == me() || resource.data.uid == me());
+      }
     }
 
     // Código de convite → campanha.
