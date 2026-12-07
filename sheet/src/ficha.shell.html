@@ -138,7 +138,8 @@ const advOn=()=>{try{return localStorage.getItem('bm-adv')==='1'}catch(e){return
 const bnA=()=>(S.adv||[]).find(x=>x.id===NSB);
 const bnSeq=()=>{const a=bnA(),c=a?+a.c:NaN;return c>=2&&c<=20&&c%2===0?10-c/2:null};
 function bnUp(n,why){const o=S.bnr||0;S.bnr=Math.max(0,Math.min(10,o+n));if(n<=0)return;
- if(o<8&&S.bnr>=8&&S.bnr<10&&(S.rung||0)<4){S.rung=Math.min(4,(S.rung||0)+1);S.log.unshift(`Resemblance ${S.bnr} (${why}): one rung down the Loss of Control Ladder (Volume IV, Table 3.2).`)}
+ if(!autoFx()){S.log.unshift(`Resemblance ${S.bnr}: ${why}. Rule automation is off: apply Table 3.2 yourself.`)}
+ else if(o<8&&S.bnr>=8&&S.bnr<10&&(S.rung||0)<4){S.rung=Math.min(4,(S.rung||0)+1);S.log.unshift(`Resemblance ${S.bnr} (${why}): one rung down the Loss of Control Ladder (Volume IV, Table 3.2).`)}
  else if(S.bnr>=10&&o<10){S.rung=4;S.log.unshift(`Resemblance 10 (${why}): Absolute Loss of Control (Volume IV, Table 3.2).`)}
  else S.log.unshift(`Resemblance ${S.bnr}: ${why} (Volume IV, Ch. 3).`)}
 const COND=[[5,'Unharmed',0,''],[4,'Bruised',1,''],[3,'Wounded',2,''],[2,'Badly Wounded',3,'No running or jumping.'],[1,'Crippled',5,'A single action per turn.'],[0,'Incapacitated',0,'']];
@@ -454,8 +455,8 @@ function play(d){
  const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
  return `${bnA()?`<div class="bnbg" role="note"><b>Boon Recipient</b> · ${S.bnp?esc(S.bnp)+' Pathway · ':''}Resemblance ${S.bnr||0}/10</div>`:''}${qrCard(d)}
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
-  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button>${d.seq!==null?`<button data-act="svis" class="svis${S.svis?' on':''}" aria-pressed="${S.svis?'true':'false'}">Spirit Vision${S.svis?' · active':''}</button>`:''}</div></div>
-  <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="wmck" ${wmOn()?'checked':''}> Pathway watermark</label><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
+  <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button>${d.seq!==null?`<button data-act="svis" class="svis${S.svis?' on':''}" aria-pressed="${S.svis?'true':'false'}">Spirit Vision${S.svis?' · active':''}</button>`:''}</div>${efxT()}</div>
+  <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp">Rule automation <select data-rs2="auto" aria-label="Rule automation"><option value="" ${!S.auto?'selected':''}>Calculations and effects</option><option value="1" ${S.auto==='1'?'selected':''}>Calculations only</option><option value="0" ${S.auto==='0'?'selected':''}>None</option></select></label><label class="sp"><input type="checkbox" id="wmck" ${wmOn()?'checked':''}> Pathway watermark</label><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
  ${ctrCard()}
  <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${ovT('integ')}${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
@@ -661,7 +662,7 @@ function roll(pool,diff,target,auto,label,form,my){
   <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto-(roll._asq||0)>0?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
  S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);
- if(g==='Catastrophic Failure'&&/^(🔒 )?Sequence roll/.test(label)&&bnA()&&(S.bnr||0)<10){bnUp(1,'Catastrophic Failure on a Sequence roll');$('#out').insertAdjacentHTML('beforeend',`<p class="sm bnup">Resemblance +1, now ${S.bnr}: Catastrophic Failure on a Sequence roll (Volume IV, Ch. 3).</p>`)}
+ if(autoFx()&&g==='Catastrophic Failure'&&/^(🔒 )?Sequence roll/.test(label)&&bnA()&&(S.bnr||0)<10){bnUp(1,'Catastrophic Failure on a Sequence roll');$('#out').insertAdjacentHTML('beforeend',`<p class="sm bnup">Resemblance +1, now ${S.bnr}: Catastrophic Failure on a Sequence roll (Volume IV, Ch. 3).</p>`)}
  save();
  const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');
 }
@@ -704,7 +705,12 @@ function M(d){ // mind & modifiers
  const autoFail=d.seq!==null&&d.seq<=4&&eff<d.pts;
  return {san,eff,bi,cv,cvBase,arts,load,used,over,ov,lod,autoFail};
 }
+// Item 331: interruptor geral de automação de regras: '' tudo (cálculos e efeitos), '1' só cálculos, '0' nenhuma.
+// Cálculos: modificadores aplicados sozinhos nas rolagens (condições, Estabilidade, Forma Mítica, Sequências Vantajosas).
+// Efeitos: mudanças de estado que a ficha faz sozinha (Semelhança e degraus da Escada por regra do Volume IV, conjunções bloqueadas).
+const autoCalc=()=>S.auto!=='0',autoFx=()=>S.auto!=='0'&&S.auto!=='1';
 function mods(d,m,a,kind,ab){ // kind: 'attr' or 'seq'
+ if(!autoCalc())return {dice:0,diff:0,why:[],my:0,ovf:0};
  let dice=0,diff=0;const why=[];const phys=a&&ATTR.Physical.includes(a),ms=a&&(ATTR.Mental.includes(a)||ATTR.Social.includes(a));
  const ex=S.exh||0;if(ex){const p=phys?[0,2,3,4,4][ex]:[0,0,1,2,2][ex];if(p){dice-=p;why.push(`Exhaustion ${ex} −${p}d`)}}
  if(m.bi===2&&(a==='Perception'||a==='Wisdom')){dice--;why.push('Shaken −1d')}
@@ -818,6 +824,12 @@ function ovrCard(d){const O=S.ovr||{};const row=(k,b)=>{const o=O[k];return `<di
   ${o?`<p class="sm"><b>Reason:</b> <span>${esc(o.why||'—')}</span> · <span>${esc(new Date(o.at).toLocaleDateString(_lc()))}</span></p><button data-act="ovclr" data-k="${k}">Back to the book</button>`
   :`<div class="u-row"><input type="text" inputmode="numeric" id="ov-${k}" class="u-sq44" aria-label="${OVN[k]}: new value" placeholder="${b}"><input type="text" id="ovw-${k}" maxlength="140" class="u-f1" aria-label="Reason" placeholder="Reason (e.g. Grade 2 artifact, house rule)"><button data-act="ovset" data-k="${k}">Adjust</button></div>`}</div>`};
  return `<div class="card"><h2>Manual adjustment${Object.keys(O).length?' · '+Object.keys(O).length:''}</h2><p class="sm">Calculated values follow the books. When the table needs another number, adjust it here with a reason: it shows in yellow so the Narrator sees what departs from the rules.</p>${row('integ',d.integB)}${row('spiM',d.spiB)}</div>`}
+// Itens 298 e 336: efeitos com duração em rodadas; cada rodada que passa desconta sozinha e avisa quando acaba.
+function efxTick(n){const L=S.efd||[];if(!L.length)return;const end=[];S.efd=L.map(x=>({...x,r:x.r-n})).filter(x=>{if(x.r<=0){end.push(x.n);return false}return true});end.forEach(n=>S.log.unshift(`Effect ended: ${n}.`));if(end.length)S._efe=end}
+function efxT(){const L=S.efd||[],E=S._efe||[];S._efe=null;
+ return `<div class="efxt"><span class="n sm">Effects with duration</span>${L.map((x,i)=>`<span class="tag efx1">${esc(x.n)} · ${x.r} rd <button type="button" data-act="efdel" data-i="${i}" aria-label="Remove ${esc(x.n)}">×</button></span>`).join('')}
+  <span class="u-row"><input type="text" id="efn" maxlength="40" placeholder="e.g. Shield of Light" aria-label="Effect"><input type="text" inputmode="numeric" id="efr" class="u-sq44" placeholder="3" aria-label="Rounds"><button data-act="efadd">+ Effect</button></span>
+  ${E.length?`<p class="sm efend" role="status">Ended: ${E.map(esc).join(', ')}.</p>`:''}</div>`}
 function resem(){const a=bnA();if(!a&&!(S.bnr>0))return '';const r=S.bnr||0,P=NSP.find(x=>x[0]===S.bnp);
  return `<div class="card rsm"><h2>Resemblance · ${r}/10</h2>
   <p class="sm">${P?`Bestower: ${esc(P[1])} · ${esc(P[0])} Pathway`:'Choose the pathway of the Boon among the Advantages on the Build tab.'}</p>
@@ -1307,7 +1319,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(k.startsWith('rt:')){S.rt=S.rt||{};const f=k.slice(3);S.rt[f]=Math.max(0,Math.min(f==='help'?30:6,(+S.rt[f]||0)+d))}
   else if(k==='bnr'){if(d>0)bnUp(1,'raised by hand');else S.bnr=Math.max(0,(S.bnr||0)-1)}
   else if(k==='sus'){S.sus=Math.max(0,Math.min(7,(S.sus||0)+d))}
-  else if(k==='rnd'){S.rnd=Math.max(0,Math.min(99,(S.rnd||0)+d))}
+  else if(k==='rnd'){const o=S.rnd||0;S.rnd=Math.max(0,Math.min(99,o+d));if(S.rnd>o)efxTick(S.rnd-o)}
   else if(k.startsWith('ef:')){const f=k.slice(3),cap={sp:3,bd:5,rd:3,as:10}[f];S.ef=S.ef||{};S.ef[f]=Math.max(0,Math.min(cap,(+S.ef[f]||0)+d))}
   else if(k==='xs'||k==='xl'){S[k]=Math.min(4,Math.max(0,(S[k]||0)+d));S.dig=Math.min(S.dig,dgT())}
   else if(k==='hit')S._hit=Math.min(20,Math.max(1,(S._hit||1)+d));
@@ -1378,6 +1390,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='addact'){const i=$('#actn'),v=(i&&i.value||'').trim();if(!v){if(i)i.focus();return}S.actl=S.actl||[];S.actl.unshift({t:v.slice(0,160),at:Date.now(),ok:false});S.actl=S.actl.slice(0,40);render();return}
  if(act==='addorg'){S.org=S.org||[];S.org.push({n:'',c:'',s:''});render();return}
  if(act==='rndz'){S.rnd=0;render();return}
+ if(act==='efadd'){const n=$('#efn').value.trim(),r=parseInt($('#efr').value,10);if(!n){$('#efn').focus();return}S.efd=[...(S.efd||[]),{n:n.slice(0,40),r:Number.isFinite(r)&&r>0?Math.min(99,r):1}];render();return}
+ if(act==='efdel'){(S.efd||[]).splice(+ds.i,1);render();return}
  if(act==='addctr'){S.ctr=S.ctr||[];S.ctr.push({n:'',v:1,m:1,r:'scene'});render();return}
  if(act==='ctrdn'||act==='ctrup'){const c=(S.ctr||[])[+ds.ci];if(c){c.v=Math.max(0,Math.min(+c.m||0,(+c.v||0)+(act==='ctrup'?1:-1)))}render();return}
  if(act==='xreset'){S._xa=0;render();return}
@@ -1549,7 +1563,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   let aim=0;if(S._aim){aim=2;S._aim=0;fm.push('+ <span>2 Aim</span>')}
   // item 340: Sequências Vantajosas (Livro de Regras, Cap. 8): quem está mais avançado ganha sucessos automáticos iguais à diferença de Pontos de Sequência
   // em iniciativa, ataques, ações e reações; fica suspenso enquanto sofre qualquer penalidade e é cancelado por vantagem conceitual direta.
-  let asq='';if(S._ts!==undefined&&S._ts!==''&&!S._tca){const op=S._ts==='m'?0:10-(+S._ts),gap=d.pts-op;
+  let asq='';if(autoCalc()&&S._ts!==undefined&&S._ts!==''&&!S._tca){const op=S._ts==='m'?0:10-(+S._ts),gap=d.pts-op;
    if(gap>0){if(phys||mo.dice<0)asq=`Advantageous Sequences suspended: you are under a penalty.`;else{auto+=gap;roll._asq=gap;asq=`Advantageous Sequences: +${gap} automatic success${gap>1?'es':''} (Ch. 8).`}}
    else if(gap<0)asq=`Advantageous Sequences: the opponent gets +${-gap} automatic success${gap<-1?'es':''} unless under a penalty (Ch. 8).`}
   roll._ovf=mo.ovf||0;roll(d.fin(a)+lv+(S._bon||0)+aim-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '),mo.my);
@@ -1582,7 +1596,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='gzday'){S.detT=Math.max(0,(S.detT||0)-1);S.log.unshift('Gaze of the Outer Deities: a day passed, 1 level of mental damage (−1 temporary Determination).');render();return}
  if(act==='gzend'){S.gaze=null;S.log.unshift('Gaze of the Outer Deities: concealed, the daily mental damage stops.');render();return}
  if(act==='bnstart'){const q=bnSeq();if(q!==null&&(S.bnr||0)<10-q){S.bnr=10-q;S.log.unshift(`Resemblance ${S.bnr}: starting value of a Boon of Sequence ${q} (Volume IV, Table 3.3).${S.bnr>=8?' The effects of Table 3.2 are already in force: check your rung on the Loss of Control Ladder.':''}`)}render();return}
- if(act==='seqroll'&&S._cj&&d.seq!==null){const cur0=S.spi??d.spiM;if(cjLeft(d)<=0){$('#out').innerHTML=`<p class="warn">No conjunctions left this turn: the limit is your Sequence Points (${d.pts}). Ch. 5.</p>`;return}
+ if(act==='seqroll'&&S._cj&&d.seq!==null){const cur0=S.spi??d.spiM;if(autoFx()&&cjLeft(d)<=0){$('#out').innerHTML=`<p class="warn">No conjunctions left this turn: the limit is your Sequence Points (${d.pts}). Ch. 5.</p>`;return}
   if(cur0<1){$('#out').innerHTML='<p class="warn">A conjunctive effect costs at least 1 Spirituality, and you have none left. Ch. 5.</p>';return}
   const c=d.seq,a=S._ea??c,b=S._eb??Math.min(9,c+1);S._sqd=String(effD(Math.min(a,b),c));S.spi=cur0-1;
   const r=S.rnd||0,U=S._tu||{};if(S._cjr!==r||S._cjt!==(U.n||0)){S._cjn=0;S._cjr=r;S._cjt=U.n||0}S._cjn=(S._cjn||0)+1}

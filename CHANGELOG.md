@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v114 (2026-12-06)
+
+- Efeitos com duração em rodadas (`S.efd`, `efxTick`) (298, 336).
+- Interruptor geral de automação de regras (`S.auto`, `autoCalc`, `autoFx`) (331).
+
 ## bm-v113 (2026-12-06)
 
 - Diário: prévia com formatação mínima e @menções (`jrFmt`) (178, 184).

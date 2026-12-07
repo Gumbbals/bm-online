@@ -30,3 +30,30 @@ with sync_playwright() as p:
   pv.locator('.jrm').first.click();pg.wait_for_timeout(300);ok(pg.evaluate("document.activeElement.dataset.iv")=='npc:0:n','clicar a menção leva à pessoa')
   ok(pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).jr[0].x").startswith('Encontrei **@Old Neil**'),'o texto guardado continua puro')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 298, 336: efeitos com duração em rodadas
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Sun',tier:'Low Sequence'}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_selector('#efn',timeout=15000)
+  pg.fill('#efn','Escudo de Luz');pg.fill('#efr','2');pg.click('[data-act="efadd"]');pg.wait_for_timeout(200)
+  ok('Escudo de Luz · 2 rd' in pg.locator('.efxt').text_content(),'efeito entra com as rodadas')
+  nxt=pg.locator('.sessrnd .step button').last
+  nxt.click();pg.wait_for_timeout(200);ok('Escudo de Luz · 1 rd' in pg.locator('.efxt').text_content(),'nova rodada desconta 1')
+  nxt.click();pg.wait_for_timeout(200);t=pg.locator('.efxt').inner_text()
+  ok('Escudo de Luz ·' not in t and 'Escudo de Luz' in pg.locator('.efend').inner_text(),'acabou: sai da lista e avisa',t[:80])
+  ok('Effect ended: Escudo de Luz.' in pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).log.join('|')"),'fica no registro')
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 331: interruptor geral de automação
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Low Sequence',exh:2,adv:[{n:'Non-Standard Boon',c:2,id:'Non-Standard Boon',g:0}],bnr:7,bnp:'Patriarch'}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_selector('[data-rs2="auto"]',timeout=15000)
+  ok('Exhaustion' in pg.locator('#mods').inner_text(),'com automação: Exaustão entra sozinha')
+  pg.select_option('[data-rs2="auto"]','1');pg.wait_for_timeout(200)
+  pg.locator('[data-st="bnr"][data-d="1"]').click();pg.wait_for_timeout(200)
+  st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))");ok(st['bnr']==8 and not st.get('rung'),'“só cálculos”: Semelhança 8 não desce degrau sozinha',(st['bnr'],st.get('rung')))
+  pg.select_option('[data-rs2="auto"]','0');pg.wait_for_timeout(200)
+  ok('Exhaustion' not in pg.locator('#mods').inner_text(),'“nenhuma”: modificadores não entram sozinhos')
+  ok(not errs,'sem erros',errs[:2]);b.close()
