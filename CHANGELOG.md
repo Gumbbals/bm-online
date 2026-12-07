@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v135 (2026-12-07)
+
+- Ficha: inventário em grupos com arrastar (166); dar item a outro personagem da campanha (`giveItem` em `give.js`, `txIn` em `camp.js`, `bmGaveItem` na ponte) (167).
+- `build/t_v153.py`.
+
 ## bm-v134 (2026-12-06)
 
 - Ficha: retrato da Forma de Criatura Mítica (`S.picM`, `S.icoM`) (149); fórmulas de poção conhecidas (`S.kf`, `kfCard`) (161).

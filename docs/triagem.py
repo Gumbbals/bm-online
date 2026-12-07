@@ -294,6 +294,8 @@ put('Feito (bm-v133)',[855,727],'“Criar uma campanha de exemplo para testar o 
 put('Feito (bm-v133)',[608],'One-shot: no painel Convite, o Mestre marca quais personagens prontos valem; cada jogador escolhe um ao entrar (www/js/osh.js), a ficha é criada na conta dele já ligada à campanha e o pronto aparece como escolhido para os outros.')
 put('Feito (bm-v134)',[149],'Forma de Criatura Mítica com retrato próprio (botão “Retrato para a forma” no cartão da forma, mesmo editor de enquadramento): enquanto a forma está ativa, ele entra no lugar do retrato no topo da ficha e nas rolagens enviadas à campanha. build/t_v152.py.')
 put('Feito (bm-v134)',[161],'Aba Misticismo: “Fórmulas de poção conhecidas”, com Caminho e Sequência, ingredientes recolhidos e a marca “Poção no inventário” ou “Só a fórmula”, cruzando com o inventário; não repete a mesma fórmula.')
+put('Feito (bm-v135)',[166],'Inventário da ficha em dois grupos, “Com o personagem” e “Guardado em outro lugar”, com contagem; arrastar pela alça ⠿ muda o item de grupo (o seletor de cada item continua para teclado e celular). build/t_v153.py.')
+put('Feito (bm-v135)',[167],'Na campanha, cada item tem “Dar”: escolhe-se outro jogador; o item sai do inventário e fica no registro de quem deu (“Deu X para Y”); quem recebe vê em “De outros personagens”, aceita ou recusa, e o item entra com a origem e no registro. A entrega fica na própria entrada do jogador em members (tx), sem regra nova.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

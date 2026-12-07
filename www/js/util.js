@@ -137,7 +137,7 @@ export function devName(){const u=navigator.userAgent||'';const b=/Edg\//.test(u
 export const fmtDate=ms=>{if(!ms)return '';try{return new Date(ms).toLocaleString(L==='pt'?'pt-BR':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
 
 // Ficha incorporada (iframe com ponte postMessage)
-export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,onRoll,onReady,onShare}){
+export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,onRoll,onReady,onShare,onGiveItem}){
  try{localStorage.setItem('bm-sheet-lang',L)}catch(e){}
  box.innerHTML=`<div class="framewrap"><div class="frameload"><span class="spin"></span></div><iframe class="frame${wiz?' wiz':''}" title="Beyonder sheet" src="ficha.html?embed=1"></iframe></div>`;
  const f=box.querySelector('iframe');let alive=true,ready=false;const q=[];
@@ -151,6 +151,7 @@ export function mountSheet(box,{data,focus=null,wiz=false,tab='build',onState,on
   if(m.state&&onState)onState(m.state,m.info);
   if(m.roll&&onRoll)onRoll(m.roll,m.char);
   if(m.jshare&&onShare)onShare(m.jshare);
+  if(m.giveItem&&onGiveItem)onGiveItem(m.giveItem);
   if(m.h&&wiz){f.style.height=m.h+'px'}};
  addEventListener('message',h);
  return {frame:f,send,destroy(){alive=false;removeEventListener('message',h)}};

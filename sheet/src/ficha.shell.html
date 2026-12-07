@@ -420,15 +420,15 @@ function authCard(d){if(d.seq===null||d.seq>3)return '';
 const GIVEK={xp:'Experience',dig:'Digestion',item:'Item',clue:'Clue',B:'Bashing damage',L:'Lethal damage',A:'Aggravated damage',rung:'Loss of Control: one rung down'};
 const giveTx=g=>{const k=GIVEK[g.k]||g.k;return g.k==='item'||g.k==='clue'?`${k}: ${g.v}`:g.k==='rung'?k:`${k} +${+g.v||0}`};
 function giveH(){const P=(window.BM_give||[]).filter(g=>g&&g.id&&GIVEK[g.k]&&!(S.gotG||[]).includes(g.id));if(!P.length)return '';
- return `<div class="card span gmgive" role="region" aria-label="From the GM"><h2>From the GM</h2>${P.map(g=>`<div class="row gvrow"><span class="u-f1">${esc(giveTx(g))}${g.w?` <span class="sm">· ${esc(g.w)}</span>`:''}</span><button class="pri" data-gva="${esc(g.id)}">Accept</button><button data-gvd="${esc(g.id)}">Decline</button></div>`).join('')}<p class="sm">Accepting applies it to this sheet and posts it to the campaign log.</p></div>`}
+ const hd=P.every(g=>g.fr)?'From other characters':P.some(g=>g.fr)?'Received':'From the GM';return `<div class="card span gmgive" role="region" aria-label="${hd}"><h2>${hd}</h2>${P.map(g=>`<div class="row gvrow"><span class="u-f1">${esc(giveTx(g))}${g.fr?` <span class="sm">· from</span> <span class="sm" data-noi18n>${esc(g.fr)}</span>`:''}${g.w?` <span class="sm">· ${esc(g.w)}</span>`:''}</span><button class="pri" data-gva="${esc(g.id)}">Accept</button><button data-gvd="${esc(g.id)}">Decline</button></div>`).join('')}<p class="sm">Accepting applies it to this sheet and posts it to the campaign log.</p></div>`}
 function applyGive(g){const n=Math.max(0,Math.min(99,Math.floor(+g.v||0))),tx=String(g.v||'').slice(0,300);
  if(g.k==='xp')S.xp=(S.xp||0)+n;
  else if(g.k==='dig')S.dig=Math.min(dgT(),(S.dig||0)+n);
- else if(g.k==='item')(S.inv=S.inv||[]).push({n:tx,q:1,s:1,o:'GM'});
+ else if(g.k==='item')(S.inv=S.inv||[]).push({n:tx,q:1,s:1,o:g.fr||'GM'});
  else if(g.k==='clue')(S.jr=S.jr||[]).unshift({t:'From the GM',x:tx});
  else if(g.k==='B'||g.k==='L'||g.k==='A')hit(g.k,n);
  else if(g.k==='rung')S.rung=Math.min(4,(S.rung||0)+1);
- S.log.unshift(`From the GM: ${giveTx(g)}`);S.log=S.log.slice(0,30)}
+ S.log.unshift(g.fr?`${_lc()==='pt-BR'?'De':'From'} ${g.fr}: ${giveTx(g)}`:`From the GM: ${giveTx(g)}`);S.log=S.log.slice(0,30)}
 // Modo turno (item 279): o que cabe num turno (Livro de Regras, cap. 8, “What fits in a turn”); a reação volta a cada rodada
 function turnH(){const T=S._tu||{};if((T.rnd??-1)!==(S.rnd||0)){S._tu={rnd:S.rnd||0}}const U=S._tu,L=[['a','Main action'],['m','Movement'],['r','Reaction (1 per round)']];
  return `<div class="turnbar" role="group" aria-label="This turn"><span class="sm">This turn:</span>${L.map(([k,t])=>`<button type="button" data-tu="${k}" aria-pressed="${U[k]?'true':'false'}" class="${U[k]?'used':''}">${U[k]?'✓ ':''}${t}</button>`).join('')}<button type="button" data-tu="new" class="sm">New turn</button></div><p class="sm">A complex action takes the whole turn, with no movement. Free actions: whatever the scene tolerates.</p>`}
@@ -920,12 +920,12 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
   <p class="sm">Base load is Strength + Stamina (${d.fin('Strength')+d.fin('Stamina')}). Containers add slots. Coins, rings and keys take 0 slots; pistols, daggers and potion vials 1; longswords and rifles 2.</p>
   <p class="${m.ov?'warn':'sm'}">${ovl}</p>
   ${inv.length>12?`<input type="search" id="invq" placeholder="Search the inventory" aria-label="Search the inventory" value="${esc(INVQ)}" class="u-mt8">`:''}
-  ${inv.map((x,i)=>{const lack=x.cs&&!x.st&&str<+x.ms;return `<div class="row invr" data-ii="${i}" style="flex-wrap:wrap">${invIco(x)}<input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
+  ${inv.length?[0,1].map(g=>{const ix=inv.map((x,i)=>i).filter(i=>!!inv[i].st===!!g);return `<div class="invg" data-ist="${g}"><h3 class="sm invgh">${g?'Stored elsewhere':'Carried'} · ${ix.length}</h3>${ix.length?'':'<p class="sm invge">Drag items here.</p>'}${ix.map(i=>{const x=inv[i];const lack=x.cs&&!x.st&&str<+x.ms;return `<div class="row invr" data-ii="${i}" style="flex-wrap:wrap"><span class="invh" draggable="true" data-ih="${i}" title="Drag between carried and stored" aria-hidden="true">⠿</span>${invIco(x)}<input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
    <label class="sm u-m0">×<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" aria-label="How many"></label>
    <label class="sm u-m0">slots<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" aria-label="Slots"></label>
    ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<select data-iv="inv:${i}:st" aria-label="Where it is" class="u-wauto"><option value="" ${x.st?'':'selected'}>Carried</option><option value="1" ${x.st?'selected':''}>Stored elsewhere</option></select>${x.w!==undefined&&x.w!==null&&x.w!==''&&WPN[+x.w]?`<button data-equip="${i}" aria-pressed="${+S._wi===i?'true':'false'}">${+S._wi===i?'Equipped':'Equip'}</button>`:''}<button data-del="inv:${i}" aria-label="Remove">×</button>
-   <input type="text" class="invo" data-iv="inv:${i}:o" value="${esc(x.o||'')}" maxlength="120" placeholder="Where it came from (optional)" aria-label="Where it came from">
-   ${lack?`<div class="warn" style="flex-basis:100%">Needs Strength ${x.ms}: ${CONT.find(c=>c[0]===x.n)?.[3]||'penalty'} while you carry it.</div>`:''}</div>`}).join('')}
+   ${window.BM_camp?`<button type="button" data-act="giveit" data-gi="${i}" title="Give to another character in the campaign">Give</button>`:''}<input type="text" class="invo" data-iv="inv:${i}:o" value="${esc(x.o||'')}" maxlength="120" placeholder="Where it came from (optional)" aria-label="Where it came from">
+   ${lack?`<div class="warn" style="flex-basis:100%">Needs Strength ${x.ms}: ${CONT.find(c=>c[0]===x.n)?.[3]||'penalty'} while you carry it.</div>`:''}</div>`}).join('')}</div>`}).join(''):''}
   <div class="u-row u-mt8"><button data-act="additem">+ Item</button><select class="u-wauto u-f1" id="cont" aria-label="Container">${CONT.map((c,i)=>`<option value="${i}">${c[0]} (+${c[1]}, Str ${c[2]})</option>`).join('')}</select><button data-act="addcont">+ Container</button></div>
   <div class="u-row u-mt8"><select class="u-wauto u-f1" id="wadd" aria-label="Weapon">${WPN.map((w,i)=>`<option value="${i}">${w[0]} (${w[2]} slot${w[2]===1?'':'s'}, ${w[4]?'+'+w[4]:'+0'} ${TN[w[5]]})</option>`).join('')}</select><button data-act="addw">+ Weapon</button></div>
   <div class="f2"><div><label for="wear">Worn attire</label><select id="wear" data-rs2="wear">${ATT.map((a,i)=>`<option value="${i}" ${i===(+S.wear||0)?'selected':''}>${a[0]}</option>`).join('')}</select></div>
@@ -1434,6 +1434,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='jrmd'){const md=`# ${S.name||'Journal'}\n\n`+(S.jr||[]).map(x=>`## ${x.t||''}\n\n${x.x||''}\n`).join('\n')+((S.npc||[]).length?`\n## People\n\n`+S.npc.map(x=>`- **${x.n||''}**${x.x?': '+x.x:''}`).join('\n')+'\n':'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(String(S.name||'journal').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'journal')+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
  // Item 180: cada entrada do Diário é privada; “Share with the table” manda uma cópia ao Diário da mesa da campanha
  if(act==='jrshare'){const x=(S.jr||[])[+ds.js];if(!x||!String(x.x||'').trim())return;parent.postMessage({bmSheet:1,jshare:{x:((x.t?x.t+'\n\n':'')+x.x).slice(0,2000),c:S.name||''}},'*');x.sh=Date.now();render();return}
+ if(act==='giveit'){const x=(S.inv||[])[+ds.gi];if(!x||!String(x.n||'').trim())return;parent.postMessage({bmSheet:1,giveItem:{i:+ds.gi,n:String(x.n).slice(0,120),fr:S.name||''}},'*');return}
  if(act==='kfadd'){const p=$('#kfp').value,n=+$('#kfn').value;S.kf=S.kf||[];if(SEQ[p]&&!S.kf.some(x=>x.p===p&&x.n===n))S.kf.push({p,n});render();return}
  if(act==='pinjr'){const x=(S.jr||[])[+ds.pj];if(x){if(x.p)delete x.p;else x.p=true;render()}return}
  if(act==='addnpc'){S.npc.push({n:'',x:''});render();return}
@@ -1714,6 +1715,11 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
 
 // ---------- portrait and icon ----------
 const PEN=320;let PE=null;
+// Item 166: arrastar itens entre “Carregando” e “Guardado em outro lugar” (o seletor de cada item continua para teclado e celular)
+document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('[data-ih]');if(!h)return;e.dataTransfer.setData('text/plain','inv:'+h.dataset.ih);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',e=>{const g=e.target.closest&&e.target.closest('.invg');if(!g)return;e.preventDefault();document.querySelectorAll('.invg.over').forEach(x=>x!==g&&x.classList.remove('over'));g.classList.add('over')});
+document.addEventListener('dragleave',e=>{const g=e.target.closest&&e.target.closest('.invg');if(g&&!g.contains(e.relatedTarget))g.classList.remove('over')});
+document.addEventListener('drop',e=>{const g=e.target.closest&&e.target.closest('.invg');if(!g)return;e.preventDefault();g.classList.remove('over');const m=/^inv:(\d+)$/.exec(e.dataTransfer.getData('text/plain')||'');if(!m)return;const x=(S.inv||[])[+m[1]];if(!x)return;const v=g.dataset.ist==='1'?'1':'';if((x.st||'')!==v){x.st=v;render()}});
 function picUI(){const b=$('#avb');if(!b)return;const IC=(S.mcf&&S.icoM)||S.ico;b.classList.toggle('has',!!IC);b.classList.toggle('mfav',!!(S.mcf&&S.icoM));
  // item 148: retrato com moldura e o símbolo do Caminho no canto
  if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}

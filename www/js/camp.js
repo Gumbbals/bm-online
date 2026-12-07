@@ -206,3 +206,5 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   try{await c.store.voidRoll(id,rid,w);const o=older.find(q=>q.id===rid);if(o){if(w)o.vd=w;else delete o.vd;feed()}}catch(er){console.warn(er);toast(t().err)}return}
  const x=e.target.closest('[data-rx]');if(x){const r=rolls.concat(older).find(q=>q.id===x.dataset.roll);if(!r)return;const cur=(r.rx||{})[u.uid];try{await c.store.reactRoll(id,r.id,cur===x.dataset.rx?null:x.dataset.rx)}catch(er){console.warn(er)}return}const b=e.target.closest('[data-kick]');if(b&&gm()){try{await c.store.kick(id,b.dataset.kick)}catch(x){console.error(x)}}});
 }
+// Item 167: itens que outros jogadores da campanha mandaram para mim (members.<uid>.tx de cada um), no mesmo formato das entregas do Mestre
+export function txIn(C,u){if(!C||!u)return [];const out=[];Object.entries(C.members||{}).forEach(([k,v])=>{if(k===u.uid||!v||!Array.isArray(v.tx))return;v.tx.forEach(x=>{if(x&&x.to===u.uid&&x.id&&x.n)out.push({id:x.id,k:'item',v:String(x.n).slice(0,120),fr:String(x.fr||v.name||'').slice(0,80)})})});return out}

@@ -75,3 +75,13 @@ export async function copyCamp(C,id,store,btn){const pt=L==='pt';if(!C)return;bt
   for(const d of ['notes','threats','plan']){try{const v=await store.getGm(id,d);if(v)await store.setGm(nid,d,v)}catch(e){}}
   toast(pt?'Modelo criado, sem jogadores.':'Template created, without players.');location.hash='#/campanha/'+nid}
  catch(e){console.error(e);toast(pt?'Não deu para copiar.':'Could not copy.');btn.disabled=false}}
+// Item 167: dar um item da própria ficha a outro personagem da campanha. A entrega fica na própria entrada do jogador em members (tx,
+// últimas 10), que as regras deixam cada um mexer; quem recebe aceita ou recusa na ficha, como as entregas do Mestre, e os dois lados ficam no registro.
+export async function giveItem(it,camp,store,sh){const C=window._bmC,me=store.user();if(!C||!me||!camp||!it)return;const pt=L==='pt';
+ const ms=Object.entries(C.members||{}).filter(([k])=>k!==me.uid).map(([k,v])=>[k,(v&&v.name)||'—']);
+ const d=document.createElement('dialog');d.className='gvdlg';d.setAttribute('aria-labelledby','gvdh');
+ d.innerHTML=`<h2 id="gvdh">${esc(pt?'Dar a quem?':'Give to whom?')}</h2><p class="sm">${esc((pt?'Item: ':'Item: ')+it.n)}</p>${ms.length?`<div class="gvls">${ms.map(([k,n])=>`<button type="button" class="btn ghost" data-gto="${esc(k)}">${esc(n)}</button>`).join('')}</div>`:`<p class="sm">${esc(pt?'Ainda não há outros jogadores nesta campanha.':'There are no other players in this campaign yet.')}</p>`}<div class="row" style="margin-top:12px"><button type="button" class="btn ghost sm" data-gx="1">${esc(pt?'Cancelar':'Cancel')}</button></div>`;
+ document.body.appendChild(d);d.showModal();const end=()=>{d.close();d.remove()};d.addEventListener('cancel',end);
+ d.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===d)end();return}if(b.dataset.gx){end();return}const to=b.dataset.gto;if(!to)return;b.disabled=true;
+  const cur=((C.members||{})[me.uid]||{}).tx||[],id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),who=(ms.find(x=>x[0]===to)||[])[1]||'';
+  try{await store.updateCampaign(camp,{['members.'+me.uid+'.tx']:[...cur,{id,to,n:String(it.n).slice(0,120),fr:String(it.fr||me.name||'').slice(0,80),at:Date.now()}].slice(-10)});sh.send({bmGaveItem:{i:it.i,n:it.n,to:who}});toast(pt?`Enviado para ${who}.`:`Sent to ${who}.`);end()}catch(er){console.warn(er);toast(t().err);b.disabled=false}})}
