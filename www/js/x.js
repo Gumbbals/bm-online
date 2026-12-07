@@ -191,3 +191,7 @@ export async function credits(el){const s=x();const {S}=await core();
   <p class="muted">${esc(s.credNo)}</p>
   <h2>${esc(s.credSym)}</h2><p>${esc(s.credSymD)}</p>
   <h2>${esc(s.credFont)}</h2><p>${esc(s.credFontD)}</p></article>`}
+
+// Item 454: o Mestre anula uma rolagem com motivo; ela continua no registro, riscada, com o motivo à vista de todos.
+export const VDS=()=>L==='pt'?{b:'Anular',w:'Motivo',ok:'Anular rolagem',x:'Desfazer anulação',n:'Anulada pelo Mestre'}:{b:'Void',w:'Reason',ok:'Void roll',x:'Undo void',n:'Voided by the GM'};
+export const vdRow=(r,g)=>{const V=VDS();return r.vd?`<small class="vdn">⊘ ${esc(V.n)}: ${esc(r.vd)}${g?` <button type="button" class="link sm" data-vdx="${esc(r.id)}">${esc(V.x)}</button>`:''}</small>`:g?` <button type="button" class="link sm vdb" data-vd="${esc(r.id)}">${esc(V.b)}</button>`:''};

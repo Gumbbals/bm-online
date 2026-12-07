@@ -22,7 +22,7 @@ export function query(c,...cs){return {type:'query',path:c.path,cs}}
 const get=(o,f)=>f.split('.').reduce((a,k)=>a==null?a:a[k],o);
 function run(q){const all=load(),pre=q.path+'/',depth=q.path.split('/').length+1;
  let rows=Object.entries(all).filter(([p])=>p.startsWith(pre)&&p.split('/').length===depth);
- for(const c of q.cs||[]){if(c.k==='where')rows=rows.filter(([,d])=>{const x=get(d,c.f);return c.op==='=='?x===c.v:c.op==='!='?x!==c.v:c.op==='in'?c.v.includes(x):c.op==='array-contains'?(x||[]).includes(c.v):true});
+ for(const c of q.cs||[]){if(c.k==='where')rows=rows.filter(([,d])=>{const x=get(d,c.f);return c.op==='=='?x===c.v:c.op==='!='?x!==c.v:c.op==='in'?c.v.includes(x):c.op==='array-contains'?(x||[]).includes(c.v):c.op==='<'?(+x)<(+c.v):true});
   if(c.k==='order')rows.sort((a,b)=>{const x=get(a[1],c.f)??0,y=get(b[1],c.f)??0;return (x>y?1:x<y?-1:0)*(c.d==='desc'?-1:1)});if(c.k==='limit')rows=rows.slice(0,c.n)}
  const docs=rows.map(([p,d])=>snapDoc(p,d));return {docs,empty:!docs.length,size:docs.length,forEach:f=>docs.forEach(f)}}
 export async function getDocs(q){return run(q.type==='coll'?{path:q.path,cs:[]}:q)}

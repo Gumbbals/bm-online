@@ -177,6 +177,7 @@ export async function addAsk(campId,text,kind,char){need();await FB.addDoc(FB.co
 export function watchAsks(campId,all,cb,err){need();const col=FB.collection(db,'campaigns',campId,'asks');const q=all?FB.query(col,FB.orderBy('at','desc'),FB.limit(40)):FB.query(col,FB.where('uid','==',U.uid),FB.limit(40));
  return FB.onSnapshot(q,s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()})).sort((a,b)=>b.at-a.at)),e=>{console.warn(e);if(err)err(e)})}
 export async function replyAsk(campId,id,reply,st){need();await FB.updateDoc(FB.doc(db,'campaigns',campId,'asks',id),{reply:String(reply).slice(0,1000),st:st||'ok'})}
+export async function olderRolls(campId,beforeMs){need();const s=await FB.getDocs(FB.query(FB.collection(db,'campaigns',campId,'rolls'),FB.where('at','<',new Date(beforeMs)),FB.orderBy('at','desc'),FB.limit(60)));return s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||0}))}
 export function watchRolls(campId,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'rolls'),FB.orderBy('at','desc'),FB.limit(60)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
 export async function getNotes(campId){need();const d=await FB.getDoc(FB.doc(db,'campaigns',campId,'gm','notes'));return d.exists()?d.data().text||'':''}
 export async function setNotes(campId,text){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','notes'),{text})}
@@ -215,4 +216,6 @@ export async function listShow(uid){if(!db)return [];const c=FB.collection(db,'s
 export async function likeShow(id,on){need();await FB.updateDoc(FB.doc(db,'showcase',id),{['likes.'+U.uid]:on?true:FB.deleteField()})}
 export async function setProfilePub(o){need();const r=FB.doc(db,'profiles',U.uid);if(!o){await FB.deleteDoc(r);return}await FB.setDoc(r,{...o,uid:U.uid,name:String(U.name||'Beyonder').slice(0,80),at:FB.serverTimestamp()})}
 export async function getProfilePub(uid){if(!db)return null;const d=await FB.getDoc(FB.doc(db,'profiles',uid));return d.exists()?{...d.data(),uid}:null}
+// Item 454: só o Mestre; motivo vazio desfaz a anulação
+export async function voidRoll(campId,rollId,why){need();const w=String(why||'').trim().slice(0,140);await FB.updateDoc(FB.doc(db,'campaigns',campId,'rolls',rollId),{vd:w||FB.deleteField()})}
 export async function reactRoll(campId,rollId,k){need();await FB.updateDoc(FB.doc(db,'campaigns',campId,'rolls',rollId),{['rx.'+U.uid]:k||FB.deleteField()})}

@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v128 (2026-12-06)
+
+- Campanha: o Mestre anula rolagem com motivo (`vd`, `voidRoll`); **regra nova do Firestore** em `www/firestore.rules` (454).
+- Registro de rolagens paginado (`olderRolls`, 60 por vez) (732); guarda contra consultas que exigiriam índice composto (738).
+- Esqueleto de carregamento nas listas, só CSS (916).
+- `build/t_v146.py`.
+
 ## bm-v127 (2026-12-06)
 
 - Criação guiada: Desfazer no passo de Atributos (`bmUndo` na ponte) (83).

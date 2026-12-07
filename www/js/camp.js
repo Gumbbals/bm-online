@@ -1,5 +1,5 @@
 import {base,$,$$,esc,L,t,N,pathName,sym,toast,copy,fmtDate,caminhosIdx,core} from './util.js';
-import {emptyState} from './x.js';
+import {emptyState,VDS,vdRow} from './x.js';
 import {loadTr} from './tr.js';
 import * as sess from './sess.js';
 
@@ -81,7 +81,7 @@ export function campNote(C,me){if(!C)return '';const n=(C.notice||'').trim(),l=o
  return `<div class="notice cnote">${nx?`<span>${nx}</span>`:''}${n?`<span><b>${esc(CN().from)}:</b> ${esc(n)}</span>`:''}${l?` <a class="btn ghost sm" href="${esc(l)}" target="_blank" rel="noopener">${esc(CN().open)}</a>`:''}</div>`+lv}
 export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=t().camps;if(!gate(el,c))return;const u=c.store.user();
  el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
- let C=null,first=true,sheets=[],rolls=[],mySheets=null,SE=null,fresh=new Set();
+ let C=null,first=true,sheets=[],rolls=[],older=[],olderMore=false,mySheets=null,SE=null,fresh=new Set();
  const gm=()=>C&&C.gm===u.uid;
  const unC=c.store.watchCampaign(id,x=>{C=x;rememberNext(id,C);if(!C){el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`;return}if(first){first=false;layout()}else{head();rqRes();members();cards();wiki();if(ATT)ATT.redraw()}},
   e=>{console.warn(e);el.innerHTML=`<p class="notice bad">${esc(sc.notFound)}</p><a class="btn ghost" href="#/campanhas">← ${esc(sc.title)}</a>`});
@@ -94,7 +94,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
    <div class="panel wiki" style="margin-top:22px" id="wiki"></div>
    <div class="panel" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.feed)}</h3><span class="row" style="gap:6px"><button class="btn ghost sm" type="button" id="pnew" aria-expanded="false">${esc(PL().b)}</button><button class="btn ghost sm" type="button" id="flog">${esc(L==='pt'?'Copiar para o Discord':'Copy for Discord')}</button></span></div>
-   <form id="pform" class="pform" hidden><label class="f">${esc(PL().q)}<input type="text" id="pq" maxlength="300" placeholder="${esc(PL().qph)}"></label><label class="f">${esc(PL().o)}<textarea id="po" rows="3" placeholder="${esc(PL().oph)}"></textarea></label><p class="status" id="pst" aria-live="polite"></p><button class="btn sm" type="submit">${esc(PL().go)}</button></form><div class="feed" id="feed"></div></div>
+   <form id="pform" class="pform" hidden><label class="f">${esc(PL().q)}<input type="text" id="pq" maxlength="300" placeholder="${esc(PL().qph)}"></label><label class="f">${esc(PL().o)}<textarea id="po" rows="3" placeholder="${esc(PL().oph)}"></textarea></label><p class="status" id="pst" aria-live="polite"></p><button class="btn sm" type="submit">${esc(PL().go)}</button></form><div class="feed" id="feed"></div><p class="u-mt8" id="fmore" hidden><button type="button" class="btn ghost sm">${esc(L==='pt'?'Carregar rolagens mais antigas':'Load older rolls')}</button></p></div>
   </div><div style="display:grid;gap:18px">
    <form class="panel" id="qr"><h3>${esc(s.roll)}</h3><label class="f">${esc(s.label)}<input type="text" id="ql" maxlength="80"></label><div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">${esc(s.pool)}<input type="number" id="qp" min="1" max="30" value="5"></label><label class="f" style="flex:1">${esc(s.dif)}<input type="number" id="qd" min="3" max="10" value="6"></label><label class="f" style="flex:1">${esc(s.goal)}<input type="number" id="qg" min="1" max="20" value="1"></label></div><label class="ck sm"><input type="checkbox" id="qsec"> ${esc(L==='pt'?'Secreta: só eu vejo':'Secret: only I see it')}</label><div id="qo"></div><button class="btn" type="submit" style="width:100%">${esc(s.go)}</button></form>
    <div class="panel"><h3>${esc(s.members)}</h3><div id="mem"></div></div>
@@ -139,6 +139,8 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   if(gm())import('./thr.js').then(m=>m.mount($('#thr',el),{id,c,hook:()=>{if(cardsHook)cardsHook()}})).catch(e=>console.warn(e));
   else mine();
   c.addClean(c.store.watchRolls(id,x=>{rolls=x;fresh=SE?SE.rolls(x):new Set();feed()}));feed();
+  // Item 732: o registro ao vivo traz as 60 últimas; as anteriores vêm de 60 em 60, só quando a pessoa pede (poupa leituras)
+  $('#fmore button',el).onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const all=rolls.concat(older),before=all.length?all[all.length-1].at:Date.now(),n=await c.store.olderRolls(id,before);older=older.concat(n);olderMore=n.length>=60;feed()}catch(er){console.warn(er);toast(t().err)}b.disabled=false};
   $('#flog',el).onclick=async()=>{if(!rolls.length){toast(s.noFeed);return}const tx=await feedText();toast(await copy(tx)?(L==='pt'?'Registro copiado. Cole no canal da campanha.':'Log copied. Paste it in the campaign channel.'):t().copyFail)};
   $('#qr',el).onsubmit=async e=>{e.preventDefault();const p=Math.max(1,Math.min(30,+$('#qp',el).value||1)),d=Math.max(3,Math.min(10,+$('#qd',el).value||6)),g=Math.max(1,+$('#qg',el).value||1);const lab=$('#ql',el).value.trim();
    const q=quickRoll(p,d,g);sess.dice();$('#qo',el).innerHTML=`<div class="dice">${q.r.map(x=>`<span class="die ${x===1?'one':x===10&&d<10?'crit':x>=d?'hit':''}">${x}</span>`).join('')}</div><p class="verdict ${q.net>=g?'good':'bad'}" style="font-size:var(--bm-fs-base)">${esc(q.grade)} · ${q.net}/${g}</p>`;
@@ -199,11 +201,12 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    if(v){await c.store.attachSheet(v,{id,gm:C.gm});mySheets.find(x=>x.id===v).campaign=id}toast(s.attached);mine()}catch(x){console.error(x);toast(t().sheet.err)}}}
  // item 432: respostas ao pedido de rolagem lado a lado (give.js, só o Mestre)
  function rqRes(){const bx=$('#rqres',el);if(bx&&gvApi)gvApi.rq(bx,C,rolls)}
- function feed(){rqRes();const box=$('#feed',el);if(!box)return;box.innerHTML=rolls.length?rolls.map(r=>`<div class="${fresh.has(r.id)?'new':''} pc" style="--pc:${pcol(r.uid)}"><small>${esc(fmtDate(r.at))} · ${esc(r.name||'')}${r.char?' · '+esc(r.char):''}</small>${r.kind==='poll'&&Array.isArray(r.opts)?pollRow(r,u.uid):`<span class="trw">${esc(r.text)}</span>${rxRow(r,u.uid)}`}</div>`).join(''):`<p class="empty">${esc(s.noFeed)}</p>`;
+ // Item 454: o Mestre anula uma rolagem com motivo; ela continua no registro, riscada, com o motivo à vista de todos.
+ function feed(){rqRes();const box=$('#feed',el);if(!box)return;const lr=rolls.length?rolls[rolls.length-1].at:Infinity,all=rolls.concat(older.filter(o=>o.at<lr));const fm=$('#fmore',el);if(fm)fm.hidden=!(older.length?olderMore:rolls.length>=60);box.innerHTML=all.length?all.map(r=>`<div class="${fresh.has(r.id)?'new':''}${r.vd?' vdd':''} pc" style="--pc:${pcol(r.uid)}"><small>${esc(fmtDate(r.at))} · ${esc(r.name||'')}${r.char?' · '+esc(r.char):''}</small>${r.kind==='poll'&&Array.isArray(r.opts)?pollRow(r,u.uid):`<span class="trw">${esc(r.text)}</span>${rxRow(r,u.uid)}${vdRow(r,gm())}`}</div>`).join(''):`<p class="empty">${esc(s.noFeed)}</p>`;
   if(L==='pt')loadTr().then(tr=>box.querySelectorAll('.trw').forEach(x=>{x.textContent=tr(x.textContent)})).catch(()=>{})}
  // Registro em texto: cabeçalho com a campanha e a data, rolagens em ordem; corta as mais antigas para caber numa mensagem do Discord.
  async function feedText(){let tr=x=>x;if(L==='pt'){try{tr=await loadTr()}catch(e){}}
-  const head=`**${C?C.name:''}** · ${new Date().toLocaleDateString(L==='pt'?'pt-BR':'en-GB')}\n`;const lines=[...rolls].reverse().map(r=>`🎲 **${r.char||r.name||''}**: ${tr(r.text||'')}`);
+  const head=`**${C?C.name:''}** · ${new Date().toLocaleDateString(L==='pt'?'pt-BR':'en-GB')}\n`;const lines=[...rolls].reverse().map(r=>`🎲 **${r.char||r.name||''}**: ${r.vd?'~~'+tr(r.text||'')+'~~ ('+VDS().n+': '+r.vd+')':tr(r.text||'')}`);
   let out=[],n=head.length;for(let i=lines.length-1;i>=0;i--){if(n+lines[i].length+1>1950)break;out.unshift(lines[i]);n+=lines[i].length+1}return head+out.join('\n')}
  function danger(){const d=$('#danger',el);const del=gm();d.innerHTML=`${del?`<button class="btn ghost" id="darc" type="button" style="width:100%;margin-bottom:8px">${esc(C&&C.archived?AR().u:AR().a)}</button><button class="btn ghost" id="dcp" type="button" style="width:100%;margin-bottom:8px">${L==='pt'?'Copiar como modelo':'Copy as template'}</button>`:''}<button class="btn bad" id="dz" type="button" style="width:100%">${esc(del?s.del:s.leave)}</button>`;
   {const b=$('#dcp',el);if(b)b.onclick=async()=>(await import('./give.js')).copyCamp(C,id,c.store,b)}
@@ -212,5 +215,9 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    d.innerHTML=`<p style="color:var(--bad)">${esc(del?s.delQ:s.leaveQ)}</p>${del?`<p class="sm">${esc(DL.k)}</p><label class="f sm">${esc(DL.t(C&&C.name||''))}<input type="text" id="dcn" autocomplete="off"></label>`:''}<div class="row"><button class="btn bad sm" id="dy" type="button" ${del?'disabled':''}>${esc(t().sheets.yes.replace(/,.*/,''))}</button><button class="btn ghost sm" id="dn" type="button">${esc(t().sheets.no)}</button></div>`;
    const dcn=$('#dcn',el);if(dcn){const nf=v=>String(v||'').trim().toLowerCase();dcn.oninput=()=>{$('#dy',el).disabled=nf(dcn.value)!==nf(C&&C.name)};dcn.focus()}
    $('#dn',el).onclick=danger;$('#dy',el).onclick=async()=>{try{if(del)await c.store.deleteCampaign(C);else await c.store.leaveCampaign(id);location.hash='#/campanhas'}catch(x){console.error(x);toast(t().sheet.err)}}}}
- el.addEventListener('click',async e=>{const x=e.target.closest('[data-rx]');if(x){const r=rolls.find(q=>q.id===x.dataset.roll);if(!r)return;const cur=(r.rx||{})[u.uid];try{await c.store.reactRoll(id,r.id,cur===x.dataset.rx?null:x.dataset.rx)}catch(er){console.warn(er)}return}const b=e.target.closest('[data-kick]');if(b&&gm()){try{await c.store.kick(id,b.dataset.kick)}catch(x){console.error(x)}}});
+ el.addEventListener('click',async e=>{const v=e.target.closest('[data-vd],[data-vdok],[data-vdx]');if(v&&gm()){
+  if(v.dataset.vd){v.outerHTML=`<span class="vdf"><input type="text" maxlength="140" aria-label="${esc(VDS().w)}" placeholder="${esc(VDS().w)}"><button type="button" class="btn sm" data-vdok="${esc(v.dataset.vd)}">${esc(VDS().ok)}</button></span>`;el.querySelector('.vdf input')?.focus();return}
+  const rid=v.dataset.vdok||v.dataset.vdx,w=v.dataset.vdok?(v.previousElementSibling?.value||'').trim():'';if(v.dataset.vdok&&!w){v.previousElementSibling?.focus();return}
+  try{await c.store.voidRoll(id,rid,w);const o=older.find(q=>q.id===rid);if(o){if(w)o.vd=w;else delete o.vd;feed()}}catch(er){console.warn(er);toast(t().err)}return}
+ const x=e.target.closest('[data-rx]');if(x){const r=rolls.concat(older).find(q=>q.id===x.dataset.roll);if(!r)return;const cur=(r.rx||{})[u.uid];try{await c.store.reactRoll(id,r.id,cur===x.dataset.rx?null:x.dataset.rx)}catch(er){console.warn(er)}return}const b=e.target.closest('[data-kick]');if(b&&gm()){try{await c.store.kick(id,b.dataset.kick)}catch(x){console.error(x)}}});
 }

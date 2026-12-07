@@ -277,6 +277,10 @@ put('Feito (bm-v127)',[497],'Cada página de Caminho mostra “Última revisão 
 put('Feito (bm-v127)',[778],'Números de 4 dígitos ou mais com o separador do idioma (2.085 em PT, 2,085 em EN) via toLocaleString; a ficha não tem números desse tamanho. Coberto em build/t_v145.py.')
 put('Feito (bm-v127)',[889],'Página temática “Sem conexão” (lampião na névoa) quando uma página não está guardada no aparelho e não há rede; leva às fichas e ao início e volta sozinha ao reconectar.')
 put('Feito (bm-v127)',[890],'O service worker só guarda arquivos do próprio site e nunca /__/ (autenticação do Firebase); dados do Firestore são de outra origem e nunca entram no cache.')
+put('Feito (bm-v128)',[454],'O Mestre anula uma rolagem do registro com motivo curto (até 140 caracteres): ela fica riscada, com “Anulada pelo Mestre: motivo” à vista de todos, e pode ser desfeita. Nova regra do Firestore (campo vd, só o Mestre) com testes no emulador; o texto copiado para o Discord marca a rolagem riscada. build/t_v146.py.')
+put('Feito (bm-v128)',[732],'Registro de rolagens: o ao vivo traz as 60 últimas; “Carregar rolagens mais antigas” busca de 60 em 60 (where at < última + orderBy at), sem repetir nem pular, e o botão some no fim.')
+put('Feito (bm-v128)',[738],'Nenhuma consulta do site precisa de índice composto: só igualdades ou intervalo e ordem no mesmo campo, servidas pelos índices automáticos. O teste build/t_v146.py falha se alguém criar uma consulta que exigiria índice novo.')
+put('Feito (bm-v128)',[916],'Listas carregando mostram um esqueleto parado (três barras) no lugar do spinner, só com CSS, em todas as telas que usavam .empty com spinner; o texto “Carregando” continua para leitores de tela.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

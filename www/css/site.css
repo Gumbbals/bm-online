@@ -729,3 +729,8 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 .ntfb .ntfn{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 3px}.ntfb .ntfn:empty{display:none}
 .ntfp{position:fixed;top:64px;right:max(12px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.35)}.ntfp h2{font-size:18px;margin:0}
 .ntfl{list-style:none;padding:0;margin:8px 0}.ntfl li{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}.ntfl a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);min-width:0}.ntfl a span{color:var(--soft);font-size:var(--bm-fs-sm)}
+/* Item 454: rolagem anulada pelo Mestre */
+.vdd .trw{text-decoration:line-through;opacity:.6}.vdn{display:block;margin-top:4px;color:var(--bad)}.vdb{margin-top:4px}.vdf{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.vdf input{width:auto;max-width:min(240px,100%)}
+/* Item 916: listas carregando mostram um esqueleto parado no lugar do spinner (o texto “Carregando” continua para leitores de tela) */
+.empty:has(>.spin){min-height:132px;margin:0;padding:0;color:transparent;font-size:0;text-align:left;border-radius:8px;background:linear-gradient(var(--line) 0 0) 0 8px/100% 28px no-repeat,linear-gradient(var(--line) 0 0) 0 52px/86% 28px no-repeat,linear-gradient(var(--line) 0 0) 0 96px/64% 28px no-repeat;opacity:.6}
+.empty:has(>.spin)>.spin{display:none}

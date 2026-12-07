@@ -38,6 +38,10 @@ service cloud.firestore {
                       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rx'])
                       && request.resource.data.rx.diff(resource.data.get('rx', {})).affectedKeys().hasOnly([me()])
                       && (!(me() in request.resource.data.rx) || request.resource.data.rx[me()] in ['clap', 'gasp', 'dice', 'skull', 'fire']);
+        // Item 454: o Mestre marca uma rolagem como anulada, com motivo curto (campo vd), ou desfaz a marca.
+        allow update: if signed() && camp(c).gm == me()
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vd'])
+                      && (!('vd' in request.resource.data) || (request.resource.data.vd is string && request.resource.data.vd.size() > 0 && request.resource.data.vd.size() <= 140));
       }
       match /gm/{doc} {
         allow read, write: if signed() && camp(c).gm == me();

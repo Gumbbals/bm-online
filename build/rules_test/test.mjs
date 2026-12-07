@@ -56,6 +56,11 @@ await t('rolagem acima de 600 caracteres é recusada',assertFails(addDoc(collect
 await t('estranho não registra rolagem',assertFails(addDoc(collection(db('mallory'),'campaigns/c1/rolls'),{uid:'mallory',text:'x'})));
 await t('reação só na própria chave',assertSucceeds(updateDoc(doc(Bo,'campaigns/c1/rolls/r1'),{'rx.bob':'fire'})));
 await t('reação com valor inválido é recusada',assertFails(updateDoc(doc(Bo,'campaigns/c1/rolls/r1'),{'rx.bob':'hack'})));
+await t('Mestre anula rolagem com motivo',assertSucceeds(updateDoc(doc(G,'campaigns/c1/rolls/r1'),{vd:'dificuldade errada'})));
+await t('Mestre desfaz a anulação',assertSucceeds(updateDoc(doc(G,'campaigns/c1/rolls/r1'),{vd:deleteField()})));
+await t('jogador não anula rolagem',assertFails(updateDoc(doc(Bo,'campaigns/c1/rolls/r1'),{vd:'não gostei'})));
+await t('motivo de anulação acima de 140 é recusado',assertFails(updateDoc(doc(G,'campaigns/c1/rolls/r1'),{vd:'x'.repeat(141)})));
+await t('Mestre não muda o texto ao anular',assertFails(updateDoc(doc(G,'campaigns/c1/rolls/r1'),{vd:'x',text:'outro'})));
 await t('Mestre apaga rolagem',assertSucceeds(deleteDoc(doc(G,'campaigns/c1/rolls/r1'))));
 // Notas do Mestre
 await t('Mestre escreve notas',assertSucceeds(setDoc(doc(G,'campaigns/c1/gm/notes'),{text:'x'})));
