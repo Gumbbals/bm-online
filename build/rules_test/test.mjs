@@ -61,6 +61,12 @@ await t('Mestre desfaz a anulação',assertSucceeds(updateDoc(doc(G,'campaigns/c
 await t('jogador não anula rolagem',assertFails(updateDoc(doc(Bo,'campaigns/c1/rolls/r1'),{vd:'não gostei'})));
 await t('motivo de anulação acima de 140 é recusado',assertFails(updateDoc(doc(G,'campaigns/c1/rolls/r1'),{vd:'x'.repeat(141)})));
 await t('Mestre não muda o texto ao anular',assertFails(updateDoc(doc(G,'campaigns/c1/rolls/r1'),{vd:'x',text:'outro'})));
+await t('membro escreve no Diário da mesa',assertSucceeds(setDoc(doc(Bo,'campaigns/c1/journal/j1'),{uid:'bob',text:'Chegamos a Tingen.'})));
+await t('Diário: estranho não lê',assertFails(getDoc(doc(db('mallory'),'campaigns/c1/journal/j1'))));
+await t('Diário: ninguém escreve em nome de outro',assertFails(setDoc(doc(Bo,'campaigns/c1/journal/j2'),{uid:'gm',text:'x'})));
+await t('Diário: texto acima de 2000 é recusado',assertFails(setDoc(doc(Bo,'campaigns/c1/journal/j3'),{uid:'bob',text:'x'.repeat(2001)})));
+await t('Diário: ninguém edita depois',assertFails(updateDoc(doc(Bo,'campaigns/c1/journal/j1'),{text:'outro'})));
+await t('Diário: o Mestre apaga a entrada de um jogador',assertSucceeds(deleteDoc(doc(G,'campaigns/c1/journal/j1'))));
 await t('Mestre apaga rolagem',assertSucceeds(deleteDoc(doc(G,'campaigns/c1/rolls/r1'))));
 // Notas do Mestre
 await t('Mestre escreve notas',assertSucceeds(setDoc(doc(G,'campaigns/c1/gm/notes'),{text:'x'})));

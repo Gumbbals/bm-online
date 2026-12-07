@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v130 (2026-12-06)
+
+- Campanha: wiki em `www/js/wiki.js`, com páginas só do Mestre em `gm/wiki` e “Revelar à mesa” (665).
+- Diário da mesa (`www/js/tjr.js`, coleção `journal`); **regra nova do Firestore** (666). Diário da ficha compartilha uma entrada com a mesa (`jrshare`, `onShare`) (180).
+- `build/t_v148.py`.
+
 ## bm-v129 (2026-12-06)
 
 - Ficha, rolador: resultado grande e centralizado, dados em `details.rdet` (`bm-rdet` no aparelho) (447); símbolo do Caminho na rolagem de Sequência (`rSym`) (449).

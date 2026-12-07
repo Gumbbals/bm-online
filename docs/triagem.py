@@ -283,6 +283,9 @@ put('Feito (bm-v128)',[738],'Nenhuma consulta do site precisa de índice compost
 put('Feito (bm-v128)',[916],'Listas carregando mostram um esqueleto parado (três barras) no lugar do spinner, só com CSS, em todas as telas que usavam .empty com spinner; o texto “Carregando” continua para leitores de tela.')
 put('Feito (bm-v129)',[447],'Rolador da ficha: o resultado vem primeiro, grande e centralizado; os dados, a fórmula e a dificuldade ficam em “Dados e detalhes”, recolhível, aberto por padrão (a escolha fica no aparelho). build/t_v147.py.')
 put('Feito (bm-v129)',[449],'Rolagem de Sequência (uso de habilidade) mostra o símbolo do Caminho ao lado do resultado; rolagens comuns não.')
+put('Feito (bm-v130)',[665],'Wiki da mesa: página “Só o Mestre vê por enquanto” fica em campaigns/{id}/gm/wiki (que só o Mestre lê pelas regras já existentes), com selo e “Revelar à mesa”; links [[ ]] para ela não abrem nada para os jogadores. Wiki saiu de camp.js para www/js/wiki.js. build/t_v148.py.')
+put('Feito (bm-v130)',[666],'Diário da mesa na campanha (www/js/tjr.js): qualquer membro publica; todos leem; cada um apaga o seu e o Mestre apaga qualquer um, com confirmação. Coleção journal com regras e testes no emulador.')
+put('Feito (bm-v130)',[180],'Diário da ficha: cada entrada é privada; na campanha, “Compartilhar com a mesa” manda uma cópia daquela entrada ao Diário da mesa e marca a entrada como compartilhada.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

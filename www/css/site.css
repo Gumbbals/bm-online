@@ -734,3 +734,6 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 /* Item 916: listas carregando mostram um esqueleto parado no lugar do spinner (o texto “Carregando” continua para leitores de tela) */
 .empty:has(>.spin){min-height:132px;margin:0;padding:0;color:transparent;font-size:0;text-align:left;border-radius:8px;background:linear-gradient(var(--line) 0 0) 0 8px/100% 28px no-repeat,linear-gradient(var(--line) 0 0) 0 52px/86% 28px no-repeat,linear-gradient(var(--line) 0 0) 0 96px/64% 28px no-repeat;opacity:.6}
 .empty:has(>.spin)>.spin{display:none}
+.whb{margin-left:6px;vertical-align:middle;border-color:var(--gold);color:var(--gold)}
+/* Item 666: Diário da mesa */
+.tjl{margin-top:14px;display:grid;gap:10px}.tje{border-left:2px solid var(--line2);padding:2px 0 2px 12px}.tje p{margin:6px 0}.tjd{margin:0}

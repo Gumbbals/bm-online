@@ -92,7 +92,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   <div class="side"><div>
    ${gm()?`<div class="row cardh"><h2 style="margin:0 auto 0 0">${esc(s.sheets)}</h2><input type="search" id="cq" placeholder="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}" aria-label="${esc(L==='pt'?'Buscar personagem, NPC ou página':'Find a character, NPC or page')}"><button class="btn ghost sm" type="button" id="ccmp" aria-pressed="false">${esc(L==='pt'?'Compacto':'Compact')}</button></div><div class="grid" id="cards"></div>`:`<div class="panel"><h3>${esc(s.mine)}</h3><div id="mine"></div></div>`}
    ${gm()?`<div class="panel" style="margin-top:22px"><h3>${esc(t().threats.title)}</h3><p class="muted sm" style="margin:0 0 8px">${esc(t().threats.sub)}</p><div id="thr"></div></div>`:''}
-   <div class="panel wiki" style="margin-top:22px" id="wiki"></div>
+   <div class="panel wiki" style="margin-top:22px" id="wiki"></div><div class="panel" style="margin-top:22px" id="tjr"></div>
    <div class="panel" style="margin-top:22px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.feed)}</h3><span class="row" style="gap:6px"><button class="btn ghost sm" type="button" id="pnew" aria-expanded="false">${esc(PL().b)}</button><button class="btn ghost sm" type="button" id="flog">${esc(L==='pt'?'Copiar para o Discord':'Copy for Discord')}</button></span></div>
    <form id="pform" class="pform" hidden><label class="f">${esc(PL().q)}<input type="text" id="pq" maxlength="300" placeholder="${esc(PL().qph)}"></label><label class="f">${esc(PL().o)}<textarea id="po" rows="3" placeholder="${esc(PL().oph)}"></textarea></label><p class="status" id="pst" aria-live="polite"></p><button class="btn sm" type="submit">${esc(PL().go)}</button></form><div class="feed" id="feed"></div><p class="u-mt8" id="fmore" hidden><button type="button" class="btn ghost sm">${esc(L==='pt'?'Carregar rolagens mais antigas':'Load older rolls')}</button></p></div>
   </div><div style="display:grid;gap:18px">
@@ -111,6 +111,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
   pf.onsubmit=async e=>{e.preventDefault();const q=$('#pq',el).value.trim(),o=$('#po',el).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!q||o.length<2){$('#pst',el).textContent=PL().bad;return}
    try{await c.store.addPoll(id,q,o);$('#pq',el).value='';$('#po',el).value='';$('#pst',el).textContent='';pf.hidden=true;pb.setAttribute('aria-expanded','false')}catch(x){console.warn(x);$('#pst',el).textContent=t().sheet.err}}}}
   {const beat=()=>{if(document.hidden||!C)return;c.store.updateCampaign(id,gm()?{gmOn:Date.now()}:{['members.'+u.uid+'.on']:Date.now()}).catch(()=>{})};beat();const iv=setInterval(beat,12e4),iv2=setInterval(()=>{if(C)members()},6e4);c.addClean(()=>{clearInterval(iv);clearInterval(iv2)})}
+  import('./tjr.js').then(m=>{const un=m.mount($('#tjr',el),{id,c,gm});if(un)c.addClean(un)}).catch(e=>console.warn(e));
   if(gm())import('./rec.js').then(m=>m.gmPanel($('#recbox',el),{id,C,store:c.store})).catch(e=>console.warn(e));
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
@@ -147,30 +148,9 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    {const tx=`${lab?lab+': ':''}${q.r.join(' ')} vs ${d} → ${q.net}/${g} · ${q.grade}`,sec=$('#qsec',el)&&$('#qsec',el).checked;try{await (sec?c.store.addSecret(id,tx,gm()?s.gmBy:''):c.store.addRoll(id,tx,gm()?s.gmBy:''))}catch(x){console.warn(x);if(sec)toast(L==='pt'?'A rolagem secreta precisa das regras novas do Firestore.':'Secret rolls need the new Firestore rules.')}}};
   danger();
  }
- // ---------- wiki da mesa ----------
- let wsel=null,wedit=null;
- const WK=()=>L==='pt'?{h:'Wiki da mesa',sub:'Lugares, pessoas e fatos da campanha. Todos da mesa leem; só o Mestre escreve. Use [[Título]] para ligar páginas.',none:'Nenhuma página ainda.',add:'Nova página',edit:'Editar',del:'Apagar página',delQ:'Apagar esta página?',yes:'Apagar',no:'Cancelar',save:'Salvar',cancel:'Cancelar',t:'Título',x:'Texto',back:'Todas as páginas',miss:'(página ainda não escrita)',full:'Limite de 40 páginas.',saved:'Página salva.'}
-  :{h:'Table wiki',sub:'Places, people and facts of the campaign. Everyone at the table reads; only the GM writes. Use [[Title]] to link pages.',none:'No pages yet.',add:'New page',edit:'Edit',del:'Delete page',delQ:'Delete this page?',yes:'Delete',no:'Cancel',save:'Save',cancel:'Cancel',t:'Title',x:'Text',back:'All pages',miss:'(page not written yet)',full:'Limit of 40 pages.',saved:'Page saved.'};
- const pages=()=>Array.isArray(C&&C.wiki)?C.wiki:[];
- const wtext=x=>esc(x||'').split(/\n{2,}/).map(par=>`<p>${par.replace(/\n/g,'<br>').replace(/\[\[([^\]\n]{1,80})\]\]/g,(m,ti)=>{const pg=pages().find(q=>q.t.toLowerCase()===ti.toLowerCase());return pg?`<button type="button" class="link" data-wp="${esc(pg.id)}">${ti}</button>`:`<span class="muted">${ti} ${esc(WK().miss)}</span>`})}</p>`).join('');
- function wiki(force){const box=$('#wiki',el);if(!box)return;const f=box.querySelector('#wf');if(!force&&f&&f.contains(document.activeElement))return;const w=WK(),P=pages();
-  if(wedit){box.innerHTML=`<h3>${esc(w.h)}</h3><form id="wf"><label class="f">${esc(w.t)}<input type="text" id="wt" maxlength="80" required value="${esc(wedit.t||'')}"></label><label class="f">${esc(w.x)}<textarea id="wx" maxlength="4000" rows="10">${esc(wedit.x||'')}</textarea></label><div class="row"><button class="btn sm" type="submit">${esc(w.save)}</button><button class="btn ghost sm" type="button" id="wc">${esc(w.cancel)}</button></div></form>`;return}
-  const cur=P.find(q=>q.id===wsel);
-  if(cur){box.innerHTML=`<div class="row" style="justify-content:space-between"><button type="button" class="link" id="wb">← ${esc(w.back)}</button>${gm()?`<span class="row"><button class="btn ghost sm" type="button" id="we">${esc(w.edit)}</button><button class="btn bad sm" type="button" id="wd">${esc(w.del)}</button></span>`:''}</div><h3>${esc(cur.t)}</h3><div class="wtx">${wtext(cur.x)}</div>`;return}
-  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(w.h)}</h3>${gm()?`<button class="btn ghost sm" type="button" id="wn">${esc(w.add)}</button>`:''}</div><p class="sub sm">${esc(w.sub)}</p>${P.length?`<ul class="wlist">${[...P].sort((a,b)=>a.t.localeCompare(b.t,L==='pt'?'pt-BR':'en')).map(q=>`<li><button type="button" class="link" data-wp="${esc(q.id)}">${esc(q.t)}</button></li>`).join('')}</ul>`:`<p class="empty">${esc(w.none)}</p>`}`;if(cardsHook)cardsHook()}
- async function wsave(list){try{await c.store.updateCampaign(id,{wiki:list});return true}catch(e){console.warn(e);toast(t().sheet.err);return false}}
- el.addEventListener('click',async e=>{const b=e.target.closest('#wiki button');if(!b)return;const w=WK();
-  if(b.dataset.wp){wsel=b.dataset.wp;wedit=null;wiki(true);return}
-  if(b.id==='wb'){wsel=null;wiki(true);return}
-  if(b.id==='wn'){if(pages().length>=40){toast(w.full);return}wedit={id:'',t:'',x:''};wiki(true);$('#wt',el).focus();return}
-  if(b.id==='we'){const cur=pages().find(q=>q.id===wsel);if(cur){wedit={...cur};wiki(true);$('#wx',el).focus()}return}
-  if(b.id==='wc'){wedit=null;wiki(true);return}
-  if(b.id==='wd'){const box=b.parentElement;box.innerHTML=`<span class="sm" style="color:var(--bad)">${esc(w.delQ)}</span><button class="btn bad sm" type="button" id="wdy">${esc(w.yes)}</button><button class="btn ghost sm" type="button" id="wdn">${esc(w.no)}</button>`;return}
-  if(b.id==='wdn'){wiki(true);return}
-  if(b.id==='wdy'){const list=pages().filter(q=>q.id!==wsel);if(await wsave(list)){wsel=null;C={...C,wiki:list};wiki()}return}});
- el.addEventListener('submit',async e=>{if(e.target.id!=='wf')return;e.preventDefault();const tt=$('#wt',el).value.trim().slice(0,80),xx=$('#wx',el).value.slice(0,4000);if(!tt)return;
-  const P=pages();const pid=wedit.id||Math.random().toString(36).slice(2,10);const pg={id:pid,t:tt,x:xx,at:Date.now()};const list=wedit.id?P.map(q=>q.id===pid?pg:q):[...P,pg].slice(0,40);
-  if(await wsave(list)){wedit=null;wsel=pid;C={...C,wiki:list};wiki(true);toast(WK().saved)}});
+ // ---------- wiki da mesa (www/js/wiki.js, carregada junto da campanha) ----------
+ var WI=null;import('./wiki.js').then(m=>{WI=m.mount({el,c,id,gm,C:()=>C,setC:x=>{C=x},hook:()=>{if(cardsHook)cardsHook()}});if(C)WI.render()}).catch(e=>console.warn(e));
+ function wiki(f){if(WI)WI.render(f)}function pages(){return WI?WI.pages():[]}
  function head(){const nb=$('#cnote',el);if(nb)nb.innerHTML=(C&&C.archived?`<p class="notice carc">${esc(AR().n)}</p>`:'')+campNote(C,myName)+recapH(C);
   [['#crc','recap'],['#cli','lines'],['#cve','veils']].forEach(([k,f])=>{const x=$(k,el);if(x&&document.activeElement!==x)x.value=C[f]||''});
   const no=$('#cno',el),lk=$('#clk',el),nx=$('#cnx',el);if(no&&document.activeElement!==no)no.value=C.notice||'';if(nx&&document.activeElement!==nx)nx.value=C.next?toLocalInput(C.next):'';if(lk&&document.activeElement!==lk)lk.value=C.link||'';[['#csc','scene'],['#cmu','music'],['#chr','house'],['#cht','handT'],['#chd','hand']].forEach(([k,f])=>{const x=$(k,el);if(x&&document.activeElement!==x)x.value=C[f]||''});{const x=$('#clkb',el);if(x&&document.activeElement!==x)x.checked=!!C.lockB}{const x=$('#chrg',el);if(x)x.checked=!!C.hideR}{const x=$('#chon',el);if(x&&document.activeElement!==x)x.checked=!!C.handOn}
