@@ -20,3 +20,27 @@ with sync_playwright() as p:
     ok(pg.locator('#cdown').count()==0,T+' quando a gravação volta a dar certo, o aviso some')
     c.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# Item 215: duas fichas lado a lado para o Mestre
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  for lang in ('pt','en'):
+    c=b.new_context(viewport={'width':1400,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+    pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));T=f'[{lang}]'
+    pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','{lang}')")
+    def login(uid,name,where='#/fichas'):
+      pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.setItem('FAKEAUTH',JSON.stringify({{uid:'{uid}',displayName:'{name}',email:'{uid}@t'}}))")
+      pg.goto(B+'index.html'+where);pg.wait_for_timeout(900)
+    login('u_gm','Mestre')
+    r=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Mesa','');const cs=await s.myCampaigns();return {id,code:cs.find(x=>x.id===id).code}})()")
+    for uid,nm,pth in (('u_p1','Lane','Moon'),('u_p2','Liam','Sun'),('u_p3','Hector','Fool')):
+      login(uid,nm);pg.evaluate(f"""(async()=>{{const s=await import('/js/store.js');const sid=await s.createSheet({{name:'{nm}',seq:9}},{{sv:2,name:'{nm}',path:'{pth}',tier:'Low Sequence'}},'cloud');const cid=await s.joinCampaign('{r['code']}');const cs=await s.myCampaigns();await s.attachSheet(sid,cs.find(x=>x.id===cid))}})()""")
+    login('u_gm','Mestre','#/campanha/'+r['id']);pg.wait_for_selector('[data-cmp]',timeout=15000)
+    ok(pg.locator('#cmpgo').is_hidden(),T+' o botão só aparece com duas marcadas')
+    for i in range(3):pg.locator('[data-cmp]').nth(i).check()
+    ok(pg.locator('[data-cmp]:checked').count()==2 and pg.locator('#cmpgo').is_visible(),T+' marcar uma terceira desmarca a mais antiga')
+    pg.click('#cmpgo');pg.wait_for_selector('.sbs iframe.frame',timeout=15000);pg.wait_for_timeout(1500)
+    ok(pg.locator('.sbs iframe.frame').count()==2 and pg.locator('.sbh').count()==2,T+' abre as duas fichas lado a lado (215)',pg.locator('.sbh').all_text_contents())
+    bx=pg.evaluate("[...document.querySelectorAll('.sbsc')].map(e=>e.getBoundingClientRect().x)")
+    ok(len(bx)==2 and bx[1]>bx[0]+300,T+' no computador, uma ao lado da outra',bx)
+    c.close()
+  ok(not errs,'sem erros',errs[:2]);b.close()

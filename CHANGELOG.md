@@ -5,6 +5,7 @@ Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As no
 ## bm-v141 (2026-12-07)
 
 - Linha de aviso quando a nuvem não responde com a internet ligada (`bm-cloud-down` e `bm-cloud-up`, `#cdown`) (851).
+- Duas fichas lado a lado para o Mestre (`www/js/side.js`, rota `#/lado`) (215).
 - `build/t_v158.py`.
 
 ## bm-v140 (2026-12-07)

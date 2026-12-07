@@ -304,6 +304,7 @@ put('Feito (bm-v139)',[749],'“Excluir a conta” na página Conta: sugere baix
 put('Feito (bm-v140)',[93],'Ficha, “Múltiplos caminhos”: aviso com o custo da troca em jogo, citando a Lei adicional da Permutabilidade (cap. 6): rolagem de Determinação máxima dificuldade 10 (mostra a do personagem); na falha, +2 Pontos de Transgressão e um desarranjo; na Sequência 0 a troca é segura. build/t_v157.py.')
 put('Feito (bm-v140)',[107],'Criação guiada: o primeiro uso de cada termo do Glossário essencial do Livro de Regras (Sequência, Atuação, Digestão, Efeito Beyonder, Autoridade, Artefato Selado etc.) vira um termo sublinhado que abre a definição do próprio livro, com a fonte; Esc fecha (www/js/gls.js).')
 put('Feito (bm-v141)',[851],'Quando a gravação de uma ficha falha com a internet ligada (nuvem do Firebase fora do ar), aparece uma linha no topo dizendo que nada se perde e que a ficha sobe sozinha; ela some na primeira gravação que der certo. build/t_v158.py.')
+put('Feito (bm-v141)',[215],'Painel do Mestre: caixa “Comparar” em cada ficha da campanha; com duas marcadas, “Abrir lado a lado” abre #/lado/a/b com as duas fichas, uma ao lado da outra no computador e uma embaixo da outra no celular, só leitura (nada é salvo).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -328,6 +329,8 @@ JF={
  784:'Páginas públicas com prefixo de idioma desde a bm-v21: /en/pathways/<caminho>/ e /caminhos/<caminho>/ com hreflang pt-BR, en e x-default (build/make_static.py)',
  733:'Retratos e brasões já são reduzidos e convertidos para WebP no aparelho antes de salvar (editor de retrato da ficha); a campanha não guarda imagens',
  268:'A rolagem de Sequência já desconta sozinha a Espiritualidade escolhida (−1 de dificuldade cada, até 3) e o custo do Efeito Conjuntivo (bm-v22 e bm-v101)',
+ 363:'Os tipos de dano só aparecem com cor na ficha, sempre pelas mesmas variáveis do tema (--B, --L e --A, ligadas aos tokens --bm-blue, --bm-ink e --bm-bad); o resto do site mostra o dano como número, sem tipo',
+ 924:'Três níveis de botão em todo o site: .btn (principal), .btn.ghost (secundário) e .link (texto), mais .btn.bad só para ação perigosa',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',
