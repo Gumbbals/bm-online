@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 80,
+  "pass": 100,
   "fail": 0
  },
  "suites": [
@@ -11,22 +11,10 @@
    "s": 11
   },
   {
-   "suite": "diário, conta e Perda de Controle",
-   "pass": 17,
-   "fail": 0,
-   "s": 17
-  },
-  {
-   "suite": "motivo da descida",
-   "pass": 7,
-   "fail": 0,
-   "s": 6
-  },
-  {
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 12
+   "s": 13
   },
   {
    "suite": "impressão 9 pt",
@@ -35,16 +23,34 @@
    "s": 3
   },
   {
+   "suite": "trilha do compêndio",
+   "pass": 11,
+   "fail": 0,
+   "s": 6
+  },
+  {
    "suite": "títulos e origem",
    "pass": 5,
+   "fail": 0,
+   "s": 10
+  },
+  {
+   "suite": "Artefatos Selados",
+   "pass": 25,
+   "fail": 0,
+   "s": 15
+  },
+  {
+   "suite": "Volume IV",
+   "pass": 19,
    "fail": 0,
    "s": 9
   },
   {
-   "suite": "Forma Mítica e fabricação",
-   "pass": 22,
+   "suite": "abas da conta e livros",
+   "pass": 11,
    "fail": 0,
-   "s": 18
+   "s": 6
   }
  ],
  "falhas": []

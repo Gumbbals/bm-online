@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v104 (2026-12-06)
+
+- Perfil e Conta com abas (`pacTabs`, `app.js`) (43).
+- Compêndio: aba Por livro (`books`, `comp.js`) (31).
+- `build/t_v138.py`.
+
 ## bm-v103 (2026-12-06)
 
 - Distúrbios do livro com efeito e cura (`DRG`, EN e PT dos dois Livros de Regras) (324).

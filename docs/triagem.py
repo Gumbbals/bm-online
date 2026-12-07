@@ -233,6 +233,8 @@ put('Feito (bm-v102)',[307,342],'Forma de Criatura Mítica (Livro de Regras, Cap
 put('Feito (bm-v102)',[312,156],'Cartão “Fabricar um item místico” (Livro de Regras, Cap. 7): categoria com dificuldade, alvo e custo da tabela, Espiritualidade paga em parcelas de até metade da reserva por teste, Falha Catastrófica devolve dano Fatal; o item pronto vai ao inventário com usos e a Espiritualidade investida (t_v137.py).')
 put('Feito (bm-v103)',[324],'Distúrbios do Livro de Regras (Cap. 9) na aba Jogo: escolhidos da lista, cada um com efeito e cura no idioma da ficha; no máximo três, o quarto vira 1 ponto permanente de perda de Determinação máxima; “Curado” tira da lista; notas livres continuam (t_v137.py).')
 put('Feito (bm-v103)',[310],'Autoridades (Livro de Regras, Cap. 5): supressão de alvo do próprio Caminho de Sequência igual ou mais fraca (falha por definição, 1 de Espiritualidade, uma cena) e teste resistido de Pontos de Sequência contra outra Autoridade, com −2 pela vantagem conceitual direta (t_v137.py).')
+put('Feito (bm-v104)',[43],'Perfil e Conta viram duas abas de uma página (as rotas antigas seguem valendo, com a aba certa marcada) (t_v138.py).')
+put('Feito (bm-v104)',[31],'Compêndio, aba “Por livro”: Livro de Regras, Volumes I e II com os 22 Caminhos divididos como nos livros, Volume III (Artefatos) e Volume IV (Não padrão), cada item com link (t_v138.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -240,6 +242,9 @@ JF={
  227:'Site, lista de fichas: o cartão de cada ficha já mostra Integridade, Espiritualidade e Determinação (miniStats) sem abrir',
  154:'Ficha: a Armadura da roupa e do equipamento cancela sucessos de dano antes do Vigor, na absorção da aba Jogo (armor(t))',
  789:'Site: erros do Firebase Auth traduzidos em PT e EN (util.js, auth/invalid-credential, auth/too-many-requests e outros)',
+ 322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
+ 334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
+ 338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',
  386:'Campanha: cada ficha da mesa mostra Integridade, Espiritualidade e Determinação resumidas (miniStats)',
  125:'Ficha: “Desfazer a última poção” (S.prev) desfaz o avanço a qualquer momento, sem prazo',
  142:'Ficha, cartão da Forma Mítica: Autoridades do Caminho listadas na Sequência 3 a 0 com alcance, usos, custo e a regra do cap. 5',

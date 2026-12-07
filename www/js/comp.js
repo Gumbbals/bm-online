@@ -74,13 +74,24 @@ async function tables(box,arg){const x=TB();bev('tables');
 // Trilha: itens [rótulo, link]; o último é a página atual.
 function crumb(it){return `<ol>${it.map(([l,h],i)=>i===it.length-1?`<li><span aria-current="page">${esc(l)}</span></li>`:`<li><a href="${esc(h)}">${esc(l)}</a></li>`).join('')}</ol>`}
 export async function viewCompendium(el,[tab='caminhos',arg,arg2,arg3],c){const s=t().comp;
- const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab,artefatos:L==='pt'?'Artefatos':'Artifacts',naopadrao:L==='pt'?'Não padrão':'Non-standard'})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
- const tabN=Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab,artefatos:L==='pt'?'Artefatos':'Artifacts',naopadrao:L==='pt'?'Não padrão':'Non-standard'},s.tabs)[tab]||s.tabs.caminhos;
+ const tabs=Object.entries(Object.assign({livros:L==='pt'?'Por livro':'By book',caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab,artefatos:L==='pt'?'Artefatos':'Artifacts',naopadrao:L==='pt'?'Não padrão':'Non-standard'})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
+ const tabN=Object.assign({livros:L==='pt'?'Por livro':'By book',cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab,artefatos:L==='pt'?'Artefatos':'Artifacts',naopadrao:L==='pt'?'Não padrão':'Non-standard'},s.tabs)[tab]||s.tabs.caminhos;
  el.innerHTML=`<div class="head"><div><nav class="crumb" id="crumb" aria-label="${esc(L==='pt'?'Você está em':'You are here')}">${crumb([[s.title,'#/compendio'],[tabN,'#/compendio/'+tab]])}</nav><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div><a class="btn ghost sm help" href="#/guia" aria-label="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}" title="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}">?</a></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
  const box=$('#cb',el);
- const f=({naopadrao:async(b,a)=>(await import('./np.js')).view(b,a),artefatos:async(b,a)=>(await import('./art.js')).view(b,a),tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
+ const f=({livros:books,naopadrao:async(b,a)=>(await import('./np.js')).view(b,a),artefatos:async(b,a)=>(await import('./art.js')).view(b,a),tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
  try{await f(box,arg,c,arg2,arg3)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}
 }
+
+// Item 31: o compêndio separado por livro, para o jogador saber onde cada coisa está.
+async function books(box){const pt=L==='pt';let D=[],P=[];try{D=await caminhosIdx();P=(await core()).S.P}catch(e){}
+ const pl=v=>D.map((p,i)=>[p,i]).filter(([p])=>p.vol===v).map(([p,i])=>`<li><a href="#/compendio/caminhos/${encodeURIComponent((P[i]||[])[0]||'')}">${esc(pn(p))}</a></li>`).join('');
+ const B=[[pt?'Livro de Regras':'Rulebook',pt?'As regras que valem para todo Caminho: testes, combate, misticismo, Estabilidade, equipamento, Arquétipos.':'The rules for every pathway: rolls, combat, mysticism, Stability, equipment, Archetypes.',
+   `<li><a href="#/compendio/tabelas">${esc(TB().tab)}</a></li><li><a href="#/compendio/escada">${esc(t().comp.tabs.escada)}</a></li><li><a href="#/compendio/arquetipos">${esc(t().comp.tabs.arquetipos)}</a></li><li><a href="#/referencia">${pt?'Referência rápida':'Quick reference'}</a></li><li><a href="#/glossario">${pt?'Glossário':'Glossary'}</a></li>`],
+  ['Volume I',pt?'Caminhos do Divino, primeira metade, com Sequências e habilidades.':'Pathways of the Divine, first half, with Sequences and abilities.',pl('v1')],
+  ['Volume II',pt?'Caminhos do Divino, segunda metade.':'Pathways of the Divine, second half.',pl('v2')],
+  ['Volume III',pt?'Artefatos Selados e itens místicos.':'Sealed Artifacts and mystical items.',`<li><a href="#/compendio/artefatos">${pt?'Catálogo de Artefatos':'Artifact catalog'}</a></li><li><a href="#/compendio/gerador">${esc(t().comp.tabs.gerador)}</a></li>`],
+  ['Volume IV',pt?'Caminhos não padrão, ligados às Divindades Exteriores. Conteúdo avançado.':'Non-standard pathways, tied to the Outer Deities. Advanced content.',`<li><a href="#/compendio/naopadrao">${pt?'Abrir o Volume IV':'Open Volume IV'}</a></li>`]];
+ box.innerHTML=`<div class="bkgrid">${B.map(([h,d,l])=>`<section class="panel bk"><h2>${esc(h)}</h2><p class="sub sm">${esc(d)}</p><ul class="bkl">${l}</ul></section>`).join('')}</div>`}
 
 const nH=q=>q.h?q.h.length:q.nh[1];
 async function explorer(box,arg,c,a2,a3){const s=t().comp;const slug=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);let want=a3?slug(decodeURIComponent(a3)):'';let D=(await caminhosIdx()).slice(),all=false,dn=0;const {S}=await core();

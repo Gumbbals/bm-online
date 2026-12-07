@@ -1,0 +1,28 @@
+"""bm-v104: Perfil e Conta como duas abas (43)."""
+from playwright.sync_api import sync_playwright
+B='http://127.0.0.1:8790/'
+ok=lambda c,m,x='':print('PASS' if c else 'FAIL',m,x)
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'u1',displayName:'Klein',email:'k@t'}))")
+  pg.goto(B+'index.html#/perfil');pg.wait_for_selector('.pactabs',timeout=15000)
+  ok(pg.locator('.pactabs a[aria-current="page"]').text_content()=='Perfil','aba Perfil marcada')
+  pg.click('.pactabs a[href="#/conta"]');pg.wait_for_timeout(1200)
+  ok(pg.locator('.pactabs a[aria-current="page"]').count()==1 and pg.locator('.pactabs a[aria-current="page"]').text_content()=='Conta','aba Conta marcada na rota da conta')
+  pg.set_viewport_size({'width':360,'height':800});pg.wait_for_timeout(200);ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),'360 px sem rolagem lateral')
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 31: compêndio por livro
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  for lang in ('pt','en'):
+    pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','{lang}')")
+    pg.goto(B+'index.html#/compendio/livros');pg.wait_for_selector('.bk',timeout=15000)
+    ok(pg.locator('.bk').count()==5,f'[{lang}] cinco livros')
+    n1=pg.locator('.bk').nth(1).locator('li').count();n2=pg.locator('.bk').nth(2).locator('li').count();ok(n1+n2==22,f'[{lang}] os 22 Caminhos divididos entre Volume I e II',f'{n1}+{n2}')
+    pg.locator('.bk').nth(1).locator('a').first.click();pg.wait_for_selector('#ps',timeout=15000);pg.wait_for_timeout(500)
+    ok('caminhos' in pg.url and pg.locator('#ps').input_value()=='0','link leva ao Caminho no explorador',pg.url)
+    pg.close()
+  ok(not errs,'sem erros',errs[:2]);b.close()
