@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v136 (2026-12-07)
+
+- Compêndio e ficha: “[Adaptation: …]” separado do texto canônico, com selo (`adp` em `comp.js`, `ablTx` na ficha) (378, 249).
+- `build/t_v154.py`.
+
 ## bm-v135 (2026-12-07)
 
 - Ficha: inventário em grupos com arrastar (166); dar item a outro personagem da campanha (`giveItem` em `give.js`, `txIn` em `camp.js`, `bmGaveItem` na ponte) (167).

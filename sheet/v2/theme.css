@@ -324,3 +324,5 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 /* Item 166: grupos do inventário para arrastar */
 .invg{border:1px dashed transparent;border-radius:8px;padding:4px 6px;margin-top:8px}.invg.over{border-color:var(--gold);background:rgba(207,169,94,.06)}.invgh{margin:4px 0;color:var(--soft)}.invge{color:var(--faint);margin:4px 0}.invh{cursor:grab;color:var(--faint);user-select:none;padding:0 2px;font-size:18px;line-height:1}
 @media (pointer:coarse){.invh{display:none}}
+/* Item 378: adaptação separada do cânone */
+.adpn{margin:6px 0 0;padding:4px 10px;border-left:2px solid var(--gold)}.adpb{margin-right:6px}

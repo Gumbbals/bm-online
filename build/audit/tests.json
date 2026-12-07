@@ -1,14 +1,14 @@
 {
  "total": {
-  "pass": 115,
+  "pass": 64,
   "fail": 0
  },
  "suites": [
   {
-   "suite": "busca no inventário",
-   "pass": 3,
+   "suite": "desfazer e leitura",
+   "pass": 7,
    "fail": 0,
-   "s": 1
+   "s": 6
   },
   {
    "suite": "acessibilidade",
@@ -17,14 +17,20 @@
    "s": 11
   },
   {
+   "suite": "impressão 9 pt",
+   "pass": 1,
+   "fail": 0,
+   "s": 3
+  },
+  {
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
    "s": 12
   },
   {
-   "suite": "impressão 9 pt",
-   "pass": 1,
+   "suite": "habilidades agrupadas",
+   "pass": 15,
    "fail": 0,
    "s": 4
   },
@@ -35,22 +41,10 @@
    "s": 10
   },
   {
-   "suite": "ajuste manual",
-   "pass": 31,
+   "suite": "cânone e adaptação",
+   "pass": 8,
    "fail": 0,
-   "s": 21
-  },
-  {
-   "suite": "entregas do Mestre",
-   "pass": 23,
-   "fail": 0,
-   "s": 62
-  },
-  {
-   "suite": "inventário: arrastar e dar",
-   "pass": 24,
-   "fail": 0,
-   "s": 42
+   "s": 3
   }
  ],
  "falhas": []

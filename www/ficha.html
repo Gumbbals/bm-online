@@ -367,6 +367,8 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 /* Item 166: grupos do inventário para arrastar */
 .invg{border:1px dashed transparent;border-radius:8px;padding:4px 6px;margin-top:8px}.invg.over{border-color:var(--gold);background:rgba(207,169,94,.06)}.invgh{margin:4px 0;color:var(--soft)}.invge{color:var(--faint);margin:4px 0}.invh{cursor:grab;color:var(--faint);user-select:none;padding:0 2px;font-size:18px;line-height:1}
 @media (pointer:coarse){.invh{display:none}}
+/* Item 378: adaptação separada do cânone */
+.adpn{margin:6px 0 0;padding:4px 10px;border-left:2px solid var(--gold)}.adpb{margin-right:6px}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -1110,12 +1112,16 @@ function conv(d,m){const e=CVT.find(x=>m.cv<=x[0]);
   <p class="sm">Once per Interlude: Wisdom + Occult at difficulty ${Math.min(10,6+m.cv)}. Lower it by giving the characteristic away, sealing it with a church, a month without Beyonder Effects, or an organization’s protection.</p>
   ${m.cv?`<button data-act="cvroll">Roll Convergence</button>`:''}<div id="cout"></div></div>`}
 const absum=()=>{try{return localStorage.getItem('bm-absum')==='1'}catch(e){return false}};
+function ablTx(t){const pt=_lc()==='pt-BR',ab=absum()?' tabindex="0"':'';let x=t;
+ if(pt){if(!(window.BM_tr&&window.BM_trLong)){if(!ablTx.w){ablTx.w=1;addEventListener('bm-trlong',()=>render(),{once:true})}return `<div class="u-fs15 abtx"${ab}>${esc(t)}</div>`}const y=window.BM_tr(t);if(y)x=y}
+ const R=/\s*\[(Adaptation|Adaptação)(?::\s*([^\]]*))?\]/g,notes=[];const main=x.replace(R,(m,w,n)=>{notes.push(n||'');return ''}).trim();
+ return `<div class="u-fs15 abtx"${ab}${pt?' data-noi18n':''}>${esc(main)}</div>${notes.length?`<p class="sm adpn" data-noi18n><span class="tag adpb">${pt?'Adaptação':'Adaptation'}</span>${esc(notes.filter(Boolean).join(' '))}</p>`:''}`}
 function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Beyonder abilities.</p>';
  const tag={N:'New',E:'Enhanced'},multi=(S.perm||[]).length>0;let h='';
  segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||(ablNeed(g.p),{}));if(!ABL[g.p]){h+=`<p class="muted">Loading abilities…</p>`;return}if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
  for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
   h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
-  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15 abtx"${absum()?' tabindex="0"':''}>${esc(a[3])}</div></div>`).join(''):''}).join('')}</details>`}});
+  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}${ablTx(a[3])}</div>`).join(''):''}).join('')}</details>`}});
  {const A=ABL[S.path]||{},nx=[];for(let q=d.seq-1;q>=Math.max(0,d.seq-2);q--)if((A[q]||[]).length)nx.push(q);
   if(nx.length)h+=`<details class="u-sep nxpv"><summary class="u-ptr"><b class="u-fs15">Coming next on this Pathway</b> <span class="sm">preview</span></summary>${nx.map(q=>`<p><b class="cz">Sequence ${q} · ${esc(SEQ[S.path][q])}</b></p><ul class="sm nxl">${(A[q]||[]).map(a=>`<li><span>${esc(a[1])}</span> <span class="tag">${tag[a[0]]}</span></li>`).join('')}</ul>`).join('')}<p class="sm">Unlocked when you drink each potion. The full texts appear here once you reach that Sequence.</p></details>`}
  return `<div class="u-row abtools"><button data-act="absum" id="absumb" aria-pressed="${absum()}">Short view</button><span class="sm">Shows the first lines of each ability; click a text to read it all.</span><label class="ennmt"><input type="checkbox" id="ennm" ${(()=>{try{return localStorage.getItem('bm-ennames')==='1'}catch(e){return false}})()?'checked':''}> Show the official English name</label></div>`+h+`<p class="sm">${P.indexOf(d.pw)<12?'Each ability exactly as written in Volume I of Pathways of the Divine.':'Each ability exactly as written in Volume II of Pathways of the Divine.'}</p>`}

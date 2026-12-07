@@ -744,3 +744,5 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 .osl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.osl li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:10px}.osl li>div{min-width:0;flex:1 1 220px}
 /* Item 167: dar item a outro personagem */
 .gvdlg{max-width:min(420px,calc(100vw - 32px));border:1px solid var(--line2);border-radius:12px;background:var(--panel,var(--bg));color:inherit;padding:18px}.gvdlg::backdrop{background:rgba(0,0,0,.5)}.gvls{display:grid;gap:8px}
+/* Item 378: cânone e adaptação separados nas habilidades */
+.adpn{margin-top:8px;padding:6px 10px;border-left:2px solid var(--gold);background:rgba(207,169,94,.06);font-size:var(--bm-fs-sm)}.adpb{margin-right:6px;border-color:var(--gold);color:var(--gold)}

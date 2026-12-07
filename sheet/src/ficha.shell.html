@@ -894,12 +894,18 @@ function conv(d,m){const e=CVT.find(x=>m.cv<=x[0]);
   ${m.cv?`<button data-act="cvroll">Roll Convergence</button>`:''}<div id="cout"></div></div>`}
 // Visão curta das habilidades (itens 296 e 380): só corta a altura do texto com CSS, para a tradução continuar achando o texto inteiro.
 const absum=()=>{try{return localStorage.getItem('bm-absum')==='1'}catch(e){return false}};
+// Item 378: a parte “[Adaptation: …]” do texto da habilidade vira um bloco à parte, com selo (cânone separado da adaptação para o jogo).
+// Em português, traduz o texto inteiro antes de separar (as traduções longas chegam depois; até lá o texto segue inteiro).
+function ablTx(t){const pt=_lc()==='pt-BR',ab=absum()?' tabindex="0"':'';let x=t;
+ if(pt){if(!(window.BM_tr&&window.BM_trLong)){if(!ablTx.w){ablTx.w=1;addEventListener('bm-trlong',()=>render(),{once:true})}return `<div class="u-fs15 abtx"${ab}>${esc(t)}</div>`}const y=window.BM_tr(t);if(y)x=y}
+ const R=/\s*\[(Adaptation|Adaptação)(?::\s*([^\]]*))?\]/g,notes=[];const main=x.replace(R,(m,w,n)=>{notes.push(n||'');return ''}).trim();
+ return `<div class="u-fs15 abtx"${ab}${pt?' data-noi18n':''}>${esc(main)}</div>${notes.length?`<p class="sm adpn" data-noi18n><span class="tag adpb">${pt?'Adaptação':'Adaptation'}</span>${esc(notes.filter(Boolean).join(' '))}</p>`:''}`}
 function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Beyonder abilities.</p>';
  const tag={N:'New',E:'Enhanced'},multi=(S.perm||[]).length>0;let h='';
  segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||{});if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
  for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
   h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
-  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}<div class="u-fs15 abtx"${absum()?' tabindex="0"':''}>${esc(a[3])}</div></div>`).join(''):''}).join('')}</details>`}});
+  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}${ablTx(a[3])}</div>`).join(''):''}).join('')}</details>`}});
  // Prévia do que libera nas próximas Sequências do Caminho atual (itens 374 e 375): só os nomes, sem o texto inteiro.
  {const A=ABL[S.path]||{},nx=[];for(let q=d.seq-1;q>=Math.max(0,d.seq-2);q--)if((A[q]||[]).length)nx.push(q);
   if(nx.length)h+=`<details class="u-sep nxpv"><summary class="u-ptr"><b class="u-fs15">Coming next on this Pathway</b> <span class="sm">preview</span></summary>${nx.map(q=>`<p><b class="cz">Sequence ${q} · ${esc(SEQ[S.path][q])}</b></p><ul class="sm nxl">${(A[q]||[]).map(a=>`<li><span>${esc(a[1])}</span> <span class="tag">${tag[a[0]]}</span></li>`).join('')}</ul>`).join('')}<p class="sm">Unlocked when you drink each potion. The full texts appear here once you reach that Sequence.</p></details>`}

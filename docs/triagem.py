@@ -296,6 +296,7 @@ put('Feito (bm-v134)',[149],'Forma de Criatura Mítica com retrato próprio (bot
 put('Feito (bm-v134)',[161],'Aba Misticismo: “Fórmulas de poção conhecidas”, com Caminho e Sequência, ingredientes recolhidos e a marca “Poção no inventário” ou “Só a fórmula”, cruzando com o inventário; não repete a mesma fórmula.')
 put('Feito (bm-v135)',[166],'Inventário da ficha em dois grupos, “Com o personagem” e “Guardado em outro lugar”, com contagem; arrastar pela alça ⠿ muda o item de grupo (o seletor de cada item continua para teclado e celular). build/t_v153.py.')
 put('Feito (bm-v135)',[167],'Na campanha, cada item tem “Dar”: escolhe-se outro jogador; o item sai do inventário e fica no registro de quem deu (“Deu X para Y”); quem recebe vê em “De outros personagens”, aceita ou recusa, e o item entra com a origem e no registro. A entrega fica na própria entrada do jogador em members (tx), sem regra nova.')
+put('Feito (bm-v136)',[378,249],'As 352 habilidades com “[Adaptation: …]” nos Volumes mostram a adaptação num bloco à parte, com selo “Adaptação”, separado do texto canônico: no compêndio e na aba Jogo da ficha (em português, o texto é traduzido antes de separar). build/t_v154.py.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -319,6 +320,7 @@ JF={
  173:'Cartão de Artefatos Selados da ficha: cada artefato mostra se está acima do patamar de quem carrega e o que cada uso custa (teste de contaminação, Estabilidade dificuldade 8, 2 Pontos de Transgressão), com botão “Usar” que rola e cobra (Livro de Regras, Cap. 7).',
  784:'Páginas públicas com prefixo de idioma desde a bm-v21: /en/pathways/<caminho>/ e /caminhos/<caminho>/ com hreflang pt-BR, en e x-default (build/make_static.py)',
  733:'Retratos e brasões já são reduzidos e convertidos para WebP no aparelho antes de salvar (editor de retrato da ficha); a campanha não guarda imagens',
+ 268:'A rolagem de Sequência já desconta sozinha a Espiritualidade escolhida (−1 de dificuldade cada, até 3) e o custo do Efeito Conjuntivo (bm-v22 e bm-v101)',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',
