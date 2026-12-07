@@ -289,6 +289,7 @@ put('Feito (bm-v130)',[180],'Diário da ficha: cada entrada é privada; na campa
 put('Feito (bm-v131)',[605],'Convite com validade (24 h, 7 ou 30 dias, ou sem validade) e limite de jogadores, no painel “Convite” do Mestre; o convite vencido avisa “Este convite venceu”. As regras do Firestore exigem um convite válido da própria campanha (members.<uid>.k) para entrar, recusam vencido, de outra campanha ou com a mesa cheia; testado no emulador (build/rules_test). build/t_v149.py.')
 put('Feito (bm-v131)',[606],'“Aprovar cada entrada”: com o convite, a pessoa cria um pedido (campaigns/{id}/req/{uid}) e vê “Aguardando aprovação do Mestre” sem ver a campanha; o Mestre aprova (entra em members) ou recusa (o pedido some); dá para cancelar o pedido.')
 put('Feito (bm-v131)',[740,734],'Painel “Convite” do Mestre mostra numa linha quanto do limite de 1 MB do documento da campanha já foi usado (“Dados da campanha: 23 KB de 1.024 KB”), e avisa a partir de 75% com o que apagar.')
+put('Feito (bm-v132)',[64],'Modo “Mestre definiu”: no painel Convite, o Mestre grava o Nível de partida (que define Sequência e pontos) e os Caminhos permitidos para fichas novas; o jogador cola o código no primeiro passo da criação guiada, os outros Níveis ficam desativados e só os Caminhos liberados aparecem, com aviso; “Criar sem as regras da mesa” desfaz. build/t_v150.py.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

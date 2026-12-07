@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v132 (2026-12-06)
+
+- Criação guiada: “Mestre definiu” (`www/js/wcfg.js`); o Mestre grava `cfg` (Nível e Caminhos) no convite pelo painel Convite (64).
+- `build/t_v150.py`.
+
 ## bm-v131 (2026-12-06)
 
 - Campanha: convite com validade, limite e aprovação (`www/js/inv.js`, `codes/{k}` com `exp`, `max`, `ap`, `cn`), pedidos em `req/{uid}` (605, 606).
