@@ -49,6 +49,9 @@ self.__bmErr=[];const pushErr=m=>{try{self.__bmErr.push(String(m).slice(0,160));
 addEventListener('error',x=>pushErr(`${x.message} @${String(x.filename||'').split('/').pop()}:${x.lineno||0}`));
 addEventListener('unhandledrejection',x=>pushErr(x.reason&&(x.reason.message||x.reason)||'rejeição'));
 document.addEventListener('click',x=>{const b=x.target.closest('[data-report]');if(b){x.preventDefault();eng.report()}});
+// Item 902: no celular, o campo em foco sobe para o meio da tela quando o teclado abre, e a barra inferior se esconde enquanto o teclado está aberto
+document.addEventListener('focusin',e=>{const f=e.target;if(!f.matches||!f.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')||!matchMedia('(pointer:coarse)').matches)return;setTimeout(()=>{try{f.scrollIntoView({block:'center'})}catch(x){}},320)});
+if(window.visualViewport){const kb=()=>document.body.classList.toggle('kbd',visualViewport.height<innerHeight*.75);visualViewport.addEventListener('resize',kb)}
 // Itens 938 e acessibilidade: âncoras internas (#id, não rotas #/...) rolam até o alvo, suave só sem “reduzir movimento”, e levam o foco junto.
 document.addEventListener('click',x=>{const a=x.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2||h[1]==='/')return;const tg=document.getElementById(h.slice(1));if(!tg)return;x.preventDefault();
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;tg.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});if(!tg.hasAttribute('tabindex'))tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})});

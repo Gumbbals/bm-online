@@ -257,6 +257,8 @@ put('Feito (bm-v115)',[353],'Selos de bônus e de Defeito ao lado de Atributos e
 put('Feito (bm-v115)',[170],'Inventário com um ícone simples por tipo de item (arma, recipiente, místico, comum), traço único em SVG, sem imagens (t_v140.py).')
 put('Feito (bm-v116)',[160,162],'Próxima poção: cada ingrediente vai ao inventário com um clique, marcado como principal ou suplementar; a lista cruza com o inventário, marca o que já está lá e diz quantos faltam ou que dá para preparar a poção (t_v140.py).')
 put('Feito (bm-v117)',[30],'Celular (até 640 px): barra inferior fixa com 4 ícones e rótulo (Fichas, Criar, Campanhas, Compêndio), página atual marcada, alvos de 44 px ou mais, no lugar do menu de três traços; o início fica no logo (t_v142.py).')
+put('Feito (bm-v118)',[893],'Ficha no toque: deslizar para os lados troca de aba, fora de campos, tabelas roláveis e dados (t_v142.py).')
+put('Feito (bm-v118)',[902],'No toque, o campo em foco sobe para o meio da tela quando o teclado abre (site e ficha), e a barra inferior se esconde com o teclado aberto (t_v142.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

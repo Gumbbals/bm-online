@@ -16,3 +16,23 @@ with sync_playwright() as p:
   ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),'sem rolagem lateral')
   pg.set_viewport_size({'width':1280,'height':900});pg.wait_for_timeout(200);ok(not pg.locator('#bnav').is_visible(),'no computador, a barra some')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 893: deslizar entre abas da ficha
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Sun',tier:'Low Sequence'}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_timeout(1500)
+  sw=lambda x0,x1:pg.evaluate("a=>{const el=document.querySelector('h2')||document.body;const mk=(x)=>new Touch({identifier:1,target:el,clientX:x,clientY:300});el.dispatchEvent(new TouchEvent('touchstart',{touches:[mk(a[0])],changedTouches:[mk(a[0])],bubbles:true}));el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[mk(a[1])],bubbles:true}))}",[x0,x1])
+  sw(320,80);pg.wait_for_timeout(300);ok(pg.url.endswith('#gear'),'deslizar para a esquerda vai para a próxima aba',pg.url)
+  sw(80,320);pg.wait_for_timeout(300);ok(pg.url.endswith('#play'),'para a direita volta',pg.url)
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 902: campo em foco sobe para o meio da tela no toque
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':390,'height':500},has_touch=True,is_mobile=True);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Sun',tier:'Low Sequence',jr:[{t:'a',x:''}]}))")
+  pg.goto(B+'ficha.html#journal');pg.wait_for_timeout(1500)
+  pg.evaluate("scrollTo(0,0)");pg.focus('[data-iv="jr:0:x"]');pg.wait_for_timeout(700)
+  y=pg.evaluate("(()=>{const r=document.querySelector('[data-iv=\"jr:0:x\"]').getBoundingClientRect();return [r.top,r.bottom,innerHeight]})()")
+  ok(y[0]>=0 and y[1]<=y[2],'o campo fica visível',y)
+  ok(not errs,'sem erros',errs[:2]);b.close()

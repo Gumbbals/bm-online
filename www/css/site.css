@@ -716,3 +716,4 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
  header.top .menu{display:none}header.top nav.main{display:none}
 }
 @media print{.bnav{display:none!important}}
+.kbd .bnav{display:none!important}.kbd{padding-bottom:0!important}
