@@ -331,7 +331,7 @@ function build(d){
  ${slotCard()}
  <div class="card nosite"><h2>Save and share</h2>
   <p class="sm">The sheet saves in this browser by itself. To keep it safe or move it, copy the code and paste it into a file or a chat.</p>
-  <div class="u-row"><button data-act="export">Copy sheet code</button><button data-act="import">Load sheet code</button><button data-act="example">Load the book's example</button><button data-act="reset">New character</button></div></div>`;
+  <div class="u-row"><button data-act="rip">${S.rip?'Bring the character back':'The character died'}</button><button data-act="export">Copy sheet code</button><button data-act="import">Load sheet code</button><button data-act="example">Load the book's example</button><button data-act="reset">New character</button></div></div>`;
 }
 // ---------- play view ----------
 function woundPen(d){const fl=S.dmg.filter(Boolean),base=Math.max(0,d.cond[2]-(fl.length&&fl.every(x=>x==='B')&&d.cond[2]?1:0)),nA=fl.filter(x=>x==='A').length;return Math.max(Math.min(base,nA),base-(S.supp||0))}
@@ -398,9 +398,13 @@ function applyGive(g){const n=Math.max(0,Math.min(99,Math.floor(+g.v||0))),tx=St
  else if(g.k==='B'||g.k==='L'||g.k==='A')hit(g.k,n);
  else if(g.k==='rung')S.rung=Math.min(4,(S.rung||0)+1);
  S.log.unshift(`From the GM: ${giveTx(g)}`);S.log=S.log.slice(0,30)}
+// Modo turno (item 279): o que cabe num turno (Livro de Regras, cap. 8, “What fits in a turn”); a reação volta a cada rodada
+function turnH(){const T=S._tu||{};if((T.rnd??-1)!==(S.rnd||0)){S._tu={rnd:S.rnd||0}}const U=S._tu,L=[['a','Main action'],['m','Movement'],['r','Reaction (1 per round)']];
+ return `<div class="turnbar" role="group" aria-label="This turn"><span class="sm">This turn:</span>${L.map(([k,t])=>`<button type="button" data-tu="${k}" aria-pressed="${U[k]?'true':'false'}" class="${U[k]?'used':''}">${U[k]?'✓ ':''}${t}</button>`).join('')}<button type="button" data-tu="new" class="sm">New turn</button></div><p class="sm">A complex action takes the whole turn, with no movement. Free actions: whatever the scene tolerates.</p>`}
 function qmBar(d){const m=S._qm||'';const L=QM[m]||[];
  return `<div class="qmbar" role="group" aria-label="Scene mode">${Object.entries(QMN).map(([k,v])=>`<button type="button" data-qm="${k}" aria-pressed="${m===k?'true':'false'}">${v}</button>`).join('')}</div>
  ${L.length?`<div class="qrrow qmrow">${L.map(([a,b],i)=>`<button type="button" data-qmr="${i}"><span>${a}</span> + <span>${b}</span> · ${d.fin(a)+(+S.abil[b]||0)}</button>`).join('')}</div><p class="sm">${m==='c'?'Combat mode hides Interlude and Advancement until you switch back. ':''}Usual pairings in the books; if the scene calls for another Attribute, change it in Roll dice.</p>`:''}
+ ${m==='c'?turnH():''}
  ${m==='c'?`<details class="cact"><summary>Combat actions (Ch. 8)</summary>${CACT.map((x,i)=>`<div class="row cacr"><button type="button" data-cact="${i}"><span>${x[0]}</span></button><span class="sm">${x[1]} + ${x[2]}, difficulty 6. ${x[3]}</span></div>`).join('')}<p class="sm">Aim: no roll; +2 dice on the next ranged attack against the chosen target (mark it in Roll dice). Assist: no roll; the ally gets +2 dice on the next roll of the assisted task.</p></details>`:''}`}
 function qrCard(d){const q=qrList();
  return `<div class="card span qr"><h2>Quick rolls</h2>${qmBar(d)}<div class="qrrow">${q.map((x,i)=>`<span class="qrg"><button type="button" data-qr="${i}"><span>${x.a}</span>${x.b?` + <span>${x.b}</span>`:''} · ${x.d}</button><button type="button" class="qpin" data-qp="${i}" aria-pressed="${x.pin?'true':'false'}" aria-label="${x.pin?'Unpin this roll':'Pin this roll'}" title="${x.pin?'Unpin this roll':'Pin this roll'}">${x.pin?'★':'☆'}</button></span>`).join('')}${d.pts?`<button type="button" data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
@@ -548,6 +552,9 @@ function render(){rungLog();
  else $('#vprint').innerHTML=printv(d);
  }catch(e){console.error(e);$('#v'+v).innerHTML=`<div class="card span"><h2>Something on this tab could not be calculated</h2><p>Your data is saved. Try another tab, or use “Copy sheet code” and report the problem with it.</p><p class="sm">${esc(String(e&&e.message||e).slice(0,160))}</p></div>`}
  if(v!=='print')foldCards($('#v'+v),v);
+ // Lápide (item 218): personagem morto ganha um cabeçalho de memória em todas as abas, com a última entrada do Diário
+ if(S.rip&&v!=='print'){const j=(S.jr||[]).find(x=>x&&String(x.x||'').trim()),x=document.createElement('div');x.className='card span ripc';x.setAttribute('role','note');
+  x.innerHTML=`<h2>In memoriam</h2><p><b>${esc(S.name||'')}</b>${S.rip.at?` · ${esc(new Date(S.rip.at).toLocaleDateString(document.documentElement.lang==='pt-BR'?'pt-BR':'en-GB'))}`:''}${S.rip.c?` · ${esc(S.rip.c)}`:''}</p>${j?`<blockquote class="sm">${esc(String(j.x).slice(0,400))}</blockquote>`:''}`;$('#v'+v).prepend(x)}
  {const gv=giveH();if(gv&&v!=='print'){const x=document.createElement('div');x.innerHTML=gv;$('#v'+v).prepend(x.firstElementChild)}}
  vitals(d);
  const gmL=!!window.BM_gmLock;document.documentElement.classList.toggle('locked',!!S._lock||gmL);{const lb=$('#lockb');if(lb){lb.setAttribute('aria-pressed',String(!!S._lock||gmL));lb.disabled=gmL}}
@@ -1158,6 +1165,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.act==='autobuild2'){close();autoBuild();return}
  if(ds.qp!==undefined){const x=qrList()[+ds.qp];if(!x)return;S._qp=S._qp||[];if(x.pin)S._qp=S._qp.filter(y=>!qSame(x,y));else if(S._qp.length<8)S._qp.push({a:x.a,b:x.b||'',d:+x.d,t:+(x.t||1)});render();return}
  if(ds.gva!==undefined||ds.gvd!==undefined){const id=ds.gva??ds.gvd,g=(window.BM_give||[]).find(x=>x.id===id);if(!g)return;S.gotG=[...(S.gotG||[]),id].slice(-80);if(ds.gva!==undefined)applyGive(g);fitDmg();render();return}
+ if(ds.tu){const U=S._tu=S._tu||{rnd:S.rnd||0};if(ds.tu==='new'){U.a=false;U.m=false}else U[ds.tu]=!U[ds.tu];render();const b=document.querySelector(`[data-tu="${ds.tu}"]`);if(b)b.focus();return}
  if(ds.qm!==undefined){S._qm=ds.qm||'';save();render();const b=document.querySelector(`[data-qm="${S._qm}"]`);if(b)b.focus();return}
  if(ds.cact!==undefined){const x=CACT[+ds.cact];if(!x)return;S._r=Object.assign({},S._r,{ra:x[1],rb:x[2],rd:'6',rt:'1'});S._ro=S._ro??'';render();const rb=document.querySelector('[data-act="roll"]');if(rb){rb.scrollIntoView({block:'center'});rb.focus()}return}
  if(ds.qmr!==undefined){const x=(QM[S._qm]||[])[+ds.qmr];if(!x)return;S._r=Object.assign({},S._r,{ra:x[0],rb:x[1],rd:'6',rt:'1'});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
@@ -1400,6 +1408,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='newscene'){S.auu=0;S.rev1=false;render();return}
  if(act==='addw'){const w=WPN[+$('#wadd').value];S.inv.push({n:w[0],q:1,s:w[2],w:+$('#wadd').value});render();return}
  if((act==='roll'||act==='seqroll')&&(S.cnd||{}).Paralyzed){$('#out').innerHTML='<p class="warn">Paralyzed: no actions at all, not even reactive, until a Stamina roll against the effect frees you (Ch. 8).</p>';return}
+ if(act==='rip'){if(S.rip){S.rip=null;S.log.unshift('The character came back.');render();return}
+  overlay(`<h2>The character died?</h2><p>The sheet stays as it is, with a memorial at the top of every tab. You can undo this.</p><label for="ripc">How it happened (optional)</label><input type="text" id="ripc" maxlength="200"><div class="u-flex u-mt10"><button class="pri" data-act="dorip">Confirm</button><button data-act="close">Cancel</button></div>`);return}
+ if(act==='dorip'){S.rip={at:Date.now(),c:($('#ripc')||{}).value?$('#ripc').value.trim().slice(0,200):''};S.log.unshift('The character died.');close();render();return}
  if(act==='reroll'&&roll.last){const L=roll.last.slice();L[3]=0;L[4]=String(L[4]).replace(/ · reroll$/,'')+' · reroll';roll(...L);return}
  if(act==='roll'){const a=$('#ra').value,ab=$('#rb').value,cat=ab?Object.keys(ABIL).find(k=>ABIL[k].includes(ab)):'';
   let diff=+$('#rd').value,note='';const lv=ab?S.abil[ab]:0;

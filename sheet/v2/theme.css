@@ -294,3 +294,5 @@ header{overflow-x:clip}
 .bonb.neg{color:var(--bad);border-color:var(--bad);background:transparent}
 .gmgive{border-color:var(--gold)}.gvrow{gap:8px;flex-wrap:wrap;align-items:center}
 .pblank .pbo{letter-spacing:.12em;font-size:15px;white-space:nowrap}.pblank .pbl{display:block;border-bottom:1px solid currentColor;opacity:.5;height:22px;margin:2px 0}.pblank small{display:block}
+.turnbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.turnbar button.used{opacity:.6;text-decoration:line-through}
+.ripc{border-color:var(--ink,#444);background:linear-gradient(180deg,rgba(0,0,0,.06),transparent)}.ripc h2{letter-spacing:.2em}.ripc blockquote{margin:6px 0 0;padding-left:10px;border-left:2px solid currentColor;opacity:.85}

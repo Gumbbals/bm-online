@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T21:07',['Modo turno e lápide','Turn mode and memorial'],[
+  ['No modo Combate, marque o que já usou no turno: ação principal, movimento e reação. A rodada nova libera tudo.','In Combat mode, mark what you have used this turn: main action, movement and reaction. A new round frees everything.'],
+  ['Se o personagem morrer, “O personagem morreu” guarda a data e a causa e mostra uma lembrança com a última entrada do Diário. Os guias agora dizem quanto tempo levam para ler.','If the character dies, “The character died” keeps the date and cause and shows a memorial with the last Journal entry. Guides now say how long they take to read.']]],
  ['2026-12-06T21:04',['Ficha em branco para imprimir','Blank sheet to print'],[
   ['Na aba Imprimir, marque “Ficha em branco” para imprimir a ficha vazia, com bolinhas e linhas, para quem joga no papel.','On the Print tab, tick “Blank sheet” to print an empty sheet, with dots and lines, for paper play.']]],
  ['2026-12-06T20:59',['Rolagem secreta, Cartão X e perguntas ao Mestre','Secret rolls, X-card and questions to the GM'],[

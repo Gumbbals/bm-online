@@ -1,9 +1,15 @@
 {
  "total": {
-  "pass": 57,
+  "pass": 114,
   "fail": 0
  },
  "suites": [
+  {
+   "suite": "guias e continuar lendo",
+   "pass": 27,
+   "fail": 0,
+   "s": 6
+  },
   {
    "suite": "acessibilidade",
    "pass": 19,
@@ -11,22 +17,16 @@
    "s": 11
   },
   {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 13
-  },
-  {
    "suite": "impressão 9 pt",
    "pass": 1,
    "fail": 0,
-   "s": 4
+   "s": 3
   },
   {
-   "suite": "cartões de habilidade",
-   "pass": 15,
+   "suite": "não regredir",
+   "pass": 9,
    "fail": 0,
-   "s": 4
+   "s": 12
   },
   {
    "suite": "títulos e origem",
@@ -35,10 +35,22 @@
    "s": 10
   },
   {
-   "suite": "ficha em branco",
-   "pass": 8,
+   "suite": "modos de cena",
+   "pass": 30,
    "fail": 0,
    "s": 7
+  },
+  {
+   "suite": "cobertura, mira e ações",
+   "pass": 14,
+   "fail": 0,
+   "s": 7
+  },
+  {
+   "suite": "lápide e leitura",
+   "pass": 9,
+   "fail": 0,
+   "s": 12
   }
  ],
  "falhas": []

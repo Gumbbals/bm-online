@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v96 (2026-12-06)
+
+- Ficha: modo turno no Combate (`turnH`, `S._tu`) (279); lápide (`S.rip`, ações `rip`/`dorip`, `.ripc`) (218).
+- Site: tempo de leitura nos guias (`.rtime`) (576).
+- `build/t_v131.py`; `t_v117.py` confere o modo turno.
+
 ## bm-v95 (2026-12-06)
 
 - Ficha, Imprimir: “Ficha em branco” (`S._pblank`, `printBlank`) (194).
