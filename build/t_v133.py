@@ -25,3 +25,10 @@ with sync_playwright() as p:
     ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),T+' 360 px sem rolagem lateral')
     pg.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 37 e 950: página de parceiros
+with sync_playwright() as p:
+  b=p.chromium.launch();pg=b.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  for l,W in (('pt','Parceiros'),('en','Partners')):
+    pg.goto(B+'robots.txt');pg.evaluate(f"localStorage.setItem('bm-lang','{l}')");pg.goto(B+'index.html#/parceiros');pg.wait_for_timeout(1200)
+    t=pg.locator('main').inner_text();ok(W in t and 'Epoch' in t and 'Tarot Club' in t and pg.locator('a[href*="epoch-lotm"]').count()==1,f'[{l}] página de parceiros')
+  ok(not errs,'sem erros (parceiros)',errs[:2]);b.close()

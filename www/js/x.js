@@ -107,10 +107,12 @@ export async function tarot(el){const s=x();const {S,PT}=await core();
 // ---------- busca (Ctrl+K) ----------
 let IDX=null,TXT=null;
 // Nomes vêm do índice leve data/busca.json (gerado no build); o texto das habilidades só é baixado se a busca precisar dele.
+let SH=null;
 async function index(){if(IDX)return IDX;const B=await fetch('data/busca.json').then(r=>{if(!r.ok)throw new Error('busca');return r.json()});const out=[];
  const PN={};for(const [pk,pt,en] of B.p){PN[pk]=[pt,en];out.push({t:'p',pt,en,href:`#/compendio/caminhos/${encodeURIComponent(pk)}`,pk})}
  const SN={};for(const [pk,n,pt,en] of B.s){const c=PN[pk]||[pk,pk];SN[pk+n]=[pt,en];out.push({t:'s',pt:`${pt} · ${c[0]}, Sequência ${n}`,en:`${en} · ${c[1]}, Sequence ${n}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${n}`,pk,n})}
  for(const [pk,n,pt,en,sl] of B.a){const c=PN[pk]||[pk,pk],q=SN[pk+n]||['',''];out.push({t:'a',pt,en,dpt:`${q[0]} · ${c[0]}`,den:`${q[1]} · ${c[1]}`,href:`#/compendio/caminhos/${encodeURIComponent(pk)}/${n}/${sl}`,pk,n})}
+ for(const [k,id,pt,en] of (B.r||[]))out.push({t:'r',pt:(id?id+' ':'')+pt,en:(id?id+' ':'')+en,href:`#/compendio/artefatos/${k}`});
  IDX=out;return out}
 // texto das habilidades, na mesma ordem do índice (caminhos.json), carregado sob demanda
 async function texts(){if(TXT)return TXT;const C=await caminhos();const t=[];for(const c of C)for(const q of c.seqs)for(const h of q.h)t.push([h[2],h[4]]);TXT=t;return t}
@@ -137,7 +139,7 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
   if(pages.length)res.push({h:s.cmdGo},...pages.slice(0,v?6:11));
   if(v.length>=2){const T=s.tasks.filter(([h,l,dd,kw])=>fold(l+' '+kw).includes(v)).map(([h,l,dd])=>({l,d:dd,href:'#/'+h}));if(T.length)res.push({h:s.cmdHow},...T.slice(0,4))}
   const tok=++stok;items=res.slice();sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render();
-  if(v.length>=2||sn!=null){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[];for(const it of I){if(sn!=null&&(it.t==='p'||it.n!==sn))continue;const name=L==='pt'?it.pt:it.en;const hit=!v||fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
+  if(v.length>=2||sn!=null){const I=await index();if(tok!==stok)return;const P=[],Q=[],A=[],RA=[];for(const it of I){if(it.t==='r'){if(sn==null&&v&&RA.length<6&&(fold(it.pt).includes(v)||fold(it.en).includes(v)))RA.push({l:L==='pt'?it.pt:it.en,href:it.href});continue}if(sn!=null&&(it.t==='p'||it.n!==sn))continue;const name=L==='pt'?it.pt:it.en;const hit=!v||fold(name).includes(v)||fold(L==='pt'?it.en:it.pt).includes(v);
     if(it.t==='p'&&hit)P.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='s'&&hit)Q.push({l:name,href:it.href,icon:sym(it.pk,'cmdk-sym')});
     else if(it.t==='a'&&v&&hit&&A.length<12)A.push({l:name,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit});
@@ -146,7 +148,10 @@ export function cmdk(){const s=x();if($('#cmdk'))return;dispatchEvent(new Custom
     if(!TXT)show();let X;try{X=await texts()}catch(e){X=null}if(tok!==stok)return;
     if(X){let k=0;for(const it of I){if(it.t!=='a')continue;const tx=X[k++];if(A.length>=12)break;if(sn!=null&&it.n!==sn)continue;if(A.some(a=>a.href===it.href))continue;if(tx&&fold(L==='pt'?tx[0]:tx[1]).includes(v))A.push({l:L==='pt'?it.pt:it.en,d:L==='pt'?it.dpt:it.den,href:it.href,icon:sym(it.pk,'cmdk-sym'),hit:false})}}}
    A.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
-   if(P.length)res.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)res.push({h:s.cmdSeqs},...Q.slice(0,sn!=null&&!v?22:6));if(A.length)res.push({h:s.cmdAbl},...A.slice(0,8))}
+   if(P.length)res.push({h:s.cmdPaths},...P.slice(0,5));if(Q.length)res.push({h:s.cmdSeqs},...Q.slice(0,sn!=null&&!v?22:6));if(A.length)res.push({h:s.cmdAbl},...A.slice(0,8));
+   if(RA.length)res.push({h:L==='pt'?'Artefatos':'Artifacts'},...RA);
+   // item 23: as fichas da própria pessoa também entram na busca
+   if(v&&sn==null){try{if(!SH)SH=await (await import('./store.js')).listSheets();if(tok!==stok)return;const F=SH.filter(x=>!x.trashed&&fold(x.name||'').includes(v)).slice(0,5).map(x=>({l:x.name,href:'#/ficha/'+encodeURIComponent(x.id)}));if(F.length)res.push({h:L==='pt'?'Suas fichas':'Your sheets'},...F)}catch(e){}}}
   res.forEach(i=>{if(!i.h&&v.length>=2)i.mv=v});items=res;sel=items.findIndex(i=>!i.h);if(items.every(i=>i.h))items=[];render()}
  function go(i){const it=items[i];if(!it||it.h)return;if(it.href==='#clearq'){try{localStorage.removeItem('bm-cmdq')}catch(e){}search();q.focus();return}const qv=q.value.trim();if(qv.length>=2)saveQ({q:qv,l:it.l,h:it.href});close();location.hash=it.href.slice(1)}
  function key(e){if(e.key==='Escape'){e.preventDefault();close()}

@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v99 (2026-12-06)
+
+- Busca global: Artefatos (`r` em `busca.json`, `build/make_search.py`) e as fichas da pessoa (23).
+- Página Parceiros (`#/parceiros`, `info.js`) (37, 950).
+
 ## bm-v98 (2026-12-06)
 
 - Compêndio: aba Não padrão (`www/js/np.js`, `www/data/np-{en,pt}.json` gerados por `build/vol4_to_np.py` a partir do Volume IV no Drive), atrás de `bm-adv` (94, 512, 541, 542, 545–547, 549–555).

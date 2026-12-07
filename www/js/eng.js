@@ -388,6 +388,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T21:26',['Busca com Artefatos e suas fichas; Parceiros','Search with Artifacts and your sheets; Partners'],[
+  ['A busca (Ctrl K) agora também acha Artefatos Selados e as suas fichas pelo nome. Nova página Parceiros, no rodapé.','Search (Ctrl K) now also finds Sealed Artifacts and your sheets by name. New Partners page, in the footer.']]],
  ['2026-12-06T21:24',['Volume IV no compêndio','Volume IV in the compendium'],[
   ['A aba Não padrão traz o Volume IV inteiro: os dez Caminhos das Divindades Exteriores, a Dádiva, a Quimera, os cultos e o guia do Narrador. Fica atrás de “Conteúdo avançado” porque trata de horror cósmico.','The Non-standard tab has all of Volume IV: the ten Pathways of the Outer Deities, the Boon, the Chimera, the cults and the Narrator’s guide. It sits behind “Advanced content” because it deals with cosmic horror.']]],
  ['2026-12-06T21:12',['Artefatos Selados no compêndio','Sealed Artifacts in the compendium'],[

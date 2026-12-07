@@ -12,6 +12,12 @@ for c in C:
   for q in c['seqs']:
     Q.append([pk,q['n'],q['pt'],q['en']])
     for h in q['h']:A.append([pk,q['n'],h[1],h[3],slug(h[3])])
-out={'p':P,'s':Q,'a':A}
+# Artefatos Selados do Volume III (aba Artefatos), se os dados existirem
+R=[]
+try:
+  AE=json.load(open(os.path.join(W,'data','art-en.json'),encoding='utf8'));AP=json.load(open(os.path.join(W,'data','art-pt.json'),encoding='utf8'))
+  R=[[e['k'],e['id'],p['n'],e['n']] for e,p in zip(AE,AP)]
+except FileNotFoundError:pass
+out={'p':P,'s':Q,'a':A,'r':R}
 open(os.path.join(W,'data','busca.json'),'w',encoding='utf8').write(json.dumps(out,ensure_ascii=False,separators=(',',':')))
 print('busca.json',len(P),'caminhos',len(Q),'sequências',len(A),'habilidades',os.path.getsize(os.path.join(W,'data','busca.json'))//1024,'KB')

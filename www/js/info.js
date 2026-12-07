@@ -42,3 +42,12 @@ const TERMS={pt:{t:'Termos de uso',p:[
  ['No warranty','The site is provided as is. We do our best not to lose data, but keep copies of what matters (Export everything, in your account).'],
  ['Changes','When these terms change, the News page says so. Questions: talk to the team on the project’s Discord.']]}};
 export function terms(el){const s=TERMS[L==='pt'?'pt':'en'];el.innerHTML=`<article class="prose"><div class="kick">B&amp;M Online</div><h1>${s.t}</h1>${s.p.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('')}<p><a href="#/privacidade">${L==='pt'?'Privacidade':'Privacy'}</a></p></article>`}
+
+// Parceiros (itens 37 e 950): servidores parceiros anunciados pelo projeto, em PT e EN; o convite fica no canal de parcerias do nosso Discord
+const PARTN={pt:{t:'Parceiros',sub:'Servidores de Lord of the Mysteries que andam junto com o B&M.',more:'Os convites de todos os parceiros ficam no canal Partners┆Parcerias do nosso Discord.',go:'Entrar no Discord do B&M',
+ L:[['Epoch','Servidor de roleplay de Lord of the Mysteries.','https://discord.gg/epoch-lotm'],['The Tarot Club','Servidor de Lord of the Mysteries, parceiro do B&M desde dezembro de 2026.','']]},
+ en:{t:'Partners',sub:'Lord of the Mysteries servers that walk alongside B&M.',more:'Invites to every partner are in the Partners┆Parcerias channel of our Discord.',go:'Join the B&M Discord',
+ L:[['Epoch','A Lord of the Mysteries roleplay server.','https://discord.gg/epoch-lotm'],['The Tarot Club','A Lord of the Mysteries server, partnered with B&M since December 2026.','']]}};
+export function partners(el){const s=PARTN[L==='pt'?'pt':'en'];el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${s.t}</h1><p class="sub">${s.sub}</p></div></div>
+ <div class="grid">${s.L.map(([n,d,u])=>`<div class="panel"><h2 class="h3">${esc(n)}</h2><p class="sub sm">${esc(d)}</p>${u?`<p><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace('https://',''))} ↗</a></p>`:''}</div>`).join('')}</div>
+ <p class="muted sm" style="margin-top:16px">${s.more} <a href="discord/">${s.go}</a></p>`}
