@@ -202,7 +202,7 @@ export async function leaveCampaign(id){
 export async function kick(id,uid){need();await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+uid]:FB.deleteField()});addLog(id,'kick').catch(()=>{})}
 // Item 729: anota no registro da campanha quais partes mudaram (sem o conteúdo); mudanças repetidas do mesmo tipo em 5 minutos contam uma vez
 const LOGSKIP=/^(ord|req|give|rx|lastRoll|seen|code|advq|scene)$/,LOGT={};
-function logKeys(id,patch){const ks=[...new Set(Object.keys(patch||{}).filter(k=>!/(^gmOn$|\.on$)/.test(k)).map(k=>k.split('.')[0]).filter(k=>!LOGSKIP.test(k)))];if(!ks.length)return;const k=id+'|'+ks.join(',');if(LOGT[k]&&Date.now()-LOGT[k]<3e5)return;LOGT[k]=Date.now();addLog(id,ks.join(',')).catch(()=>{})}
+function logKeys(id,patch){const ks=[...new Set(Object.keys(patch||{}).filter(k=>!/(^gmOn$|\.on$|\.act$|^valid\.)/.test(k)).map(k=>k.split('.')[0]).filter(k=>!LOGSKIP.test(k)))];if(!ks.length)return;const k=id+'|'+ks.join(',');if(LOGT[k]&&Date.now()-LOGT[k]<3e5)return;LOGT[k]=Date.now();addLog(id,ks.join(',')).catch(()=>{})}
 export async function updateCampaign(id,patch){need();await FB.updateDoc(FB.doc(db,'campaigns',id),patch);logKeys(id,patch)}
 export async function dismissGone(id){need();await FB.deleteDoc(FB.doc(db,'users',U.uid,'camps',id))}
 export async function deleteCampaign(c){

@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v151 (2026-12-07)
+
+- Ameaças: Sequência de cada ameaça (`sq`) e orçamento do encontro pelo Livro de Regras, cap. 10, Calibrando a dificuldade (652).
+- Ações declaradas antes da rolagem enquanto a ordem de iniciativa está à mostra (`act.js`, `members.<uid>.act`) (681).
+- `build/t_v167.py`.
+
 ## bm-v150 (2026-12-07)
 
 - Excluir a campanha apaga também rolagens, diário, notas, pedidos e registro; o jogador vê um aviso até dispensar (`dismissGone`) (833).
