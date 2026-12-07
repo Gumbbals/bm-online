@@ -1,0 +1,26 @@
+// Conta: quantas fichas há em cada lugar, baixar todas (saiu de app.js) e excluir a conta (item 749).
+import {$,esc,L,t,toast} from './util.js';
+export function panel(el,{store}){
+ // Quantas fichas há em cada lugar, e um arquivo com todas (o mesmo formato que Minhas fichas importa)
+ const AC=L==='pt'?{cloud:n=>n===1?'1 ficha na conta':`${n} fichas na conta`,dev:n=>n===1?'1 ficha só neste aparelho':`${n} fichas só neste aparelho`,devNote:'Fichas só no aparelho somem se os dados do navegador forem apagados. Em Minhas fichas, use “Enviar para minha conta”.',dl:'Baixar todas as fichas (JSON)',go:'Minhas fichas'}
+  :{cloud:n=>n===1?'1 sheet in your account':`${n} sheets in your account`,dev:n=>n===1?'1 sheet only on this device':`${n} sheets only on this device`,devNote:'Sheets only on this device are lost if the browser data is cleared. In My sheets, use “Send to my account”.',dl:'Download all sheets (JSON)',go:'My sheets'};
+ (async()=>{let cl=[];try{cl=await store.listSheets()}catch(e){}const loc=store.local.list();const box=$('#acst',el);if(!box)return;
+  box.innerHTML=`<p><b>${esc(AC.cloud(cl.length))}</b><br>${esc(AC.dev(loc.length))}</p>${loc.length?`<p class="sub sm">${esc(AC.devNote)}</p>`:''}<div class="row"><button class="btn ghost sm" id="dlall" type="button" ${cl.length+loc.length?'':'disabled'}>${esc(AC.dl)}</button><a class="btn ghost sm" href="#/fichas">${esc(AC.go)}</a></div>`;
+  const b=$('#dlall',el);if(b)b.onclick=async()=>{b.disabled=true;try{const all=[];for(const m of [...cl,...loc]){try{const o=await store.getSheet(m.id);if(o&&o.data)all.push({...o.data,name:o.name||o.data.name||'',path:o.path||o.data.path||'Fool'})}catch(e){}}
+   const bl=new Blob([JSON.stringify({bm:'fichas',v:1,at:new Date().toISOString(),sheets:all},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='bm-fichas-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}finally{b.disabled=false}}})();
+
+ // Item 749: excluir a conta, com confirmação digitada e a sugestão de baixar tudo antes
+ const DX=L==='pt'?{h:'Excluir a conta',p:'Apaga suas fichas da conta, as campanhas que você mestra (com wiki, registro e convites), sua entrada nas campanhas em que joga, seu perfil público e a própria conta. Não dá para desfazer. As fichas só deste aparelho continuam aqui.',dl:'Antes, baixe todas as fichas no botão acima.',open:'Quero excluir minha conta',type:w=>`Para confirmar, digite ${w}`,word:'EXCLUIR',pw:'Sua senha (para confirmar que é você)',go:'Excluir a conta para sempre',cancel:'Cancelar',bad:'A palavra não confere.',wrong:'Senha incorreta.',needpw:'Digite sua senha.',st:{auth:'Confirmando que é você…',sheets:'Apagando as fichas…',camps:'Saindo das campanhas…',profile:'Apagando o perfil…',user:'Excluindo a conta…'},done:'Conta excluída. Obrigado por ter jogado com a gente.',err:'Não deu para terminar. Nada mais foi apagado depois do erro; tente de novo.'}
+  :{h:'Delete account',p:'Deletes your sheets in the account, the campaigns you run (with wiki, log and invites), your entry in the campaigns you play, your public profile and the account itself. This cannot be undone. Sheets only on this device stay here.',dl:'First, download all sheets with the button above.',open:'I want to delete my account',type:w=>`To confirm, type ${w}`,word:'DELETE',pw:'Your password (to confirm it is you)',go:'Delete the account forever',cancel:'Cancel',bad:'The word does not match.',wrong:'Wrong password.',needpw:'Type your password.',st:{auth:'Confirming it is you…',sheets:'Deleting sheets…',camps:'Leaving campaigns…',profile:'Deleting the profile…',user:'Deleting the account…'},done:'Account deleted. Thank you for playing with us.',err:'Could not finish. Nothing else was deleted after the error; try again.'};
+ const box=$('#acdel',el);if(!box)return;
+ const draw=(open)=>{box.innerHTML=`<details class="acdz"${open?' open':''}><summary>${esc(DX.h)}</summary><p class="sm">${esc(DX.p)}</p><p class="sm"><b>${esc(DX.dl)}</b></p>
+  <form id="adf"><label class="f">${esc(DX.type(DX.word))}<input type="text" id="adw" autocomplete="off" autocapitalize="characters"></label>${store.isPw&&store.isPw()?`<label class="f">${esc(DX.pw)}<input type="password" id="adp" autocomplete="current-password"></label>`:''}
+  <p class="err" id="ade" aria-live="polite"></p><div class="row"><button class="btn bad" type="submit">${esc(DX.go)}</button></div></form></details>`};
+ draw(false);
+ box.addEventListener('submit',async e=>{if(e.target.id!=='adf')return;e.preventDefault();const er=$('#ade',box);er.textContent='';
+  if($('#adw',box).value.trim().toUpperCase()!==DX.word){er.textContent=DX.bad;$('#adw',box).focus();return}
+  const pw=$('#adp',box)?$('#adp',box).value:'';if($('#adp',box)&&!pw){er.textContent=DX.needpw;$('#adp',box).focus();return}
+  const b=e.target.querySelector('button[type=submit]');b.disabled=true;
+  try{await store.deleteAccount(pw,k=>{er.textContent=DX.st[k]||''});try{localStorage.removeItem('bm-ntf')}catch(_){}toast(DX.done);location.hash='#/'}
+  catch(x){console.warn(x);er.textContent=x&&x.code==='auth/wrong-password'||x&&x.code==='auth/invalid-credential'?DX.wrong:x&&x.code==='need-pw'?DX.needpw:DX.err;b.disabled=false}});
+}

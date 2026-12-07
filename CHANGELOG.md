@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v139 (2026-12-07)
+
+- Conta: excluir a conta (`deleteAccount` e `isPw` em `store.js`, `www/js/acct.js`, que também recebeu o painel de fichas da conta que estava em `app.js`) (749).
+- `www/vendor/firebase.js` reconstruído a partir de `build/fb-entry.js` (firebase 10.12.2, esbuild 0.21.5) com `deleteUser`, `reauthenticateWithPopup`, `reauthenticateWithCredential` e `EmailAuthProvider`.
+- `build/t_v156.py`.
+
 ## bm-v138 (2026-12-07)
 
 - Crédito sob a arte do Caminho e das ilustrações de estado vazio (`artCredit`) (484, 928); símbolo do Caminho em cada habilidade de quem tem mais de um (`pSym`) (320).

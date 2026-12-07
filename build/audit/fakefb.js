@@ -41,7 +41,7 @@ export function onSnapshot(t,cb,err){let last='';const f=async()=>{try{const v=t
 export class GoogleAuthProvider{}
 const authSubs=new Set();const curU=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){return null}};
 const setU=u=>{if(u)localStorage.setItem(AKEY,JSON.stringify(u));else localStorage.removeItem(AKEY);const a=wrap(u);authSubs.forEach(f=>f(a))};
-const wrap=u=>u?{...u}:null;
+const wrap=u=>u?{...u,providerData:[{providerId:/@test$/.test(u.email||'')?'google.com':'password'}]}:null;
 export function getAuth(){return {get currentUser(){return wrap(curU())}}}
 export function onAuthStateChanged(a,cb){authSubs.add(cb);setTimeout(()=>cb(wrap(curU())),0);return ()=>authSubs.delete(cb)}
 export async function signInWithPopup(){const uid=window.FAKE_UID||'u_test1';setU({uid,displayName:window.FAKE_NAME||'Tester',email:uid+'@test'});return {user:curU()}}
@@ -51,3 +51,8 @@ export async function createUserWithEmailAndPassword(a,e){return signInWithEmail
 export async function updateProfile(u,p){const c=curU();setU({...c,...p})}
 export async function sendPasswordResetEmail(){}
 export async function signOut(){setU(null)}
+// Excluir a conta (item 749): apaga o usuário falso; quem testa pode exigir login recente com window.FAKE_RECENT=false
+export async function deleteUser(){if(window.FAKE_RECENT===false)throw Object.assign(new Error('recent'),{code:'auth/requires-recent-login'});localStorage.setItem('FAKEDELETED',(curU()||{}).uid||'');setU(null)}
+export async function reauthenticateWithPopup(){window.FAKE_RECENT=true;return {user:curU()}}
+export async function reauthenticateWithCredential(u,c){if(c&&c.p==='errada')throw Object.assign(new Error('pw'),{code:'auth/wrong-password'});window.FAKE_RECENT=true;return {user:curU()}}
+export const EmailAuthProvider={credential:(e,p)=>({e,p})};

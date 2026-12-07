@@ -177,14 +177,8 @@ async function account(el){const s=t().acct;const u=store.user();if(!u){location
  el.innerHTML=`<div class="auth panel"><h1 style="font-size:32px">${esc(s.title)}</h1><p class="sub">${esc(u.email)}</p>
   <form id="fm"><label class="f">${esc(s.name)}<input type="text" id="nm" maxlength="40" value="${esc(u.name)}"></label><button class="btn ghost" type="submit">${esc(s.save)}</button></form>
   <hr style="border:0;border-top:1px solid var(--line2);margin:20px 0"><div id="acst" class="acst"><p class="muted sm"><span class="spin"></span></p></div>
-  <hr style="border:0;border-top:1px solid var(--line2);margin:20px 0"><button class="btn bad" id="out" type="button">${esc(s.out)}</button></div>`;
- // Quantas fichas há em cada lugar, e um arquivo com todas (o mesmo formato que Minhas fichas importa)
- const AC=L==='pt'?{cloud:n=>n===1?'1 ficha na conta':`${n} fichas na conta`,dev:n=>n===1?'1 ficha só neste aparelho':`${n} fichas só neste aparelho`,devNote:'Fichas só no aparelho somem se os dados do navegador forem apagados. Em Minhas fichas, use “Enviar para minha conta”.',dl:'Baixar todas as fichas (JSON)',go:'Minhas fichas'}
-  :{cloud:n=>n===1?'1 sheet in your account':`${n} sheets in your account`,dev:n=>n===1?'1 sheet only on this device':`${n} sheets only on this device`,devNote:'Sheets only on this device are lost if the browser data is cleared. In My sheets, use “Send to my account”.',dl:'Download all sheets (JSON)',go:'My sheets'};
- (async()=>{let cl=[];try{cl=await store.listSheets()}catch(e){}const loc=store.local.list();const box=$('#acst',el);if(!box)return;
-  box.innerHTML=`<p><b>${esc(AC.cloud(cl.length))}</b><br>${esc(AC.dev(loc.length))}</p>${loc.length?`<p class="sub sm">${esc(AC.devNote)}</p>`:''}<div class="row"><button class="btn ghost sm" id="dlall" type="button" ${cl.length+loc.length?'':'disabled'}>${esc(AC.dl)}</button><a class="btn ghost sm" href="#/fichas">${esc(AC.go)}</a></div>`;
-  const b=$('#dlall',el);if(b)b.onclick=async()=>{b.disabled=true;try{const all=[];for(const m of [...cl,...loc]){try{const o=await store.getSheet(m.id);if(o&&o.data)all.push({...o.data,name:o.name||o.data.name||'',path:o.path||o.data.path||'Fool'})}catch(e){}}
-   const bl=new Blob([JSON.stringify({bm:'fichas',v:1,at:new Date().toISOString(),sheets:all},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='bm-fichas-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}finally{b.disabled=false}}})();
+  <hr style="border:0;border-top:1px solid var(--line2);margin:20px 0"><button class="btn bad" id="out" type="button">${esc(s.out)}</button><div id="acdel"></div></div>`;
+ import('./acct.js').then(m=>m.panel(el,{store})).catch(e=>console.warn(e));
  $('#fm',el).onsubmit=async e=>{e.preventDefault();const v=$('#nm',el).value.trim();if(!v)return;await store.rename(v);toast(s.saved);frame()};
  $('#out',el).onclick=async()=>{await store.signIn.out();location.hash='#/'};
 }

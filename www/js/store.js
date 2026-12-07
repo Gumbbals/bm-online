@@ -35,6 +35,25 @@ export const signIn={
  async reset(e){need();try{auth.languageCode=localStorage.getItem('bm-lang')==='en'?'en':'pt-BR'}catch(_){}await FB.sendPasswordResetEmail(auth,e)},
  async out(){if(auth)await FB.signOut(auth)}
 };
+// Item 749: excluir a conta. Confirma a identidade primeiro (Google: janela; e-mail: senha digitada pela pessoa), apaga fichas,
+// campanhas que a pessoa mestra, entradas como jogador, perfil público, vitrine e dados do perfil, e por fim o usuário.
+// As fichas só deste aparelho continuam no aparelho (não são da conta). Devolve o número de fichas apagadas.
+export function isPw(){const cu=auth&&auth.currentUser;const pr=((cu||{}).providerData||[]).map(x=>x.providerId);return pr.includes('password')&&!pr.includes('google.com')}
+export async function deleteAccount(pw,onStep){need();const cu=auth.currentUser;if(!cu)throw new Error('no-user');const uid=cu.uid,st=k=>{try{onStep&&onStep(k)}catch(e){}};
+ const pr=(cu.providerData||[]).map(x=>x.providerId);
+ st('auth');if(pr.includes('password')&&!pr.includes('google.com')){if(!pw)throw Object.assign(new Error('pw'),{code:'need-pw'});await FB.reauthenticateWithCredential(cu,FB.EmailAuthProvider.credential(cu.email,pw))}
+ else await FB.reauthenticateWithPopup(cu,new FB.GoogleAuthProvider());
+ st('sheets');const sh=await FB.getDocs(FB.query(FB.collection(db,'sheets'),FB.where('owner','==',uid)));
+ for(const d of sh.docs){try{await FB.deleteDoc(FB.doc(db,'showcase',d.id))}catch(e){}await FB.deleteDoc(d.ref)}
+ st('camps');const ix=await FB.getDocs(FB.collection(db,'users',uid,'camps'));
+ for(const d of ix.docs){const id=d.id,role=d.data().role;try{
+   if(role==='gm'){const c=await FB.getDoc(FB.doc(db,'campaigns',id));if(c.exists()){try{await FB.deleteDoc(FB.doc(db,'recruit',id))}catch(e){}if(c.data().code)try{await FB.deleteDoc(FB.doc(db,'codes',c.data().code))}catch(e){}await FB.deleteDoc(c.ref)}}
+   else if(role==='pending'){try{await FB.deleteDoc(FB.doc(db,'campaigns',id,'req',uid))}catch(e){}}
+   else{try{await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+uid]:FB.deleteField()})}catch(e){}}}catch(e){console.warn(e)}
+  await FB.deleteDoc(d.ref)}
+ st('profile');try{await FB.deleteDoc(FB.doc(db,'profiles',uid))}catch(e){}
+ try{const m=await FB.getDocs(FB.collection(db,'users',uid,'meta'));for(const d of m.docs)await FB.deleteDoc(d.ref)}catch(e){}
+ st('user');await FB.deleteUser(cu);return sh.size}
 export async function rename(name){need();await FB.updateProfile(auth.currentUser,{displayName:name});U={...U,name};emit()}
 
 // ---------- fichas ----------

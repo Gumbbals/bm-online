@@ -300,6 +300,7 @@ put('Feito (bm-v136)',[378,249],'As 352 habilidades com “[Adaptation: …]” 
 put('Feito (bm-v137)',[821],'As 34 artes (22 dos Caminhos, 10 dos capítulos e 2 capas) têm descrição curta da cena em PT e EN (artAlt em x.js), usada onde a imagem é conteúdo: compêndio, créditos, resultado do teste de Caminho e estados vazios; nos botões que já têm o nome, a arte segue decorativa (alt vazio). build/t_v155.py.')
 put('Feito (bm-v138)',[484,928],'Crédito curto sob a arte, com link para Créditos: no topo de cada Caminho no compêndio (a do Paragon diz “autor a confirmar”) e na ilustração dos estados vazios, como a lista de campanhas sem mesa. build/t_v155.py.')
 put('Feito (bm-v138)',[320],'Ficha com mais de um Caminho (troca por Permutabilidade): cada grupo e cada habilidade levam o símbolo do Caminho de onde vêm; com um Caminho só, nada muda.')
+put('Feito (bm-v139)',[749],'“Excluir a conta” na página Conta: sugere baixar todas as fichas antes, pede a palavra EXCLUIR e confirma a identidade (senha para conta de e-mail, janela do Google para conta Google); apaga fichas da conta, vitrine, campanhas que a pessoa mestra (com convite e vitrine de recrutamento), a entrada nas campanhas em que joga, pedidos pendentes, perfil público e dados do perfil, e por fim o usuário. As fichas só do aparelho ficam. Privacidade atualizada. build/t_v156.py.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
