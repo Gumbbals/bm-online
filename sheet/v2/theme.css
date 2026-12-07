@@ -312,3 +312,4 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 .efxt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.efxt .efx1 button{min-height:0;padding:0 4px;border:0;background:none}.efxt input#efn{max-width:180px}
 .iic{display:inline-grid;place-items:center;color:var(--gold);flex:none;width:22px}.iic .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ingr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}.ingr .lnk{min-height:0;padding:0 4px}.ingsum.ok{color:var(--ok,#5fae6e);font-weight:600}
+.cordl{list-style:decimal;padding-left:22px;margin:8px 0}.cordl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}.cordl button{min-width:36px}

@@ -36,3 +36,17 @@ with sync_playwright() as p:
   y=pg.evaluate("(()=>{const r=document.querySelector('[data-iv=\"jr:0:x\"]').getBoundingClientRect();return [r.top,r.bottom,innerHeight]})()")
   ok(y[0]>=0 and y[1]<=y[2],'o campo fica visível',y)
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 213: ordem dos cartões da aba Jogo
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1280,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-lang','en');localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Sun',tier:'Low Sequence'}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_selector('[data-act="clay"]',timeout=15000)
+  pg.click('[data-act="clay"]');pg.wait_for_selector('.cordl li');K=[x.strip() for x in pg.locator('.cordl li > span:first-child').all_inner_texts()]
+  pg.locator('[data-act="cmov"][data-i="1"][data-d="-1"]').click();pg.wait_for_timeout(200)
+  st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).cord");ok(st and st[0]==K[1] and st[1]==K[0],'subir troca a ordem e guarda na ficha',st[:3] if st else st)
+  pg.click('[data-act="close"]');pg.reload();pg.wait_for_timeout(1500)
+  first=pg.evaluate("(()=>{const cs=[...document.querySelectorAll('#vplay>.card')].filter(c=>!c.hidden&&c.querySelector(':scope>h2'));cs.sort((a,b)=>(+getComputedStyle(a).order)-(+getComputedStyle(b).order));return cs[0].querySelector('h2').dataset.k})()")
+  ok(first==K[1],'depois de recarregar, o cartão escolhido vem primeiro',first)
+  pg.click('[data-act="clay"]');pg.click('[data-act="creset"]');pg.wait_for_timeout(200);ok(pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).cord") is None,'voltar ao padrão')
+  ok(not errs,'sem erros',errs[:2]);b.close()

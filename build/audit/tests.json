@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 58,
+  "pass": 51,
   "fail": 0
  },
  "suites": [
@@ -30,15 +30,9 @@
   },
   {
    "suite": "barra inferior",
-   "pass": 13,
+   "pass": 17,
    "fail": 0,
-   "s": 8
-  },
-  {
-   "suite": "abas em 360 e 1280 px",
-   "pass": 11,
-   "fail": 0,
-   "s": 40
+   "s": 12
   }
  ],
  "falhas": []
