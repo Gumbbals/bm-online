@@ -223,3 +223,8 @@ export function bindSocial(root){
 export const SITE='https://beyonders-mysteries.web.app';
 export const OLD_SITES=['https://bm-online-cbd97.web.app','https://bm-online-cbd97.firebaseapp.com'];
 export const base=()=>(/\.web\.app$|\.firebaseapp\.com$/.test(location.hostname)?SITE+'/':location.origin+location.pathname);
+
+// Criação guiada (itens 79 e 81): Atributos e Habilidades citados nos poderes das Sequências 9 a 7 do Caminho (contagem no texto, só como dica)
+export const WATTR=['Strength','Dexterity','Stamina','Presence','Manipulation','Appearance','Perception','Intelligence','Wisdom'],WABIL=['Initiative','Athletics','Brawl','Dodge','Empathy','Expression','Intimidation','Leadership','Sleight of Hand','Subterfuge','Crafts','Drive','Etiquette','Firearms','Meditation','Melee','Performance','Stealth','Survival','Machinery','Academics','Engineering','Cosmology','Enigmas','Investigation','Law','Linguistics','Medicine','Mysticism','Occult'];
+export async function pathUse(path,P){const pi=P.findIndex(x=>x[0]===path);const cp=pi>=0?await caminho(pi):null;if(!cp)return null;
+ const tx=cp.seqs.filter(x=>+x.n>=7).flatMap(x=>x.h.map(h=>String(h[4]||''))).join(' ');const c=n=>(tx.match(new RegExp('\\b'+n+'\\b','g'))||[]).length;return {a:WATTR.map(n=>[n,c(n)]),b:WABIL.map(n=>[n,c(n)])}}

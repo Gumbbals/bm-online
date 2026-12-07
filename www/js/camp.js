@@ -104,12 +104,14 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    <div id="gvbox"></div><div id="gxbox"></div><p class="status" id="cns" aria-live="polite"></p></div>`:''}
    ${gm()?`<div class="panel" id="att"></div>`:''}${gm()?`<div class="panel" id="plan"></div>`:''}
    ${gm()?`<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.notes)}</h3><button class="btn ghost sm" type="button" id="ntts">${esc(L==='pt'?'Marcar a hora':'Add the time')}</button></div><textarea id="nt"></textarea><p class="status" id="nts"></p></div>`:''}
+   ${gm()?'<div class="panel" id="recbox"></div>':''}
    <div class="panel"><div id="danger"></div></div>
   </div></div>`;
   {const pb=$('#pnew',el),pf=$('#pform',el);if(pb&&pf){pb.onclick=()=>{pf.hidden=!pf.hidden;pb.setAttribute('aria-expanded',String(!pf.hidden));if(!pf.hidden)$('#pq',el).focus()};
   pf.onsubmit=async e=>{e.preventDefault();const q=$('#pq',el).value.trim(),o=$('#po',el).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!q||o.length<2){$('#pst',el).textContent=PL().bad;return}
    try{await c.store.addPoll(id,q,o);$('#pq',el).value='';$('#po',el).value='';$('#pst',el).textContent='';pf.hidden=true;pb.setAttribute('aria-expanded','false')}catch(x){console.warn(x);$('#pst',el).textContent=t().sheet.err}}}}
   {const beat=()=>{if(document.hidden||!C)return;c.store.updateCampaign(id,gm()?{gmOn:Date.now()}:{['members.'+u.uid+'.on']:Date.now()}).catch(()=>{})};beat();const iv=setInterval(beat,12e4),iv2=setInterval(()=>{if(C)members()},6e4);c.addClean(()=>{clearInterval(iv);clearInterval(iv2)})}
+  if(gm())import('./rec.js').then(m=>m.gmPanel($('#recbox',el),{id,C,store:c.store})).catch(e=>console.warn(e));
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();
    c.store.getPNotes(id).then(m=>{PN=m||{};cards()}).catch(e=>console.warn(e));

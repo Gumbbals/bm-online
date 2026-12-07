@@ -89,6 +89,19 @@ service cloud.firestore {
 
     // Vitrine da comunidade: resumo de uma ficha pública que o dono escolheu mostrar.
     // Qualquer pessoa lê; o dono cria, atualiza e apaga; quem está logado só mexe na própria curtida.
+    // Itens 611, 944, 716, 717: vitrine pública de campanhas recrutando; só o Mestre da campanha publica, edita ou tira
+    match /recruit/{c} {
+      allow read: if true;
+      allow create, update: if signed() && request.resource.data.gm == me() && camp(c).gm == me()
+                    && request.resource.data.keys().hasOnly(['gm','gmName','name','lang','when','slots','seqMax','paths','link','desc','at'])
+                    && request.resource.data.name is string && request.resource.data.name.size() <= 80
+                    && request.resource.data.desc is string && request.resource.data.desc.size() <= 600
+                    && request.resource.data.when is string && request.resource.data.when.size() <= 120
+                    && request.resource.data.link is string && request.resource.data.link.size() <= 200
+                    && request.resource.data.slots is int && request.resource.data.slots >= 0 && request.resource.data.slots <= 12
+                    && request.resource.data.paths is list && request.resource.data.paths.size() <= 22;
+      allow delete: if signed() && resource.data.gm == me();
+    }
     match /showcase/{id} {
       allow read: if true;
       allow create: if signed() && request.resource.data.owner == me()

@@ -39,6 +39,12 @@ await t('jogador não mexe no nome',assertFails(updateDoc(doc(Bo,'campaigns/c1')
 await t('jogador não adiciona outro',assertFails(updateDoc(doc(Bo,'campaigns/c1'),{'members.mallory':true})));
 await t('jogador marca que está online (item 672)',assertSucceeds(updateDoc(doc(A,'campaigns/c1'),{'members.alice':{name:'Alice',on:Date.now()}})));
 await t('jogador não marca outro como online',assertFails(updateDoc(doc(A,'campaigns/c1'),{'members.bob.on':Date.now()})));
+const RC={gm:'gm',gmName:'GM',name:'Tingen',lang:'pt',when:'sábados 20h',slots:2,seqMax:9,paths:['Fool'],link:'https://discord.gg/x',desc:'Mesa de horror',at:1};
+await t('Mestre publica a campanha recrutando',assertSucceeds(setDoc(doc(G,'recruit/c1'),RC)));
+await t('qualquer um lê a vitrine',assertSucceeds(getDoc(doc(N,'recruit/c1'))));
+await t('jogador não publica a campanha do Mestre',assertFails(setDoc(doc(Bo,'recruit/c1'),{...RC,gm:'bob'})));
+await t('campo estranho é recusado',assertFails(setDoc(doc(G,'recruit/c1'),{...RC,x:1})));
+await t('Mestre tira da vitrine',assertSucceeds(deleteDoc(doc(G,'recruit/c1'))));
 await t('Mestre muda o nome',assertSucceeds(updateDoc(doc(G,'campaigns/c1'),{name:'Nova'})));
 await t('Mestre não troca o código',assertFails(updateDoc(doc(G,'campaigns/c1'),{code:'ZZZ999'})));
 await t('criar campanha com membros prontos é recusado',assertFails(setDoc(doc(A,'campaigns/c2'),{name:'C',gm:'alice',code:'Q',members:{bob:true}})));

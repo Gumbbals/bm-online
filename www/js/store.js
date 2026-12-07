@@ -192,6 +192,11 @@ export async function getThreats(campId){need();const d=await FB.getDoc(FB.doc(d
 export async function setThreats(campId,v){need();await FB.setDoc(FB.doc(db,'campaigns',campId,'gm','threats'),v)}
 
 // ---------- perfil do site e link público ----------
+// Vitrine pública de campanhas recrutando (recruit/{campanha}); a leitura não precisa de conta.
+export async function setRecruit(campId,o){need();await FB.setDoc(FB.doc(db,'recruit',campId),{...o,gm:U.uid,gmName:U.name||'',at:Date.now()})}
+export async function delRecruit(campId){need();try{await FB.deleteDoc(FB.doc(db,'recruit',campId))}catch(e){}}
+export async function getRecruit(campId){if(!db)return null;const d=await FB.getDoc(FB.doc(db,'recruit',campId));return d.exists()?d.data():null}
+export async function listRecruit(){if(!db)return [];const s=await FB.getDocs(FB.collection(db,'recruit'));return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
 export async function getMeta(){if(!U||!db)return null;const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta','profile'));return d.exists()?d.data():null}
 export async function setMeta(o){if(!U||!db)return;await FB.setDoc(FB.doc(db,'users',U.uid,'meta','profile'),o)}
 export async function setPublic(id,on){need();if(!on){try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}}await FB.updateDoc(FB.doc(db,'sheets',id),on?{pub:true}:{pub:false,show:false})}

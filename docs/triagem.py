@@ -264,6 +264,9 @@ put('Feito (bm-v120)',[146,145],'Ficha: uma versão automática é guardada ante
 put('Feito (bm-v121)',[250,653],'Rastreador do Mestre: “Imprimir fichas de NPC” gera fichas simples (nome, Integridade em caixas para marcar, parada e poderes nas notas, iniciativa, espaço para notas) em meio A4, duas por folha; só os marcados, ou todos (t_v142.py).')
 put('Feito (bm-v121)',[108],'NPC rápido para o Mestre: no rastreador, “Adicionar”, “Do Caminho…” (Sequência e Integridade do Caminho) e “Do Volume IV…” criam o NPC sem conceito nem Vantagens; a ficha simples sai em meio A4 (t_v138.py, t_v142.py).')
 put('Feito (bm-v122)',[224],'Campanha: o Mestre valida cada ficha com um botão; o cartão mostra “Validada pelo Mestre em (data)” e avisa em amarelo se a ficha mudou depois; o jogador vê o selo na própria ficha (t_v142.py).')
+put('Feito (bm-v123)',[611,944],'Página pública “Campanhas recrutando” (#/recrutamento, link no rodapé): o Mestre publica a campanha com idioma, horário, vagas e link do Discord, e tira quando quiser; filtro por idioma (t_v143.py, regras recruit/{c} com teste).')
+put('Feito (bm-v123)',[716,717],'Recrutamento por vagas com os Caminhos que faltam no grupo e a Sequência máxima de entrada dos personagens novos (t_v143.py).')
+put('Feito (bm-v123)',[835],'Cada campanha da vitrine pública tem “Relatar abuso”, que abre o relato de problemas do site (t_v143.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -281,6 +284,9 @@ JF={
  755:'Perfil público desligado por padrão: só aparece com o link depois que a pessoa liga (soc.profilePanel, “Perfil público”).',
  357:'Cada automação da ficha escreve no registro o que fez e de qual capítulo veio a regra (descanso, olhar, Semelhança, conjunção, ajuste manual, distúrbios, poções).',
  351:'Arma equipada soma o modificador no ataque rápido; traje e escudo somam armadura e defesa e cobram a Força mínima (t_v75.py, t_v77.py).',
+ 236:'Numa campanha só o dono grava a ficha; o Mestre lê e entrega coisas pelo aceite do jogador (regras do Firestore, teste “Mestre não grava a ficha do jogador”); a última gravação mostra data e aparelho (t_v118.py).',
+ 237:'Mestre e jogador não se sobrescrevem: o Mestre não grava a ficha do jogador (regras do Firestore) e as entregas dele passam pelo aceite na própria ficha (t_v126.py).',
+ 396:'A ficha troca de campanha pelo seletor de campanha na página da ficha (e pelo “Minha ficha nesta campanha”), levando junto Diário, registro e histórico, que moram na própria ficha.',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',

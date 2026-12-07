@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v123 (2026-12-06)
+
+- Campanhas recrutando: vitrine pública (`www/js/rec.js`, rota `#/recrutamento`, coleção `recruit/{c}`) com painel do Mestre (611, 716, 717, 835, 944).
+- **Regras do Firestore mudaram** (`match /recruit/{c}`): colar `www/firestore.rules` no console do Firebase.
+- `build/t_v143.py`; testes de regras novos em `build/rules_test/test.mjs`.
+
 ## bm-v122 (2026-12-06)
 
 - Campanha: ficha validada pelo Mestre com data (`valid` na campanha) (224).
