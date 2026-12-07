@@ -367,7 +367,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 366,Sem animações longas: no máximo 200 ms.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Feito (bm-v61),,Transições e entrada de páginas em até 200 ms (efeitos disparados pela pessoa mantêm a duração)
 367,Habilidades com nome no idioma escolhido e o nome oficial do outro idioma em letra pequena.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Já feito,,"Nome oficial em inglês ao lado do nome em português na ficha e no compêndio, opcional (bm-v72, t_v102.py)."
 368,"Botão de rolagem perto do texto, não no fim da página.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
-369,Modo escuro e claro com o mesmo contraste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,A fazer,2,
+369,Modo escuro e claro com o mesmo contraste.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Já feito,,Temas Noite e Papel (bm-v93) com a auditoria de contraste de cor do axe nas rotas principais nos dois temas (t_v128.py).
 370,Ficha cabendo sem rolagem lateral em 360 px.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Visual da aba Jogo,Já feito,,"Ficha sem rolagem lateral em 360 px, conferida em todas as abas (bm-v73, varredura de transbordo e t_v103.py)."
 371,"Texto completo da habilidade como no Volume, com o nome do capítulo.","Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,Já feito,,"Ficha: habilidades com o texto dos Volumes I e II, agrupadas por Sequência"
 372,Exemplo de uso de cada habilidade quando o Volume traz um.,"Ficha: Jogo, Misticismo e regras automatizadas (261–420)",Misticismo: conteúdo de apoio,A fazer,3,
@@ -816,7 +816,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 815,Fonte para dislexia opcional na leitura do compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v81),,"Alto contraste, fonte de leitura fácil (Atkinson Hyperlegible, OFL) e atalho G para o glossário (t_v110.py)."
 816,Espaçamento de linha ajustável no compêndio.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v30),,Compêndio: tamanho do texto e espaçamento de linha ajustáveis
 817,Tabelas com cabeçalho marcado para leitor de tela.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v26),,Tabelas de 1d10 com botão de rolar; th scope em todas as tabelas
-818,Erros de formulário anunciados e ligados ao campo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
+818,Erros de formulário anunciados e ligados ao campo.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Feito (bm-v105),,"Entrar e criar conta: o erro aparece embaixo do campo que o causou, com aria-invalid, aria-describedby e role=alert, e o foco vai para o campo; o e-mail digitado fica ao trocar entre entrar e criar conta (t_v138.py)."
 819,"Tempo esgotado de sessão avisado antes, com opção de estender.","Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
 820,Captcha nunca no caminho do jogador comum.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,Já feito,,O site não usa captcha em nenhum fluxo
 821,Texto alternativo nas artes com descrição curta da cena.,"Contas, dados, idiomas e acessibilidade (741–860)",Acessibilidade,A fazer,7,
@@ -924,7 +924,7 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 923,Separadores de seção finos e iguais em todo o site.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 924,"Botões com três níveis claros: principal, secundário, texto.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 925,"Mensagens de sucesso discretas no canto, somem em 3 s.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Já feito,,Toasts
-926,Mensagens de erro perto do campo com problema.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
+926,Mensagens de erro perto do campo com problema.,"Desempenho, offline, mobile e visual (861–940)",Visual e identidade,Feito (bm-v105),,"Entrar e criar conta: o erro aparece embaixo do campo que o causou, com aria-invalid, aria-describedby e role=alert, e o foco vai para o campo; o e-mail digitado fica ao trocar entre entrar e criar conta (t_v138.py)."
 927,"Cartões de Caminho com o símbolo em vez de arte, para carregar rápido na lista.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 928,"Ilustração pequena no vazio da lista de campanhas, com crédito.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
 929,"Guia de estilo interno (cores, tipos, componentes) numa página escondida, para manter a coerência.","Desempenho, offline, mobile e visual (861–940)",Visual e identidade,A fazer,8,
@@ -936,8 +936,8 @@ Nº,Item (resumo),Área,Subárea,Estado,Onda,Evidência / motivo
 935,Mesmo nome para a mesma ação em todas as telas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 936,Tooltips com atraso curto e que não cobrem o campo.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
 937,Listas longas com ordem alfabética e por Sequência.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v29),,"Minhas fichas: ordenar por edição, nome ou Sequência"
-938,Rolagem suave só para âncoras internas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
-939,Formulários que guardam o que foi digitado se der erro.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,A fazer,8,
+938,Rolagem suave só para âncoras internas.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v105),,"Âncoras internas (#id, não rotas) rolam até o alvo, suave só sem “reduzir movimento”, levam o foco e não mudam a rota (t_v138.py)."
+939,Formulários que guardam o que foi digitado se der erro.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Feito (bm-v105),,"Entrar e criar conta: o erro aparece embaixo do campo que o causou, com aria-invalid, aria-describedby e role=alert, e o foco vai para o campo; o e-mail digitado fica ao trocar entre entrar e criar conta (t_v138.py)."
 940,Nenhum pop-up que abre sozinho.,"Desempenho, offline, mobile e visual (861–940)",Detalhes de interface,Já feito,,Nenhum pop-up abre sozinho (regra do projeto)
 941,"Erratas enviadas pelo site caem no canal de Erratas do Discord com Caminho, página e versão.","Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,Descartado,,Fórum de erros do Discord é o fluxo; formulário aberto traria spam ao canal
 942,Crédito automático ao autor do relato quando a errata sai na nova versão.,"Comunidade, aprendizado, segurança, SEO e manutenção (941–1000)",Comunidade e Discord,A fazer,8,

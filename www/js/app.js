@@ -45,6 +45,9 @@ self.__bmErr=[];const pushErr=m=>{try{self.__bmErr.push(String(m).slice(0,160));
 addEventListener('error',x=>pushErr(`${x.message} @${String(x.filename||'').split('/').pop()}:${x.lineno||0}`));
 addEventListener('unhandledrejection',x=>pushErr(x.reason&&(x.reason.message||x.reason)||'rejeição'));
 document.addEventListener('click',x=>{const b=x.target.closest('[data-report]');if(b){x.preventDefault();eng.report()}});
+// Itens 938 e acessibilidade: âncoras internas (#id, não rotas #/...) rolam até o alvo, suave só sem “reduzir movimento”, e levam o foco junto.
+document.addEventListener('click',x=>{const a=x.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2||h[1]==='/')return;const tg=document.getElementById(h.slice(1));if(!tg)return;x.preventDefault();
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;tg.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});if(!tg.hasAttribute('tabindex'))tg.setAttribute('tabindex','-1');tg.focus({preventScroll:true})});
 $('#menu').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#menu').setAttribute('aria-expanded',n.classList.contains('open'))};
 {const closeNav=()=>{const n=$('#nav');if(n&&n.classList.contains('open')){n.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');return true}return false};
  document.addEventListener('click',e=>{if(!e.target.closest('#nav,#menu'))closeNav()});
@@ -142,20 +145,24 @@ async function home(el){const s=t().home,h2=t().home2;
 async function login(el,_,c){const s=t().auth;
  if(store.user()){location.hash='#/fichas';return}
  if(c.mode!=='cloud'){el.innerHTML=`<div class="auth"><h1>${esc(s.title)}</h1><p class="notice">${esc(s.local)}</p><a class="btn" href="#/fichas">${esc(t().nav.sheets)}</a></div>`;return}
- let up=false;
+ let up=false,keepM='';
+ // itens 818, 926, 939: o erro aparece junto do campo que o causou, ligado por aria-describedby e aria-invalid; o e-mail digitado fica ao trocar entre entrar e criar conta
+ const FLD={'auth/invalid-email':'em','auth/user-not-found':'em','auth/email-already-in-use':'em','auth/missing-email':'em','auth/wrong-password':'pw','auth/weak-password':'pw','auth/missing-password':'pw','auth/invalid-credential':'pw'};
  const draw=()=>{el.innerHTML=`<div class="auth panel"><h1 style="font-size:32px">${esc(up?s.up:s.title)}</h1><p class="sub">${esc(s.sub)}</p>
   <button class="btn gbtn" id="g" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6c1.9-5.6 7.2-9.7 13.6-9.7z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.4-.8-3-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.4 0-11.7-4.1-13.6-9.7l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>${esc(s.google)}</button>
   <div class="or">${esc(s.or)}</div>
   <form id="fm" novalidate>${up?`<label class="f">${esc(s.name)}<input type="text" id="nm" autocomplete="nickname" maxlength="40"></label>`:''}
-   <label class="f">${esc(s.email)}<input type="email" id="em" autocomplete="email" required></label>
-   <label class="f">${esc(s.pass)}<input type="password" id="pw" autocomplete="${up?'new-password':'current-password'}" required minlength="6"></label>
-   <p class="err" id="er"></p><button class="btn" style="width:100%" type="submit">${esc(up?s.up:s.in)}</button></form>
+   <label class="f">${esc(s.email)}<input type="email" id="em" autocomplete="email" required value="${esc(keepM)}" aria-describedby="er-em"></label><p class="err fer" id="er-em" role="alert"></p>
+   <label class="f">${esc(s.pass)}<input type="password" id="pw" autocomplete="${up?'new-password':'current-password'}" required minlength="6" aria-describedby="er-pw"></label><p class="err fer" id="er-pw" role="alert"></p>
+   <p class="err" id="er" role="alert"></p><button class="btn" style="width:100%" type="submit">${esc(up?s.up:s.in)}</button></form>
   <div class="row" style="justify-content:space-between;margin-top:14px"><button class="link" id="sw" type="button">${esc(up?s.toIn:s.toUp)}</button>${up?'':`<button class="link" id="fg" type="button">${esc(s.forgot)}</button>`}</div></div>`;
-  const er=$('#er',el),fail=e=>{console.warn(e);er.textContent=s.errs[e.code]||s.errs.def};
+  const er=$('#er',el),clr=()=>{['em','pw'].forEach(k=>{const i=$('#'+k,el);if(i)i.removeAttribute('aria-invalid');$('#er-'+k,el).textContent=''});er.textContent=''},
+   fail=e=>{console.warn(e);clr();const msg=s.errs[e&&e.code]||s.errs.def,f=FLD[e&&e.code];if(f){const i=$('#'+f,el);i.setAttribute('aria-invalid','true');$('#er-'+f,el).textContent=msg;i.focus()}else er.textContent=msg};
   $('#g',el).onclick=async()=>{er.textContent='';try{await store.signIn.google()}catch(e){fail(e)}};
-  $('#sw',el).onclick=()=>{up=!up;draw()};
-  const fg=$('#fg',el);if(fg)fg.onclick=async()=>{const m=$('#em',el).value.trim();if(!m){er.textContent=s.errs['auth/invalid-email'];return}try{await store.signIn.reset(m);er.textContent='';toast(s.sent)}catch(e){fail(e)}};
-  $('#fm',el).onsubmit=async e=>{e.preventDefault();er.textContent='';const m=$('#em',el).value.trim(),p=$('#pw',el).value;
+  $('#sw',el).onclick=()=>{keepM=$('#em',el).value;up=!up;draw()};
+  const fg=$('#fg',el);if(fg)fg.onclick=async()=>{const m=$('#em',el).value.trim();if(!m){fail({code:'auth/invalid-email'});return}try{await store.signIn.reset(m);er.textContent='';toast(s.sent)}catch(e){fail(e)}};
+  $('#fm',el).onsubmit=async e=>{e.preventDefault();clr();const m=$('#em',el).value.trim(),p=$('#pw',el).value;
+   if(!m||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){fail({code:'auth/invalid-email'});return}if(p.length<6){fail({code:up?'auth/weak-password':'auth/missing-password'});return}
    try{if(up)await store.signIn.create(m,p,($('#nm',el).value||'').trim());else await store.signIn.email(m,p)}catch(x){fail(x)}}};
  draw();
 }

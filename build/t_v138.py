@@ -26,3 +26,26 @@ with sync_playwright() as p:
     ok('caminhos' in pg.url and pg.locator('#ps').input_value()=='0','link leva ao Caminho no explorador',pg.url)
     pg.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 818, 926, 939: erro junto do campo e e-mail mantido
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt')")
+  pg.goto(B+'index.html#/entrar');pg.wait_for_selector('#fm',timeout=15000)
+  pg.fill('#em','klein');pg.click('#fm button[type=submit]');pg.wait_for_timeout(200)
+  ok(pg.get_attribute('#em','aria-invalid')=='true' and 'inválido' in pg.locator('#er-em').inner_text(),'e-mail inválido: erro embaixo do campo, marcado e ligado')
+  ok(pg.evaluate("document.activeElement.id")=='em','o foco vai para o campo com problema')
+  pg.fill('#em','klein@tingen.com');pg.click('#fm button[type=submit]');pg.wait_for_timeout(200)
+  ok(pg.get_attribute('#pw','aria-invalid')=='true' and pg.locator('#er-em').inner_text()=='','senha vazia: erro só na senha')
+  pg.click('#sw');pg.wait_for_timeout(200);ok(pg.input_value('#em')=='klein@tingen.com','trocar para criar conta mantém o e-mail digitado')
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 938: âncora interna não troca a rota e leva o foco
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900},reduced_motion='reduce');pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1')")
+  pg.goto(B+'index.html#/compendio/livros');pg.wait_for_selector('.bk',timeout=15000)
+  pg.evaluate("()=>{const a=document.createElement('a');a.href='#app';a.id='tlink';a.textContent='x';document.querySelector('.bk').append(a)}");pg.click('#tlink');pg.wait_for_timeout(200)
+  ok(pg.url.endswith('#/compendio/livros') and pg.evaluate("document.activeElement.id")=='app','âncora interna rola e foca sem mudar a rota')
+  ok(not errs,'sem erros',errs[:2]);b.close()

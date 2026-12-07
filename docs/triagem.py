@@ -235,6 +235,8 @@ put('Feito (bm-v103)',[324],'Distúrbios do Livro de Regras (Cap. 9) na aba Jogo
 put('Feito (bm-v103)',[310],'Autoridades (Livro de Regras, Cap. 5): supressão de alvo do próprio Caminho de Sequência igual ou mais fraca (falha por definição, 1 de Espiritualidade, uma cena) e teste resistido de Pontos de Sequência contra outra Autoridade, com −2 pela vantagem conceitual direta (t_v137.py).')
 put('Feito (bm-v104)',[43],'Perfil e Conta viram duas abas de uma página (as rotas antigas seguem valendo, com a aba certa marcada) (t_v138.py).')
 put('Feito (bm-v104)',[31],'Compêndio, aba “Por livro”: Livro de Regras, Volumes I e II com os 22 Caminhos divididos como nos livros, Volume III (Artefatos) e Volume IV (Não padrão), cada item com link (t_v138.py).')
+put('Feito (bm-v105)',[818,926,939],'Entrar e criar conta: o erro aparece embaixo do campo que o causou, com aria-invalid, aria-describedby e role=alert, e o foco vai para o campo; o e-mail digitado fica ao trocar entre entrar e criar conta (t_v138.py).')
+put('Feito (bm-v105)',[938],'Âncoras internas (#id, não rotas) rolam até o alvo, suave só sem “reduzir movimento”, levam o foco e não mudam a rota (t_v138.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -242,6 +244,7 @@ JF={
  227:'Site, lista de fichas: o cartão de cada ficha já mostra Integridade, Espiritualidade e Determinação (miniStats) sem abrir',
  154:'Ficha: a Armadura da roupa e do equipamento cancela sucessos de dano antes do Vigor, na absorção da aba Jogo (armor(t))',
  789:'Site: erros do Firebase Auth traduzidos em PT e EN (util.js, auth/invalid-credential, auth/too-many-requests e outros)',
+ 369:'Temas Noite e Papel (bm-v93) com a auditoria de contraste de cor do axe nas rotas principais nos dois temas (t_v128.py).',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',
