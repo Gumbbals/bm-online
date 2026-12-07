@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 78,
+  "pass": 101,
   "fail": 0
  },
  "suites": [
@@ -26,19 +26,25 @@
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
-   "s": 10
+   "s": 9
   },
   {
-   "suite": "entregas do Mestre",
-   "pass": 23,
+   "suite": "tutorial de um teste",
+   "pass": 20,
    "fail": 0,
-   "s": 63
+   "s": 14
+  },
+  {
+   "suite": "barra inferior",
+   "pass": 26,
+   "fail": 0,
+   "s": 23
   },
   {
    "suite": "imagem de cena",
    "pass": 21,
    "fail": 0,
-   "s": 56
+   "s": 50
   }
  ],
  "falhas": []

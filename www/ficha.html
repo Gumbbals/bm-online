@@ -370,7 +370,7 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 /* Item 378: adaptação separada do cânone */
 .adpn{margin:6px 0 0;padding:4px 10px;border-left:2px solid var(--gold)}.adpb{margin-right:6px}
 /* Item 848: tour opcional da ficha */
-.stinv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 32px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border:1px dashed var(--gold);border-radius:8px;background:var(--panel,var(--night2));box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.stinv{display:inline-flex;gap:2px;align-items:center}.stinv button{min-height:32px;font-size:var(--bm-fs-sm)}.stinv button:first-child{border-color:var(--gold)}
 .sthi{outline:2px solid var(--gold)!important;outline-offset:4px;position:relative;z-index:2}
 .stpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));z-index:50;background:var(--panel,var(--night2));border:1px solid var(--gold);border-radius:10px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.45)}.stpop h3{margin:0 0 4px}
 @media print{.stinv,.stpop{display:none!important}}
@@ -1928,8 +1928,8 @@ function stour(i){document.querySelectorAll('.sthi').forEach(x=>x.classList.remo
  document.body.appendChild(p);p.querySelector('button').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stour]');if(!b)return;stour(+b.dataset.stour)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('stpop'))stour(-1)});
-function stInvite(){if(stSeen()||document.getElementById('stinv')||document.documentElement.classList.contains('bm-wiz')||document.documentElement.classList.contains('bm-auto'))return;const m=document.querySelector('main');if(!m)return;
- const d=document.createElement('div');d.id='stinv';d.className='stinv sm';d.innerHTML='<span>First time on a sheet?</span> <button type="button" data-stour="0">Take the 5-step tour</button> <button type="button" data-stour="-1">Not now</button>';m.prepend(d)}
+function stInvite(){if(stSeen()||document.getElementById('stinv')||document.documentElement.classList.contains('bm-wiz')||document.documentElement.classList.contains('bm-auto'))return;const m=document.getElementById('stx');if(!m)return;
+ const d=document.createElement('div');d.id='stinv';d.className='stinv sm';const tr=x=>{try{return _lc()==='pt-BR'&&window.BM_tr?(window.BM_tr(x)||x):x}catch(e){return x}};d.innerHTML=`<button type="button" data-stour="0" title="${tr('First time on a sheet?')}">${tr('Take the 5-step tour')}</button><button type="button" data-stour="-1" aria-label="${tr('Not now')}" title="${tr('Not now')}">×</button>`;m.after(d)}
 function picUI(){const b=$('#avb');if(!b)return;const IC=(S.mcf&&S.icoM)||S.ico;b.classList.toggle('has',!!IC);b.classList.toggle('mfav',!!(S.mcf&&S.icoM));
  if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}
  const sv=IC&&_SYM&&_SYM[S.path];b.innerHTML=IC?`<img src="${IC}" alt="">${sv?`<span class="avsym" aria-hidden="true"><svg viewBox="${sv[0]}">${sv[1]}</svg></span>`:''}`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';

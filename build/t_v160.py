@@ -45,7 +45,7 @@ with sync_playwright() as p:
     pg.close()
   q=b.new_page();q.on('pageerror',lambda e:errs.append(str(e)));q.goto(B+'robots.txt');q.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-lang','pt');localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Low Sequence'}))")
   q.goto(B+'ficha.html#build');q.wait_for_selector('#stinv',timeout=15000)
-  ok('Primeira vez numa ficha' in q.locator('#stinv').text_content(),'[pt] convite traduzido')
+  ok('Fazer o tour de 5 passos' in q.locator('#stinv').text_content() and q.locator('#stinv').is_visible(),'[pt] convite traduzido e visível na barra')
   q.click('#stinv [data-stour="-1"]');q.wait_for_timeout(200);q.reload();q.wait_for_timeout(1200)
   ok(q.locator('#stinv').count()==0,'“Agora não” também não volta a perguntar')
   ok(not errs,'sem erros',errs[:2]);b.close()

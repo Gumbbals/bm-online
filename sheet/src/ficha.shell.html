@@ -1745,8 +1745,8 @@ function stour(i){document.querySelectorAll('.sthi').forEach(x=>x.classList.remo
  document.body.appendChild(p);p.querySelector('button').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stour]');if(!b)return;stour(+b.dataset.stour)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('stpop'))stour(-1)});
-function stInvite(){if(stSeen()||document.getElementById('stinv')||document.documentElement.classList.contains('bm-wiz')||document.documentElement.classList.contains('bm-auto'))return;const m=document.querySelector('main');if(!m)return;
- const d=document.createElement('div');d.id='stinv';d.className='stinv sm';d.innerHTML='<span>First time on a sheet?</span> <button type="button" data-stour="0">Take the 5-step tour</button> <button type="button" data-stour="-1">Not now</button>';m.prepend(d)}
+function stInvite(){if(stSeen()||document.getElementById('stinv')||document.documentElement.classList.contains('bm-wiz')||document.documentElement.classList.contains('bm-auto'))return;const m=document.getElementById('stx');if(!m)return;
+ const d=document.createElement('div');d.id='stinv';d.className='stinv sm';const tr=x=>{try{return _lc()==='pt-BR'&&window.BM_tr?(window.BM_tr(x)||x):x}catch(e){return x}};d.innerHTML=`<button type="button" data-stour="0" title="${tr('First time on a sheet?')}">${tr('Take the 5-step tour')}</button><button type="button" data-stour="-1" aria-label="${tr('Not now')}" title="${tr('Not now')}">×</button>`;m.after(d)}
 function picUI(){const b=$('#avb');if(!b)return;const IC=(S.mcf&&S.icoM)||S.ico;b.classList.toggle('has',!!IC);b.classList.toggle('mfav',!!(S.mcf&&S.icoM));
  // item 148: retrato com moldura e o símbolo do Caminho no canto
  if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}
