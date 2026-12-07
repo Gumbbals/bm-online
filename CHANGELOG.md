@@ -2,6 +2,12 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v148 (2026-12-07)
+
+- Início: imagens de destaque carregam só perto da tela; primeira visita com 461 KB comprimidos (862).
+- `data/sym.json` com coordenadas relativas e uma casa decimal: 204 → 115 KB (866).
+- `build/t_v163.py`: tempo até a ficha responder (`perf-ficha.json`) e capturas de 15 rotas nos dois idiomas, guardados como artefato do CI (409, 930).
+
 ## bm-v147 (2026-12-07)
 
 - Uso offline neste aparelho em Conta e `#/versao`: tamanho da cópia, Caminhos para guardar e limpar só o cache (`off.js`) (884, 885).

@@ -42,6 +42,11 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with: {name: 'resultados-dos-testes-${{ matrix.shard }}', path: build/audit/tests-*.json}
+      # Itens 409 e 930: tempo até a ficha responder e capturas de cada rota, guardados a cada deploy (só existem na fatia que roda o t_v163)
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: {name: 'capturas-e-tempo-${{ matrix.shard }}', path: 'build/audit/shots/
+            build/audit/perf-ficha.json', if-no-files-found: ignore}
   # Item 737: as regras do Firestore (www/firestore.rules) testadas no emulador a cada push. As regras não são publicadas
   # pelo CI: o dono cola o arquivo no console; o teste garante que o arquivo colado está certo.
   rules:

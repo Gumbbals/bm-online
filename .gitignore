@@ -13,3 +13,5 @@ build/audit/*.txt
 build/audit/crawl*.json
 build/audit/dash/
 build/rules_test/node_modules/
+build/audit/shots/
+build/audit/perf-ficha.json

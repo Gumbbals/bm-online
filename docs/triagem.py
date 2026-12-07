@@ -315,6 +315,7 @@ put('Feito (bm-v146)',[675],'Mesa ao vivo: o Mestre põe o link https de uma ima
 put('Feito (bm-v146)',[708],'Documento revelado: o Mestre marca “Revelar no começo da próxima sessão”; ele fica escondido dos jogadores até o Mestre marcar “Nova sessão” em Presença, quando aparece sozinho para a mesa.')
 put('Feito (bm-v146)',[707],'Painel do Mestre, “Avanços pendentes”: fichas da campanha com a poção digerida (100) e a Sequência para onde vão; “Aprovar” manda ao jogador, pela entrega do Mestre, o aviso de que pode beber a próxima poção, e a ficha sai da fila até mudar de Sequência (advOk).')
 put('Feito (bm-v147)',[884,885,690,973],'Uso offline em Conta e #/versao: tamanho da cópia, Caminhos para guardar e limpar só o cache (off.js); #/obs/<campanha> com fundo transparente; #/caminhos/<nome>/sequencia-N (t_v162.py)')
+put('Feito (bm-v148)',[862,866,409,930],'Imagens de destaque do início só quando chegam perto da tela (461 KB comprimidos na primeira visita); sym.json em coordenadas relativas (204→115 KB, 79→39 KB comprimido); t_v163.py mede a ficha e captura 15 rotas nos dois idiomas, guardadas como artefato do CI')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -346,6 +347,7 @@ JF={
  780:'A ficha compartilhada (/ver) abre no app, que usa o idioma de quem lê (escolhido no site ou o do navegador); só o que o jogador escreveu fica como escrito',
  955:'Cada Sequência no compêndio mostra o Método de Atuação tirado da obra (resumo da Sequência, “Método de atuação”), com aviso quando a obra não dá regra; a ficha mostra o mesmo em “Atuando agora”',
  956:'As habilidades em que o Volume compara o romance com a mesa trazem a nota “Adaptação” em bloco próprio (“o cânone dá X, mas não Y”), no compêndio e na ficha (bm-v136)',
+ 934:'Nenhum botão genérico OK/Confirmar: os botões dizem a ação (busca no código, dez/2026)',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',
