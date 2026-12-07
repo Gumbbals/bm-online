@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v117 (2026-12-06)
+
+- Celular: barra inferior de 4 ícones (`#bnav`) no lugar do menu de três traços (30); `t_v86.py` passa a testar o menu em 800 px.
+- `build/t_v142.py`.
+
 ## bm-v116 (2026-12-06)
 
 - Próxima poção: ingredientes no inventário e “dá para preparar?” (160, 162).

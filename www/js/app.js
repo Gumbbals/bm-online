@@ -18,6 +18,10 @@ function frame(){const s=t(),r=route()[0]||'';
  {const b=$('#srch');if(b){$('.lbl',b).textContent=xt().search;b.setAttribute('aria-label',xt().cmdTitle);b.onclick=()=>cmdk()}}
  const items=[['',s.nav.home],['fichas',s.nav.sheets],['criar',s.nav.create],['campanhas',s.nav.camps],['compendio',s.nav.comp]];
  $('#nav').innerHTML=items.map(([k,l])=>`<a href="#/${k}" ${(r===k||(k==='fichas'&&r==='ficha')||(k==='campanhas'&&r==='campanha'))?'aria-current="page"':''}>${esc(l)}</a>`).join('');
+ // Item 30: no celular, barra inferior com 4 ícones no lugar do menu de três traços (o início fica no logo)
+ {let bn=$('#bnav');if(!bn){bn=document.createElement('nav');bn.id='bnav';bn.className='bnav';document.body.append(bn)}bn.setAttribute('aria-label',L==='pt'?'Atalhos':'Shortcuts');
+  const IC={fichas:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',criar:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',campanhas:'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1Z"/><path d="M12 6v14"/>',compendio:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>'};
+  bn.innerHTML=items.slice(1).map(([k,l])=>`<a href="#/${k}" ${(r===k||(k==='fichas'&&r==='ficha')||(k==='campanhas'&&r==='campanha'))?'aria-current="page"':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span>${esc(l)}</span></a>`).join('')}
  $('#lang').innerHTML=`<span class="${L==='pt'?'on':''}">PT</span><span class="${L==='en'?'on':''}">EN</span>`;$('#lang').setAttribute('aria-label',L==='pt'?'Switch to English':'Mudar para português');
  const u=store.user();const a=$('#acct');
  if(u){a.href='#/conta';a.innerHTML=`<span class="av">${esc((u.name||'?')[0].toUpperCase())}</span><span class="nm">${esc(u.name)}</span>`;a.title=s.account}

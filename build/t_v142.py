@@ -1,0 +1,18 @@
+"""bm-v117: barra inferior de 4 ícones no celular no lugar do menu de três traços (30)."""
+from playwright.sync_api import sync_playwright
+B='http://127.0.0.1:8790/'
+ok=lambda c,m,x='':print('PASS' if c else 'FAIL',m,x)
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':390,'height':844});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-lang','pt');localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1')")
+  pg.goto(B+'index.html#/fichas');pg.wait_for_selector('#bnav a',timeout=15000);pg.wait_for_timeout(500)
+  ok(pg.locator('#bnav a').count()==4 and pg.locator('#bnav').is_visible(),'quatro atalhos na barra inferior')
+  ok(not pg.locator('#menu').is_visible(),'sem menu de três traços no celular')
+  ok(pg.locator('#bnav a[aria-current="page"]').inner_text().strip()=='Fichas','marca a página atual')
+  pg.click('#bnav a[href="#/compendio"]');pg.wait_for_timeout(1200);ok('#/compendio' in pg.url,'navega pela barra')
+  r=pg.evaluate("(()=>{const n=document.getElementById('bnav').getBoundingClientRect();return [Math.round(n.bottom),innerHeight,Math.min(...[...document.querySelectorAll('#bnav a')].map(a=>a.getBoundingClientRect().height))]})()")
+  ok(r[0]==r[1] and r[2]>=44,'presa no rodapé, alvos de toque de 44 px ou mais',r)
+  ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),'sem rolagem lateral')
+  pg.set_viewport_size({'width':1280,'height':900});pg.wait_for_timeout(200);ok(not pg.locator('#bnav').is_visible(),'no computador, a barra some')
+  ok(not errs,'sem erros',errs[:2]);b.close()
