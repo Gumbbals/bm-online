@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v141 (2026-12-07)
+
+- Linha de aviso quando a nuvem não responde com a internet ligada (`bm-cloud-down` e `bm-cloud-up`, `#cdown`) (851).
+- `build/t_v158.py`.
+
 ## bm-v140 (2026-12-07)
 
 - Ficha: aviso do custo da troca de Caminho em jogo (93). Criação guiada: glossário inline do Livro de Regras (`www/js/gls.js`) (107).

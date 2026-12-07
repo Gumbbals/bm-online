@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 81,
+  "pass": 54,
   "fail": 0
  },
  "suites": [
@@ -8,13 +8,13 @@
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 11
+   "s": 12
   },
   {
-   "suite": "não regredir",
-   "pass": 9,
+   "suite": "offline e atualização",
+   "pass": 7,
    "fail": 0,
-   "s": 12
+   "s": 14
   },
   {
    "suite": "impressão 9 pt",
@@ -23,28 +23,28 @@
    "s": 3
   },
   {
+   "suite": "não regredir",
+   "pass": 9,
+   "fail": 0,
+   "s": 13
+  },
+  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
    "s": 10
   },
   {
-   "suite": "Mestre definiu na criação",
-   "pass": 15,
+   "suite": "última sincronização",
+   "pass": 6,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
-   "suite": "desfazer, revisão e sem conexão",
-   "pass": 19,
+   "suite": "nuvem fora do ar",
+   "pass": 7,
    "fail": 0,
-   "s": 32
-  },
-  {
-   "suite": "custo da troca e glossário",
-   "pass": 13,
-   "fail": 0,
-   "s": 11
+   "s": 24
   }
  ],
  "falhas": []

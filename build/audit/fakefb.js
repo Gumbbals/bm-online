@@ -32,7 +32,7 @@ export async function updateDoc(r,data){const all=load();if(!all[r.path])throw O
 export async function deleteDoc(r){const all=load();delete all[r.path];save(all);ping()}
 export async function addDoc(c,data){const r=doc(c);await setDoc(r,data);return r}
 export function writeBatch(){const ops=[];return {set:(r,d,o)=>ops.push(()=>setDoc(r,d,o)),update:(r,d)=>ops.push(()=>updateDoc(r,d)),delete:r=>ops.push(()=>deleteDoc(r)),commit:async()=>{for(const f of ops)await f()}}}
-export async function runTransaction(db,fn){if(!navigator.onLine)throw Object.assign(new Error('unavailable'),{code:'unavailable'});const ops=[];const tx={get:async r=>getDoc(r),update:(r,d)=>{ops.push(()=>updateDoc(r,d));return tx},set:(r,d,o)=>{ops.push(()=>setDoc(r,d,o));return tx},delete:r=>{ops.push(()=>deleteDoc(r));return tx}};
+export async function runTransaction(db,fn){if(!navigator.onLine||window.FAKE_DOWN)throw Object.assign(new Error('unavailable'),{code:'unavailable'});const ops=[];const tx={get:async r=>getDoc(r),update:(r,d)=>{ops.push(()=>updateDoc(r,d));return tx},set:(r,d,o)=>{ops.push(()=>setDoc(r,d,o));return tx},delete:r=>{ops.push(()=>deleteDoc(r));return tx}};
  const res=await fn(tx);for(const f of ops)await f();return res}
 const subs=new Set();function ping(){subs.forEach(f=>f())}
 addEventListener('storage',e=>{if(e.key===KEY)ping()});

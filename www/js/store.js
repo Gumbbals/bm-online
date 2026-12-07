@@ -98,6 +98,8 @@ export async function createSheet(meta,data,where){
 // opt.force grava por cima de propósito. Devolve a nova revisão.
 const same=(a,b)=>{try{return JSON.stringify(a)===JSON.stringify(b)}catch(e){return false}};
 const conflict=theirs=>Object.assign(new Error('conflict'),{code:'conflict',theirs});
+// Item 851: aviso de nuvem fora do ar (aparece quando uma gravação falha com a internet ligada; some na primeira gravação que der certo)
+const cloudUp=()=>{if(document.getElementById('cdown'))dispatchEvent(new Event('bm-cloud-up'))};
 export async function saveSheet(id,meta,data,opt={}){
  if(isLocal(id)){const all=lread();const cur=all[id];if(!cur)return;const r=cur.rev||0;
   if(opt.rev!=null&&r!==opt.rev&&!opt.force){if(same(cur.data,data))return r;throw conflict({id,local:true,...cur})}
@@ -105,7 +107,7 @@ export async function saveSheet(id,meta,data,opt={}){
  need();const ref=FB.doc(db,'sheets',id);
  if(FB.runTransaction){return FB.runTransaction(db,async tx=>{const snap=await tx.get(ref);const x=snap.exists()?snap.data():{};const r=x.rev||0;
   if(opt.rev!=null&&r!==opt.rev&&!opt.force){if(same(x.data,data))return r;throw conflict({id,...x,updated:tms(x.updated)})}
-  tx.update(ref,{...meta,data,v:SV,rev:r+1,ownerName:U.name,updated:FB.serverTimestamp()});return r+1})}
+  tx.update(ref,{...meta,data,v:SV,rev:r+1,ownerName:U.name,updated:FB.serverTimestamp()});return r+1}).then(v=>{cloudUp();return v})}
  await FB.updateDoc(ref,{...meta,data,v:SV,ownerName:U.name,updated:FB.serverTimestamp()});return opt.rev!=null?opt.rev+1:null;
 }
 export async function deleteSheet(id){

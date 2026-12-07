@@ -288,7 +288,7 @@ async function sheetView(el,[id]){const s=t().sheet;const u=store.user();
  const flush=async()=>{if(!pending)return;const p=pending;if(held){held=p;pending=null;return}pending=null;st.className='status';st.textContent=s.saving;
   try{if(JSON.stringify(p.data).length>880000)throw Object.assign(new Error('big'),{big:1});const r=await store.saveSheet(id,{...p.meta,dev:devName()},p.data,{rev});if(r!=null)rev=r;lastMeta=p.meta;if(shown)store.refreshShow(id,p.meta).catch(()=>{});okSt()}
   catch(e){if(e.code==='conflict'){held=p;st.className='status bad';st.textContent=s.conflictSt;showConflict();return}
-   if(!o.local&&!e.big&&(!navigator.onLine||/unavailable|offline|network/i.test((e.code||'')+' '+(e.message||'')))){qPut(id,p);pending=null;st.className='status warn';st.dataset.k='queued';st.textContent=s.queued;return}
+   if(!o.local&&!e.big&&(!navigator.onLine||/unavailable|offline|network/i.test((e.code||'')+' '+(e.message||'')))){qPut(id,p);pending=null;if(navigator.onLine)dispatchEvent(new Event('bm-cloud-down'));st.className='status warn';st.dataset.k='queued';st.textContent=s.queued;return}
    console.error(e);st.className='status bad';st.textContent=e.big?s.big:s.err}};
  // Fila de sincronização: sem rede, a gravação da nuvem fica guardada neste aparelho e é enviada quando a conexão volta.
  {const q=qGet(id);if(q&&!pending){pending=q;st.className='status warn';st.dataset.k='queued';st.textContent=s.queued}}
