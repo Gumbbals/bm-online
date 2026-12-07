@@ -210,6 +210,12 @@ put('Feito (bm-v95)',[585,586],'build/qa_abilities.py: lista as habilidades sem 
 put('Feito (bm-v96)',[279],'Modo turno no Combate: Ação principal, Movimento e Reação (1 por rodada) do cap. 8, com Novo turno; a rodada nova libera tudo (t_v117.py).')
 put('Feito (bm-v96)',[218],'Lápide: “O personagem morreu” guarda data e causa e mostra uma lembrança com a última entrada do Diário no alto de cada aba; dá para desfazer (t_v131.py).')
 put('Feito (bm-v96)',[576],'Guias mostram o tempo de leitura estimado (t_v131.py).')
+put('Feito (bm-v97)',[521,529,530,533,538,539],'Compêndio, aba Artefatos: os 246 Artefatos Selados e itens místicos do Volume III, com código de catálogo, filtro por Grau, obra (LotM/CoI), tipo e Caminho de origem, e busca por nome ou efeito (t_v132.py).')
+put('Feito (bm-v97)',[522,540],'Cada ficha mostra o selo de confiabilidade do Volume III (cânone, trechos de [Adaptação], pontos com informação insuficiente), com a explicação de como ler no topo da aba (t_v132.py).')
+put('Feito (bm-v97)',[523,524],'Defeito em destaque e Protocolo de Selagem em bloco próprio, além de Efeito Principal, regras de uso e ganchos (t_v132.py).')
+put('Feito (bm-v97)',[525],'“Adicionar a uma ficha” leva o artefato ao inventário com Grau e Defeito (t_v132.py).')
+put('Feito (bm-v97)',[536],'“Imprimir cartão” imprime só a ficha do artefato (t_v132.py).')
+put('Feito (bm-v97)',[532],'O catálogo não mostra imagens; nenhuma arte entra sem crédito.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

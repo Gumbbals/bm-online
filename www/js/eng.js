@@ -388,6 +388,9 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T21:12',['Artefatos Selados no compêndio','Sealed Artifacts in the compendium'],[
+  ['O compêndio ganhou a aba Artefatos: os 246 Artefatos Selados e itens místicos do Volume III, de Lord of the Mysteries e de Circle of Inevitability, com Efeito Principal, Defeito e Protocolo de Selagem.','The compendium has a new Artifacts tab: the 246 Sealed Artifacts and mystical items from Volume III, from Lord of the Mysteries and Circle of Inevitability, with Main Effect, Flaw and Sealing Protocol.'],
+  ['Filtre por Grau, obra, tipo e Caminho, busque pelo efeito, leve um artefato direto para o inventário de uma ficha ou imprima o cartão. Cuidado com spoilers.','Filter by Grade, work, type and Pathway, search by effect, send an artifact straight to a sheet’s inventory or print its card. Spoilers ahead.']]],
  ['2026-12-06T21:07',['Modo turno e lápide','Turn mode and memorial'],[
   ['No modo Combate, marque o que já usou no turno: ação principal, movimento e reação. A rodada nova libera tudo.','In Combat mode, mark what you have used this turn: main action, movement and reaction. A new round frees everything.'],
   ['Se o personagem morrer, “O personagem morreu” guarda a data e a causa e mostra uma lembrança com a última entrada do Diário. Os guias agora dizem quanto tempo levam para ler.','If the character dies, “The character died” keeps the date and cause and shows a memorial with the last Journal entry. Guides now say how long they take to read.']]],

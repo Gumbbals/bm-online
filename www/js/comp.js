@@ -74,11 +74,11 @@ async function tables(box,arg){const x=TB();bev('tables');
 // Trilha: itens [rótulo, link]; o último é a página atual.
 function crumb(it){return `<ol>${it.map(([l,h],i)=>i===it.length-1?`<li><span aria-current="page">${esc(l)}</span></li>`:`<li><a href="${esc(h)}">${esc(l)}</a></li>`).join('')}</ol>`}
 export async function viewCompendium(el,[tab='caminhos',arg,arg2,arg3],c){const s=t().comp;
- const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
- const tabN=Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos;
+ const tabs=Object.entries(Object.assign({caminhos:s.tabs.caminhos,tabelas:TB().tab,cartas:X().cards},s.tabs,{comparar:et().cmpTab,artefatos:L==='pt'?'Artefatos':'Artifacts'})).map(([k,v])=>`<a href="#/compendio/${k}" ${k===tab?'aria-current="page"':''}>${esc(v)}</a>`).join('');
+ const tabN=Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab,artefatos:L==='pt'?'Artefatos':'Artifacts'},s.tabs)[tab]||s.tabs.caminhos;
  el.innerHTML=`<div class="head"><div><nav class="crumb" id="crumb" aria-label="${esc(L==='pt'?'Você está em':'You are here')}">${crumb([[s.title,'#/compendio'],[tabN,'#/compendio/'+tab]])}</nav><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div><a class="btn ghost sm help" href="#/guia" aria-label="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}" title="${esc(L==='pt'?'Ajuda desta tela':'Help for this screen')}">?</a></div><nav class="tabs2" aria-label="${esc(s.title)}">${tabs}</nav><h2 class="sr">${esc(Object.assign({cartas:X().cards,comparar:et().cmpTab,tabelas:TB().tab},s.tabs)[tab]||s.tabs.caminhos)}</h2><div id="cb"><p class="empty"><span class="spin"></span> ${esc(t().load)}</p></div>`;
  const box=$('#cb',el);
- const f=({tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
+ const f=({artefatos:async(b,a)=>(await import('./art.js')).view(b,a),tabelas:tables,caminhos:explorer,escada:ladder,arquetipos:archetypes,rolador:roller,gerador:generator,escudo:screen,comparar:compare,cartas:cards}[tab]||explorer);
  try{await f(box,arg,c,arg2,arg3)}catch(e){console.error(e);box.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`}
 }
 
