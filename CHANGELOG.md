@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v140 (2026-12-07)
+
+- Ficha: aviso do custo da troca de Caminho em jogo (93). Criação guiada: glossário inline do Livro de Regras (`www/js/gls.js`) (107).
+- `build/t_v157.py`.
+
 ## bm-v139 (2026-12-07)
 
 - Conta: excluir a conta (`deleteAccount` e `isPw` em `store.js`, `www/js/acct.js`, que também recebeu o painel de fichas da conta que estava em `app.js`) (749).

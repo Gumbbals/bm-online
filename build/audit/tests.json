@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 96,
+  "pass": 81,
   "fail": 0
  },
  "suites": [
@@ -9,12 +9,6 @@
    "pass": 19,
    "fail": 0,
    "s": 11
-  },
-  {
-   "suite": "Firebase sob demanda",
-   "pass": 8,
-   "fail": 0,
-   "s": 13
   },
   {
    "suite": "não regredir",
@@ -29,28 +23,28 @@
    "s": 3
   },
   {
-   "suite": "diário, conta e Perda de Controle",
-   "pass": 17,
-   "fail": 0,
-   "s": 17
-  },
-  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
-   "s": 11
+   "s": 10
   },
   {
-   "suite": "abas da conta e livros",
-   "pass": 24,
+   "suite": "Mestre definiu na criação",
+   "pass": 15,
    "fail": 0,
-   "s": 17
+   "s": 14
   },
   {
-   "suite": "excluir a conta",
+   "suite": "desfazer, revisão e sem conexão",
+   "pass": 19,
+   "fail": 0,
+   "s": 32
+  },
+  {
+   "suite": "custo da troca e glossário",
    "pass": 13,
    "fail": 0,
-   "s": 9
+   "s": 11
   }
  ],
  "falhas": []

@@ -495,6 +495,7 @@ function multiCard(d){const ST=pmStart();if(d.seq===null||d.seq>ST)return (S.per
  let h=`<div class="card span"><h2>Multiple pathways</h2>
  <p class="sm">From Sequence ${ST} onward a Beyonder can switch to a compatible neighboring pathway of the group, ${esc(g[1])}, keeping every power already gained (Permutability, Rulebook, Ch. 6). Record here the switches the character made before the campaign: up to 2 pathways at Sequence ${ST}, up to 3 from Sequence ${ST-1} onward, and at Sequence 0 as many as the group has. Switches made at creation need no roll.</p>`;
  if(g[2].length<2)return h+'<p class="sm">This group has a single pathway: no switch is possible.</p></div>';
+ h+=`<p class="notice warnl sm">In play, each switch takes a maximum Determination roll at difficulty 10 (yours: ${S.det||1}). On a failure the switch still happens, but adds 2 Transgression Points and a derangement (Rulebook, Ch. 6). At Sequence 0 the switch is safe.</p>`;
  h+=`<p><b>1.</b> ${esc(origin())} Pathway · <span class="sm">origin, from Sequence 9</span></p>`;
  P2.forEach((x,i)=>{const used=[origin(),...P2.slice(0,i).map(y=>y.to)],opts=g[2].filter(p=>p!==x.from&&!used.includes(p));
   const prevAt=i?P2[i-1].at:ST,top=i?(prevAt===0?0:prevAt-1):ST,ats=[];for(let q=top;q>=d.seq;q--)ats.push(q);

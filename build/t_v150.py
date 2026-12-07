@@ -14,7 +14,7 @@ with sync_playwright() as p:
     login('u_gm','Mestre')
     r=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Mesa de Tingen','');const cs=await s.myCampaigns();return {id,code:cs.find(x=>x.id===id).code}})()")
     pg.goto(B+'index.html#/campanha/'+r['id']);pg.wait_for_selector('#ivt',timeout=15000)
-    pg.select_option('#ivt','Mid Sequence');pg.locator('.ivcf details summary').click()
+    pg.select_option('#ivt','Mid Sequence');pg.locator('.ivcf details summary').first.click()
     for k in ('Moon','Sun'):pg.check(f'[data-ivp="{k}"]')
     pg.click('#ivf button[type=submit]');pg.wait_for_timeout(500)
     cd=pg.evaluate(f"JSON.parse(localStorage.getItem('FAKEFB'))['codes/{r['code']}'].cfg")
