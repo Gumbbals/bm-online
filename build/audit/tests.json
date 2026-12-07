@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 92,
+  "pass": 138,
   "fail": 0
  },
  "suites": [
@@ -11,10 +11,10 @@
    "s": 11
   },
   {
-   "suite": "busca de tarefas",
+   "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
    "suite": "impressão 9 pt",
@@ -23,16 +23,10 @@
    "s": 3
   },
   {
-   "suite": "menu e dicas de ícone",
-   "pass": 5,
+   "suite": "modos de cena",
+   "pass": 30,
    "fail": 0,
-   "s": 2
-  },
-  {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 12
+   "s": 7
   },
   {
    "suite": "títulos e origem",
@@ -41,16 +35,34 @@
    "s": 10
   },
   {
+   "suite": "selos de Vantagens",
+   "pass": 8,
+   "fail": 0,
+   "s": 3
+  },
+  {
+   "suite": "cobertura, mira e ações",
+   "pass": 14,
+   "fail": 0,
+   "s": 7
+  },
+  {
    "suite": "Artefatos Selados",
    "pass": 25,
    "fail": 0,
    "s": 14
   },
   {
-   "suite": "Volume IV",
-   "pass": 19,
+   "suite": "Dádiva Não Padrão",
+   "pass": 20,
    "fail": 0,
-   "s": 9
+   "s": 15
+  },
+  {
+   "suite": "dicas da criação",
+   "pass": 7,
+   "fail": 0,
+   "s": 17
   }
  ],
  "falhas": []

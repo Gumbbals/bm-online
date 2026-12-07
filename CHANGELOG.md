@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v100 (2026-12-06)
+
+- Ficha: Vantagem Dádiva Não Padrão (Volume IV, Cap. 3) com custo, Semelhança inicial, condição e trava de Determinação; trilha de Semelhança 0–10 na aba Jogo/Mente com os degraus da Tabela 3.2 e selo de Receptor (95, 132, 133, 354, 548).
+- Compêndio, Volume IV: calculadora do ritual de Dádiva, trilha interativa e seletor de pontos, lendo as próprias tabelas (543, 544).
+- Artefato Selado do compêndio vai ao cartão de Artefatos da ficha; Defeito destacado; item místico sem espaço (174, 197).
+- Criação guiada: Atributos e Habilidades citados pelos poderes 9–7; explicação de Espiritualidade e Integridade (79, 81, 106).
+- `build/t_v134.py`, `build/t_v135.py`.
+
 ## bm-v99 (2026-12-06)
 
 - Busca global: Artefatos (`r` em `busca.json`, `build/make_search.py`) e as fichas da pessoa (23).

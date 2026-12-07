@@ -12,14 +12,14 @@ const S=()=>PT()?{
  q:'Buscar por nome ou efeito (fogo, veneno, sono, adivinhação…)',grade:'Grau',all:'Todos',nog:'Sem Grau registrado',kind:'Tipo',art:'Artefatos Selados',item:'Itens místicos',work:'Obra',path:'Caminho',anyp:'Qualquer Caminho',
  n:(a,b)=>`${a} de ${b}`,more:'Mostrar mais',none:'Nada com esses filtros.',G:'Grau',origin:'Origem',mode:'Modo de origem',guard:'Guardião',tier:'Patamar de uso',
  main:'Efeito Principal',flaw:'Defeito',prot:'Protocolo de Selagem',rules:'Regras de uso',hooks:'Ganchos de aventura',src:'Fonte',notes:'Notas',
- add:'Adicionar a uma ficha',pick:'Escolha a ficha',added:n=>`Adicionado ao inventário de ${n}.`,noSheets:'Você ainda não tem fichas.',print:'Imprimir cartão',err:'Não deu para carregar o catálogo.',vol:'Volume III',flawShort:'Defeito'}
+ add:'Adicionar a uma ficha',pick:'Escolha a ficha',added:n=>`Adicionado à ficha de ${n}.`,noSheets:'Você ainda não tem fichas.',print:'Imprimir cartão',err:'Não deu para carregar o catálogo.',vol:'Volume III',flawShort:'Defeito'}
 :{intro:'Sealed Artifacts and mystical items from Lord of the Mysteries and Circle of Inevitability, from Volume III. Spoilers ahead: each sheet tells where the artifact came from and who ended up with it.',
  rel:'Reliability',relC:'Confirmed canon',relA:n=>`${n} [Adaptation] passage${n>1?'s':''}: mechanics made for the game`,relI:n=>`${n} point${n>1?'s':''} the sources do not confirm`,
  relH:'How to read it: unmarked text is canon or a Rulebook rule; [Adaptation] is mechanics made for the game; [Insufficient information] is what the sources do not confirm.',
  q:'Search by name or effect (fire, poison, sleep, divination…)',grade:'Grade',all:'All',nog:'No Grade recorded',kind:'Type',art:'Sealed Artifacts',item:'Mystical items',work:'Work',path:'Pathway',anyp:'Any Pathway',
  n:(a,b)=>`${a} of ${b}`,more:'Show more',none:'Nothing with these filters.',G:'Grade',origin:'Origin',mode:'Origin mode',guard:'Guardian',tier:'Usage tier',
  main:'Main Effect',flaw:'Flaw',prot:'Sealing Protocol',rules:'Rules of use',hooks:'Adventure hooks',src:'Source',notes:'Notes',
- add:'Add to a sheet',pick:'Choose the sheet',added:n=>`Added to ${n}’s inventory.`,noSheets:'You have no sheets yet.',print:'Print card',err:'Could not load the catalog.',vol:'Volume III',flawShort:'Flaw'};
+ add:'Add to a sheet',pick:'Choose the sheet',added:n=>`Added to ${n}’s sheet.`,noSheets:'You have no sheets yet.',print:'Print card',err:'Could not load the catalog.',vol:'Volume III',flawShort:'Flaw'};
 let D=null,DL='';
 const fold=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function relH(a,s){return `<span class="artrel ${a.ri?'i':a.ra?'a':'c'}" title="${esc(s.relH)}">${esc(s.rel)}: ${esc(!a.ra&&!a.ri?s.relC:[a.ra?s.relA(a.ra):'',a.ri?s.relI(a.ri):''].filter(Boolean).join(' · '))}</span>`}
@@ -59,7 +59,10 @@ export async function view(box,arg){const s=S();
  async function addTo(k,id,sel){if(!id)return;const a=D.find(x=>x.k===k);if(!a)return;
   try{const rec=await store.getSheet(id);if(!rec)throw new Error('no sheet');const d=rec.data||{};d.inv=Array.isArray(d.inv)?d.inv:[];
    const fl=String(a.f||'').split(/(?<=\.)\s/)[0].slice(0,160);
-   d.inv.push({n:(a.id?a.id+' ':'')+a.n,q:1,s:1,o:`${s.vol}${a.g!=null?' · '+s.G+' '+a.g:''}${fl?' · '+s.flawShort+': '+fl:''}`});
+   // Artefato Selado vai para o cartão de Artefatos da ficha (Grau, Sequência dos efeitos, Efeito, Defeito, Protocolo); item místico vai ao inventário sem ocupar espaço (item 174).
+   if(a.t==='art'){d.art=Array.isArray(d.art)?d.art:[];const m=String(a.ti||'').match(/(\d)\s*(?:to|a|e|and)\s*\d/)||String(a.ti||'').match(/(?:Sequences?|Sequências?)\s*(\d)/);
+    d.art.push({n:(a.id?a.id+' ':'')+a.n,g:a.g!=null?a.g:3,q:m?+m[1]:9,e:String(a.m||'').slice(0,1200),f:String(a.f||'').slice(0,800),p:String(a.pr||'').slice(0,800)})}
+   else d.inv.push({n:(a.id?a.id+' ':'')+a.n,q:1,s:0,o:`${s.vol}${a.g!=null?' · '+s.G+' '+a.g:''}${fl?' · '+s.flawShort+': '+fl:''}`});
    await store.saveSheet(id,{name:rec.name,path:rec.path,seq:rec.seq,seqName:rec.seqName,tier:rec.tier},d,{rev:rec.rev});toast(s.added(rec.name||t().sheets.unnamed));sel.closest('.aadd').innerHTML=''}catch(x){console.warn(x);toast(t().sheet.err)}}
  if(want!=null){const i=D.findIndex(a=>a.k===want);if(i>=shown)shown=i+1}
  draw();if(want!=null){const c=document.getElementById('art-'+want);if(c)c.scrollIntoView({block:'start'})}}

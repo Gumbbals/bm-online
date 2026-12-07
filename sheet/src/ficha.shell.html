@@ -123,6 +123,20 @@ const INT={Mystic:[8,8,10,10,10,15,15,15,15,20],Mixed:[8,9,10,11,12,15,16,17,18,
 //@include data/ABL.js
 //@include data/ARCH.js
 //@include data/ADV.js
+// Volume IV, Cap. 3 [Adaptação]: Vantagem Dádiva Não Padrão (2 pontos por Sequência, contando da 9; Tabela 3.3) e trilha de Semelhança de 0 a 10 (Tabela 3.2).
+// Só aparece na lista de Vantagens com “Conteúdo avançado” ligado no site (bm-adv) ou se a ficha já tiver a Dádiva.
+const NSB='Non-Standard Boon';
+ADV.push({k:'adv',cat:'sup',min:2,max:20,en:NSB,d:'Volume IV. You start as the Recipient of an Outer Deity: every 2 points are worth one Sequence of a non-standard pathway, counting from Sequence 9. No characteristic and no potion, and the Bestower can take it back.'});
+const NSP=[['Eternal Aeon','Circle of Inevitability'],['Chaos Primogenitor','Mother Goddess of Depravity'],['Patriarch','Mother Tree of Desire'],['Chaos Mist','Uncertain Mist'],['Tail-Devourer','Primordial Hunger'],['Condenser','Supernova Dominator'],['Everlasting','Inextinguishable Ravings'],['Second Law','Monarch of Decay'],['Sublunary Eye','High-Dimensional Overseer'],['Eternal Edict','Goddess of Fate']];
+const NSBC=['Free','Free','Free','Free','The Narrator approves','The Narrator approves; outside the three easy-bestowing Deities, the history includes a complex ritual','The Narrator approves; outside the three easy-bestowing Deities, the history includes a complex ritual','Only in an Angel campaign','Only in an Angel campaign or outside the barrier','Only outside the barrier; on Earth it is a canonical gap'];
+const RESE=[[3,'Your personality changes in one trait the Narrator chooses, tied to the Outer Deity: greed, hunger, indifference, fatalism.'],[6,'A physical mark appears and does not go away: eyes, skin, voice or temperature. It costs 1 point of Appearance outside the cult’s circle.'],[8,'You drop one rung on the Loss of Control Ladder and begin to hear the Bestower as your own thoughts.'],[10,'The body cannot take it: monster, puppet or another person. Equivalent to rung 4, Absolute Loss of Control.']];
+const advOn=()=>{try{return localStorage.getItem('bm-adv')==='1'}catch(e){return false}};
+const bnA=()=>(S.adv||[]).find(x=>x.id===NSB);
+const bnSeq=()=>{const a=bnA(),c=a?+a.c:NaN;return c>=2&&c<=20&&c%2===0?10-c/2:null};
+function bnUp(n,why){const o=S.bnr||0;S.bnr=Math.max(0,Math.min(10,o+n));if(n<=0)return;
+ if(o<8&&S.bnr>=8&&S.bnr<10&&(S.rung||0)<4){S.rung=Math.min(4,(S.rung||0)+1);S.log.unshift(`Resemblance ${S.bnr} (${why}): one rung down the Loss of Control Ladder (Volume IV, Table 3.2).`)}
+ else if(S.bnr>=10&&o<10){S.rung=4;S.log.unshift(`Resemblance 10 (${why}): Absolute Loss of Control (Volume IV, Table 3.2).`)}
+ else S.log.unshift(`Resemblance ${S.bnr}: ${why} (Volume IV, Ch. 3).`)}
 const COND=[[5,'Unharmed',0,''],[4,'Bruised',1,''],[3,'Wounded',2,''],[2,'Badly Wounded',3,'No running or jumping.'],[1,'Crippled',5,'A single action per turn.'],[0,'Incapacitated',0,'']];
 const KEY='bm-sheet-v1';const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -244,6 +258,7 @@ function D(){
  if((S.perm||[]).length){const ST=pmStart();if(seq===null||seq>ST)warns.push(`Pathway switches need Sequence ${ST} or lower: remove them or buy Sequence Points.`);
   else{const ea=S.perm.find(x=>x.at>ST);if(ea)warns.push(`A pathway switch is set at Sequence ${ea.at}, but this group can only switch from Sequence ${ST}.`);if(S.perm.some(x=>x.at<seq))warns.push(`A pathway switch is set at a Sequence above the current one (Sequence ${seq}).`);if(S.perm.length+1>pmMax(seq))warns.push(`Too many pathways for Sequence ${seq}: up to ${pmMax(seq)}.`)}}
  if(S.gift&&!S.giftA)warns.push('Choose the attribute for Supernatural Gift.');
+ {const a=bnA(),q=bnSeq();if(a){if(q===null)warns.push('Non-Standard Boon · use an even number of points from 2 to 20 (Volume IV, Ch. 3)');else{if(q<=7&&S.det<10-q)warns.push(`Non-Standard Boon · from Sequence 7 on, maximum Determination must be at least ${10-q} (Volume IV, Ch. 3)`);if(!NSP.some(x=>x[0]===S.bnp))warns.push('Non-Standard Boon · choose the pathway of the Boon');if((S.bnr||0)<10-q)warns.push(`Non-Standard Boon · Resemblance starts at ${10-q} for Sequence ${q} (Volume IV, Table 3.3)`)}}}
  ['adv','dis'].forEach(k=>S[k].forEach(x=>{const it=x.id&&ADV.find(a=>a.en===x.id);if(it&&(+x.c<it.min||+x.c>it.max||isNaN(+x.c)))warns.push(`Out of range · ${it.en} · ${it.min===it.max?it.min+(it.min===1?' point':' points'):it.min+'–'+it.max+' points'}`)}));
  return {T,pts,seq,pw,prof,pri,sec,sig:[s1,s2],sigRed,ceil,inc,efx,efxAll,efxOn,fin,integ,spiM,ag,bg,bgTot,bgCost,spent,disR,left,free,cond,warns,
    name:seq===null?'Ordinary human':S.goo&&seq===0?'Great Old One':SEQ[S.path][seq]};
@@ -281,8 +296,11 @@ function build(d){
  const rng=it=>it.min===it.max?String(it.min):it.min+'–'+it.max;
  const advRow=(k,x,i)=>{const it=x.id?ADV.find(a=>a.en===x.id):null;const bad=it&&(isNaN(+x.c)||+x.c<it.min||+x.c>it.max);const gi=Math.max(0,+x.g||0);
   return `<div class="advrow"><div class="row">${it?`<span class="n an"><b>${esc(it.en)}</b></span>`:`<input type="text" data-li="${k}:${i}:n" value="${esc(x.n)}" placeholder="Custom name" aria-label="Name">`}${it&&it.gr?`<select data-gr="${k}:${i}" style="max-width:190px">${it.gr.map((g,j)=>`<option value="${j}" ${gi===j?'selected':''}>${esc(g.en||rng(g))}</option>`).join('')}</select>`:''}<input type="text" inputmode="numeric" data-li="${k}:${i}:c" value="${esc(x.c)}" style="width:56px${bad?';border-color:var(--bad)':''}" aria-label="Points"><button data-del="${k}:${i}" aria-label="Remove">×</button></div>
-   ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
- const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c).map(a=>`<option value="${esc(a.en)}" title="${esc(a.d)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
+   ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}${it.en===NSB?nsbRow(x):''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
+ const nsbRow=x=>{const q=bnSeq();return `<div class="nsb"><div class="sm">${q!==null?`${x.c} points = Sequence ${q} · starting Resemblance ${10-q} · ${NSBC[9-q]}`:'Use an even number from 2 to 20: 2 points per Sequence.'}</div>
+  <label class="sm" for="bnp">Pathway of the Boon</label><select id="bnp" data-rs2="bnp"><option value="">Choose…</option>${NSP.map(p=>`<option value="${esc(p[0])}" ${S.bnp===p[0]?'selected':''}>${esc(p[0])} Pathway · ${esc(p[1])}</option>`).join('')}</select>
+  ${q!==null&&(S.bnr||0)<10-q?`<button type="button" class="u-mt4" data-act="bnstart">Set Resemblance to ${10-q}</button>`:''}</div>`};
+ const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c&&(a.en!==NSB||advOn()||bnA())).map(a=>`<option value="${esc(a.en)}" title="${esc(a.d)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
  return `
  <div class="card"><h2>Table and concept</h2>
   <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
@@ -425,7 +443,7 @@ function play(d){
  const filled=S.dmg.filter(Boolean),allB=filled.length&&filled.every(x=>x==='B'),nB=filled.filter(x=>x==='B').length,nL=filled.filter(x=>x==='L').length,anyA=filled.includes('A');
  const pen0=Math.max(0,d.cond[2]-(allB&&d.cond[2]?1:0)),pen=woundPen(d),spiCur=S.spi??d.spiM;
  const brink=d.free<=0?(anyA?'Aggravated damage: the character drops with no roll.':`On the Brink: roll Stamina + Survival to stay conscious, difficulty ${nL>nB?8:6} (+1 if Survival is 0, +1 for each repeat this scene). Success: conscious at Crippled's −5. Failure: Incapacitated; Catastrophic Failure also turns a Lethal box (or a Bashing one) Aggravated. Coming to: only Bashing, at the end of the scene; otherwise when healing frees 1 box.`):'';
- return `${qrCard(d)}
+ return `${bnA()?`<div class="bnbg" role="note"><b>Boon Recipient</b> · ${S.bnp?esc(S.bnp)+' Pathway · ':''}Resemblance ${S.bnr||0}/10</div>`:''}${qrCard(d)}
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
   <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button>${d.seq!==null?`<button data-act="svis" class="svis${S.svis?' on':''}" aria-pressed="${S.svis?'true':'false'}">Spirit Vision${S.svis?' · active':''}</button>`:''}</div></div>
   <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
@@ -623,7 +641,9 @@ function roll(pool,diff,target,auto,label,form,my){
  $('#out').innerHTML=`<div class="dice">${dice.map((x,i)=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}${i>=dice.length-myk?' my':''}"${i>=dice.length-myk?' title="Mythic die"':''}>${x}</span>`).join('')}</div>${myk?`<div class="sm myl">${myk} Mythic ${myk===1?'die':'dice'} from the Form</div>`:''}
   <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
- S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);save();
+ S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);
+ if(g==='Catastrophic Failure'&&/^(🔒 )?Sequence roll/.test(label)&&bnA()&&(S.bnr||0)<10){bnUp(1,'Catastrophic Failure on a Sequence roll');$('#out').insertAdjacentHTML('beforeend',`<p class="sm bnup">Resemblance +1, now ${S.bnr}: Catastrophic Failure on a Sequence roll (Volume IV, Ch. 3).</p>`)}
+ save();
  const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');
 }
 // Opposed and extended rolls: the sheet only keeps the count; the Narrator rules on ties and on what a Catastrophic Failure does to an extended roll.
@@ -722,8 +742,15 @@ function mind(d,m){
   <p class="sm">Roll when a structural trigger hits: losing a mental contest by 5+, skipping a ritual, drinking too early. ${m.autoFail?'A Demigod whose effective Determination is below their Sequence Points fails with no roll.':''}${m.bi===5?' <b>Collapse:</b> drop one rung each scene.':''}</p>
   ${(S.rgl||[]).length?`<details class="trl"><summary class="sm">Why the character went down</summary>${S.rgl.slice(0,8).map(x=>`<div class="sm">${esc(new Date(x.at).toLocaleDateString(_lc()))} · ${esc((RUNGS[x.r]||[''])[0])} · <span>${esc(x.w)}</span></div>`).join('')}</details>`:''}
   <div class="u-row"><button class="pri" data-act="loc">Roll against Loss of Control</button>${S.rung>0&&S.rung<4?'<button data-act="climb">Try to climb back</button>':''}${m.bi===5&&S.rung<4?'<button data-act="collapse">Collapse: drop a rung</button>':''}</div>
-  <div id="lout"></div></div>`;
+  <div id="lout"></div></div>${resem()}`;
 }
+function resem(){const a=bnA();if(!a&&!(S.bnr>0))return '';const r=S.bnr||0,P=NSP.find(x=>x[0]===S.bnp);
+ return `<div class="card rsm"><h2>Resemblance · ${r}/10</h2>
+  <p class="sm">${P?`Bestower: ${esc(P[1])} · ${esc(P[0])} Pathway`:'Choose the pathway of the Boon among the Advantages on the Build tab.'}</p>
+  <div class="row"><span class="n">Resemblance</span>${step('bnr',r)}</div>
+  <div class="rsb" role="img" aria-label="Resemblance ${r} of 10">${Array.from({length:10},(_,i)=>`<span class="${i<r?'on':''}${[3,6,8,10].includes(i+1)?' mk':''}"></span>`).join('')}</div>
+  <ul class="rsl">${RESE.map(([n,t])=>`<li class="${r>=n?'on':''}"><b>${n}</b> <span>${t}</span></li>`).join('')}</ul>
+  <p class="sm">Volume IV, Ch. 3 [Adaptation]. It rises 1 for each Sequence received by Boon, 1 for each Boon from a second Bestower, 1 for each Catastrophic Failure on a Sequence roll (the sheet counts this one) and with some powers. Nothing makes it fall. Reaching 8 drops you one rung; reaching 10 is Absolute Loss of Control.</p></div>`}
 function conds(d,m){const c=S.cnd||{};const on=[...PHYS,...MENT].filter(x=>c[x[0]]);
  const box=x=>`<label class="u-chk"><input type="checkbox" data-cnd="${x[0]}" ${c[x[0]]?'checked':''} class="u-mt4"><span><b>${x[0]}</b> <span class="sm">${x[1]}</span></span></label>`;
  return `<div class="card"><h2>Conditions${on.length?' · '+on.length+' active':''}</h2>
@@ -789,7 +816,7 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
    <div class="f2"><div><label>Grade</label><select data-iv="art:${i}:g">${[3,2,1,0].map(g=>`<option ${+x.g===g?'selected':''}>${g}</option>`).join('')}</select></div>
    <div><label>Effects' Sequence</label><select data-iv="art:${i}:q">${[9,8,7,6,5,4,3,2,1,0].map(g=>`<option ${+x.q===g?'selected':''}>${g}</option>`).join('')}</select></div></div>
    <label>Effect</label><textarea class="u-mh50" data-iv="art:${i}:e">${esc(x.e||'')}</textarea>
-   <label>Flaw</label><textarea data-iv="art:${i}:f" class="u-h44">${esc(x.f||'')}</textarea>
+   <label class="artfl">Flaw</label><textarea data-iv="art:${i}:f" class="u-h44 artfl">${esc(x.f||'')}</textarea>
    <label>Sealing Protocol</label><textarea data-iv="art:${i}:p" class="u-h44">${esc(x.p||'')}</textarea>
    <p class="${above?'warn':'sm'}">${above?'Above your tier.':'At or below your tier: no roll, only the Protocol.'}${+x.x?` Failed contamination ${x.x}×${+x.x>=3?': the characteristic inside has a voice.':'.'}`:''}</p>
    <div class="u-flex">${above?`<button class="pri" data-art="${i}">Use it</button>`:''}<button data-del="art:${i}">Remove</button></div><div id="aout${i}"></div></div>`}).join('')}</div>
@@ -1183,6 +1210,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(k==='pst:bl'){S.pst=S.pst||{};S.pst.bl=Math.max(0,Math.min(4,(S.pst.bl||0)+d))}
   else if(k.startsWith('dv:')){S.dv=S.dv||{};const f=k.slice(3);S.dv[f]=Math.max(0,Math.min(3,(+S.dv[f]||0)+d))}
   else if(k.startsWith('rt:')){S.rt=S.rt||{};const f=k.slice(3);S.rt[f]=Math.max(0,Math.min(f==='help'?30:6,(+S.rt[f]||0)+d))}
+  else if(k==='bnr'){if(d>0)bnUp(1,'raised by hand');else S.bnr=Math.max(0,(S.bnr||0)-1)}
   else if(k==='sus'){S.sus=Math.max(0,Math.min(7,(S.sus||0)+d))}
   else if(k==='rnd'){S.rnd=Math.max(0,Math.min(99,(S.rnd||0)+d))}
   else if(k.startsWith('ef:')){const f=k.slice(3),cap={sp:3,bd:5,rd:3,as:10}[f];S.ef=S.ef||{};S.ef[f]=Math.max(0,Math.min(cap,(+S.ef[f]||0)+d))}
@@ -1428,6 +1456,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(cv[2]){const c=d10s(1)[0],miss=c<=cv[2];const h=`<p class="${miss?'warn':'sm'} cvck">${cv[0].replace(/ \(.*$/,'')}: d10 = ${c}. ${miss?'The attack fails automatically.':'The concealment did not stop it.'}</p>`;$('#out').insertAdjacentHTML('beforeend',h);const qo=document.getElementById('qout');if(qo)qo.insertAdjacentHTML('beforeend',h);S.log[0]+=` · ${cv[0].replace(/ \(.*$/,'')} d10 ${c}${miss?' → fails':''}`;save();const lg=document.querySelector('.log');if(lg&&lg.firstElementChild)lg.firstElementChild.textContent=S.log[0]}
   if(aim){const k=document.querySelector('[data-ck="_aim"]');if(k)k.checked=false}
   if(auto){const h=$('#out').innerHTML;render();const o2=$('#out');if(o2)o2.innerHTML=h}}
+ if(act==='bnstart'){const q=bnSeq();if(q!==null&&(S.bnr||0)<10-q){S.bnr=10-q;S.log.unshift(`Resemblance ${S.bnr}: starting value of a Boon of Sequence ${q} (Volume IV, Table 3.3).${S.bnr>=8?' The effects of Table 3.2 are already in force: check your rung on the Loss of Control Ladder.':''}`)}render();return}
  if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
   let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
   const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,(+S._sqd||6)-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`,'',mo.my)}
