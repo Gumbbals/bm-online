@@ -253,6 +253,8 @@ put('Feito (bm-v112)',[910],'Leitura do compêndio (Livro de Regras, Volume IV) 
 put('Feito (bm-v113)',[184,178],'Diário da ficha: formatação mínima (**negrito**, *itálico*, lista com “- ”) e @menções a Pessoas e itens do inventário numa prévia logo abaixo do texto, que segue guardado puro; clicar a menção leva à pessoa ou ao item (t_v140.py).')
 put('Feito (bm-v114)',[298,336],'Aba Jogo: efeitos com duração em rodadas ao lado do contador de rodadas; cada rodada que passa desconta sozinha, e o efeito que acaba sai da lista com aviso e registro (t_v140.py).')
 put('Feito (bm-v114)',[331],'Interruptor geral “Automação de regras” na aba Jogo, por ficha: cálculos e efeitos, só cálculos (modificadores nas rolagens) ou nenhuma; sem efeitos, a Semelhança não mexe na Escada e as conjunções não são bloqueadas, com aviso no registro (t_v140.py).')
+put('Feito (bm-v115)',[353],'Selos de bônus e de Defeito ao lado de Atributos e Habilidades: clicar leva o +Nd ou o −Nd para “Dados de bônus” do rolador quando a situação do texto vale, com aviso para leitor de tela (t_v140.py).')
+put('Feito (bm-v115)',[170],'Inventário com um ícone simples por tipo de item (arma, recipiente, místico, comum), traço único em SVG, sem imagens (t_v140.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -269,6 +271,7 @@ JF={
  745:'O site mostra aos outros só o nome de exibição (conta, campanha, perfil público); o e-mail nunca aparece para outros jogadores.',
  755:'Perfil público desligado por padrão: só aparece com o link depois que a pessoa liga (soc.profilePanel, “Perfil público”).',
  357:'Cada automação da ficha escreve no registro o que fez e de qual capítulo veio a regra (descanso, olhar, Semelhança, conjunção, ajuste manual, distúrbios, poções).',
+ 351:'Arma equipada soma o modificador no ataque rápido; traje e escudo somam armadura e defesa e cobram a Força mínima (t_v75.py, t_v77.py).',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',

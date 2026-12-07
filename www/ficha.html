@@ -353,6 +353,7 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 .jrpv{border-left:2px solid var(--line);padding:4px 10px;margin:6px 0 0;color:var(--ink)}.jrpv p{margin:2px 0}.jrpv ul{margin:2px 0;padding-left:18px}
 .jrm{display:inline;min-height:0;padding:0 2px;border:0;background:none;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
 .efxt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.efxt .efx1 button{min-height:0;padding:0 4px;border:0;background:none}.efxt input#efn{max-width:180px}
+.iic{display:inline-grid;place-items:center;color:var(--gold);flex:none;width:22px}.iic .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -485,7 +486,7 @@ function bonusTip(b){let s=b.sent;try{const pt0=localStorage.getItem('bm-sheet-l
   if(h&&(b.adv?h[0].replace(/\D/g,'')===String(b.n):h[0]===`+${b.n}d`)){const st=pt.lastIndexOf('. ',h.index)+1,en=pt.indexOf('.',h.index);s=pt.slice(st,en<0?pt.length:en+1).trim()}else s=''}}}catch(e){}
  return s}
 const bonusH=(BN,x)=>{const L=BN[x];if(!L||!L.length)return '';const sh=L.slice(0,3);
- return `<span class="bons">${sh.map((b,i)=>{const tip=bonusTip(b);const sg=b.neg?'−':'+',wh=b.adv?b.adv:`Sequence ${b.q}`;return `<button type="button" class="bonb${b.neg?' neg':''}" data-bon="${esc(x)}:${i}" aria-label="${sg}${b.n}d: ${esc(b.src)}, ${wh}. ${esc(tip)}"><span aria-hidden="true">${sg}${b.n}d</span><span class="btip" role="tooltip"><span><b>${esc(b.src)}</b> · ${wh}</span>${tip?`<span class="bts" data-noi18n>${esc(tip)}</span>`:''}<span class="sm">Only when the situation in the text applies; add it in the roller with “Bonus dice”${b.neg?' as a negative number':''}.</span></span></button>`}).join('')}${L.length>3?`<span class="sm">+${L.length-3}</span>`:''}</span>`};
+ return `<span class="bons">${sh.map((b,i)=>{const tip=bonusTip(b);const sg=b.neg?'−':'+',wh=b.adv?b.adv:`Sequence ${b.q}`;return `<button type="button" class="bonb${b.neg?' neg':''}" data-bon="${esc(x)}:${i}" aria-label="${sg}${b.n}d: ${esc(b.src)}, ${wh}. ${esc(tip)}"><span aria-hidden="true">${sg}${b.n}d</span><span class="btip" role="tooltip"><span><b>${esc(b.src)}</b> · ${wh}</span>${tip?`<span class="bts" data-noi18n>${esc(tip)}</span>`:''}<span class="sm">Only when the situation in the text applies. Click to add it to “Bonus dice” in the roller.</span></span></button>`}).join('')}${L.length>3?`<span class="sm">+${L.length-3}</span>`:''}</span>`};
 function segs(seq){const L=[];let top=9;(S.perm||[]).forEach(x=>{L.push({p:x.from,top,bot:x.dr?x.at+1:x.at});top=x.at});L.push({p:S.path,top,bot:seq});return L}
 const route=()=>[...(S.perm||[]).map(x=>x.from),S.path].map(esc).join(' → ');
 // Permutabilidade: da Sequência 4 em diante; o grupo do Senhor dos Mistérios (Tolo, Porta, Erro) só a partir da Sequência 3.
@@ -1103,6 +1104,10 @@ function drgH(){if(!DRG){drgLoad();return '<p class="sm">…</p>'}const L=S.drg|
  return `<div class="drgl">${L.map((k,i)=>{const r=DRG[k];return r?`<div class="drgr"><div class="row"><b>${esc(r[o])}</b><button data-act="drgdel" data-i="${i}">Cured</button></div><p class="sm">${esc(r[o+1])}</p><p class="sm"><b>Cure:</b> <span>${esc(r[o+2])}</span></p></div>`:''}).join('')}</div>
   <div class="row u-gap8 u-mt6"><select id="drgp" class="u-f1 u-mw0" aria-label="Add a derangement from the book"><option value="">+ Derangement from the book…</option>${DRG.map((r,i)=>L.includes(i)?'':`<option value="${i}">${esc(r[o])}</option>`).join('')}</select><button data-act="drgadd">Add</button></div>
   ${L.length>=3?'<p class="sm">At most three active derangements: a fourth is replaced by 1 permanent point of maximum Determination loss (Ch. 9).</p>':''}`}
+// Item 170: ícone simples por tipo de item (arma, recipiente, místico, comum), traço único, sem imagem.
+const IIC={w:'<path d="M5 19 19 5M15 5h4v4M8 13l3 3M5 16l3 3"/>',c:'<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',m:'<path d="M12 3l2.2 5.4L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.6L12 3Z"/>',o:'<rect x="5" y="7" width="14" height="12" rx="2"/><path d="M9 7V5h6v2"/>'};
+const invIco=x=>{const k=x.w!==undefined&&x.w!==null&&x.w!==''&&WPN[+x.w]?'w':x.cs?'c':/Mystical item|Item místico|Volume III/.test(x.o||'')?'m':'o';const T={w:'Weapon',c:'Container',m:'Mystical',o:'Item'}[k];
+ return `<span class="iic" title="${T}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IIC[k]}</svg><span class="sr">${T}</span></span>`};
 function gazeC(){const g=S.gaze;return `<div class="card gzc"><h2>Gaze of the Outer Deities${g?' · gazed upon':''}</h2>
   <p class="sm">Uttering an honorific name at a high mystical volume, looking at the Cosmos with Spirit Vision or getting a divination answer that should not have been asked draws attention. The Narrator rolls 1d10 in secret: on a 1, something looked back (Rulebook, Ch. 6).</p>
   ${g?`<div class="warn"><p class="u-m0"><b>Something looked back.</b> ${g.at?`<span>${esc(new Date(g.at).toLocaleDateString(_lc()))}</span>`:''}</p><p class="u-m0">1 level of mental damage per day (1 temporary Determination) until you are concealed by the Gray Fog, by a Grade 1 or 0 Sealed Artifact, or by purification of Sequence 4 or higher.</p></div>
@@ -1174,7 +1179,7 @@ function gear(d){const m=M(d),inv=S.inv||[],art=S.art||[],bt=tierOf(d.seq);
   <p class="sm">Base load is Strength + Stamina (${d.fin('Strength')+d.fin('Stamina')}). Containers add slots. Coins, rings and keys take 0 slots; pistols, daggers and potion vials 1; longswords and rifles 2.</p>
   <p class="${m.ov?'warn':'sm'}">${ovl}</p>
   ${inv.length>12?`<input type="search" id="invq" placeholder="Search the inventory" aria-label="Search the inventory" value="${esc(INVQ)}" class="u-mt8">`:''}
-  ${inv.map((x,i)=>{const lack=x.cs&&!x.st&&str<+x.ms;return `<div class="row invr" data-ii="${i}" style="flex-wrap:wrap"><input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
+  ${inv.map((x,i)=>{const lack=x.cs&&!x.st&&str<+x.ms;return `<div class="row invr" data-ii="${i}" style="flex-wrap:wrap">${invIco(x)}<input type="text" data-iv="inv:${i}:n" value="${esc(x.n)}" placeholder="Item" aria-label="Item" style="flex:1 1 140px">
    <label class="sm u-m0">×<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:q" value="${esc(x.q??1)}" aria-label="How many"></label>
    <label class="sm u-m0">slots<input class="u-sq44" type="text" inputmode="numeric" data-iv="inv:${i}:s" value="${esc(x.s??1)}" aria-label="Slots"></label>
    ${x.cs?`<span class="tag">+${x.cs} slots</span>`:''}<select data-iv="inv:${i}:st" aria-label="Where it is" class="u-wauto"><option value="" ${x.st?'':'selected'}>Carried</option><option value="1" ${x.st?'selected':''}>Stored elsewhere</option></select>${x.w!==undefined&&x.w!==null&&x.w!==''&&WPN[+x.w]?`<button data-equip="${i}" aria-pressed="${+S._wi===i?'true':'false'}">${+S._wi===i?'Equipped':'Equip'}</button>`:''}<button data-del="inv:${i}" aria-label="Remove">×</button>
@@ -1585,6 +1590,10 @@ function mystic(d){const D2=S.dv||{},q=+(D2.q||0),meth=D2.m||'cards',red=Math.mi
 // ---------- events ----------
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
  if(ds.logcp!==undefined){const l=S.log[+ds.logcp];if(l)copyText(discLine(l));return}
+ // item 353: clicar no selo leva o bônus (ou a penalidade do Defeito) para “Dados de bônus” do rolador, quando a situação do texto vale
+ if(ds.bon){const i=ds.bon.lastIndexOf(':'),x=ds.bon.slice(0,i),L=bonuses(D())[x]||[],b=L[+ds.bon.slice(i+1)];if(!b)return;const n=b.neg?-b.n:b.n;S._bon=Math.max(-10,Math.min(20,(S._bon||0)+n));save();
+  let live=document.getElementById('bonlive');if(!live){live=document.createElement('p');live.id='bonlive';live.className='sr';live.setAttribute('aria-live','polite');document.body.append(live)}live.textContent=`${n>0?'+':'−'}${Math.abs(n)}d (${b.src}) → Bonus dice ${S._bon}`;
+  const st=document.querySelector('[data-st="bon"]');if(st){const v=st.parentNode.querySelector('b');if(v)v.textContent=S._bon}return}
  if(ds.jm){const [k,i]=ds.jm.split(':');const tg=k==='npc'?document.querySelector(`[data-iv="npc:${i}:n"]`):null;if(tg){tg.scrollIntoView({block:'center'});tg.focus()}else if(k==='inv'){location.hash='#gear';setTimeout(()=>{const x=document.querySelector(`[data-iv="inv:${i}:n"]`);if(x){x.scrollIntoView({block:'center'});x.focus()}},300)}return}
  if(ds.act==='autobuild'){if(spentAny())overlay(`<h2>Replace the current points?</h2><p>The suggested build overwrites the attributes, abilities and backgrounds already filled in. Name, archetype, advantages and Determination stay as they are.</p><div class="u-flex u-mt10"><button class="pri" data-act="autobuild2">Replace</button><button data-act="close">Cancel</button></div>`);else autoBuild();return}
  if(ds.act==='autobuild2'){close();autoBuild();return}

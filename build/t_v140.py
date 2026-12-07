@@ -57,3 +57,24 @@ with sync_playwright() as p:
   pg.select_option('[data-rs2="auto"]','0');pg.wait_for_timeout(200)
   ok('Exhaustion' not in pg.locator('#mods').inner_text(),'“nenhuma”: modificadores não entram sozinhos')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 353: clicar no selo de Defeito/Vantagem leva a penalidade ou o bônus para o rolador
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Low Sequence'}))")
+  pg.goto(B+'ficha.html#build');pg.wait_for_timeout(2500)
+  bb=pg.locator('.bonb').first
+  if bb.count()==0:print('SKIP sem selo')
+  else:
+    neg='neg' in (bb.get_attribute('class') or '');txt=bb.locator('span').first.inner_text();bb.click();pg.wait_for_timeout(200)
+    v=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))._bon");n=int(txt.strip('+−d'))
+    ok(v==(-n if neg else n),'o selo vai para Dados de bônus',(txt,v))
+  ok(not errs,'sem erros',errs[:2]);b.close()
+# item 170: ícones por tipo de item
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Low Sequence',inv:[{n:'Revólver',q:1,s:1,w:1},{n:'Mochila',q:1,s:0,cs:3,ms:1},{n:'Amuleto',q:1,s:0,o:'Mystical item · 3 uses'},{n:'Corda',q:1,s:1}]}))")
+  pg.goto(B+'ficha.html#gear');pg.wait_for_selector('.invr .iic',timeout=15000)
+  ts=[pg.locator('.invr .iic').nth(i).get_attribute('title') for i in range(4)];ok(ts==['Weapon','Container','Mystical','Item'],'um ícone por tipo',ts)
+  ok(not errs,'sem erros',errs[:2]);b.close()
