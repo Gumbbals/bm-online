@@ -269,6 +269,9 @@ put('Feito (bm-v123)',[716,717],'Recrutamento por vagas com os Caminhos que falt
 put('Feito (bm-v123)',[835],'Cada campanha da vitrine pública tem “Relatar abuso”, que abre o relato de problemas do site (t_v143.py).')
 put('Feito (bm-v124)',[526,527],'Compêndio, Gerador de Artefato: “Criar um Artefato Selado” com as regras do Volume III, Cap. 2: origem (fusão natural ou selagem), Grau pela Sequência da Característica, Limpeza da Selagem pela distância até o selador (Limpa, Padrão, Suja, Armadilha; Paragon uma faixa acima) mudando Defeitos e cláusulas e avisando quando o Defeito fica forte demais; nome, Efeito Principal e “Adicionar a uma ficha” (t_v141.py).')
 put('Feito (bm-v125)',[535],'Compêndio, Artefatos: “Risco de usar um Artefato” com a Sequência de quem usa, o patamar dos efeitos e o Protocolo cumprido ou não: sem teste no próprio patamar; acima, teste de contaminação conforme o Grau, gatilho de Estabilidade e Transgressão; Protocolo quebrado em qualquer patamar (Volume III, Cap. 3) (t_v141.py).')
+put('Feito (bm-v126)',[836,837,843,710],'Central de notificações no site (sino no topo, só com conta, sem e-mail): sessão marcada, aviso novo do Mestre, resumo da sessão e entregas do Mestre esperando aceite, uma notificação por evento; a primeira visita não enche de avisos antigos (t_v144.py).')
+put('Feito (bm-v126)',[842,840],'Abrir a campanha marca as notificações dela como lidas; “Silenciar esta campanha” para de avisar, e as silenciadas ficam em Configurar com “Voltar a avisar” (t_v144.py).')
+put('Feito (bm-v126)',[839,844,845],'Configurar, no próprio painel: aviso pelo navegador só se a pessoa marcar (pede permissão nessa hora), nunca entre as horas escolhidas (padrão 23h às 7h), e a lista de campanhas silenciadas (t_v144.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

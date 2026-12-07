@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v126 (2026-12-06)
+
+- Central de notificações das campanhas (`www/js/notif.js`, `bm-ntf` no aparelho) (836, 837, 839, 840, 842, 843, 844, 845).
+- `build/t_v144.py`.
+
 ## bm-v125 (2026-12-06)
 
 - Artefatos: calculadora de risco de uso (`riskH`, `riskGo` em `art.js`) (535).

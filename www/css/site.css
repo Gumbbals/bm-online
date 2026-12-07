@@ -725,3 +725,7 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 .vldr{margin-top:6px;gap:6px;flex-wrap:wrap}.badge.vld{border-color:var(--ok,#5fae6e);color:var(--ok,#5fae6e)}.badge.vld.chg{border-color:#d9b44a;color:#d9b44a}
 .reclist{display:grid;gap:14px;margin-top:14px}.rec h2{margin:0 0 4px}
 .rkc{margin:10px 0}.rkc summary{cursor:pointer;font-weight:600}
+.ntfb{position:relative;background:transparent;border:1px solid var(--line);border-radius:var(--r);width:38px;height:36px;display:grid;place-items:center;color:var(--soft);cursor:pointer}.ntfb.has{color:var(--gold)}
+.ntfb .ntfn{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 3px}.ntfb .ntfn:empty{display:none}
+.ntfp{position:fixed;top:64px;right:max(12px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.35)}.ntfp h2{font-size:18px;margin:0}
+.ntfl{list-style:none;padding:0;margin:8px 0}.ntfl li{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}.ntfl a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);min-width:0}.ntfl a span{color:var(--soft);font-size:var(--bm-fs-sm)}

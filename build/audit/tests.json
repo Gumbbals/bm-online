@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 101,
+  "pass": 50,
   "fail": 0
  },
  "suites": [
@@ -23,22 +23,22 @@
    "s": 3
   },
   {
+   "suite": "campanhas recrutando",
+   "pass": 8,
+   "fail": 0,
+   "s": 7
+  },
+  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
+   "s": 10
+  },
+  {
+   "suite": "notificações",
+   "pass": 8,
+   "fail": 0,
    "s": 9
-  },
-  {
-   "suite": "Artefatos Selados",
-   "pass": 25,
-   "fail": 0,
-   "s": 14
-  },
-  {
-   "suite": "Livro de Regras",
-   "pass": 42,
-   "fail": 0,
-   "s": 18
   }
  ],
  "falhas": []
