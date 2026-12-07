@@ -78,3 +78,19 @@ with sync_playwright() as p:
   pg.goto(B+'ficha.html#gear');pg.wait_for_selector('.invr .iic',timeout=15000)
   ts=[pg.locator('.invr .iic').nth(i).get_attribute('title') for i in range(4)];ok(ts==['Weapon','Container','Mystical','Item'],'um ícone por tipo',ts)
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 160, 162: ingredientes no inventário e “dá para preparar?”
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-lang','en');localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Mundane',rev:{'Fool-9':true}}))")
+  pg.goto(B+'ficha.html#play');pg.wait_for_timeout(2000)
+  if pg.locator('[data-ing]').count()==0:print('SKIP sem fórmula à vista',pg.locator('.ingsum').count())
+  else:
+    t0=pg.locator('.ingsum').inner_text();n=pg.locator('.ingr').count()
+    ok('You have 0 of' in t0,'resumo começa em zero',t0)
+    for _ in range(n):
+      if pg.locator('[data-ing]').count()==0:break
+      pg.locator('[data-ing]').first.click();pg.wait_for_timeout(150)
+    ok('you can prepare the potion' in pg.locator('.ingsum').inner_text(),'com todos no inventário: dá para preparar')
+    inv=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).inv");ok(len(inv)==n and any('main' in x['o'] for x in inv) and any('supplementary' in x['o'] for x in inv),'ingredientes guardados como itens, principal e suplementar',len(inv))
+  ok(not errs,'sem erros',errs[:2]);b.close()

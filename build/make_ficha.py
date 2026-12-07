@@ -61,4 +61,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();'''
 s=s[:t]+stub+s[t+len('})();'):]
 s=s.replace('</head>','<style>.bm-ptwait body{visibility:hidden}</style>\n</head>',1) if '</head>' in s else '<style>.bm-ptwait body{visibility:hidden}</style>\n'+s
+# comentários de linha inteira (“// ...”, com espaço depois das barras) ficam no fonte, não no arquivo publicado
+s=re.sub(r'(?m)^[ \t]*// [^\n]*\n','',s)
 open('../www/ficha.html','w',encoding='utf8').write(s);print('split',n0,'->',len(s))
