@@ -2,7 +2,7 @@ import {$,esc,L,t,core,caminhos,caminhosIdx,caminho,gerador,sym,copy,toast,pathN
 import {loadTr} from './tr.js';
 import {compare,read as markRead,e as et,prof} from './eng.js';
 const bev=(k,o={})=>dispatchEvent(new CustomEvent('bm-ev',{detail:Object.assign({k},o)}));
-import {pathArt} from './x.js';
+import {pathArt,artCredit,ARTKEY} from './x.js';
 
 const TP={9:6,8:6,7:7,6:7,5:8,4:8,3:9,2:9,1:10,0:10},TC={9:6,8:6,7:7,6:8,5:9,4:10,3:10,2:10,1:10,0:10},TS={9:5,8:6,7:6,6:7,5:7,4:8,3:8,2:8,1:8,0:8};
 const TG=n=>5+Math.floor((10-n)/5);
@@ -112,7 +112,7 @@ async function explorer(box,arg,c,a2,a3){const s=t().comp;const slug=v=>String(v
   $('#sq',box).innerHTML=Array.from({length:10},(_,i)=>9-i).map(n=>`<button class="chip" type="button" data-s="${n}" aria-pressed="${n===seq}" title="${esc(s.seq)} ${n}">${n}</button>`).join('');
   box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
   const ne=sq.h.filter(h=>h[0]===1).length;
-  $('#sum',box).innerHTML=`${pathArt(S.P[cur][0],{cls:'pw-art',sizes:'190px',desc:true})}<div style="width:64px;height:64px;color:var(--gold);margin-bottom:8px">${sym(S.P[cur][0])}</div><div class="kick">${esc(pn(p))} · ${esc(s.seq)} ${sq.n}</div><div class="sn">${esc(L==='pt'?sq.pt:sq.en)}</div><div class="muted sm" lang="${L==='pt'?'en':'pt-BR'}">${esc(L==='pt'?'EN: '+sq.en:'PT: '+sq.pt)}</div>
+  $('#sum',box).innerHTML=`<figure class="pwfig">${pathArt(S.P[cur][0],{cls:'pw-art',sizes:'190px',desc:true})}${ARTKEY[S.P[cur][0]]?`<figcaption>${artCredit('pw_'+ARTKEY[S.P[cur][0]])}</figcaption>`:''}</figure><div style="width:64px;height:64px;color:var(--gold);margin-bottom:8px">${sym(S.P[cur][0])}</div><div class="kick">${esc(pn(p))} · ${esc(s.seq)} ${sq.n}</div><div class="sn">${esc(L==='pt'?sq.pt:sq.en)}</div><div class="muted sm" lang="${L==='pt'?'en':'pt-BR'}">${esc(L==='pt'?'EN: '+sq.en:'PT: '+sq.pt)}</div>
    <dl><div><dt>${esc(s.esp)}</dt><dd>${sq.esp}</dd></div><div><dt>${esc(s.int)}</dt><dd>${sq.int}</dd></div><div><dt>${esc(s.prim)} · ${esc(s.teto)}</dt><dd>${esc(L==='pt'?p.prim:p.prim_en)} ${tp}</dd></div><div><dt>${esc(s.sec)} · ${esc(s.teto)}</dt><dd>${esc(L==='pt'?p.sec:p.sec_en)} ${ts}</dd></div>
    <div><dt>${esc(s.oth)}</dt><dd>${esc(s.teto)} ${tg}</dd></div><div><dt>${esc(s.perfil)}</dt><dd>${esc(L==='pt'?p.perfil:p.perfil_en)}</dd></div>${acTxt(sq)?`<div class="full"><dt>${esc(s.acl)}</dt><dd>${esc(acTxt(sq))}</dd></div>`:''}<div class="full"><dt>${esc(s.hab)}</dt><dd>${ne} ${esc(s.enh.toLowerCase())} · ${sq.h.length-ne} ${esc(s.nw.toLowerCase())}</dd></div></dl><p class="sub sm" style="margin-top:10px">${esc(s.note)}</p>`;
   // item 497: data da última revisão do texto deste Caminho (gerada no build quando o conteúdo muda)

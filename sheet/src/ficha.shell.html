@@ -570,6 +570,9 @@ function adv(d){
 // Item 212: símbolo do Caminho como marca d'água leve no fundo (data/sym.json, o mesmo do site), desligável; nunca na impressão.
 let _SYM=null,_symP=null;const wmOn=()=>{try{return localStorage.getItem('bm-wm')!=='0'}catch(e){return true}};
 // Item 449: rolagem de habilidade (rolagem de Sequência) leva o símbolo do Caminho ao lado do resultado
+// Item 320: símbolo do Caminho ao lado de cada habilidade quando o personagem tem mais de um Caminho
+function pSym(p){if(_SYM){const v=_SYM[p];return v?`<span class="rsym" title="${esc(p)} Pathway" aria-hidden="true"><svg viewBox="${v[0]}">${v[1]}</svg></span>`:''}
+ if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});if(!pSym.w){pSym.w=1;_symP.then(()=>render())}return ''}
 function rSym(){const h=()=>{const v=_SYM&&_SYM[S.path];return v?`<span class="rsym" aria-hidden="true"><svg viewBox="${v[0]}">${v[1]}</svg></span>`:''};if(_SYM)return h();
  if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{const r=document.querySelector('#out .rbig');if(r&&!r.querySelector('.rsym'))r.insertAdjacentHTML('afterbegin',h())});return ''}
 function wmark(){let w=document.getElementById('wmk');if(!wmOn()){if(w)w.remove();return}
@@ -902,10 +905,10 @@ function ablTx(t){const pt=_lc()==='pt-BR',ab=absum()?' tabindex="0"':'';let x=t
  return `<div class="u-fs15 abtx"${ab}${pt?' data-noi18n':''}>${esc(main)}</div>${notes.length?`<p class="sm adpn" data-noi18n><span class="tag adpb">${pt?'Adaptação':'Adaptation'}</span>${esc(notes.filter(Boolean).join(' '))}</p>`:''}`}
 function abilList(d){if(d.seq===null)return '<p class="sm">No potion yet: no Beyonder abilities.</p>';
  const tag={N:'New',E:'Enhanced'},multi=(S.perm||[]).length>0;let h='';
- segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||{});if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${esc(g.p)} Pathway</h3>`;
+ segs(d.seq).forEach((g,gi,all)=>{const A=(ABL[g.p]||{});if(multi)h+=`<h3 style="margin-top:${gi?14:0}px">${pSym(g.p)}${esc(g.p)} Pathway</h3>`;
  for(let q=g.top;q>=g.bot;q--){const L=A[q]||[],last=gi===all.length-1&&q===d.seq;
   h+=`<details class="u-sep" ${last?'open':''}><summary class="u-ptr"><b class="cz u-fs15">Sequence ${q} · ${esc(SEQ[g.p][q])}</b> <span class="sm">${L.length} abilities</span></summary>
-  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10"><b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}${ablTx(a[3])}</div>`).join(''):''}).join('')}</details>`}});
+  ${['N','E'].map(k=>{const G=L.filter(a=>a[0]===k);return G.length?`<h${multi?4:3} class="abgrp">${k==='N'?'New abilities':'Enhancements'}</h${multi?4:3}>`+G.map(a=>`<div class="u-my8-10">${multi?pSym(g.p):''}<b>${esc(a[1])}</b><span class="oname" data-noi18n lang="en"> (${esc(a[1])})</span> <span class="tag">${tag[a[0]]}</span>${a[2]?`<div class="sm">${esc(a[2])}</div>`:''}${ablTx(a[3])}</div>`).join(''):''}).join('')}</details>`}});
  // Prévia do que libera nas próximas Sequências do Caminho atual (itens 374 e 375): só os nomes, sem o texto inteiro.
  {const A=ABL[S.path]||{},nx=[];for(let q=d.seq-1;q>=Math.max(0,d.seq-2);q--)if((A[q]||[]).length)nx.push(q);
   if(nx.length)h+=`<details class="u-sep nxpv"><summary class="u-ptr"><b class="u-fs15">Coming next on this Pathway</b> <span class="sm">preview</span></summary>${nx.map(q=>`<p><b class="cz">Sequence ${q} · ${esc(SEQ[S.path][q])}</b></p><ul class="sm nxl">${(A[q]||[]).map(a=>`<li><span>${esc(a[1])}</span> <span class="tag">${tag[a[0]]}</span></li>`).join('')}</ul>`).join('')}<p class="sm">Unlocked when you drink each potion. The full texts appear here once you reach that Sequence.</p></details>`}

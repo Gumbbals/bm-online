@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v138 (2026-12-07)
+
+- Crédito sob a arte do Caminho e das ilustrações de estado vazio (`artCredit`) (484, 928); símbolo do Caminho em cada habilidade de quem tem mais de um (`pSym`) (320).
+
 ## bm-v137 (2026-12-07)
 
 - Acessibilidade: descrição curta das 34 artes (`artAlt`, opção `desc` em `pathArt` e `sceneArt`) (821).
