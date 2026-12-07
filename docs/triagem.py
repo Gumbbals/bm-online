@@ -239,6 +239,9 @@ put('Feito (bm-v105)',[818,926,939],'Entrar e criar conta: o erro aparece embaix
 put('Feito (bm-v105)',[938],'Âncoras internas (#id, não rotas) rolam até o alvo, suave só sem “reduzir movimento”, levam o foco e não mudam a rota (t_v138.py).')
 put('Feito (bm-v106)',[607],'Campanha: “Copiar como modelo” (só o Mestre) cria uma campanha nova com descrição, wiki, Linhas e Véus, regras da casa, link do Discord, música e os documentos do Mestre (notas, ameaças, plano), sem jogadores, sessões nem rolagens (t_v138.py).')
 put('Feito (bm-v107)',[618,641],'Rastreador do Mestre: “Do Volume IV…” põe na iniciativa as ameaças prontas da Tabela 17.1 com Integridade, Espiritualidade, parada principal e poderes; as dos Volumes I e II já entravam por “Do Caminho…” (t_v138.py).')
+put('Feito (bm-v108)',[212],'Ficha: símbolo do Caminho como marca d’água leve no fundo, com caixa para desligar (guardada no aparelho), fora da impressão (t_v139.py).')
+put('Feito (bm-v108)',[148],'Retrato da ficha com moldura dourada dupla e o símbolo do Caminho no canto (t_v139.py).')
+put('Feito (bm-v108)',[138],'Campo próprio na aba Jogo para idade, aparência e marcas físicas que mudaram com a Semelhança, os distúrbios ou o Estigma Corporal (t_v139.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

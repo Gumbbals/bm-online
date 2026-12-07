@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v108 (2026-12-06)
+
+- Ficha: marca d’água do Caminho (desligável), retrato com moldura e símbolo, campo de marcas físicas (138, 148, 212).
+- `build/t_v139.py`.
+
 ## bm-v107 (2026-12-06)
 
 - Rastreador: ameaças do Volume IV (Tabela 17.1) com um clique, atrás de Conteúdo avançado (`thr.js`) (618, 641).

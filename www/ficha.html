@@ -344,6 +344,10 @@ header{overflow-x:clip}
 .rsb{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0}.rsb span{height:10px;border:1px solid var(--line,#888);border-radius:2px}.rsb span.on{background:var(--gold)}.rsb span.mk{border-color:var(--bad)}
 .rsl{list-style:none;padding:0;margin:6px 0}.rsl li{padding:4px 0;opacity:.62;font-size:var(--bm-fs-sm,13px)}.rsl li.on{opacity:1}.rsl li b{display:inline-block;min-width:1.6em;color:var(--bad)}
 label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--bad);border-left-width:3px}
+#wmk{position:fixed;inset:auto 0 0 auto;width:min(70vw,520px);height:min(70vw,520px);right:-60px;bottom:-60px;opacity:.05;pointer-events:none;z-index:-1;color:var(--gold)}#wmk svg{width:100%;height:100%}
+@media print{#wmk{display:none}}
+#avb{position:relative}#avb.has{border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(var(--bm-night-rgb),.9),0 0 0 4px var(--gold)}
+#avb .avsym{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:rgba(var(--bm-night-rgb),.85);color:var(--gold);display:grid;place-items:center}#avb .avsym svg{width:16px;height:16px}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -729,7 +733,7 @@ function play(d){
  return `${bnA()?`<div class="bnbg" role="note"><b>Boon Recipient</b> · ${S.bnp?esc(S.bnp)+' Pathway · ':''}Resemblance ${S.bnr||0}/10</div>`:''}${qrCard(d)}
  <div class="card span sess"><div class="sessrow"><div class="sessnote"><label for="snote">Session note</label><textarea id="snote" data-tx="snote" class="u-mh56" aria-describedby="snoteh">${esc(S.snote||'')}</textarea><p class="sm" id="snoteh">Kept until the Interlude, which moves it to the Journal.</p></div>
   <div class="sessrnd"><span class="sm">Session ${S.sess||1}</span><span class="n">Round</span>${step('rnd',S.rnd||0)}<button data-act="rndz">New combat</button>${d.seq!==null?`<button data-act="svis" class="svis${S.svis?' on':''}" aria-pressed="${S.svis?'true':'false'}">Spirit Vision${S.svis?' · active':''}</button>`:''}</div></div>
-  <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
+  <div class="row u-mt8 sm"><details class="sstat"><summary>Session stats</summary>Rolls: ${(S.sst||{}).n||0} · average successes: ${((S.sst||{}).n?(S.sst.s/S.sst.n):0).toFixed(1)} · Catastrophic Failures: ${(S.sst||{}).c||0}</details><label class="sp"><input type="checkbox" id="wmck" ${wmOn()?'checked':''}> Pathway watermark</label><label class="sp"><input type="checkbox" id="vibck" ${(()=>{try{return localStorage.getItem('bm-vib')==='1'}catch(e){return false}})()?'checked':''}> Vibrate on roll (phone)</label></div></div>
  ${ctrCard()}
  <div class="card span"><h2 data-v="int"${d.free*2<=d.integ&&d.integ?' class="intlow"':''}>Integrity · ${d.free} of ${d.integ} free${d.free*2<=d.integ&&d.integ?' <span class="lowtag">half or less</span>':''}</h2>
   <div class="wound" role="group" aria-label="Integrity: ${d.free} of ${d.integ} free; ${boxes.filter(x=>x==='B').length} Bashing, ${boxes.filter(x=>x==='L').length} Lethal, ${boxes.filter(x=>x==='A').length} Aggravated">${boxes.map((b,i)=>`<button class="box ${b||''}" data-box="${i}" aria-label="Box ${i+1}: ${b?{B:'Bashing',L:'Lethal',A:'Aggravated'}[b]||b:'empty'}">${b||''}</button>`).join('')}</div>
@@ -833,7 +837,13 @@ function adv(d){
  return h+'</div></div>';
 }
 // ---------- render ----------
-function render(){rungLog();
+// Item 212: símbolo do Caminho como marca d'água leve no fundo (data/sym.json, o mesmo do site), desligável; nunca na impressão.
+let _SYM=null,_symP=null;const wmOn=()=>{try{return localStorage.getItem('bm-wm')!=='0'}catch(e){return true}};
+function wmark(){let w=document.getElementById('wmk');if(!wmOn()){if(w)w.remove();return}
+ const go=()=>{const v=_SYM&&_SYM[S.path];if(!v)return;if(!w){w=document.createElement('div');w.id='wmk';w.setAttribute('aria-hidden','true');document.body.prepend(w)}
+  if(w.dataset.p!==S.path){w.dataset.p=S.path;w.innerHTML=`<svg viewBox="${v[0]}">${v[1]}</svg>`}};
+ if(_SYM)go();else{if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(go)}}
+function render(){rungLog();wmark();
  const d=D();$('#seal').innerHTML=seal(d);$('#nm').value=S.name;picUI();
  // Sem aba no endereço: volta à última aba usada nesta ficha; se não houver, abre Jogo na ficha pronta e Construção na incompleta.
  const V=['build','play','gear','mystic','journal','print'];let v=V.find(x=>location.hash==='#'+x);
@@ -1018,6 +1028,7 @@ function mind(d,m){
   <div class="row"><span class="n">Active anchors</span>${step('anch',S.anch||0)}</div>
   <h3 class="u-mt8">Derangements${(S.drg||[]).length?' · '+S.drg.length+'/3':''}</h3>${drgH()}
   <label for="der">Notes on derangements</label><textarea class="u-mh56" id="der" data-tx="der">${esc(S.der||'')}</textarea>
+  <label for="mkt">Age, appearance and physical marks that changed (Resemblance, derangements, Bodily Stigma)</label><textarea class="u-mh56" id="mkt" data-tx="mkt" maxlength="800">${esc(S.mkt||'')}</textarea>
   <h3 class="u-mt12">Stability roll</h3>
   <select data-rs2="_tg" aria-label="Trigger">${TRIG.map((t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${esc(t[0])}${t[1]?` · ${t[1]}`:''}</option>`).join('')}</select>
   ${tg[1]===0?`<div class="f2"><div><label>Difficulty</label><select data-rs2="_tgd">${[3,4,5,6,7,8,9,10].map(n=>`<option ${n===(+S._tgd||6)?'selected':''}>${n}</option>`).join('')}</select></div><div><label>Sanity Penalty on a failure</label><select data-rs2="_tgl">${[1,2,3].map(n=>`<option ${n===(+S._tgl||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>`:`<div class="sm">On a failure: ${tg[2]==='det'?'1 temporary Determination':tg[3]+' Sanity Penalty'}. ${esc(tg[4])}</div>`}
@@ -1864,6 +1875,7 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
  if(t.id==='ennm'){try{localStorage.setItem('bm-ennames',t.checked?'1':'0')}catch(e){}document.documentElement.classList.toggle('ennm',t.checked);return}
  if(t.id==='pps'){try{localStorage.setItem('bm-paper',t.value)}catch(e){}paper(t.value);return}
+ if(t.id==='wmck'){try{localStorage.setItem('bm-wm',t.checked?'1':'0')}catch(e){}wmark();return}
  if(t.id==='vibck'){try{localStorage.setItem('bm-vib',t.checked?'1':'0')}catch(e){}return}
  if(ds.actok!==undefined){const x=(S.actl||[])[+ds.actok];if(x){x.ok=t.checked;save()}return}
  if(ds.ck){S[ds.ck]=t.checked;render()}
@@ -1891,7 +1903,9 @@ document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
 // ---------- portrait and icon ----------
 const PEN=320;let PE=null;
 function picUI(){const b=$('#avb');if(!b)return;b.classList.toggle('has',!!S.ico);
- b.innerHTML=S.ico?`<img src="${S.ico}" alt="">`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';
+ // item 148: retrato com moldura e o símbolo do Caminho no canto
+ if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}
+ const sv=S.ico&&_SYM&&_SYM[S.path];b.innerHTML=S.ico?`<img src="${S.ico}" alt="">${sv?`<span class="avsym" aria-hidden="true"><svg viewBox="${sv[0]}">${sv[1]}</svg></span>`:''}`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';
  b.setAttribute('aria-label',S.ico?'Change the portrait':'Add a portrait');b.title=S.ico?'Change the portrait':'Add a portrait'}
 function peBase(){return Math.max(PEN/PE.img.naturalWidth,PEN/PE.img.naturalHeight)}
 function peClamp(){if(!PE.img)return;const s=peBase()*PE.z,w=PE.img.naturalWidth*s,h=PE.img.naturalHeight*s;const mx=(w-PEN)/2,my=(h-PEN)/2;PE.x=Math.max(-mx,Math.min(mx,PE.x));PE.y=Math.max(-my,Math.min(my,PE.y))}
