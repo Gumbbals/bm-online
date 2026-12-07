@@ -237,6 +237,7 @@ put('Feito (bm-v104)',[43],'Perfil e Conta viram duas abas de uma página (as ro
 put('Feito (bm-v104)',[31],'Compêndio, aba “Por livro”: Livro de Regras, Volumes I e II com os 22 Caminhos divididos como nos livros, Volume III (Artefatos) e Volume IV (Não padrão), cada item com link (t_v138.py).')
 put('Feito (bm-v105)',[818,926,939],'Entrar e criar conta: o erro aparece embaixo do campo que o causou, com aria-invalid, aria-describedby e role=alert, e o foco vai para o campo; o e-mail digitado fica ao trocar entre entrar e criar conta (t_v138.py).')
 put('Feito (bm-v105)',[938],'Âncoras internas (#id, não rotas) rolam até o alvo, suave só sem “reduzir movimento”, levam o foco e não mudam a rota (t_v138.py).')
+put('Feito (bm-v106)',[607],'Campanha: “Copiar como modelo” (só o Mestre) cria uma campanha nova com descrição, wiki, Linhas e Véus, regras da casa, link do Discord, música e os documentos do Mestre (notas, ameaças, plano), sem jogadores, sessões nem rolagens (t_v138.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

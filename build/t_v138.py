@@ -49,3 +49,17 @@ with sync_playwright() as p:
   pg.evaluate("()=>{const a=document.createElement('a');a.href='#app';a.id='tlink';a.textContent='x';document.querySelector('.bk').append(a)}");pg.click('#tlink');pg.wait_for_timeout(200)
   ok(pg.url.endswith('#/compendio/livros') and pg.evaluate("document.activeElement.id")=='app','âncora interna rola e foca sem mudar a rota')
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 607: copiar campanha como modelo
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  c=b.new_context(viewport={'width':1200,'height':900});c.add_init_script("window.BM_FIREBASE_MODULE='/__test/fakefb.js';")
+  pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt');localStorage.setItem('FAKEAUTH',JSON.stringify({uid:'gm1',displayName:'Mestre',email:'m@t'}))")
+  pg.goto(B+'index.html#/campanhas');pg.wait_for_timeout(1200)
+  cid=pg.evaluate("(async()=>{const s=await import('/js/store.js');const id=await s.createCampaign('Tingen','Noite');await s.updateCampaign(id,{wiki:[{t:'Tingen',x:'Cidade'}],lines:'aranhas',members:{p1:{name:'Jogador'}}});await s.setGm(id,'notes',{text:'segredo'});return id})()")
+  pg.goto(B+'index.html#/campanha/'+cid);pg.wait_for_selector('#dcp',timeout=15000)
+  pg.click('#dcp');pg.wait_for_timeout(1500)
+  nid=pg.url.split('/')[-1];ok(nid!=cid,'abre a cópia',pg.url)
+  r=pg.evaluate("(async n=>{const s=await import('/js/store.js');const cs=await s.myCampaigns();const c=cs.find(x=>x.id===n);const nt=await s.getGm(n,'notes');return {name:c&&c.name,members:c&&Object.keys(c.members||{}).length,lines:c&&c.lines,wiki:c&&c.wiki&&c.wiki.length,notes:nt&&nt.text}})('"+nid+"')")
+  ok(r['name']=='Tingen (modelo)' and r['members']==0 and r['lines']=='aranhas' and r['wiki']==1 and r['notes']=='segredo','modelo leva wiki, Linhas e notas do Mestre, sem jogadores',r)
+  ok(not errs,'sem erros',errs[:2]);b.close()

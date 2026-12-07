@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v106 (2026-12-06)
+
+- Campanha: Copiar como modelo (`copyCamp` em `give.js`) (607).
+
 ## bm-v105 (2026-12-06)
 
 - Entrar/criar conta: erro por campo, ligado e anunciado; e-mail mantido (818, 926, 939).

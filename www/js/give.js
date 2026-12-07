@@ -66,3 +66,12 @@ export function player(box,{id,store,char}){if(!box)return null;const s=SX();
  $('#pas').onclick=async()=>{const tx=$('#pat').value.trim();if(!tx)return;try{await store.addAsk(id,tx,$('#pak').value,char());$('#pat').value='';toast(s.pAok)}catch(x){console.warn(x);toast(denied(x)?s.rules:t().sheet.err)}};
  $('#pxs').onclick=async()=>{try{await store.sendX(id,$('#pxn').value.trim());$('#pxn').value='';toast(s.pXok)}catch(x){console.warn(x);toast(denied(x)?s.rules:t().sheet.err)}};
  return store.watchAsks(id,false,L2=>{$('#pam').innerHTML=L2.length?`<b>${esc(s.mine)}</b>`+L2.map(a=>`<div style="margin:6px 0"><span class="muted">${esc(fmtDate(a.at))}</span> ${esc(a.text)}<br><i>${a.st?esc(a.st==='no'?s.nod:s.okd)+(a.reply?': '+esc(a.reply):''):esc(s.wait)}</i></div>`).join(''):''},e=>{if(denied(e))$('#pam').innerHTML=`<p class="muted">${esc(s.rules)}</p>`})}
+
+// Item 607: copia a campanha como modelo, sem jogadores, sessões, rolagens nem estado de cena: só a preparação do Mestre
+// (descrição, wiki, Linhas e Véus, regras da casa, link do Discord, música e os documentos do Mestre).
+export async function copyCamp(C,id,store,btn){const pt=L==='pt';if(!C)return;btn.disabled=true;
+ try{const nid=await store.createCampaign(((C.name||'')+(pt?' (modelo)':' (template)')).slice(0,80),C.desc||'');
+  const P={};['wiki','lines','veils','house','link','music'].forEach(k=>{if(C[k]!==undefined)P[k]=C[k]});if(Object.keys(P).length)await store.updateCampaign(nid,P);
+  for(const d of ['notes','threats','plan']){try{const v=await store.getGm(id,d);if(v)await store.setGm(nid,d,v)}catch(e){}}
+  toast(pt?'Modelo criado, sem jogadores.':'Template created, without players.');location.hash='#/campanha/'+nid}
+ catch(e){console.error(e);toast(pt?'Não deu para copiar.':'Could not copy.');btn.disabled=false}}
