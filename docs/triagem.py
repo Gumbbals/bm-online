@@ -306,6 +306,9 @@ put('Feito (bm-v140)',[107],'Criação guiada: o primeiro uso de cada termo do G
 put('Feito (bm-v141)',[851],'Quando a gravação de uma ficha falha com a internet ligada (nuvem do Firebase fora do ar), aparece uma linha no topo dizendo que nada se perde e que a ficha sobe sozinha; ela some na primeira gravação que der certo. build/t_v158.py.')
 put('Feito (bm-v141)',[215],'Painel do Mestre: caixa “Comparar” em cada ficha da campanha; com duas marcadas, “Abrir lado a lado” abre #/lado/a/b com as duas fichas, uma ao lado da outra no computador e uma embaixo da outra no celular, só leitura (nada é salvo).')
 put('Feito (bm-v142)',[205],'Painel do Mestre: “Imprimir todas” abre #/imprimir com as fichas da campanha (até 12) na aba de impressão, cada uma com a altura inteira e sem o cabeçalho; o botão Imprimir só libera quando todas carregaram e sai uma ficha por página, sem o topo do site. build/t_v158.py.')
+put('Feito (bm-v143)',[752],'Preferências da conta valem em qualquer aparelho (www/js/prefs.js, users/{uid}/meta/prefs, que a regra já restringe ao dono): idioma, tema, som, nomes em inglês, dicas, marca d’água, detalhes da rolagem, vibração e conteúdo avançado. Ao entrar, o lado mais recente ganha; depois, cada mudança sobe sozinha, sem gravar se nada mudou. build/t_v159.py.')
+put('Feito (bm-v143)',[782],'Compêndio: habilidade sem texto no idioma da pessoa mostra o texto do outro idioma com o selo “Ainda sem tradução” (e lang certo para leitores de tela); hoje todas as 2.085 têm os dois idiomas, e o teste simula a falta.')
+put('Feito (bm-v143)',[958],'Compêndio → Livros: “Por onde começar a ler”, com trilhas para Jogador, Mestre e quem cria homebrew, ligando direto aos capítulos do Livro de Regras e aos Volumes III e IV que já estão no site.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -332,6 +335,11 @@ JF={
  268:'A rolagem de Sequência já desconta sozinha a Espiritualidade escolhida (−1 de dificuldade cada, até 3) e o custo do Efeito Conjuntivo (bm-v22 e bm-v101)',
  363:'Os tipos de dano só aparecem com cor na ficha, sempre pelas mesmas variáveis do tema (--B, --L e --A, ligadas aos tokens --bm-blue, --bm-ink e --bm-bad); o resto do site mostra o dano como número, sem tipo',
  924:'Três níveis de botão em todo o site: .btn (principal), .btn.ghost (secundário) e .link (texto), mais .btn.bad só para ação perigosa',
+ 683:'Reconexão sem perder estado: fila offline das fichas (bm-v22) sobe sozinha ao voltar a internet, o Firestore guarda cache no aparelho e as escutas da campanha retomam de onde estavam',
+ 684:'Leituras limitadas: toda escuta da campanha tem limite (20 a 60 documentos), as rolagens antigas só carregam a pedido (bm-v128), a ficha só grava quando muda e as preferências só sobem quando mudam',
+ 780:'A ficha compartilhada (/ver) abre no app, que usa o idioma de quem lê (escolhido no site ou o do navegador); só o que o jogador escreveu fica como escrito',
+ 955:'Cada Sequência no compêndio mostra o Método de Atuação tirado da obra (resumo da Sequência, “Método de atuação”), com aviso quando a obra não dá regra; a ficha mostra o mesmo em “Atuando agora”',
+ 956:'As habilidades em que o Volume compara o romance com a mesa trazem a nota “Adaptação” em bloco próprio (“o cânone dá X, mas não Y”), no compêndio e na ficha (bm-v136)',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',

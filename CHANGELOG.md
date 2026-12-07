@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v143 (2026-12-07)
+
+- Preferências da conta em qualquer aparelho (`www/js/prefs.js`, `getPrefs`/`setPrefs`) (752); compêndio avisa texto ainda sem tradução (782); trilha de leitura por papel (958).
+- `build/t_v159.py`.
+
 ## bm-v142 (2026-12-07)
 
 - Imprimir várias fichas da campanha (`www/js/prt.js`, rota `#/imprimir`, modo `autoH` da ficha embutida) (205).

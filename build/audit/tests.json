@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 80,
+  "pass": 48,
   "fail": 0
  },
  "suites": [
@@ -29,22 +29,10 @@
    "s": 10
   },
   {
-   "suite": "dicas da criação",
-   "pass": 7,
+   "suite": "preferências da conta",
+   "pass": 14,
    "fail": 0,
-   "s": 18
-  },
-  {
-   "suite": "desfazer, revisão e sem conexão",
-   "pass": 19,
-   "fail": 0,
-   "s": 32
-  },
-  {
-   "suite": "nuvem fora do ar",
-   "pass": 20,
-   "fail": 0,
-   "s": 46
+   "s": 19
   }
  ],
  "falhas": []

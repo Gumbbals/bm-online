@@ -28,7 +28,7 @@ function panel(){const s=T(),o=get();let p=$('#ntfp');if(!p){p=document.createEl
   <p class="sm">${esc(s.quiet)} <select id="ntfq0">${Array.from({length:24},(_,h)=>`<option ${h===o.q[0]?'selected':''}>${h}</option>`).join('')}</select>h ${esc(s.and)} <select id="ntfq1">${Array.from({length:24},(_,h)=>`<option ${h===o.q[1]?'selected':''}>${h}</option>`).join('')}</select>h</p>
   <p class="sm"><b>${esc(s.muted)}:</b> ${mutedC.length?mutedC.map(C=>`${esc(C.name||'')} <button class="btn ghost sm" type="button" data-nun="${esc(C.id)}">${esc(s.unmute)}</button>`).join(' '):esc(s.noMuted)}</p></details>`;
  p.hidden=false}
-export function mount(st){store=st;const tools=document.querySelector('header.top .tools');if(!tools||$('#ntfb'))return;
+export function mount(st){store=st;import('./prefs.js').then(m=>m.sync(st)).catch(()=>{});const tools=document.querySelector('header.top .tools');if(!tools||$('#ntfb'))return;
  const b=document.createElement('button');b.id='ntfb';b.type='button';b.className='ntfb';b.setAttribute('aria-label',T().b);b.title=T().b;b.setAttribute('aria-haspopup','dialog');
  b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="ntfn"></span>';
  tools.insertBefore(b,tools.firstChild);

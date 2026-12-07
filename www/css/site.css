@@ -762,3 +762,4 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 /* Item 205: várias fichas para imprimir */
 .prl{display:grid;gap:18px}.prs{min-width:0}.prs .frame{width:100%}
 @media print{body:has(.prl) header.top,body:has(.prl) .foot,body:has(.prl) .crumb,body:has(.prl) #crumb,body:has(.prl) .bnav,body:has(.prl) .noprint,body:has(.prl) #toast{display:none!important}.prs{break-after:page;page-break-after:always}.prs:last-child{break-after:auto}.prl .frame{border:0}}
+.trl{margin-bottom:18px}.trlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px}.trlg h3{margin:6px 0 2px}.trlg ol{margin:6px 0 0;padding-left:20px}
