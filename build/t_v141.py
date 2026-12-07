@@ -62,3 +62,14 @@ with sync_playwright() as p:
   a=pg.evaluate("JSON.parse(localStorage.getItem('bm-site-sheets')).Lg.data.art")
   ok(a and a[-1]['n']=='Relógio de Bolso' and a[-1]['g']==2 and a[-1]['q']==5 and a[-1]['f'] and a[-1]['p'],'vai para o cartão de Artefatos da ficha com Grau, Defeito e Protocolo',a[-1:] if a else a)
   ok(not errs,'sem erros',errs[:2]);b.close()
+# item 535: risco de usar um Artefato
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1');localStorage.setItem('bm-lang','pt')")
+  pg.goto(B+'index.html#/compendio/artefatos');pg.wait_for_selector('.rkc',timeout=15000);pg.click('.rkc summary')
+  t=pg.locator('#rko').inner_text();ok('dificuldade 8' in t and 'Estabilidade' in t and 'Transgressão' in t,'Sequência 9 com efeitos de 6–5: contaminação dif. 8, Estabilidade e Transgressão',t[:120])
+  pg.select_option('#rkw','5');pg.wait_for_timeout(100);ok('sem teste' in pg.locator('#rko').inner_text(),'no próprio patamar: sem teste')
+  pg.uncheck('#rkp');pg.wait_for_timeout(100);ok('Protocolo quebrado' in pg.locator('#rko').inner_text(),'Protocolo quebrado vale em qualquer patamar')
+  pg.select_option('#rkw','9');pg.select_option('#rkt','3');pg.wait_for_timeout(100);ok('Perda de Controle imediata' in pg.locator('#rko').inner_text(),'efeitos de 1–0: Perda de Controle imediata na falha')
+  ok(not errs,'sem erros',errs[:2]);b.close()

@@ -34,11 +34,23 @@ function card(a,s,open){const P=x=>x?`<p>${esc(x)}</p>`:'';const box=[[s.origin,
   ${a.h.length?`<h4>${esc(s.hooks)}</h4><ul>${a.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${a.no?`<p class="sm"><b>${esc(s.notes)}:</b> ${esc(a.no)}</p>`:''}${a.s?`<p class="sm muted">${esc(s.src)}: ${esc(a.s)} · ${esc(s.vol)}</p>`:''}
   <div class="row noprint" style="flex-wrap:wrap;gap:6px"><button type="button" class="btn ghost sm" data-aadd="${a.k}">${esc(s.add)}</button><button type="button" class="btn ghost sm" data-apr="${a.k}">${esc(s.print)}</button><span class="aadd" data-aw="${a.k}"></span></div></div></details>`}
+// Item 535: risco de usar um Artefato (Volume III, Cap. 3; Livro de Regras, Caps. 7 e 9): no próprio patamar ou acima, sem teste;
+// abaixo, os três custos a cada uso; Protocolo quebrado faz o Defeito agir e cobra Estabilidade e Transgressão em qualquer patamar.
+const RK=()=>PT()?{h:'Risco de usar um Artefato',who:'Sequência de quem usa',tier:'Patamar dos efeitos',prot:'O Protocolo de Selagem foi cumprido',T:['Sequências 9 a 7','Sequências 6 e 5','Sequências 4 a 2','Sequências 1 e 0'],ok:'No seu patamar ou acima: sem teste e sem custo além do Protocolo.',
+ c:['Teste de contaminação: Determinação máxima, dificuldade 8; na falha, 2 de Determinação temporária e um distúrbio novo.','Teste de contaminação: Determinação máxima, dificuldade 10; na falha, Determinação temporária zerada e uma mutação física.','Teste de contaminação: Determinação máxima, dificuldade 10; na falha, Perda de Controle imediata.'],stab:'Gatilho de Estabilidade, dificuldade 8; na falha, 2 de Penalidade de Sanidade.',tr:'2 Pontos de Transgressão.',broke:'Protocolo quebrado: o Defeito se manifesta na mesma cena, sem teste, com o gatilho de Estabilidade e a Transgressão.',src:'Volume III, Cap. 3; Livro de Regras, Caps. 7 e 9.',each:'A cada uso acima do patamar:'}
+:{h:'Risk of using an Artifact',who:'User’s Sequence',tier:'Tier of the effects',prot:'The Sealing Protocol was kept',T:['Sequences 9 to 7','Sequences 6 and 5','Sequences 4 to 2','Sequences 1 and 0'],ok:'At your tier or above: no roll and no cost beyond the Protocol.',
+ c:['Contamination roll: maximum Determination, difficulty 8; on a failure, 2 temporary Determination and a new derangement.','Contamination roll: maximum Determination, difficulty 10; on a failure, temporary Determination drops to zero and a physical mutation.','Contamination roll: maximum Determination, difficulty 10; on a failure, immediate Loss of Control.'],stab:'Stability trigger, difficulty 8; on a failure, 2 Sanity Penalty.',tr:'2 Transgression Points.',broke:'Broken Protocol: the Flaw manifests in the same scene, with no roll, plus the Stability trigger and the Transgression.',src:'Volume III, Ch. 3; Rulebook, Ch. 7 and 9.',each:'Each use above your tier:'};
+const tierOf=q=>q===null?-1:q>=7?0:q>=5?1:q>=2?2:3;
+function riskH(){const r=RK();return `<details class="panel rkc"><summary>${esc(r.h)}</summary><div class="row" style="flex-wrap:wrap;gap:10px"><label>${esc(r.who)} <select id="rkw"><option value="m">${PT()?'Mundano':'Mundane'}</option>${[9,8,7,6,5,4,3,2,1,0].map(n=>`<option ${n===9?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>${esc(r.tier)} <select id="rkt">${r.T.map((x,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label><input type="checkbox" id="rkp" checked> ${esc(r.prot)}</label></div><div id="rko" aria-live="polite"></div><p class="sm muted">${esc(r.src)}</p></details>`}
+function riskGo(box){const o=box.querySelector('#rko');if(!o)return;const r=RK(),w=box.querySelector('#rkw').value,bt=w==='m'?-1:tierOf(+w),at=+box.querySelector('#rkt').value,kept=box.querySelector('#rkp').checked;const L=[];
+ if(bt>=at)L.push(r.ok);else{L.push(r.each);if(at>0)L.push(r.c[Math.min(2,at-1)]);L.push(r.stab);L.push(r.tr)}if(!kept)L.push(r.broke);
+ o.innerHTML=`<ul>${L.map((x,i)=>i===0&&bt<at?`<li><b>${esc(x)}</b></li>`:`<li>${esc(x)}</li>`).join('')}</ul>`}
 export async function view(box,arg){const s=S();
  try{if(!D||DL!==L){D=await fetch(`data/art-${PT()?'pt':'en'}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});DL=L}}catch(e){console.warn(e);box.innerHTML=`<p class="notice bad">${esc(s.err)}</p>`;return}
  const paths=[...new Set(D.flatMap(a=>a.p))].sort();const P=new Map();
  let f={q:'',g:'',t:'',w:'',p:''},shown=40;const want=arg!==undefined&&arg!==''?+arg:null;
- box.innerHTML=`<p class="sub">${esc(s.intro)}</p><p class="sm muted">${esc(s.relH)}</p>
+ box.innerHTML=`<p class="sub">${esc(s.intro)}</p><p class="sm muted">${esc(s.relH)}</p>${riskH()}
   <div class="artf row"><input type="search" id="aq" placeholder="${esc(s.q)}" aria-label="${esc(s.q)}">
   <select id="ag" aria-label="${esc(s.grade)}"><option value="">${esc(s.grade)}: ${esc(s.all)}</option>${[0,1,2,3].map(g=>`<option value="${g}">${esc(s.G)} ${g}</option>`).join('')}<option value="n">${esc(s.nog)}</option></select>
   <select id="at" aria-label="${esc(s.kind)}"><option value="">${esc(s.kind)}: ${esc(s.all)}</option><option value="art">${esc(s.art)}</option><option value="item">${esc(s.item)}</option></select>
@@ -48,6 +60,7 @@ export async function view(box,arg){const s=S();
  const hit=a=>(!f.g||(f.g==='n'?a.g==null:a.g===+f.g))&&(!f.t||a.t===f.t)&&(!f.w||a.w===f.w)&&(!f.p||a.p.includes(f.p))&&(!f.q||(()=>{const T=fold([a.id,a.n,a.o,a.m,a.f,a.d].join(' '));return f.q.split(/\s+/).every(w=>T.includes(w.length>5?w.replace(/(oes|aes|es|s|ar|er|ir|ao|e|a|o)$/,''):w))})());
  function draw(){const L2=D.filter(hit);$('#an',box).textContent=s.n(Math.min(shown,L2.length),L2.length);
   $('#al',box).innerHTML=L2.length?L2.slice(0,shown).map(a=>card(a,s,want===a.k)).join('')+(L2.length>shown?`<button type="button" class="btn ghost" id="amore">${esc(s.more)}</button>`:''):`<p class="empty">${esc(s.none)}</p>`}
+ box.addEventListener('change',e=>{if(e.target.closest('.rkc'))riskGo(box)});riskGo(box);
  box.addEventListener('input',e=>{const x=e.target;if(x.id==='aq'){f.q=fold(x.value.trim());shown=40;draw()}});
  box.addEventListener('change',e=>{const x=e.target;const k={ag:'g',at:'t',aw:'w',ap:'p'}[x.id];if(k){f[k]=x.value;shown=40;draw()}
   if(x.dataset.apick!==undefined)addTo(+x.dataset.apick,x.value,x)});

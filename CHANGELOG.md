@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v125 (2026-12-06)
+
+- Artefatos: calculadora de risco de uso (`riskH`, `riskGo` em `art.js`) (535).
+
 ## bm-v124 (2026-12-06)
 
 - Compêndio: Volume III, capítulos de regras (`www/data/v3/`, aba `vol3`, `build/rb_to_site.py ... v3`).

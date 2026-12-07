@@ -268,6 +268,7 @@ put('Feito (bm-v123)',[611,944],'Página pública “Campanhas recrutando” (#/
 put('Feito (bm-v123)',[716,717],'Recrutamento por vagas com os Caminhos que faltam no grupo e a Sequência máxima de entrada dos personagens novos (t_v143.py).')
 put('Feito (bm-v123)',[835],'Cada campanha da vitrine pública tem “Relatar abuso”, que abre o relato de problemas do site (t_v143.py).')
 put('Feito (bm-v124)',[526,527],'Compêndio, Gerador de Artefato: “Criar um Artefato Selado” com as regras do Volume III, Cap. 2: origem (fusão natural ou selagem), Grau pela Sequência da Característica, Limpeza da Selagem pela distância até o selador (Limpa, Padrão, Suja, Armadilha; Paragon uma faixa acima) mudando Defeitos e cláusulas e avisando quando o Defeito fica forte demais; nome, Efeito Principal e “Adicionar a uma ficha” (t_v141.py).')
+put('Feito (bm-v125)',[535],'Compêndio, Artefatos: “Risco de usar um Artefato” com a Sequência de quem usa, o patamar dos efeitos e o Protocolo cumprido ou não: sem teste no próprio patamar; acima, teste de contaminação conforme o Grau, gatilho de Estabilidade e Transgressão; Protocolo quebrado em qualquer patamar (Volume III, Cap. 3) (t_v141.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -288,6 +289,7 @@ JF={
  236:'Numa campanha só o dono grava a ficha; o Mestre lê e entrega coisas pelo aceite do jogador (regras do Firestore, teste “Mestre não grava a ficha do jogador”); a última gravação mostra data e aparelho (t_v118.py).',
  237:'Mestre e jogador não se sobrescrevem: o Mestre não grava a ficha do jogador (regras do Firestore) e as entregas dele passam pelo aceite na própria ficha (t_v126.py).',
  396:'A ficha troca de campanha pelo seletor de campanha na página da ficha (e pelo “Minha ficha nesta campanha”), levando junto Diário, registro e histórico, que moram na própria ficha.',
+ 173:'Cartão de Artefatos Selados da ficha: cada artefato mostra se está acima do patamar de quem carrega e o que cada uso custa (teste de contaminação, Estabilidade dificuldade 8, 2 Pontos de Transgressão), com botão “Usar” que rola e cobra (Livro de Regras, Cap. 7).',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',

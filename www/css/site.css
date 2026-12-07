@@ -724,3 +724,4 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
  @page{size:A4;margin:8mm}}
 .vldr{margin-top:6px;gap:6px;flex-wrap:wrap}.badge.vld{border-color:var(--ok,#5fae6e);color:var(--ok,#5fae6e)}.badge.vld.chg{border-color:#d9b44a;color:#d9b44a}
 .reclist{display:grid;gap:14px;margin-top:14px}.rec h2{margin:0 0 4px}
+.rkc{margin:10px 0}.rkc summary{cursor:pointer;font-weight:600}
