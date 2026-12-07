@@ -2,6 +2,10 @@
 import {$,esc,L,t,toast} from './util.js';
 export function panel(el,{store}){
  // Itens 884 e 885: uso offline neste aparelho, logo abaixo das fichas
+ // Itens 985 e 879: relatórios anônimos de erro e de desempenho, só se a pessoa ligar (desligado por padrão)
+ {const ac=$('#acst',el);if(ac&&!$('#diagb',el)){const pt=L==='pt';const d=document.createElement('div');d.id='diagb';d.style.marginTop='16px';
+  d.innerHTML=`<label class="row sm" style="gap:8px;align-items:flex-start"><input type="checkbox" id="diagc" style="margin-top:4px"><span>${esc(pt?'Enviar relatórios anônimos de erro e de desempenho':'Send anonymous error and performance reports')}<br><span class="muted">${esc(pt?'Desligado por padrão. Vai só a mensagem curta do erro, a tela e o tempo de carregamento, sem sua conta nem o texto das fichas.':'Off by default. Only the short error message, the screen and loading times are sent, without your account or any sheet text.')} <a href="#/privacidade">${esc(pt?'Privacidade':'Privacy')}</a></span></span></label>`;ac.after(d);
+  import('./tel.js').then(m=>{const c=$('#diagc',d);c.checked=m.on();c.onchange=()=>{m.set(c.checked);if(c.checked)m.init(store)}}).catch(()=>{})}}
  {const ac=$('#acst',el);if(ac&&!$('#offb',el)){const d=document.createElement('div');d.id='offb';d.className='offb';d.style.marginTop='16px';ac.after(d);import('./off.js').then(m=>m.mount(d)).catch(()=>{})}}
  // Quantas fichas há em cada lugar, e um arquivo com todas (o mesmo formato que Minhas fichas importa)
  const AC=L==='pt'?{cloud:n=>n===1?'1 ficha na conta':`${n} fichas na conta`,dev:n=>n===1?'1 ficha só neste aparelho':`${n} fichas só neste aparelho`,devNote:'Fichas só no aparelho somem se os dados do navegador forem apagados. Em Minhas fichas, use “Enviar para minha conta”.',dl:'Baixar todas as fichas (JSON)',go:'Minhas fichas'}

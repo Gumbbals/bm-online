@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 97,
+  "pass": 85,
   "fail": 0
  },
  "suites": [
@@ -14,7 +14,7 @@
    "suite": "não regredir",
    "pass": 9,
    "fail": 0,
-   "s": 13
+   "s": 12
   },
   {
    "suite": "impressão 9 pt",
@@ -29,22 +29,22 @@
    "s": 9
   },
   {
-   "suite": "tutorial de um teste",
-   "pass": 20,
-   "fail": 0,
-   "s": 16
-  },
-  {
-   "suite": "barra inferior",
-   "pass": 26,
-   "fail": 0,
-   "s": 24
-  },
-  {
    "suite": "abas no rodapé e filtro de Caminhos",
    "pass": 17,
    "fail": 0,
-   "s": 18
+   "s": 20
+  },
+  {
+   "suite": "excluir campanha e tablet",
+   "pass": 15,
+   "fail": 0,
+   "s": 31
+  },
+  {
+   "suite": "registro e diagnóstico",
+   "pass": 19,
+   "fail": 0,
+   "s": 26
   }
  ],
  "falhas": []

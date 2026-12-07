@@ -145,14 +145,17 @@ const mkCode=()=>Array.from({length:6},()=>ABC[Math.floor(Math.random()*ABC.leng
 export async function myCampaigns(){
  need();if(!U)return [];
  const idx=await FB.getDocs(FB.collection(db,'users',U.uid,'camps'));
- const out=[];
+ const out=[],gone=[];
+ // Item 833: campanha que sumiu (o Mestre excluiu ou tirou o jogador) fica marcada até o jogador ver o aviso
+ const goneMark=async d=>{if(d.data().role==='player'){gone.push({id:d.id,name:d.data().cn||''});try{await FB.setDoc(d.ref,{gone:true},{merge:true})}catch(_){}}else{try{await FB.deleteDoc(d.ref)}catch(_){}}};
  for(const d of idx.docs){
+  if(d.data().gone){gone.push({id:d.id,name:d.data().cn||''});continue}
   // pedido esperando o Mestre: aprovado vira jogador; recusado (sem pedido e sem acesso) sai da lista
   if(d.data().role==='pending'){try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists()&&(c.data().members||{})[U.uid]){await FB.setDoc(d.ref,{role:'player',at:FB.serverTimestamp()});out.push({id:d.id,...c.data(),role:'player'});continue}}catch(e){}
    try{const r=await FB.getDoc(FB.doc(db,'campaigns',d.id,'req',U.uid));if(r.exists()){out.push({id:d.id,name:d.data().cn||r.data().cn||'',role:'pending',created:d.data().at});continue}}catch(e){}
    try{await FB.deleteDoc(d.ref)}catch(_){}continue}
-  try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists())out.push({id:d.id,...c.data(),role:c.data().gm===U.uid?'gm':'player'});else await FB.deleteDoc(d.ref)}catch(e){/* sem acesso: foi removido */try{await FB.deleteDoc(d.ref)}catch(_){}}}
- return out.sort((a,b)=>tms(b.created)-tms(a.created));
+  try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists()){const v=c.data();out.push({id:d.id,...v,role:v.gm===U.uid?'gm':'player'});if(v.gm!==U.uid&&v.name&&d.data().cn!==v.name)FB.setDoc(d.ref,{cn:String(v.name).slice(0,80)},{merge:true}).catch(()=>{})}else await goneMark(d)}catch(e){/* sem acesso: o Mestre excluiu ou tirou o jogador */await goneMark(d)}}
+ out.sort((a,b)=>tms(b.created)-tms(a.created));out.gone=gone;return out;
 }
 export async function createCampaign(name,desc){
  need();let code='',tries=0;
@@ -174,7 +177,8 @@ export async function joinCampaign(code){
  if(cd.ap){await FB.setDoc(FB.doc(db,'campaigns',id,'req',U.uid),{uid:U.uid,name:String(U.name||'').slice(0,80),k:code,cn:String(cd.cn||'').slice(0,80),at:FB.serverTimestamp()});
   await FB.setDoc(FB.doc(db,'users',U.uid,'camps',id),{role:'pending',cn:String(cd.cn||'').slice(0,80),at:FB.serverTimestamp()});throw Object.assign(new Error('pending'),{code:'pending',id})}
  try{await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+U.uid]:{name:U.name,at:now(),k:code}})}catch(e){if(/permission/i.test(String(e.code||e.message)))throw Object.assign(new Error('code'),{code:'closed'});throw e}
- await FB.setDoc(FB.doc(db,'users',U.uid,'camps',id),{role:'player',at:FB.serverTimestamp()});
+ await FB.setDoc(FB.doc(db,'users',U.uid,'camps',id),{role:'player',cn:String(cd.cn||'').slice(0,80),at:FB.serverTimestamp()});
+ addLog(id,'join').catch(()=>{});
  return id;
 }
 // Convite: validade, limite e aprovação (só o Mestre, no documento codes/{code})
@@ -191,13 +195,20 @@ export async function attachSheet(sheetId,camp){
 export async function leaveCampaign(id){
  need();const mine=await FB.getDocs(FB.query(FB.collection(db,'sheets'),FB.where('owner','==',U.uid),FB.where('campaign','==',id)));
  for(const d of mine.docs)await FB.updateDoc(d.ref,{campaign:null,gm:null});
+ try{await addLog(id,'leave')}catch(_){}
  await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+U.uid]:FB.deleteField()});
  await FB.deleteDoc(FB.doc(db,'users',U.uid,'camps',id));
 }
-export async function kick(id,uid){need();await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+uid]:FB.deleteField()})}
-export async function updateCampaign(id,patch){need();await FB.updateDoc(FB.doc(db,'campaigns',id),patch)}
+export async function kick(id,uid){need();await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+uid]:FB.deleteField()});addLog(id,'kick').catch(()=>{})}
+// Item 729: anota no registro da campanha quais partes mudaram (sem o conteúdo); mudanças repetidas do mesmo tipo em 5 minutos contam uma vez
+const LOGSKIP=/^(ord|req|give|rx|lastRoll|seen|code|advq|scene)$/,LOGT={};
+function logKeys(id,patch){const ks=[...new Set(Object.keys(patch||{}).filter(k=>!/(^gmOn$|\.on$)/.test(k)).map(k=>k.split('.')[0]).filter(k=>!LOGSKIP.test(k)))];if(!ks.length)return;const k=id+'|'+ks.join(',');if(LOGT[k]&&Date.now()-LOGT[k]<3e5)return;LOGT[k]=Date.now();addLog(id,ks.join(',')).catch(()=>{})}
+export async function updateCampaign(id,patch){need();await FB.updateDoc(FB.doc(db,'campaigns',id),patch);logKeys(id,patch)}
+export async function dismissGone(id){need();await FB.deleteDoc(FB.doc(db,'users',U.uid,'camps',id))}
 export async function deleteCampaign(c){
- need();const b=FB.writeBatch(db);b.delete(FB.doc(db,'codes',c.code));b.delete(FB.doc(db,'campaigns',c.id));b.delete(FB.doc(db,'users',U.uid,'camps',c.id));await b.commit();
+ // Item 833: apaga também o que fica dentro da campanha (rolagens, diário, notas do Mestre, pedidos), que o documento sozinho não leva
+ need();for(const sub of ['rolls','secret','journal','gm','xcard','req','asks','log']){try{const q=await FB.getDocs(FB.collection(db,'campaigns',c.id,sub));for(let i=0;i<q.docs.length;i+=400){const bb=FB.writeBatch(db);q.docs.slice(i,i+400).forEach(d=>bb.delete(d.ref));await bb.commit()}}catch(e){console.warn(sub,e)}}
+ const b=FB.writeBatch(db);b.delete(FB.doc(db,'codes',c.code));b.delete(FB.doc(db,'campaigns',c.id));b.delete(FB.doc(db,'users',U.uid,'camps',c.id));await b.commit();
 }
 // Enquete (itens 667 e 701): um documento do registro com até 5 opções; o voto usa a chave rx do próprio membro, já permitida pela regra.
 export async function addPoll(campId,q,opts){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:'',kind:'poll',opts:opts.slice(0,5).map(x=>String(x).slice(0,80)),text:String(q).slice(0,300),at:FB.serverTimestamp()})}
@@ -241,6 +252,11 @@ export async function listRecruit(){if(!db)return [];const s=await FB.getDocs(FB
 export async function getPrefs(){if(!U||!db)return null;const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta','prefs'));return d.exists()?d.data():null}
 export async function setPrefs(o){if(!U||!db)return;await FB.setDoc(FB.doc(db,'users',U.uid,'meta','prefs'),o)}
 export async function fb(){return FB}
+// Itens 985 e 879: relatório anônimo de erro ou de desempenho, só quando a pessoa liga em Conta (sem uid, sem texto da ficha)
+export async function addDiag(o){if(!U||!db)return;await FB.addDoc(FB.collection(db,'diag'),{...o,at:FB.serverTimestamp()})}
+// Item 729: registro de quem mudou o quê na campanha (só o Mestre lê)
+export async function addLog(campId,w){if(!U||!db)return;await FB.addDoc(FB.collection(db,'campaigns',campId,'log'),{uid:U.uid,name:String(U.name||'').slice(0,80),w:String(w).slice(0,200),at:FB.serverTimestamp()})}
+export function watchLog(campId,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'campaigns',campId,'log'),FB.orderBy('at','desc'),FB.limit(50)),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
 export async function getMeta(){if(!U||!db)return null;const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta','profile'));return d.exists()?d.data():null}
 export async function setMeta(o){if(!U||!db)return;await FB.setDoc(FB.doc(db,'users',U.uid,'meta','profile'),o)}
 export async function setPublic(id,on){need();if(!on){try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}}await FB.updateDoc(FB.doc(db,'sheets',id),on?{pub:true}:{pub:false,show:false})}

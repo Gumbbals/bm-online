@@ -119,4 +119,15 @@ await t('pergunta: não vem com resposta pronta',assertFails(setDoc(doc(Bo,'camp
 await t('pergunta: Mestre responde',assertSucceeds(updateDoc(doc(G,'campaigns/c1/asks/a1'),{reply:'Sim',st:'ok'})));
 await t('pergunta: jogador não responde',assertFails(updateDoc(doc(Bo,'campaigns/c1/asks/a1'),{reply:'eu mesmo'})));
 await t('pergunta: autor lê a resposta',assertSucceeds(getDoc(doc(Bo,'campaigns/c1/asks/a1'))));
+await t('registro: membro anota a própria ação',assertSucceeds(setDoc(doc(Bo,'campaigns/c1/log/l1'),{uid:'bob',name:'Bob',w:'join',at:1})));
+await t('registro: não anota em nome de outro',assertFails(setDoc(doc(Bo,'campaigns/c1/log/l2'),{uid:'gm',name:'G',w:'notice',at:1})));
+await t('registro: não aceita campo a mais',assertFails(setDoc(doc(Bo,'campaigns/c1/log/l3'),{uid:'bob',name:'Bob',w:'x',at:1,texto:'segredo'})));
+await t('registro: estranho não anota',assertFails(setDoc(doc(M,'campaigns/c1/log/l4'),{uid:'mallory',name:'M',w:'x',at:1})));
+await t('registro: jogador não lê',assertFails(getDoc(doc(Bo,'campaigns/c1/log/l1'))));
+await t('registro: Mestre lê',assertSucceeds(getDocs(collection(G,'campaigns/c1/log'))));
+await t('diagnóstico: conta envia erro anônimo',assertSucceeds(setDoc(doc(Bo,'diag/d1'),{k:'err',m:'x is not defined',s:'app.js',l:10,v:'bm-v150',r:'fichas',d:'d',at:1})));
+await t('diagnóstico: não aceita uid',assertFails(setDoc(doc(Bo,'diag/d2'),{k:'err',m:'x',uid:'bob',at:1})));
+await t('diagnóstico: mensagem longa é recusada',assertFails(setDoc(doc(Bo,'diag/d3'),{k:'err',m:'x'.repeat(201),at:1})));
+await t('diagnóstico: ninguém lê pelo site',assertFails(getDoc(doc(Bo,'diag/d1'))));
+await t('diagnóstico: sem conta não envia',assertFails(setDoc(doc(env.unauthenticatedContext().firestore(),'diag/d4'),{k:'vit',lcp:1,at:1})));
 console.log(`RESULT ${pass} passed, ${fail} failed`);await env.cleanup();process.exit(fail?1:0);

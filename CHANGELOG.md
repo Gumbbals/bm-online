@@ -2,6 +2,15 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v150 (2026-12-07)
+
+- Excluir a campanha apaga também rolagens, diário, notas, pedidos e registro; o jogador vê um aviso até dispensar (`dismissGone`) (833).
+- Registro de mudanças da campanha, só para o Mestre (`clog.js`, `campaigns/{c}/log`) (729).
+- Relatórios anônimos de erro e desempenho, desligados por padrão, em Conta (`tel.js`, coleção `diag`); Privacidade atualizada (985, 879).
+- Painel do Mestre conferido em tablet (723).
+- Regras do Firestore: `log` e `diag` (precisam ser publicadas no console).
+- `build/t_v165.py`, `build/t_v166.py`.
+
 ## bm-v149 (2026-12-07)
 
 - Ficha aberta sozinha no celular: abas numa barra no rodapé (`theme.css`, fora de `bm-embed`, `bm-auto` e `bm-wiz`) (891).

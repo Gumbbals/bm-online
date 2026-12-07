@@ -81,6 +81,14 @@ service cloud.firestore {
                       && request.resource.data.name is string && request.resource.data.name.size() <= 80;
         allow delete: if signed() && (u == me() || camp(c).gm == me());
       }
+      // Item 729: registro de quem mudou o quê (sem o conteúdo). Qualquer membro anota a própria ação; só o Mestre lê e apaga.
+      match /log/{x} {
+        allow read, delete: if signed() && camp(c).gm == me();
+        allow create: if signed() && inCamp(c) && request.resource.data.uid == me()
+                      && request.resource.data.keys().hasOnly(['uid', 'name', 'w', 'at'])
+                      && request.resource.data.w is string && request.resource.data.w.size() <= 200
+                      && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      }
       // Perguntas e ações de interlúdio para o Mestre (itens 703, 704): o autor e o Mestre leem; o Mestre responde.
       match /asks/{a} {
         allow read: if signed() && (camp(c).gm == me() || resource.data.uid == me());
@@ -91,6 +99,16 @@ service cloud.firestore {
                       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply', 'st']);
         allow delete: if signed() && (camp(c).gm == me() || resource.data.uid == me());
       }
+    }
+
+    // Itens 985 e 879: diagnóstico anônimo, só de quem ligou em Conta. Sem uid; ninguém lê pelo site (o dono vê no console).
+    match /diag/{d} {
+      allow create: if signed() && request.resource.data.keys().hasOnly(['k', 'm', 's', 'l', 'v', 'r', 'd', 'lcp', 'cls', 'inp', 'at'])
+                    && request.resource.data.k in ['err', 'vit']
+                    && (!('m' in request.resource.data) || (request.resource.data.m is string && request.resource.data.m.size() <= 200))
+                    && (!('s' in request.resource.data) || (request.resource.data.s is string && request.resource.data.s.size() <= 60))
+                    && (!('r' in request.resource.data) || (request.resource.data.r is string && request.resource.data.r.size() <= 30))
+                    && (!('v' in request.resource.data) || (request.resource.data.v is string && request.resource.data.v.size() <= 20));
     }
 
     // Código de convite → campanha.
