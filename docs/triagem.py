@@ -250,6 +250,7 @@ put('Feito (bm-v111)',[143,144],'Ficha, aba Construção: cartão “Ajuste manu
 put('Feito (bm-v112)',[534],'Compêndio, aba Livro de Regras: o livro inteiro capítulo por capítulo (gerado dos Google Docs EN e PT por build/rb_to_site.py), com as Leis do Divino e Características Beyonder e Singularidades em seções com link próprio; busca global (Ctrl K) acha as seções (t_v141.py).')
 put('Feito (bm-v112)',[506],'Caixas “Na mesa · exemplo” do Livro de Regras ficam recolhidas, abrindo com um clique; as outras caixas (Erro comum, Nota do Narrador, Referência rápida) ficam à vista (t_v141.py).')
 put('Feito (bm-v112)',[910],'Leitura do compêndio (Livro de Regras, Volume IV) limitada a 75 caracteres por linha, sem rolagem lateral em 360 px (t_v141.py).')
+put('Feito (bm-v113)',[184,178],'Diário da ficha: formatação mínima (**negrito**, *itálico*, lista com “- ”) e @menções a Pessoas e itens do inventário numa prévia logo abaixo do texto, que segue guardado puro; clicar a menção leva à pessoa ou ao item (t_v140.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

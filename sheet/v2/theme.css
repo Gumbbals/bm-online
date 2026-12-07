@@ -307,3 +307,5 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 #avb .avsym{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:rgba(var(--bm-night-rgb),.85);color:var(--gold);display:grid;place-items:center}#avb .avsym svg{width:16px;height:16px}
 .ovrt{display:inline-block;font-size:11px;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:#d9b44a;color:#1b1406;vertical-align:middle;text-transform:none}
 .ovrr{padding:6px 0;border-top:1px solid var(--line)}.ovrr.on{background:rgba(217,180,74,.12);border-left:3px solid #d9b44a;padding-left:8px}
+.jrpv{border-left:2px solid var(--line);padding:4px 10px;margin:6px 0 0;color:var(--ink)}.jrpv p{margin:2px 0}.jrpv ul{margin:2px 0;padding-left:18px}
+.jrm{display:inline;min-height:0;padding:0 2px;border:0;background:none;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}

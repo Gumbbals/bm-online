@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v113 (2026-12-06)
+
+- Diário: prévia com formatação mínima e @menções (`jrFmt`) (178, 184).
+- Distúrbios em `data/drg.json`, baixados sob demanda (ficha de volta abaixo de 420 KB).
+
 ## bm-v112 (2026-12-06)
 
 - Compêndio: aba Livro de Regras (`www/js/rb.js`, `www/data/rb/`, `build/rb_to_site.py`), com seções linkáveis, exemplos recolhidos e busca no capítulo (506, 534, 910).

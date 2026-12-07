@@ -18,3 +18,15 @@ with sync_playwright() as p:
     st=pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1'))");ok('ovr' not in st and len(st['dmg'])==int(base),f'[{lang}] voltar ao livro desfaz',len(st['dmg']))
     pg.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
+# itens 184, 178: formatação e @menções no Diário
+with sync_playwright() as p:
+  b=p.chromium.launch();errs=[]
+  pg=b.new_page(viewport={'width':1200,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(B+'robots.txt');pg.evaluate("localStorage.clear();localStorage.setItem('bm-sheet-v1',JSON.stringify({sv:2,name:'C',path:'Fool',tier:'Low Sequence',npc:[{n:'Old Neil',x:'mentor'}],inv:[{n:'Revolver',q:1,s:1}],jr:[{t:'Sessão 1',x:''}]}))")
+  pg.goto(B+'ficha.html#journal');pg.wait_for_selector('[data-iv="jr:0:x"]',timeout=15000)
+  pg.fill('[data-iv="jr:0:x"]','Encontrei **@Old Neil** no *Clube*.\n- comprar @Revolver\n- voltar');pg.wait_for_timeout(300)
+  pv=pg.locator('[data-jp="0"]');ok(pv.locator('b').count()==1 and pv.locator('i').count()==1 and pv.locator('li').count()==2,'prévia com negrito, itálico e lista')
+  ok(pv.locator('.jrm').count()==2,'@menções viram links para Pessoas e inventário')
+  pv.locator('.jrm').first.click();pg.wait_for_timeout(300);ok(pg.evaluate("document.activeElement.dataset.iv")=='npc:0:n','clicar a menção leva à pessoa')
+  ok(pg.evaluate("JSON.parse(localStorage.getItem('bm-sheet-v1')).jr[0].x").startswith('Encontrei **@Old Neil**'),'o texto guardado continua puro')
+  ok(not errs,'sem erros',errs[:2]);b.close()
