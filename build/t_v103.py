@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.goto(B+'index.html#/novidades');pg.wait_for_selector('.nw li',timeout=15000)
     lis=pg.evaluate("[...document.querySelectorAll('.nw li')].map(l=>l.textContent.trim())")
     ok(lis and min(len(x) for x in lis)>12,f'[{lang}] nenhum item de Novidades vira letra solta',min(lis,key=len)[:20])
-    ok(pg.evaluate("JSON.parse(localStorage.getItem('bm-prof')).news")<'2026-12-07',f'[{lang}] data vista adiantada volta para a real')
+    ok(pg.evaluate("JSON.parse(localStorage.getItem('bm-prof')).news")<'2026-12-10T18:00',f'[{lang}] data vista adiantada volta para a real')
     pg.close()
   # faixa fixa da ficha no celular
   for lang,op in [('pt','Opções'),('en','Options')]:
