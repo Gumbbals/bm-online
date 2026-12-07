@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v101 (2026-12-06)
+
+- Rolador: efeitos múltiplos e conjuntivos (Cap. 5), Sequências Vantajosas (Cap. 8) (302, 303, 340).
+- Cartão do olhar das Divindades Exteriores (Cap. 6) (328, 329).
+- Descansos registram a cura por tipo de dano (266).
+- Regras conferidas no Livro de Regras do Drive (`1pTejc57…`).
+- `build/t_v136.py`.
+
 ## bm-v100 (2026-12-06)
 
 - Ficha: Vantagem Dádiva Não Padrão (Volume IV, Cap. 3) com custo, Semelhança inicial, condição e trava de Determinação; trilha de Semelhança 0–10 na aba Jogo/Mente com os degraus da Tabela 3.2 e selo de Receptor (95, 132, 133, 354, 548).

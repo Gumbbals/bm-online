@@ -763,6 +763,8 @@ function play(d){
   <div class="row"><span class="n">Bonus dice</span>${step('bon',S._bon||0)}</div>
   <div class="f2"><div><label for="rcv">Target protection (Ch. 8)</label><select id="rcv" data-rs2="_cv">${Object.entries(CVR).map(([k,v])=>`<option value="${k}" ${(S._cv||'')===k?'selected':''}>${v[0]}</option>`).join('')}</select></div>
   <div style="align-self:end"><label><input type="checkbox" data-ck="_aim" ${S._aim?'checked':''}> Aimed last turn (+2 dice, ranged attack)</label></div></div>
+  <div class="f2"><div><label for="rts">Opponent’s Sequence (Advantageous Sequences, Ch. 8)</label><select id="rts" data-rs2="_ts"><option value="">Not a Beyonder confrontation</option><option value="m" ${S._ts==='m'?'selected':''}>Mundane, no Sequence</option>${[9,8,7,6,5,4,3,2,1,0].map(n=>`<option value="${n}" ${S._ts===String(n)?'selected':''}>Sequence ${n}</option>`).join('')}</select></div>
+  <div style="align-self:end"><label><input type="checkbox" data-ck="_tca" ${S._tca?'checked':''}> A direct conceptual advantage of a pathway cancels it</label></div></div>
   <label><input type="checkbox" id="rdet"> Spend 1 Determination (+1 automatic success)</label>
   <label><input type="checkbox" data-ck="h1" ${S.h1?'checked':''}> House rule: 1s do not cancel successes</label>
   <label><input type="checkbox" data-ck="_sec" ${S._sec?'checked':''}> Secret roll: in a campaign, only the GM sees it</label>
@@ -770,7 +772,7 @@ function play(d){
   ${S._xon?`<div class="row xrow"><span class="n">Goal</span><select data-rs2="_xg" aria-label="Extended roll goal">${[3,4,5,6,7,8,10,12,15,20].map(n=>`<option ${n===(+S._xg||5)?'selected':''}>${n}</option>`).join('')}</select><span class="v" id="xacc">${S._xa||0}/${+S._xg||5}</span><button data-act="xreset">Start over</button></div>`:''}
   <div class="u-row u-mt10"><button class="pri" data-act="roll">Roll</button>${d.pts?`<button data-act="seqroll">Sequence roll (${d.pts} ${d.pts===1?'die':'dice'})</button>`:''}</div>
   ${d.pts?`<div class="row"><span class="n sm">Spirituality on the Sequence roll (−1 difficulty each, max 3)</span>${step('spend',S._spend||0)}</div>
-  <div class="row"><label for="rsq" class="n sm">Sequence roll: the effect is from (Ch. 5)</label><select id="rsq" data-rs2="_sqd">${SQD.map(([v,t])=>`<option value="${v}" ${v===(+S._sqd||6)?'selected':''}>${t} · difficulty ${v}</option>`).join('')}</select></div>`:''}
+  <div class="row"><label for="rsq" class="n sm">Sequence roll: the effect is from (Ch. 5)</label><select id="rsq" data-rs2="_sqd">${SQD.map(([v,t])=>`<option value="${v}" ${v===(+S._sqd||6)?'selected':''}>${t} · difficulty ${v}</option>`).join('')}</select></div>${mce(d)}`:''}
   <p class="sm" id="mods">${(()=>{const w=[...new Set([...mods(d,m,'Strength','attr').why,...mods(d,m,'Wisdom','attr').why,...mods(d,m,'Presence','attr').why,...md.why])];return w.length?'Applied automatically when they fit the roll: '+w.join(', ')+'.':'No condition or Stability penalties right now.'})()}</p>
   <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button data-act="copyd">Copy last roll for Discord</button><span class="sm" id="cpd"></span></div>
   <div id="out"></div></div>
@@ -862,7 +864,7 @@ function render(){rungLog();
  save();
 }
 // Números vitais na faixa fixa (aparecem quando o topo sai da tela) e destaque curto quando um deles muda.
-document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('sstat')&&t.open&&t.dataset.stale){render();const n=document.querySelector('.sstat');if(n)n.open=true}},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('mce')){S._mceo=t.open;return}if(t.classList&&t.classList.contains('sstat')&&t.open&&t.dataset.stale){render();const n=document.querySelector('.sstat');if(n)n.open=true}},true);
 let _pv=null;
 try{if(localStorage.getItem('bm-ennames')==='1')document.documentElement.classList.add('ennm')}catch(e){}
 try{if(localStorage.getItem('bm-absum')==='1')document.documentElement.classList.add('absum')}catch(e){}
@@ -921,7 +923,7 @@ function roll(pool,diff,target,auto,label,form,my){
  // Dados Míticos (item 427): os últimos dados da parada levam a cor da Forma; como os dados são independentes, quais são os míticos não muda o resultado.
  const myk=Math.min(dice.length,Math.max(0,my||0));
  $('#out').innerHTML=`<div class="dice">${dice.map((x,i)=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}${i>=dice.length-myk?' my':''}"${i>=dice.length-myk?' title="Mythic die"':''}>${x}</span>`).join('')}</div>${myk?`<div class="sm myl">${myk} Mythic ${myk===1?'die':'dice'} from the Form</div>`:''}
-  <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
+  <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto-(roll._asq||0)>0?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
  S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);
  if(g==='Catastrophic Failure'&&/^(🔒 )?Sequence roll/.test(label)&&bnA()&&(S.bnr||0)<10){bnUp(1,'Catastrophic Failure on a Sequence roll');$('#out').insertAdjacentHTML('beforeend',`<p class="sm bnup">Resemblance +1, now ${S.bnr}: Catastrophic Failure on a Sequence roll (Volume IV, Ch. 3).</p>`)}
@@ -1024,8 +1026,28 @@ function mind(d,m){
   <p class="sm">Roll when a structural trigger hits: losing a mental contest by 5+, skipping a ritual, drinking too early. ${m.autoFail?'A Demigod whose effective Determination is below their Sequence Points fails with no roll.':''}${m.bi===5?' <b>Collapse:</b> drop one rung each scene.':''}</p>
   ${(S.rgl||[]).length?`<details class="trl"><summary class="sm">Why the character went down</summary>${S.rgl.slice(0,8).map(x=>`<div class="sm">${esc(new Date(x.at).toLocaleDateString(_lc()))} · ${esc((RUNGS[x.r]||[''])[0])} · <span>${esc(x.w)}</span></div>`).join('')}</details>`:''}
   <div class="u-row"><button class="pri" data-act="loc">Roll against Loss of Control</button>${S.rung>0&&S.rung<4?'<button data-act="climb">Try to climb back</button>':''}${m.bi===5&&S.rung<4?'<button data-act="collapse">Collapse: drop a rung</button>':''}</div>
-  <div id="lout"></div></div>${resem()}`;
+  <div id="lout"></div></div>${gazeC()}${resem()}`;
 }
+// Itens 302 e 303: efeitos múltiplos e conjuntivos (Livro de Regras, Cap. 5 · Regras preliminares). Dificuldade pela Sequência do efeito
+// em relação à do personagem (mesma 6, já passada 4, uma acima 8, duas ou mais 10); conjuntivo usa a do efeito mais poderoso, custa ao menos
+// 1 de Espiritualidade e vale no máximo tantas vezes por turno quanto os Pontos de Sequência; múltiplo divide os dados, cada efeito com pelo menos
+// os pontos da própria Sequência, e dois efeitos da mesma Sequência não se combinam.
+const effD=(e,c)=>e>c?4:e===c?6:e===c-1?8:10;
+function cjLeft(d){const r=S.rnd||0,U=S._tu||{};const n=(S._cjr===r&&S._cjt===(U.n||0))?(S._cjn||0):0;return d.pts-n}
+function mce(d){const c=d.seq;if(c===null)return '';const a=S._ea??c,b=S._eb??Math.min(9,c+1),pa=10-a,pb=10-b,lo=Math.min(a,b),left=cjLeft(d);
+ const opts=k=>[9,8,7,6,5,4,3,2,1,0].filter(n=>n>=c-2).map(n=>`<option value="${n}" ${n===(k==='a'?a:b)?'selected':''}>Sequence ${n}</option>`).join('');
+ return `<details class="mce"${S._mceo?' open':''}><summary class="sm">Two effects at once: multiple or conjunctive (Ch. 5)</summary>
+  <div class="f2"><div><label for="ea">First effect from</label><select id="ea" data-rs2="_ea">${opts('a')}</select></div><div><label for="eb">Second effect from</label><select id="eb" data-rs2="_eb">${opts('b')}</select></div></div>
+  <p class="sm"><b>Multiple:</b> ${a===b?'two effects of the same Sequence cannot be combined.':`split the dice, at least ${pa} on the first (difficulty ${effD(a,c)}) and ${pb} on the second (difficulty ${effD(b,c)}): ${pa+pb} of your ${d.pts}${pa+pb>d.pts?', not enough dice':''}.`}</p>
+  <p class="sm"><b>Conjunctive:</b> one result, difficulty ${effD(lo,c)} (the most powerful effect, Sequence ${lo}), at least 1 Spirituality, successes shared between the aspects. Conjunctions left this turn: ${left} of ${d.pts}.</p>
+  <label><input type="checkbox" data-ck="_cj" ${S._cj?'checked':''}> Next Sequence roll is conjunctive (sets difficulty ${effD(lo,c)} and spends 1 Spirituality for the conjunction, on top of any spent to lower the difficulty)</label></details>`}
+// Itens 328 e 329: olhar das Divindades Exteriores (Livro de Regras, Cap. 6 · camadas): o Narrador rola 1d10 em segredo; no 1, algo olhou de volta
+// e o personagem sofre 1 nível de dano mental por dia (um nível na Determinação temporária) até ser ocultado. Separado da Perda de Controle.
+function gazeC(){const g=S.gaze;return `<div class="card gzc"><h2>Gaze of the Outer Deities${g?' · gazed upon':''}</h2>
+  <p class="sm">Uttering an honorific name at a high mystical volume, looking at the Cosmos with Spirit Vision or getting a divination answer that should not have been asked draws attention. The Narrator rolls 1d10 in secret: on a 1, something looked back (Rulebook, Ch. 6).</p>
+  ${g?`<div class="warn"><p class="u-m0"><b>Something looked back.</b> ${g.at?`<span>${esc(new Date(g.at).toLocaleDateString(_lc()))}</span>`:''}</p><p class="u-m0">1 level of mental damage per day (1 temporary Determination) until you are concealed by the Gray Fog, by a Grade 1 or 0 Sealed Artifact, or by purification of Sequence 4 or higher.</p></div>
+  <div class="u-row u-mt8"><button data-act="gzday">A day passed: −1 temporary Determination</button><button data-act="gzend">Concealed: it stops</button></div>`:''}
+  <div class="u-row u-mt8"><button data-act="gaze">Roll the gaze (1d10)</button></div><div id="gzout" aria-live="polite"></div></div>`}
 function resem(){const a=bnA();if(!a&&!(S.bnr>0))return '';const r=S.bnr||0,P=NSP.find(x=>x[0]===S.bnp);
  return `<div class="card rsm"><h2>Resemblance · ${r}/10</h2>
   <p class="sm">${P?`Bestower: ${esc(P[1])} · ${esc(P[0])} Pathway`:'Choose the pathway of the Boon among the Advantages on the Build tab.'}</p>
@@ -1178,13 +1200,16 @@ function runInterlude(d){const m0=M(d),out=[];S._lint=Date.now();S.sst={n:0,s:0,
  S.cvr=0;S.upk=0;S.auu=0;S.rev1=false;const nt=$('#i_nt').value.trim();S.snote='';S.rnd=0;S.jr=S.jr||[];S.jr.unshift({t:sessT(S.sess||1),x:[nt,...out].filter(Boolean).join('\n')});S.sess=(S.sess||1)+1;
  S.log.unshift('Interlude: '+out.join(' '));
  $('#ovc').innerHTML=`<h2>Interlude done</h2>${cvh}${out.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">Saved to the Journal. Big-gap rituals reset for the new week.</p><button class="pri" data-act="close">Close</button>`;render()}
-function rest(d,long){const sta=d.fin('Stamina');let n;S.supp=0;S.suppUsed=false;ctrRefill(long?['scene','day']:['scene']);
+function rest(d,long){const sta=d.fin('Stamina');let n;const cnt=()=>({B:S.dmg.filter(x=>x==='B').length,L:S.dmg.filter(x=>x==='L').length,A:S.dmg.filter(x=>x==='A').length}),c0=cnt();S.supp=0;S.suppUsed=false;ctrRefill(long?['scene','day']:['scene']);
  if(long){S.dmg=S.dmg.map(x=>x==='B'?'':x);const hasL=S.dmg.includes('L');n=hasL?sta:Math.ceil(sta/2);const t=hasL?'L':'A';
   for(let k=0;k<n;k++){const i=S.dmg.indexOf(t);if(i<0)break;S.dmg[i]=''}
   const m=M(d);S.san=Math.max(0,(S.san||0)-1);if(m.bi<3)S.detT=Math.min(Math.max(0,S.det-S.san),S.detT+1);S.exh=0;S.spi=d.spiM;S.openrit=false;
   S.log.unshift('Long rest: Bashing healed, Lethal/Aggravated healed, −1 Sanity Penalty, Exhaustion cleared, Spirituality refilled.')}
  else{n=Math.ceil(sta/2);for(let k=0;k<n;k++){let i=S.dmg.indexOf('L');if(i<0)i=S.dmg.indexOf('A');if(i<0)break;S.dmg[i]=''}
   S.srDet=true;S.exh=Math.max(0,(S.exh||0)-1);S.log.unshift(`Short rest: healed up to ${n} Lethal (leftover to Aggravated), −1 Exhaustion, −1 difficulty on the next Determination roll.`)}
+ // item 266: o que curou, por tipo de dano, e quanto dura o descanso de um adulto (Livro de Regras, Cap. 2)
+ {const c1=cnt(),h=['B','L','A'].map(k=>[k,c0[k]-c1[k]]).filter(x=>x[1]>0);S.heal=[{at:Date.now(),l:long?1:0,h:Object.fromEntries(h)},...(S.heal||[])].slice(0,12);
+  S.log.unshift(`${long?'Long rest (adult: 8 hours)':'Short rest (adult: 6 hours)'} healed: ${h.length?h.map(([k,n])=>n+' '+{B:'Bashing',L:'Lethal',A:'Aggravated'}[k]).join(', '):'nothing'} (Rulebook, Ch. 2).`)}
  fitDmg();render()}
 
 // ---------- weapons, attire, form, authority, xp, slots, rules ----------
@@ -1474,7 +1499,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.act==='autobuild2'){close();autoBuild();return}
  if(ds.qp!==undefined){const x=qrList()[+ds.qp];if(!x)return;S._qp=S._qp||[];if(x.pin)S._qp=S._qp.filter(y=>!qSame(x,y));else if(S._qp.length<8)S._qp.push({a:x.a,b:x.b||'',d:+x.d,t:+(x.t||1)});render();return}
  if(ds.gva!==undefined||ds.gvd!==undefined){const id=ds.gva??ds.gvd,g=(window.BM_give||[]).find(x=>x.id===id);if(!g)return;S.gotG=[...(S.gotG||[]),id].slice(-80);if(ds.gva!==undefined)applyGive(g);fitDmg();render();return}
- if(ds.tu){const U=S._tu=S._tu||{rnd:S.rnd||0};if(ds.tu==='new'){U.a=false;U.m=false}else U[ds.tu]=!U[ds.tu];render();const b=document.querySelector(`[data-tu="${ds.tu}"]`);if(b)b.focus();return}
+ if(ds.tu){const U=S._tu=S._tu||{rnd:S.rnd||0};if(ds.tu==='new'){U.a=false;U.m=false;U.n=(U.n||0)+1}else U[ds.tu]=!U[ds.tu];render();const b=document.querySelector(`[data-tu="${ds.tu}"]`);if(b)b.focus();return}
  if(ds.qm!==undefined){S._qm=ds.qm||'';save();render();const b=document.querySelector(`[data-qm="${S._qm}"]`);if(b)b.focus();return}
  if(ds.cact!==undefined){const x=CACT[+ds.cact];if(!x)return;S._r=Object.assign({},S._r,{ra:x[1],rb:x[2],rd:'6',rt:'1'});S._ro=S._ro??'';render();const rb=document.querySelector('[data-act="roll"]');if(rb){rb.scrollIntoView({block:'center'});rb.focus()}return}
  if(ds.qmr!==undefined){const x=(QM[S._qm]||[])[+ds.qmr];if(!x)return;S._r=Object.assign({},S._r,{ra:x[0],rb:x[1],rd:'6',rt:'1'});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
@@ -1734,14 +1759,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const fm=[`<span>${a} ${d.fin(a)}</span>`];if(ab)fm.push(`+ <span>${ab} ${lv}</span>`);if(S._bon)fm.push(`${S._bon>0?'+':'−'} <span>${Math.abs(S._bon)} bonus</span>`);if(phys)fm.push(`− <span>${phys} wound penalty</span>`);if(mo.dice)fm.push(`${mo.dice>0?'+':'−'} <span>${Math.abs(mo.dice)} from conditions</span>`);
   const cv=CVR[S._cv||'']||CVR[''];if(cv[1]){diff=Math.min(10,diff+cv[1]);note+=` (${cv[0].replace(/ \(.*$/,'')} +${cv[1]})`}
   let aim=0;if(S._aim){aim=2;S._aim=0;fm.push('+ <span>2 Aim</span>')}
+  // item 340: Sequências Vantajosas (Livro de Regras, Cap. 8): quem está mais avançado ganha sucessos automáticos iguais à diferença de Pontos de Sequência
+  // em iniciativa, ataques, ações e reações; fica suspenso enquanto sofre qualquer penalidade e é cancelado por vantagem conceitual direta.
+  let asq='';if(S._ts!==undefined&&S._ts!==''&&!S._tca){const op=S._ts==='m'?0:10-(+S._ts),gap=d.pts-op;
+   if(gap>0){if(phys||mo.dice<0)asq=`Advantageous Sequences suspended: you are under a penalty.`;else{auto+=gap;roll._asq=gap;asq=`Advantageous Sequences: +${gap} automatic success${gap>1?'es':''} (Ch. 8).`}}
+   else if(gap<0)asq=`Advantageous Sequences: the opponent gets +${-gap} automatic success${gap<-1?'es':''} unless under a penalty (Ch. 8).`}
   roll(d.fin(a)+lv+(S._bon||0)+aim-phys+mo.dice,diff,+$('#rt').value,auto,`${a}${ab?' + '+ab:''}${phys?' −'+phys+' wounds':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}${note}`,fm.join(' '),mo.my);
   if(cv[2]){const c=d10s(1)[0],miss=c<=cv[2];const h=`<p class="${miss?'warn':'sm'} cvck">${cv[0].replace(/ \(.*$/,'')}: d10 = ${c}. ${miss?'The attack fails automatically.':'The concealment did not stop it.'}</p>`;$('#out').insertAdjacentHTML('beforeend',h);const qo=document.getElementById('qout');if(qo)qo.insertAdjacentHTML('beforeend',h);S.log[0]+=` · ${cv[0].replace(/ \(.*$/,'')} d10 ${c}${miss?' → fails':''}`;save();const lg=document.querySelector('.log');if(lg&&lg.firstElementChild)lg.firstElementChild.textContent=S.log[0]}
+  roll._asq=0;
+  if(asq){const h=`<p class="sm asq">${asq}</p>`;$('#out').insertAdjacentHTML('beforeend',h);S.log[0]+=' · '+asq;save()}
   if(aim){const k=document.querySelector('[data-ck="_aim"]');if(k)k.checked=false}
   if(auto){const h=$('#out').innerHTML;render();const o2=$('#out');if(o2)o2.innerHTML=h}}
+ if(act==='gaze'){const n=d10s(1)[0];const hit=n===1;if(hit)S.gaze={at:Date.now()};S.log.unshift(`${S._sec?'🔒 ':''}Gaze of the Outer Deities: 1d10 = ${n}${hit?', something looked back (Rulebook, Ch. 6).':', nothing looked back.'}`);render();
+  const o=$('#gzout');if(o)o.innerHTML=`<div class="dice"><span class="d ${hit?'o':''}">${n}</span></div><p>${hit?'Something looked back: 1 level of mental damage per day until concealed.':'Nothing looked back this time.'}</p>`;return}
+ if(act==='gzday'){S.detT=Math.max(0,(S.detT||0)-1);S.log.unshift('Gaze of the Outer Deities: a day passed, 1 level of mental damage (−1 temporary Determination).');render();return}
+ if(act==='gzend'){S.gaze=null;S.log.unshift('Gaze of the Outer Deities: concealed, the daily mental damage stops.');render();return}
  if(act==='bnstart'){const q=bnSeq();if(q!==null&&(S.bnr||0)<10-q){S.bnr=10-q;S.log.unshift(`Resemblance ${S.bnr}: starting value of a Boon of Sequence ${q} (Volume IV, Table 3.3).${S.bnr>=8?' The effects of Table 3.2 are already in force: check your rung on the Loss of Control Ladder.':''}`)}render();return}
+ if(act==='seqroll'&&S._cj&&d.seq!==null){const cur0=S.spi??d.spiM;if(cjLeft(d)<=0){$('#out').innerHTML=`<p class="warn">No conjunctions left this turn: the limit is your Sequence Points (${d.pts}). Ch. 5.</p>`;return}
+  if(cur0<1){$('#out').innerHTML='<p class="warn">A conjunctive effect costs at least 1 Spirituality, and you have none left. Ch. 5.</p>';return}
+  const c=d.seq,a=S._ea??c,b=S._eb??Math.min(9,c+1);S._sqd=String(effD(Math.min(a,b),c));S.spi=cur0-1;
+  const r=S.rnd||0,U=S._tu||{};if(S._cjr!==r||S._cjt!==(U.n||0)){S._cjn=0;S._cjr=r;S._cjt=U.n||0}S._cjn=(S._cjn||0)+1}
  if(act==='seqroll'){const cur=S.spi??d.spiM;const k=Math.min(S._spend||0,cur,Math.floor(d.spiM/2));S.spi=cur-k;
   let auto=0;if($('#rdet').checked&&S.detT>0&&M(d).bi<5){S.detT--;auto=1}
-  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,(+S._sqd||6)-k)+mo.diff),t,auto,`Sequence roll${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`,'',mo.my)}
+  const mo=mods(d,M(d),null,'seq');const t=+$('#rt').value;render();roll(d.pts+(S._bon||0)+mo.dice,Math.min(10,Math.max(3,(+S._sqd||6)-k)+mo.diff),t,auto,`Sequence roll${S._cj?', conjunctive (1 Spirituality)':''}${k?', '+k+' Spirituality':''}${mo.why.length?' ('+mo.why.join(', ')+')':''}`,'',mo.my)}
  if(act==='export'){const code=JSON.stringify(S);overlay(`<h2>Sheet code</h2><textarea class="u-mh180" readonly>${esc(code)}</textarea><div class="u-flex u-mt10"><button class="pri" data-act="copy">Copy</button><button data-act="close">Close</button></div><div class="sm" id="cm"></div>`)}
  if(act==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#cm').textContent='Copied.',()=>$('#cm').textContent='Copy was blocked: select the text and copy it yourself.')}
  if(act==='import')overlay(`<h2>Load a sheet</h2><textarea class="u-mh180" id="imp" placeholder="Paste sheet code here"></textarea><div class="u-flex u-mt10"><button class="pri" data-act="doimp">Load</button><button data-act="close">Cancel</button></div><div class="warn" id="ie"></div>`);
