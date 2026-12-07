@@ -272,6 +272,11 @@ put('Feito (bm-v125)',[535],'Compêndio, Artefatos: “Risco de usar um Artefato
 put('Feito (bm-v126)',[836,837,843,710],'Central de notificações no site (sino no topo, só com conta, sem e-mail): sessão marcada, aviso novo do Mestre, resumo da sessão e entregas do Mestre esperando aceite, uma notificação por evento; a primeira visita não enche de avisos antigos (t_v144.py).')
 put('Feito (bm-v126)',[842,840],'Abrir a campanha marca as notificações dela como lidas; “Silenciar esta campanha” para de avisar, e as silenciadas ficam em Configurar com “Voltar a avisar” (t_v144.py).')
 put('Feito (bm-v126)',[839,844,845],'Configurar, no próprio painel: aviso pelo navegador só se a pessoa marcar (pede permissão nessa hora), nunca entre as horas escolhidas (padrão 23h às 7h), e a lista de campanhas silenciadas (t_v144.py).')
+put('Feito (bm-v127)',[83],'Botão Desfazer no passo de Atributos do criador guiado (a barra da ficha fica escondida lá); avisa quando não há o que desfazer e nunca volta para a ficha em branco do carregamento. build/t_v145.py.')
+put('Feito (bm-v127)',[497],'Cada página de Caminho mostra “Última revisão desta página”, data gerada no build (build/split_caminhos.py, hash do conteúdo em docs/cam-rev.json): só muda quando o texto do Caminho muda.')
+put('Feito (bm-v127)',[778],'Números de 4 dígitos ou mais com o separador do idioma (2.085 em PT, 2,085 em EN) via toLocaleString; a ficha não tem números desse tamanho. Coberto em build/t_v145.py.')
+put('Feito (bm-v127)',[889],'Página temática “Sem conexão” (lampião na névoa) quando uma página não está guardada no aparelho e não há rede; leva às fichas e ao início e volta sozinha ao reconectar.')
+put('Feito (bm-v127)',[890],'O service worker só guarda arquivos do próprio site e nunca /__/ (autenticação do Firebase); dados do Firestore são de outra origem e nunca entram no cache.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

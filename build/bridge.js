@@ -24,8 +24,10 @@
    if(m.tab&&location.hash!=='#'+m.tab)location.hash='#'+m.tab;
    // personagem pronto: preenche os pontos de criação com a distribuição sugerida do Caminho, uma vez
    if(S.pregen){delete S.pregen;try{autoBuild()}catch(e){console.warn(e)}}
-   render();lock(false);post({loaded:1,info:info()})}
+   render();UND.length=0;RED.length=0;lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
+  // item 83: Desfazer no passo de Atributos do criador guiado (a barra da ficha fica escondida lá)
+  if(m.bmUndo){post({undone:undoRedo(true)})}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
   // item 388: o Mestre trava a Construção durante a sessão (campo lockB da campanha); não fica salvo na ficha
   if(m.bmGmLock!==undefined){window.BM_gmLock=!!m.bmGmLock;render()}

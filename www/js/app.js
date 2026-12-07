@@ -1,4 +1,4 @@
-import {base,$,$$,esc,L,setLang,onLang,t,core,caminhos,caminho,N,pathName,sym,toast,copy,fmtDate,devName,mountSheet,metaOf,LINKS,ICON,SOCIAL,socialRow,discordInfo,bindSocial,pathUse} from './util.js';
+import {base,$,$$,esc,L,setLang,onLang,t,core,caminhos,caminho,N,pathName,sym,toast,copy,fmtDate,devName,mountSheet,metaOf,LINKS,ICON,SOCIAL,socialRow,discordInfo,bindSocial,pathUse,offHTML} from './util.js';
 import * as eng from './eng.js';
 import * as soc from './soc.js';
 import * as move from './move.js';
@@ -81,10 +81,10 @@ async function render(langOnly){
  // o herói pré-renderizado no index.html é reaproveitado (não pisca e não vira um novo LCP)
  const pre=firstView&&!r[0]?$('#app .hero'):null;firstView=false;
  app.replaceChildren(view);if(pre)view.appendChild(pre);else view.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;
- if(r[0]&&!LIGHT.has(r[0])){try{await core()}catch(e){if(tok===TOKEN)view.innerHTML=`<p class="notice bad">${esc(t().loadErr)}</p>`;return}}
+ if(r[0]&&!LIGHT.has(r[0])){try{await core()}catch(e){if(tok===TOKEN)view.innerHTML=!navigator.onLine?offHTML():`<p class="notice bad">${esc(t().loadErr)}</p>`;return}}
  if(tok!==TOKEN)return;
  const v=ROUTES[r[0]||'']||notFound;
- try{await v(view,r.slice(1),ctx)}catch(e){console.error(e);if(tok===TOKEN)view.innerHTML=`<div class="notice bad" role="alert">${esc(t().err)}</div><p class="muted sm">${esc(L==='pt'?'Se continuar, conte no Discord com a rota e a versão do site:':'If it keeps happening, tell us on Discord with the route and the site version:')} <code>#/${esc(key)}</code> · <a href="#/versao">${esc(L==='pt'?'versão do site':'site version')}</a></p><div class="row"><a class="btn ghost" href="#/">${esc(t().nav.home)}</a><a class="btn ghost" href="discord/" data-discord>Discord</a></div>`}
+ try{await v(view,r.slice(1),ctx)}catch(e){console.error(e);if(tok===TOKEN&&!navigator.onLine){view.innerHTML=offHTML();return}if(tok===TOKEN)view.innerHTML=`<div class="notice bad" role="alert">${esc(t().err)}</div><p class="muted sm">${esc(L==='pt'?'Se continuar, conte no Discord com a rota e a versão do site:':'If it keeps happening, tell us on Discord with the route and the site version:')} <code>#/${esc(key)}</code> · <a href="#/versao">${esc(L==='pt'?'versão do site':'site version')}</a></p><div class="row"><a class="btn ghost" href="#/">${esc(t().nav.home)}</a><a class="btn ghost" href="discord/" data-discord>Discord</a></div>`}
  if(tok!==TOKEN)return;
  const h1=$('h1',view)||$('#nmh',view);document.title=!r[0]?'B&M Online':((h1&&(h1.dataset.title||h1.textContent))||'B&M Online').trim()+' · B&M Online';
  view.classList.add('in');
@@ -379,7 +379,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
    ${(()=>{const tr=T(d.tier),seq=tr.sp?10-(tr.sp+Math.min(d.buy||0,tr.cap-tr.sp)):null;const need=seq!==null&&seq<=7?10-seq:0;
      return need?`<p class="notice" style="margin-top:14px">${esc(s.detNeed(seq,need))}</p>${seq>=5?`<label class="chk"><input type="checkbox" data-ck="acting" ${d.acting?'checked':''}> ${esc(s.acting)}</label>`:''}`:''})()}</div>`}
   if(multi)sh.send({bmFocus:['multi'],wiz:true});
-  if(st>=4&&st<=6){const k=[['attr'],['abil'],['bg','adv']][st-4];sh.send({bmFocus:k,wiz:true});const hh=[[s.attrH,s.attrSub],[s.abilH,s.abilSub],[s.bgH,s.bgSub]][st-4];h=`<h2>${esc(hh[0])}</h2><p class="sub">${esc(hh[1])}</p>${st===6?`<p class="sub sm wopt">${esc(s.optAdv)}</p>`:''}`;
+  if(st>=4&&st<=6){const k=[['attr'],['abil'],['bg','adv']][st-4];sh.send({bmFocus:k,wiz:true});const hh=[[s.attrH,s.attrSub],[s.abilH,s.abilSub],[s.bgH,s.bgSub]][st-4];h=`<h2>${esc(hh[0])}</h2><p class="sub">${esc(hh[1])}${st===4?` <button type="button" class="btn ghost sm" id="wundo">↶ ${esc(s.undo)}</button>`:''}</p>${st===6?`<p class="sub sm wopt">${esc(s.optAdv)}</p>`:''}`;
    // itens 79 e 81: quais Atributos e Habilidades aparecem nos textos das Sequências 9 a 7 do Caminho (contagem no texto, só como dica)
    if(st<6){try{const u=await pathUse(d.path,S.P);if(u){const L2=(st===4?u.a:u.b).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]),no=(st===4?u.a:u.b).filter(x=>!x[1]).map(x=>N(x[0]));const pt=L==='pt';
     h+=`<p class="sub sm wuse">${esc(pt?`Nos poderes das Sequências 9 a 7 do ${pathName(d.path)} aparecem`:`The powers of Sequences 9 to 7 of the ${pathName(d.path)} mention`)}: ${L2.length?L2.slice(0,st===4?9:8).map(x=>`<b>${esc(N(x[0]))}</b> ×${x[1]}`).join(', '):esc(pt?'nenhum':'none')}.${st===4&&no.length?' '+esc(pt?`Nenhum poder dessas Sequências usa ${no.join(', ')}: pontos ali ajudam fora dos poderes.`:`No power of those Sequences uses ${no.join(', ')}: points there help outside your powers.`):''} <span class="muted">${esc(pt?'Dica, não regra.':'A hint, not a rule.')}</span></p>`}}catch(e){}}}
@@ -400,6 +400,7 @@ async function wizard(el,args=[]){const s=t().wiz;const {S}=await core();
    try{const id=await store.createSheet(meta,W.d);eng.ev('sheet');eng.ev('wiz');try{localStorage.removeItem(WKEY);sessionStorage.setItem('bm-new',id)}catch(e){}location.hash='#/ficha/'+encodeURIComponent(id)}catch(e){console.error(e);fin.disabled=false;toast(t().sheet.err)}};
  }
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=W.d;
+  if(b.id==='wundo'){sh.send({bmUndo:1});return}
   if(b.id==='issb'){openIss=!openIss;bud();return}
   if(b.dataset.go!==undefined){openIss=false;W.step=+b.dataset.go;saveW();draw();bud();scrollTo(0,0)}
   else if(b.dataset.sugn){import('./names.js').then(m=>{const i=b.closest('label').querySelector('input[data-tx="name"]');if(!i)return;i.value=m.npcName('loen');i.dispatchEvent(new Event('input',{bubbles:true}))}).catch(()=>{})}

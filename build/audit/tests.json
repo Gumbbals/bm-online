@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 50,
+  "pass": 67,
   "fail": 0
  },
  "suites": [
@@ -11,10 +11,10 @@
    "s": 11
   },
   {
-   "suite": "não regredir",
-   "pass": 9,
+   "suite": "offline e atualização",
+   "pass": 7,
    "fail": 0,
-   "s": 12
+   "s": 14
   },
   {
    "suite": "impressão 9 pt",
@@ -23,10 +23,10 @@
    "s": 3
   },
   {
-   "suite": "campanhas recrutando",
-   "pass": 8,
+   "suite": "não regredir",
+   "pass": 9,
    "fail": 0,
-   "s": 7
+   "s": 13
   },
   {
    "suite": "títulos e origem",
@@ -35,10 +35,16 @@
    "s": 10
   },
   {
-   "suite": "notificações",
-   "pass": 8,
+   "suite": "dicas da criação",
+   "pass": 7,
    "fail": 0,
-   "s": 9
+   "s": 18
+  },
+  {
+   "suite": "desfazer, revisão e sem conexão",
+   "pass": 19,
+   "fail": 0,
+   "s": 32
   }
  ],
  "falhas": []

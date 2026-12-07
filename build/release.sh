@@ -6,6 +6,7 @@ set -euo pipefail
 V=${1:?uso: release.sh bm-vNN}
 H=$(cd "$(dirname "$0")" && pwd); S=$(cd "$H/../.." && pwd)
 bash "$H/../sheet/build.sh"
+python3 "$H/split_caminhos.py"
 python3 "$H/make_search.py"
 python3 "$H/make_roadmap.py"
 python3 "$H/make_static.py"

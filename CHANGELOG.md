@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v127 (2026-12-06)
+
+- Criação guiada: Desfazer no passo de Atributos (`bmUndo` na ponte) (83).
+- Compêndio: data da última revisão de cada Caminho (`rev`, `docs/cam-rev.json`, `split_caminhos.py` agora no `release.sh`) (497).
+- Página “Sem conexão” (`offHTML` em `util.js`) e service worker sem `/__/` (889, 890); separador de milhar (778).
+- `build/t_v145.py`.
+
 ## bm-v126 (2026-12-06)
 
 - Central de notificações das campanhas (`www/js/notif.js`, `bm-ntf` no aparelho) (836, 837, 839, 840, 842, 843, 844, 845).

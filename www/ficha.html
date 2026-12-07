@@ -1944,8 +1944,9 @@ fitDmg();render();
    if(m.focus!==undefined)focusK=m.focus;H.classList.toggle('bm-wiz',!!m.wiz);
    if(m.tab&&location.hash!=='#'+m.tab)location.hash='#'+m.tab;
    if(S.pregen){delete S.pregen;try{autoBuild()}catch(e){console.warn(e)}}
-   render();lock(false);post({loaded:1,info:info()})}
+   render();UND.length=0;RED.length=0;lock(false);post({loaded:1,info:info()})}
   if(m.bmFocus!==undefined){focusK=m.bmFocus;H.classList.toggle('bm-wiz',!!m.wiz);tag();scrollTo(0,0);lh=0;setTimeout(hgt,60)}
+  if(m.bmUndo){post({undone:undoRedo(true)})}
   if(m.bmPatch){Object.assign(S,m.bmPatch);fitDmg();render()}
   if(m.bmGmLock!==undefined){window.BM_gmLock=!!m.bmGmLock;render()}
   if(m.bmHideR!==undefined){window.BM_hideR=!!m.bmHideR;render()}
