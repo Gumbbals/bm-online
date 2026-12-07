@@ -176,6 +176,13 @@ details>summary{cursor:pointer;color:var(--gold)}
 @media print{#bmbg,.strip,header .seal,.noprint,#ov,.clockbg{display:none!important}html,body{background:#fff;color:#000}.card{border:0;padding:0;clip-path:none;box-shadow:none;background:none}.pv .sm{color:#000}main{padding:0}.box{border-color:#000}}
 @media(max-width:640px){.mast{grid-template-columns:1fr}.seal{justify-content:flex-start;flex-direction:row-reverse}.seal .t{text-align:left}.f2{grid-template-columns:1fr}
  .card{padding:20px 14px 14px}header .clockbg{left:auto;right:-110px;transform:none;top:-60px;width:260px;height:260px;opacity:.16}.strip .wrap{gap:6px}.tabs{order:-1;width:100%;margin-right:0}.tabs a span{display:none}.tabs a{padding:9px 10px}.tabs a svg{width:22px;height:22px}}
+/* Item 891: no celular, as abas da ficha descem para uma barra no rodapé, ao alcance do polegar (só na ficha aberta sozinha: dentro do site a barra do site continua no rodapé e as abas ficam fixas no topo) */
+@media(max-width:600px){html:not(.bm-auto):not(.bm-wiz):not(.bm-embed) .strip{backdrop-filter:none;background:rgba(var(--bm-night-rgb),.97)}
+ html:not(.bm-auto):not(.bm-wiz):not(.bm-embed) .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;justify-content:space-around;background:rgba(var(--bm-night-rgb),.98);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+ html:not(.bm-auto):not(.bm-wiz):not(.bm-embed) .tabs a{border-bottom:0;border-top:2px solid transparent;min-height:48px;justify-content:center;flex:1}
+ html:not(.bm-auto):not(.bm-wiz):not(.bm-embed) .tabs a.on{border-top-color:var(--gold)}
+ html:not(.bm-auto):not(.bm-wiz):not(.bm-embed) body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}}
+@media print{.tabs{display:none!important}}
 @media(prefers-reduced-motion:no-preference){.d{animation:pop .3s ease}@keyframes pop{from{transform:rotate(-30deg) scale(.5);opacity:0}}}
 
 .langbtn{display:inline-flex;gap:0;padding:0;min-height:32px;overflow:hidden;font:600 11px var(--disp)!important;letter-spacing:.12em}

@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 71,
+  "pass": 97,
   "fail": 0
  },
  "suites": [
@@ -11,10 +11,10 @@
    "s": 11
   },
   {
-   "suite": "offline e atualização",
-   "pass": 7,
+   "suite": "não regredir",
+   "pass": 9,
    "fail": 0,
-   "s": 14
+   "s": 13
   },
   {
    "suite": "impressão 9 pt",
@@ -23,28 +23,28 @@
    "s": 3
   },
   {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 13
-  },
-  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
-   "s": 10
+   "s": 9
   },
   {
-   "suite": "offline, OBS e endereços",
-   "pass": 23,
+   "suite": "tutorial de um teste",
+   "pass": 20,
    "fail": 0,
-   "s": 20
+   "s": 16
   },
   {
-   "suite": "peso, tempo e capturas",
-   "pass": 7,
+   "suite": "barra inferior",
+   "pass": 26,
    "fail": 0,
-   "s": 49
+   "s": 24
+  },
+  {
+   "suite": "abas no rodapé e filtro de Caminhos",
+   "pass": 17,
+   "fail": 0,
+   "s": 18
   }
  ],
  "falhas": []

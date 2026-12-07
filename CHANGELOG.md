@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v149 (2026-12-07)
+
+- Ficha aberta sozinha no celular: abas numa barra no rodapé (`theme.css`, fora de `bm-embed`, `bm-auto` e `bm-wiz`) (891).
+- Cartas dos Caminhos: filtro por perfil e atributo primário (483).
+- Triagem: 6 itens descartados por depender de campos que os Volumes não trazem.
+- `build/t_v164.py`.
+
 ## bm-v148 (2026-12-07)
 
 - Início: imagens de destaque carregam só perto da tela; primeira visita com 461 KB comprimidos (862).
