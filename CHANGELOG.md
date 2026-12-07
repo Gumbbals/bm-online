@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v98 (2026-12-06)
+
+- Compêndio: aba Não padrão (`www/js/np.js`, `www/data/np-{en,pt}.json` gerados por `build/vol4_to_np.py` a partir do Volume IV no Drive), atrás de `bm-adv` (94, 512, 541, 542, 545–547, 549–555).
+- `build/t_v133.py`.
+
 ## bm-v97 (2026-12-06)
 
 - Compêndio: aba Artefatos (`www/js/art.js`, carregado sob demanda; `www/data/art-{en,pt}.json` gerados por `build/vol3_to_art.py` a partir do Volume III no Drive) (521–525, 529, 530, 532, 533, 536, 538–540).

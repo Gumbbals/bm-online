@@ -388,6 +388,8 @@ export function sheetCardDialog(m){const s=e();const has=m.seq!==null&&m.seq!==u
 // ---------- novidades ----------
 // As 20 novidades mais recentes ficam aqui; as mais antigas estão em data/news-old.json e só carregam na página Novidades (orçamento de peso do eng.js).
 const NEWS=[
+ ['2026-12-06T21:24',['Volume IV no compêndio','Volume IV in the compendium'],[
+  ['A aba Não padrão traz o Volume IV inteiro: os dez Caminhos das Divindades Exteriores, a Dádiva, a Quimera, os cultos e o guia do Narrador. Fica atrás de “Conteúdo avançado” porque trata de horror cósmico.','The Non-standard tab has all of Volume IV: the ten Pathways of the Outer Deities, the Boon, the Chimera, the cults and the Narrator’s guide. It sits behind “Advanced content” because it deals with cosmic horror.']]],
  ['2026-12-06T21:12',['Artefatos Selados no compêndio','Sealed Artifacts in the compendium'],[
   ['O compêndio ganhou a aba Artefatos: os 246 Artefatos Selados e itens místicos do Volume III, de Lord of the Mysteries e de Circle of Inevitability, com Efeito Principal, Defeito e Protocolo de Selagem.','The compendium has a new Artifacts tab: the 246 Sealed Artifacts and mystical items from Volume III, from Lord of the Mysteries and Circle of Inevitability, with Main Effect, Flaw and Sealing Protocol.'],
   ['Filtre por Grau, obra, tipo e Caminho, busque pelo efeito, leve um artefato direto para o inventário de uma ficha ou imprima o cartão. Cuidado com spoilers.','Filter by Grade, work, type and Pathway, search by effect, send an artifact straight to a sheet’s inventory or print its card. Spoilers ahead.']]],

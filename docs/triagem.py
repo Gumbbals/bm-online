@@ -216,6 +216,8 @@ put('Feito (bm-v97)',[523,524],'Defeito em destaque e Protocolo de Selagem em bl
 put('Feito (bm-v97)',[525],'“Adicionar a uma ficha” leva o artefato ao inventário com Grau e Defeito (t_v132.py).')
 put('Feito (bm-v97)',[536],'“Imprimir cartão” imprime só a ficha do artefato (t_v132.py).')
 put('Feito (bm-v97)',[532],'O catálogo não mostra imagens; nenhuma arte entra sem crédito.')
+put('Feito (bm-v98)',[94,554],'Compêndio, aba Não padrão: o Volume IV fica atrás de “Conteúdo avançado”, com aviso de temas e botão para esconder de novo (t_v133.py).')
+put('Feito (bm-v98)',[541,542,545,546,549,550,551,552,553,555,512,547],'Volume IV inteiro no compêndio, PT e EN: os dez Caminhos com perfil e Sequências, a Dádiva passo a passo, perfis míticos, Quimera, convivência com os Caminhos padrão, organizações e cultos, guia do Narrador com linhas e véus, glossário, lacunas canônicas e fontes; [Adaptação] destacada; tabela de ganchos com 1d6 rolado no site (t_v133.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
