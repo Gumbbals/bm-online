@@ -369,6 +369,11 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 @media (pointer:coarse){.invh{display:none}}
 /* Item 378: adaptação separada do cânone */
 .adpn{margin:6px 0 0;padding:4px 10px;border-left:2px solid var(--gold)}.adpb{margin-right:6px}
+/* Item 848: tour opcional da ficha */
+.stinv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 32px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border:1px dashed var(--gold);border-radius:8px;background:var(--panel,var(--night2));box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.sthi{outline:2px solid var(--gold)!important;outline-offset:4px;position:relative;z-index:2}
+.stpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));z-index:50;background:var(--panel,var(--night2));border:1px solid var(--gold);border-radius:10px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.45)}.stpop h3{margin:0 0 4px}
+@media print{.stinv,.stpop{display:none!important}}
 </style>
 <style>.bm-ptwait body{visibility:hidden}</style>
 </head>
@@ -839,7 +844,7 @@ function wmark(){let w=document.getElementById('wmk');if(!wmOn()){if(w)w.remove(
  const go=()=>{const v=_SYM&&_SYM[S.path];if(!v)return;if(!w){w=document.createElement('div');w.id='wmk';w.setAttribute('aria-hidden','true');document.body.prepend(w)}
   if(w.dataset.p!==S.path){w.dataset.p=S.path;w.innerHTML=`<svg viewBox="${v[0]}">${v[1]}</svg>`}};
  if(_SYM)go();else{if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(go)}}
-function render(){rungLog();wmark();
+function render(){rungLog();wmark();try{stInvite()}catch(e){}
  const d=D();$('#seal').innerHTML=seal(d);$('#nm').value=S.name;picUI();
  const V=['build','play','gear','mystic','journal','print'];let v=V.find(x=>location.hash==='#'+x);
  {let tm={};try{tm=JSON.parse(localStorage.getItem('bm-tab')||'{}')}catch(e){}const tk=S._id||S.name||'_';
@@ -1910,6 +1915,21 @@ document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.clo
 document.addEventListener('dragover',e=>{const g=e.target.closest&&e.target.closest('.invg');if(!g)return;e.preventDefault();document.querySelectorAll('.invg.over').forEach(x=>x!==g&&x.classList.remove('over'));g.classList.add('over')});
 document.addEventListener('dragleave',e=>{const g=e.target.closest&&e.target.closest('.invg');if(g&&!g.contains(e.relatedTarget))g.classList.remove('over')});
 document.addEventListener('drop',e=>{const g=e.target.closest&&e.target.closest('.invg');if(!g)return;e.preventDefault();g.classList.remove('over');const m=/^inv:(\d+)$/.exec(e.dataTransfer.getData('text/plain')||'');if(!m)return;const x=(S.inv||[])[+m[1]];if(!x)return;const v=g.dataset.ist==='1'?'1':'';if((x.st||'')!==v){x.st=v;render()}});
+const STK='bm-stour';const stSeen=()=>{try{return !!localStorage.getItem(STK)}catch(e){return true}};
+const STOUR=[['.tabs','Tabs','Build is where the character is made; Play has the roller, damage and powers; Gear, Mysticism and Journal hold the rest.'],
+ ['#vbuild .card','Build','Attributes, abilities and the pathway. The warnings at the top say what is out of the rules.'],
+ ['#tp','Play','The roller, Integrity, Spirituality, Determination and the abilities of your Sequence.'],
+ ['#tj','Journal','Notes for each session, people and organizations. Search and export as Markdown.'],
+ ['#stmore','Options','Undo, lock the build, larger buttons and the rules summary. The sheet saves by itself.']];
+function stour(i){document.querySelectorAll('.sthi').forEach(x=>x.classList.remove('sthi'));document.getElementById('stpop')?.remove();if(i>=STOUR.length||i<0){try{localStorage.setItem(STK,'1')}catch(e){}document.getElementById('stinv')?.remove();return}
+ const [sel,h,tx]=STOUR[i],el=document.querySelector(sel);if(!el)return stour(i+1);el.classList.add('sthi');el.scrollIntoView({block:'center'});
+ const p=document.createElement('div');p.id='stpop';p.className='stpop';p.setAttribute('role','dialog');p.setAttribute('aria-modal','false');p.setAttribute('aria-labelledby','stph');
+ p.innerHTML=`<p class="sm">${i+1} / ${STOUR.length}</p><h3 id="stph">${h}</h3><p>${tx}</p><div class="u-row"><button type="button" class="pri" data-stour="${i+1}">${i+1<STOUR.length?'Next':'Done'}</button><button type="button" data-stour="-1">Close</button></div>`;
+ document.body.appendChild(p);p.querySelector('button').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stour]');if(!b)return;stour(+b.dataset.stour)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('stpop'))stour(-1)});
+function stInvite(){if(stSeen()||document.getElementById('stinv')||document.documentElement.classList.contains('bm-wiz')||document.documentElement.classList.contains('bm-auto'))return;const m=document.querySelector('main');if(!m)return;
+ const d=document.createElement('div');d.id='stinv';d.className='stinv sm';d.innerHTML='<span>First time on a sheet?</span> <button type="button" data-stour="0">Take the 5-step tour</button> <button type="button" data-stour="-1">Not now</button>';m.prepend(d)}
 function picUI(){const b=$('#avb');if(!b)return;const IC=(S.mcf&&S.icoM)||S.ico;b.classList.toggle('has',!!IC);b.classList.toggle('mfav',!!(S.mcf&&S.icoM));
  if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}
  const sv=IC&&_SYM&&_SYM[S.path];b.innerHTML=IC?`<img src="${IC}" alt="">${sv?`<span class="avsym" aria-hidden="true"><svg viewBox="${sv[0]}">${sv[1]}</svg></span>`:''}`:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M19 3.5v5M16.5 6h5"/></svg>';

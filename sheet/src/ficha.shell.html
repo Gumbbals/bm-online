@@ -581,7 +581,7 @@ function wmark(){let w=document.getElementById('wmk');if(!wmOn()){if(w)w.remove(
  const go=()=>{const v=_SYM&&_SYM[S.path];if(!v)return;if(!w){w=document.createElement('div');w.id='wmk';w.setAttribute('aria-hidden','true');document.body.prepend(w)}
   if(w.dataset.p!==S.path){w.dataset.p=S.path;w.innerHTML=`<svg viewBox="${v[0]}">${v[1]}</svg>`}};
  if(_SYM)go();else{if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(go)}}
-function render(){rungLog();wmark();
+function render(){rungLog();wmark();try{stInvite()}catch(e){}
  const d=D();$('#seal').innerHTML=seal(d);$('#nm').value=S.name;picUI();
  // Sem aba no endereço: volta à última aba usada nesta ficha; se não houver, abre Jogo na ficha pronta e Construção na incompleta.
  const V=['build','play','gear','mystic','journal','print'];let v=V.find(x=>location.hash==='#'+x);
@@ -1731,6 +1731,22 @@ document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.clo
 document.addEventListener('dragover',e=>{const g=e.target.closest&&e.target.closest('.invg');if(!g)return;e.preventDefault();document.querySelectorAll('.invg.over').forEach(x=>x!==g&&x.classList.remove('over'));g.classList.add('over')});
 document.addEventListener('dragleave',e=>{const g=e.target.closest&&e.target.closest('.invg');if(g&&!g.contains(e.relatedTarget))g.classList.remove('over')});
 document.addEventListener('drop',e=>{const g=e.target.closest&&e.target.closest('.invg');if(!g)return;e.preventDefault();g.classList.remove('over');const m=/^inv:(\d+)$/.exec(e.dataTransfer.getData('text/plain')||'');if(!m)return;const x=(S.inv||[])[+m[1]];if(!x)return;const v=g.dataset.ist==='1'?'1':'';if((x.st||'')!==v){x.st=v;render()}});
+// Item 848: tour opcional da ficha, 5 passos. Nunca abre sozinho: na primeira abertura aparece só um convite discreto no topo.
+const STK='bm-stour';const stSeen=()=>{try{return !!localStorage.getItem(STK)}catch(e){return true}};
+const STOUR=[['.tabs','Tabs','Build is where the character is made; Play has the roller, damage and powers; Gear, Mysticism and Journal hold the rest.'],
+ ['#vbuild .card','Build','Attributes, abilities and the pathway. The warnings at the top say what is out of the rules.'],
+ ['#tp','Play','The roller, Integrity, Spirituality, Determination and the abilities of your Sequence.'],
+ ['#tj','Journal','Notes for each session, people and organizations. Search and export as Markdown.'],
+ ['#stmore','Options','Undo, lock the build, larger buttons and the rules summary. The sheet saves by itself.']];
+function stour(i){document.querySelectorAll('.sthi').forEach(x=>x.classList.remove('sthi'));document.getElementById('stpop')?.remove();if(i>=STOUR.length||i<0){try{localStorage.setItem(STK,'1')}catch(e){}document.getElementById('stinv')?.remove();return}
+ const [sel,h,tx]=STOUR[i],el=document.querySelector(sel);if(!el)return stour(i+1);el.classList.add('sthi');el.scrollIntoView({block:'center'});
+ const p=document.createElement('div');p.id='stpop';p.className='stpop';p.setAttribute('role','dialog');p.setAttribute('aria-modal','false');p.setAttribute('aria-labelledby','stph');
+ p.innerHTML=`<p class="sm">${i+1} / ${STOUR.length}</p><h3 id="stph">${h}</h3><p>${tx}</p><div class="u-row"><button type="button" class="pri" data-stour="${i+1}">${i+1<STOUR.length?'Next':'Done'}</button><button type="button" data-stour="-1">Close</button></div>`;
+ document.body.appendChild(p);p.querySelector('button').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stour]');if(!b)return;stour(+b.dataset.stour)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('stpop'))stour(-1)});
+function stInvite(){if(stSeen()||document.getElementById('stinv')||document.documentElement.classList.contains('bm-wiz')||document.documentElement.classList.contains('bm-auto'))return;const m=document.querySelector('main');if(!m)return;
+ const d=document.createElement('div');d.id='stinv';d.className='stinv sm';d.innerHTML='<span>First time on a sheet?</span> <button type="button" data-stour="0">Take the 5-step tour</button> <button type="button" data-stour="-1">Not now</button>';m.prepend(d)}
 function picUI(){const b=$('#avb');if(!b)return;const IC=(S.mcf&&S.icoM)||S.ico;b.classList.toggle('has',!!IC);b.classList.toggle('mfav',!!(S.mcf&&S.icoM));
  // item 148: retrato com moldura e o símbolo do Caminho no canto
  if(S.ico&&!_SYM){if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{if(_SYM)picUI()})}

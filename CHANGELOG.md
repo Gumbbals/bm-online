@@ -2,6 +2,10 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v145 (2026-12-07)
+
+- Ficha: tour opcional de 5 passos, só por convite (`stour`, `bm-stour`) (848).
+
 ## bm-v144 (2026-12-07)
 
 - Treino de regras: tutorial interativo de um teste (`tut` em `quiz.js`) (951).
