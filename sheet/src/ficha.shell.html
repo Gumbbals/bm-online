@@ -163,6 +163,9 @@ const save=()=>{let ok=true,n=0;try{const j=JSON.stringify(S);n=j.length;if(_las
 // Indicador discreto de salvamento (item 208)
 function svTick(){const el=document.getElementById('svst');if(!el||!_svT)return;const s=Math.round((Date.now()-_svT)/1000);el.textContent=s<3?'Saved':s<60?`Saved ${s} s ago`:`Saved ${Math.round(s/60)} min ago`}
 setInterval(svTick,5000);
+// Item 447: resultado grande no centro; os dados e o cálculo ficam num bloco recolhível, aberto por padrão (a escolha fica no aparelho)
+function rdOpen(){try{return localStorage.getItem('bm-rdet')!=='0'}catch(e){return true}}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('rdet')){try{localStorage.setItem('bm-rdet',d.open?'1':'0')}catch(x){}}},true);
 function undoRedo(back){const from=back?UND:RED,to=back?RED:UND;if(!from.length)return false;to.push(JSON.stringify(S));const j=from.pop();try{S=fromRaw(JSON.parse(j))}catch(e){return false}save._undo=true;try{_last=j;render()}finally{save._undo=false}return true}
 function szWarn(ok,n){const w=document.getElementById('szw');if(!w)return;const big=n>1000000;w.hidden=ok&&!big;if(w.hidden)return;
  w.textContent=!ok?'This sheet could not be saved on this device: the browser storage is full or blocked. Use “Copy sheet code” before closing the page.':`This sheet is large (${(n/1e6).toFixed(1)} MB). Long journals and pasted images make saving slow and can fill the browser storage; move old entries out or export a copy.`}
@@ -566,6 +569,9 @@ function adv(d){
 // ---------- render ----------
 // Item 212: símbolo do Caminho como marca d'água leve no fundo (data/sym.json, o mesmo do site), desligável; nunca na impressão.
 let _SYM=null,_symP=null;const wmOn=()=>{try{return localStorage.getItem('bm-wm')!=='0'}catch(e){return true}};
+// Item 449: rolagem de habilidade (rolagem de Sequência) leva o símbolo do Caminho ao lado do resultado
+function rSym(){const h=()=>{const v=_SYM&&_SYM[S.path];return v?`<span class="rsym" aria-hidden="true"><svg viewBox="${v[0]}">${v[1]}</svg></span>`:''};if(_SYM)return h();
+ if(!_symP)_symP=fetch('data/sym.json').then(r=>r.json()).then(j=>{_SYM=j}).catch(()=>{});_symP.then(()=>{const r=document.querySelector('#out .rbig');if(r&&!r.querySelector('.rsym'))r.insertAdjacentHTML('afterbegin',h())});return ''}
 function wmark(){let w=document.getElementById('wmk');if(!wmOn()){if(w)w.remove();return}
  const go=()=>{const v=_SYM&&_SYM[S.path];if(!v)return;if(!w){w=document.createElement('div');w.id='wmk';w.setAttribute('aria-hidden','true');document.body.prepend(w)}
   if(w.dataset.p!==S.path){w.dataset.p=S.path;w.innerHTML=`<svg viewBox="${v[0]}">${v[1]}</svg>`}};
@@ -670,8 +676,7 @@ function roll(pool,diff,target,auto,label,form,my){
  const g=net>target?'Perfect Success':net===target?'Common Success':net<=0?(ones?'Catastrophic Failure':'Failure'):target-net===1?'Partial Success':target-net===2?'Common Failure':'Severe Failure';
  // Dados Míticos (item 427): os últimos dados da parada levam a cor da Forma; como os dados são independentes, quais são os míticos não muda o resultado.
  const myk=Math.min(dice.length,Math.max(0,my||0));
- $('#out').innerHTML=`<div class="dice">${dice.map((x,i)=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}${i>=dice.length-myk?' my':''}"${i>=dice.length-myk?' title="Mythic die"':''}>${x}</span>`).join('')}</div>${myk?`<div class="sm myl">${myk} Mythic ${myk===1?'die':'dice'} from the Form</div>`:''}
-  <div class="res">${net} success${net===1?'':'es'} · ${g}</div>${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto-(roll._asq||0)>0?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
+ $('#out').innerHTML=`<div class="res rbig">${/^(🔒 )?Sequence roll/.test(label)?rSym():''}${net} success${net===1?'':'es'} · ${g}</div><details class="rdet"${rdOpen()?' open':''}><summary class="sm">Dice and details</summary><div class="dice">${dice.map((x,i)=>`<span class="d ${x===10&&diff<10?'c':x>=diff?'s':x===1?'o':''}${i>=dice.length-myk?' my':''}"${i>=dice.length-myk?' title="Mythic die"':''}>${x}</span>`).join('')}</div>${myk?`<div class="sm myl">${myk} Mythic ${myk===1?'die':'dice'} from the Form</div>`:''}${form?`<div class="sm fml">${form} = <b>${dice.length} ${dice.length===1?'die':'dice'}</b>, difficulty ${diff}</div>`:''}<div class="sm">${label} · difficulty ${diff} · needed ${target}${auto-(roll._asq||0)>0?' · +1 Determination':''}${S.h1?' · house rule: 1s do not cancel':''}. The GM has the final word on degrees.</div></details>${xtra(net,ones)}<div class="u-row u-mt8"><button type="button" data-act="reroll" class="sm">Reroll (when a power allows it)</button></div>`;
  {const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML}
  S.log.unshift(`${label}: ${dice.join(' ')||'no dice'} vs ${diff} → ${net} (${g})`);S.log=S.log.slice(0,30);
  if(autoFx()&&g==='Catastrophic Failure'&&/^(🔒 )?Sequence roll/.test(label)&&bnA()&&(S.bnr||0)<10){bnUp(1,'Catastrophic Failure on a Sequence roll');$('#out').insertAdjacentHTML('beforeend',`<p class="sm bnup">Resemblance +1, now ${S.bnr}: Catastrophic Failure on a Sequence roll (Volume IV, Ch. 3).</p>`)}

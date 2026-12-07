@@ -281,6 +281,8 @@ put('Feito (bm-v128)',[454],'O Mestre anula uma rolagem do registro com motivo c
 put('Feito (bm-v128)',[732],'Registro de rolagens: o ao vivo traz as 60 últimas; “Carregar rolagens mais antigas” busca de 60 em 60 (where at < última + orderBy at), sem repetir nem pular, e o botão some no fim.')
 put('Feito (bm-v128)',[738],'Nenhuma consulta do site precisa de índice composto: só igualdades ou intervalo e ordem no mesmo campo, servidas pelos índices automáticos. O teste build/t_v146.py falha se alguém criar uma consulta que exigiria índice novo.')
 put('Feito (bm-v128)',[916],'Listas carregando mostram um esqueleto parado (três barras) no lugar do spinner, só com CSS, em todas as telas que usavam .empty com spinner; o texto “Carregando” continua para leitores de tela.')
+put('Feito (bm-v129)',[447],'Rolador da ficha: o resultado vem primeiro, grande e centralizado; os dados, a fórmula e a dificuldade ficam em “Dados e detalhes”, recolhível, aberto por padrão (a escolha fica no aparelho). build/t_v147.py.')
+put('Feito (bm-v129)',[449],'Rolagem de Sequência (uso de habilidade) mostra o símbolo do Caminho ao lado do resultado; rolagens comuns não.')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={

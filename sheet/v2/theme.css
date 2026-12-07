@@ -314,3 +314,7 @@ label.artfl{color:var(--bad);font-weight:700}textarea.artfl{border-color:var(--b
 .ingr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}.ingr .lnk{min-height:0;padding:0 4px}.ingsum.ok{color:var(--ok,#5fae6e);font-weight:600}
 .cordl{list-style:decimal;padding-left:22px;margin:8px 0}.cordl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}.cordl button{min-width:36px}
 .verr{border-top:1px solid var(--line);padding:6px 0}.verr summary{cursor:pointer}.verr table{margin:6px 0}
+/* Item 447: resultado grande e centralizado; detalhes dos dados recolhíveis */
+.res.rbig{font-size:clamp(26px,5vw,34px);text-align:center;margin:10px 0 4px}
+.rdet{margin-top:4px}.rdet>summary{cursor:pointer;color:var(--soft);text-align:center;list-style-position:inside;min-height:32px;padding:6px 0}
+.rsym{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.3em;color:var(--gold)}.rsym svg{width:100%;height:100%;fill:currentColor}
