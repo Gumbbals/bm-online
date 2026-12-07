@@ -6,6 +6,10 @@ service cloud.firestore {
     function me() { return request.auth.uid; }
     function camp(c) { return get(/databases/$(database)/documents/campaigns/$(c)).data; }
     function inCamp(c) { let d = camp(c); return d.gm == me() || me() in d.members; }
+    // Itens 605 e 606: o convite (codes/{k}) pode ter validade (exp, em ms), limite de jogadores (max) e aprovação do Mestre (ap).
+    function inv(k) { return get(/databases/$(database)/documents/codes/$(k)).data; }
+    function codeLive(c, k) { let cd = inv(k); return cd.c == c && (cd.get('exp', 0) == 0 || cd.exp > request.time.toMillis()); }
+    function canJoin(c, d, k) { let cd = inv(k); return codeLive(c, k) && cd.get('ap', false) != true && (cd.get('max', 0) == 0 || d.members.size() < cd.max); }
 
     // Fichas: o dono lê e escreve; o Mestre da campanha a que a ficha está ligada só lê.
     match /sheets/{id} {
@@ -24,7 +28,10 @@ service cloud.firestore {
       allow update: if signed() && (
         (resource.data.gm == me() && request.resource.data.gm == me() && request.resource.data.code == resource.data.code)
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-            && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([me()]))
+            && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([me()])
+            // sair, ou mexer na própria entrada, sempre pode; entrar pede um convite válido da própria campanha (k)
+            && (!(me() in request.resource.data.members) || me() in resource.data.members
+                || (request.resource.data.members[me()].k is string && canJoin(c, resource.data, request.resource.data.members[me()].k))))
       );
       allow delete: if signed() && resource.data.gm == me();
 
@@ -67,6 +74,14 @@ service cloud.firestore {
                       && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000;
         allow delete: if signed() && (camp(c).gm == me() || resource.data.uid == me());
       }
+      // Item 606: pedido de entrada quando o convite pede aprovação; o Mestre aprova (põe em members) ou recusa (apaga).
+      match /req/{u} {
+        allow read: if signed() && (u == me() || camp(c).gm == me());
+        allow create: if signed() && u == me() && request.resource.data.uid == me()
+                      && request.resource.data.k is string && codeLive(c, request.resource.data.k)
+                      && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+        allow delete: if signed() && (u == me() || camp(c).gm == me());
+      }
       match /asks/{a} {
         allow read: if signed() && (camp(c).gm == me() || resource.data.uid == me());
         allow create: if signed() && inCamp(c) && request.resource.data.uid == me()
@@ -82,6 +97,7 @@ service cloud.firestore {
     match /codes/{code} {
       allow get: if signed();
       allow create: if signed() && request.resource.data.gm == me();
+      allow update: if signed() && resource.data.gm == me() && request.resource.data.gm == me() && request.resource.data.c == resource.data.c;
       allow delete: if signed() && resource.data.gm == me();
     }
 

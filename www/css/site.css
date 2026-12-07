@@ -737,3 +737,5 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 .whb{margin-left:6px;vertical-align:middle;border-color:var(--gold);color:var(--gold)}
 /* Item 666: Diário da mesa */
 .tjl{margin-top:14px;display:grid;gap:10px}.tje{border-left:2px solid var(--line2);padding:2px 0 2px 12px}.tje p{margin:6px 0}.tjd{margin:0}
+/* Itens 605 e 606: convite e pedidos de entrada */
+.ivr{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ivr li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);padding-top:8px}

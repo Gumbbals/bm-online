@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v131 (2026-12-06)
+
+- Campanha: convite com validade, limite e aprovação (`www/js/inv.js`, `codes/{k}` com `exp`, `max`, `ap`, `cn`), pedidos em `req/{uid}` (605, 606).
+- **Regras novas do Firestore**: entrar exige convite válido (`canJoin`), pedidos de entrada e edição do convite pelo Mestre.
+- Uso de dados da campanha numa linha, com aviso perto de 1 MB (734, 740).
+- `build/t_v149.py`.
+
 ## bm-v130 (2026-12-06)
 
 - Campanha: wiki em `www/js/wiki.js`, com páginas só do Mestre em `gm/wiki` e “Revelar à mesa” (665).

@@ -11,7 +11,7 @@ function gate(el,c){const s=t().camps;
 export async function viewCampaigns(el,_,c){const s=t().camps;const inv=(_&&_[0])||'';if(inv){try{sessionStorage.setItem('bm-inv',inv)}catch(e){}}if(!gate(el,c))return;
  let list=[];try{list=await c.store.myCampaigns()}catch(e){console.error(e)}
  list.forEach(x=>rememberNext(x.id,x));
- const cardC=x=>`<a class="panel sc" href="#/campanha/${encodeURIComponent(x.id)}"><div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z M12 6v14"/></svg></div><div style="min-width:0"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.role==='gm'?s.gm:s.player+' · '+s.gm+': '+(x.gmName||''))}</div><div class="meta">${Object.keys(x.members||{}).length} ${esc(t().camp.members.toLowerCase())}</div>${nextLine(x)?`<div class="meta nxt">${nextLine(x)}</div>`:''}</div></a>`;const act=list.filter(x=>!x.archived),arc=list.filter(x=>x.archived);
+ const cardC=x=>x.role==='pending'?`<div class="panel sc pendc"><div style="min-width:0"><h3>${esc(x.name||'—')}</h3><div class="meta">${esc(s.pendL)}</div><button type="button" class="btn ghost sm" data-pcx="${esc(x.id)}" style="margin-top:8px">${esc(s.pendX)}</button></div></div>`:`<a class="panel sc" href="#/campanha/${encodeURIComponent(x.id)}"><div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z M12 6v14"/></svg></div><div style="min-width:0"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.role==='gm'?s.gm:s.player+' · '+s.gm+': '+(x.gmName||''))}</div><div class="meta">${Object.keys(x.members||{}).length} ${esc(t().camp.members.toLowerCase())}</div>${nextLine(x)?`<div class="meta nxt">${nextLine(x)}</div>`:''}</div></a>`;const act=list.filter(x=>!x.archived),arc=list.filter(x=>x.archived);
  el.innerHTML=`<div class="head"><div><div class="kick">B&amp;M Online</div><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div></div>
  <div class="two" style="margin-bottom:24px">
   <form class="panel" id="fc"><h3>${esc(s.create)}</h3><label class="f">${esc(s.cname)}<input type="text" id="cn" maxlength="80" required></label><label class="f">${esc(s.cdesc)}<input type="text" id="cd" maxlength="300"></label><button class="btn" type="submit">${esc(s.create)}</button></form>
@@ -21,7 +21,8 @@ export async function viewCampaigns(el,_,c){const s=t().camps;const inv=(_&&_[0]
  {let iv='';try{iv=sessionStorage.getItem('bm-inv')||''}catch(e){}if(iv){$('#jc',el).value=iv;try{sessionStorage.removeItem('bm-inv')}catch(e){}setTimeout(()=>{if(el.isConnected)$('#fj',el).requestSubmit()},50)}}
  $('#fc',el).onsubmit=async e=>{e.preventDefault();const n=$('#cn',el).value.trim();if(!n)return;const b=e.submitter;if(b)b.disabled=true;
   try{const id=await c.store.createCampaign(n,$('#cd',el).value.trim());dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'camp'}}));location.hash='#/campanha/'+id}catch(x){console.error(x);toast(t().sheet.err);if(b)b.disabled=false}};
- $('#fj',el).onsubmit=async e=>{e.preventDefault();$('#je',el).textContent='';try{const id=await c.store.joinCampaign($('#jc',el).value);dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'join'}}));location.hash='#/campanha/'+id}catch(x){if(x.code!=='bad-code')console.error(x);$('#je',el).textContent=x.code==='bad-code'?s.badCode:t().sheet.err}};
+ $('#fj',el).onsubmit=async e=>{e.preventDefault();$('#je',el).textContent='';try{const id=await c.store.joinCampaign($('#jc',el).value);dispatchEvent(new CustomEvent('bm-ev',{detail:{k:'join'}}));location.hash='#/campanha/'+id}catch(x){if(x.code==='pending'){toast(s.pend);viewCampaigns(el,[],c);return}if(!['bad-code','expired','closed'].includes(x.code))console.error(x);$('#je',el).textContent=s[{'bad-code':'badCode',expired:'expired',closed:'closed'}[x.code]]||t().sheet.err}};
+ if(!el.dataset.pcl){el.dataset.pcl='1';el.addEventListener('click',async e=>{const b=e.target.closest('[data-pcx]');if(!b)return;b.disabled=true;try{await c.store.cancelReq(b.dataset.pcx);viewCampaigns(el,[],c)}catch(x){console.warn(x);toast(t().err);b.disabled=false}})}
 }
 
 const RX=[['clap','👏',['Aplaudir','Applaud']],['gasp','😱',['Espanto','Gasp']],['dice','🎲',['Que rolagem','What a roll']],['skull','💀',['Que azar','Ouch']],['fire','🔥',['Incrível','Awesome']]];
@@ -104,7 +105,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    <div id="gvbox"></div><div id="gxbox"></div><p class="status" id="cns" aria-live="polite"></p></div>`:''}
    ${gm()?`<div class="panel" id="att"></div>`:''}${gm()?`<div class="panel" id="plan"></div>`:''}
    ${gm()?`<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.notes)}</h3><button class="btn ghost sm" type="button" id="ntts">${esc(L==='pt'?'Marcar a hora':'Add the time')}</button></div><textarea id="nt"></textarea><p class="status" id="nts"></p></div>`:''}
-   ${gm()?'<div class="panel" id="recbox"></div>':''}
+   ${gm()?'<div class="panel" id="invbox"></div><div class="panel" id="recbox"></div>':''}
    <div class="panel"><div id="danger"></div></div>
   </div></div>`;
   {const pb=$('#pnew',el),pf=$('#pform',el);if(pb&&pf){pb.onclick=()=>{pf.hidden=!pf.hidden;pb.setAttribute('aria-expanded',String(!pf.hidden));if(!pf.hidden)$('#pq',el).focus()};
@@ -112,6 +113,7 @@ export async function viewCampaign(el,[id],c){let myName='';const s=t().camp,sc=
    try{await c.store.addPoll(id,q,o);$('#pq',el).value='';$('#po',el).value='';$('#pst',el).textContent='';pf.hidden=true;pb.setAttribute('aria-expanded','false')}catch(x){console.warn(x);$('#pst',el).textContent=t().sheet.err}}}}
   {const beat=()=>{if(document.hidden||!C)return;c.store.updateCampaign(id,gm()?{gmOn:Date.now()}:{['members.'+u.uid+'.on']:Date.now()}).catch(()=>{})};beat();const iv=setInterval(beat,12e4),iv2=setInterval(()=>{if(C)members()},6e4);c.addClean(()=>{clearInterval(iv);clearInterval(iv2)})}
   import('./tjr.js').then(m=>{const un=m.mount($('#tjr',el),{id,c,gm});if(un)c.addClean(un)}).catch(e=>console.warn(e));
+  if(gm())import('./inv.js').then(m=>{const un=m.mount($('#invbox',el),{id,c,C:()=>C});if(un)c.addClean(un)}).catch(e=>console.warn(e));
   if(gm())import('./rec.js').then(m=>m.gmPanel($('#recbox',el),{id,C,store:c.store})).catch(e=>console.warn(e));
   head();members();wiki();SE=sess.mount(el,c,{id,name:()=>C?C.name:''});
   if(gm()){c.addClean(c.store.watchCampaignSheets(id,x=>{sheets=x;cards()}));cards();

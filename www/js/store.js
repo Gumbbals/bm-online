@@ -125,7 +125,12 @@ export async function myCampaigns(){
  need();if(!U)return [];
  const idx=await FB.getDocs(FB.collection(db,'users',U.uid,'camps'));
  const out=[];
- for(const d of idx.docs){try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists())out.push({id:d.id,...c.data(),role:c.data().gm===U.uid?'gm':'player'});else await FB.deleteDoc(d.ref)}catch(e){/* sem acesso: foi removido */try{await FB.deleteDoc(d.ref)}catch(_){}}}
+ for(const d of idx.docs){
+  // pedido esperando o Mestre: aprovado vira jogador; recusado (sem pedido e sem acesso) sai da lista
+  if(d.data().role==='pending'){try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists()&&(c.data().members||{})[U.uid]){await FB.setDoc(d.ref,{role:'player',at:FB.serverTimestamp()});out.push({id:d.id,...c.data(),role:'player'});continue}}catch(e){}
+   try{const r=await FB.getDoc(FB.doc(db,'campaigns',d.id,'req',U.uid));if(r.exists()){out.push({id:d.id,name:d.data().cn||r.data().cn||'',role:'pending',created:d.data().at});continue}}catch(e){}
+   try{await FB.deleteDoc(d.ref)}catch(_){}continue}
+  try{const c=await FB.getDoc(FB.doc(db,'campaigns',d.id));if(c.exists())out.push({id:d.id,...c.data(),role:c.data().gm===U.uid?'gm':'player'});else await FB.deleteDoc(d.ref)}catch(e){/* sem acesso: foi removido */try{await FB.deleteDoc(d.ref)}catch(_){}}}
  return out.sort((a,b)=>tms(b.created)-tms(a.created));
 }
 export async function createCampaign(name,desc){
@@ -134,19 +139,29 @@ export async function createCampaign(name,desc){
  const ref=FB.doc(FB.collection(db,'campaigns'));
  const b=FB.writeBatch(db);
  b.set(ref,{name,desc:desc||'',gm:U.uid,gmName:U.name,code,members:{},created:FB.serverTimestamp()});
- b.set(FB.doc(db,'codes',code),{c:ref.id,gm:U.uid});
+ b.set(FB.doc(db,'codes',code),{c:ref.id,gm:U.uid,cn:String(name||'').slice(0,80)});
  b.set(FB.doc(db,'users',U.uid,'camps',ref.id),{role:'gm',at:FB.serverTimestamp()});
  await b.commit();return ref.id;
 }
 export async function joinCampaign(code){
  need();code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  const c=await FB.getDoc(FB.doc(db,'codes',code));if(!c.exists())throw Object.assign(new Error('code'),{code:'bad-code'});
- const id=c.data().c;
- if(c.data().gm===U.uid)return id;
- await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+U.uid]:{name:U.name,at:now()}});
+ const cd=c.data(),id=cd.c;
+ if(cd.gm===U.uid)return id;
+ // itens 605 e 606: convite vencido, mesa cheia (as regras recusam) ou pedido de aprovação ao Mestre
+ if(cd.exp&&cd.exp<Date.now())throw Object.assign(new Error('code'),{code:'expired'});
+ if(cd.ap){await FB.setDoc(FB.doc(db,'campaigns',id,'req',U.uid),{uid:U.uid,name:String(U.name||'').slice(0,80),k:code,cn:String(cd.cn||'').slice(0,80),at:FB.serverTimestamp()});
+  await FB.setDoc(FB.doc(db,'users',U.uid,'camps',id),{role:'pending',cn:String(cd.cn||'').slice(0,80),at:FB.serverTimestamp()});throw Object.assign(new Error('pending'),{code:'pending',id})}
+ try{await FB.updateDoc(FB.doc(db,'campaigns',id),{['members.'+U.uid]:{name:U.name,at:now(),k:code}})}catch(e){if(/permission/i.test(String(e.code||e.message)))throw Object.assign(new Error('code'),{code:'closed'});throw e}
  await FB.setDoc(FB.doc(db,'users',U.uid,'camps',id),{role:'player',at:FB.serverTimestamp()});
  return id;
 }
+// Convite: validade, limite e aprovação (só o Mestre, no documento codes/{code})
+export async function getInvite(code){need();const d=await FB.getDoc(FB.doc(db,'codes',code));return d.exists()?d.data():null}
+export async function setInvite(code,v){need();await FB.updateDoc(FB.doc(db,'codes',code),v)}
+export function watchReqs(campId,cb){need();return FB.onSnapshot(FB.collection(db,'campaigns',campId,'req'),s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()}))),e=>console.warn(e))}
+export async function answerReq(campId,r,yes){need();const b=FB.writeBatch(db);if(yes)b.update(FB.doc(db,'campaigns',campId),{['members.'+r.uid]:{name:String(r.name||'').slice(0,80),at:now()}});b.delete(FB.doc(db,'campaigns',campId,'req',r.uid));await b.commit()}
+export async function cancelReq(campId){need();await FB.deleteDoc(FB.doc(db,'campaigns',campId,'req',U.uid));await FB.deleteDoc(FB.doc(db,'users',U.uid,'camps',campId))}
 export function watchCampaign(id,cb,err){need();return FB.onSnapshot(FB.doc(db,'campaigns',id),d=>cb(d.exists()?{id,...d.data()}:null),e=>err&&err(e))}
 export function watchCampaignSheets(id,cb){need();return FB.onSnapshot(FB.query(FB.collection(db,'sheets'),FB.where('campaign','==',id),FB.where('gm','==',U.uid)),s=>cb(s.docs.filter(d=>!isTrash(d.data())).map(d=>({id:d.id,...d.data()}))),e=>console.warn(e))}
 export async function attachSheet(sheetId,camp){
