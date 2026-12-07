@@ -130,6 +130,10 @@ ADV.push({k:'adv',cat:'sup',min:2,max:20,en:NSB,d:'Volume IV. You start as the R
 const NSP=[['Eternal Aeon','Circle of Inevitability'],['Chaos Primogenitor','Mother Goddess of Depravity'],['Patriarch','Mother Tree of Desire'],['Chaos Mist','Uncertain Mist'],['Tail-Devourer','Primordial Hunger'],['Condenser','Supernova Dominator'],['Everlasting','Inextinguishable Ravings'],['Second Law','Monarch of Decay'],['Sublunary Eye','High-Dimensional Overseer'],['Eternal Edict','Goddess of Fate']];
 const NSBC=['Free','Free','Free','Free','The Narrator approves','The Narrator approves; outside the three easy-bestowing Deities, the history includes a complex ritual','The Narrator approves; outside the three easy-bestowing Deities, the history includes a complex ritual','Only in an Angel campaign','Only in an Angel campaign or outside the barrier','Only outside the barrier; on Earth it is a canonical gap'];
 const RESE=[[3,'Your personality changes in one trait the Narrator chooses, tied to the Outer Deity: greed, hunger, indifference, fatalism.'],[6,'A physical mark appears and does not go away: eyes, skin, voice or temperature. It costs 1 point of Appearance outside the cult’s circle.'],[8,'You drop one rung on the Loss of Control Ladder and begin to hear the Bestower as your own thoughts.'],[10,'The body cannot take it: monster, puppet or another person. Equivalent to rung 4, Absolute Loss of Control.']];
+// Item 696: Linhas e Véus do Volume IV (Cap. 18): sexualidade e desejo (Patriarca; o Semeador do Primogênito do Caos), doença e corpo
+// (Segunda Lei, Primogênito do Caos, Semelhança alta) e sacrifício humano (rituais de Dádiva acima da Sequência 5).
+function lvNote(q){const p=S.bnp,T=[];if(p==='Patriarch'||p==='Chaos Primogenitor')T.push('sexuality and desire');if(p==='Second Law'||p==='Chaos Primogenitor'||(S.bnr||0)>=6)T.push('disease and the body');if(q!==null&&q<=4)T.push('human sacrifice');
+ return T.length?`<p class="sm lvn"><b>Lines and Veils (Volume IV, Ch. 18):</b> <span>this Boon touches ${T.join(', ')}.</span> <span>Agree on it with the table before the first contact; anyone can cut a scene at any moment, without explaining.</span></p>`:''}
 const advOn=()=>{try{return localStorage.getItem('bm-adv')==='1'}catch(e){return false}};
 const bnA=()=>(S.adv||[]).find(x=>x.id===NSB);
 const bnSeq=()=>{const a=bnA(),c=a?+a.c:NaN;return c>=2&&c<=20&&c%2===0?10-c/2:null};
@@ -300,6 +304,7 @@ function build(d){
    ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}${it.en===NSB?nsbRow(x):''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
  const nsbRow=x=>{const q=bnSeq();return `<div class="nsb"><div class="sm">${q!==null?`${x.c} points = Sequence ${q} · starting Resemblance ${10-q} · ${NSBC[9-q]}`:'Use an even number from 2 to 20: 2 points per Sequence.'}</div>
   <label class="sm" for="bnp">Pathway of the Boon</label><select id="bnp" data-rs2="bnp"><option value="">Choose…</option>${NSP.map(p=>`<option value="${esc(p[0])}" ${S.bnp===p[0]?'selected':''}>${esc(p[0])} Pathway · ${esc(p[1])}</option>`).join('')}</select>
+  ${lvNote(q)}
   ${q!==null&&(S.bnr||0)<10-q?`<button type="button" class="u-mt4" data-act="bnstart">Set Resemblance to ${10-q}</button>`:''}</div>`};
  const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c&&(a.en!==NSB||advOn()||bnA())).map(a=>`<option value="${esc(a.en)}" title="${esc(a.d)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
  return `
@@ -751,8 +756,8 @@ function mind(d,m){
   <div class="u-row u-mt8"><button class="pri" data-act="stab">Roll Stability (${m.eff} dice)</button></div>
   <div id="sout"></div></div>
  <div class="card"><h2>Loss of Control</h2>
-  <select data-rs2="rung" aria-label="Rung">${RUNGS.map((x,i)=>`<option value="${i}" ${i===(S.rung||0)?'selected':''}>${x[0]}</option>`).join('')}</select>
-  <p class="sm">${r[1]}</p>${(S.rung||0)===3?'<div class="warn">One rung from Absolute Loss of Control.</div>':(S.rung||0)>=4?'<div class="warn">Absolute Loss of Control: the character passes to the Narrator (Rulebook, Ch. 9). Nothing on this sheet is locked.</div>':''}
+  ${window.BM_hideR?'<p class="notice hidr">The Narrator keeps your rung on the Loss of Control Ladder secret in this campaign. Keep rolling when asked; the sheet still counts it.</p>':`<select data-rs2="rung" aria-label="Rung">${RUNGS.map((x,i)=>`<option value="${i}" ${i===(S.rung||0)?'selected':''}>${x[0]}</option>`).join('')}</select>
+  <p class="sm">${r[1]}</p>${(S.rung||0)===3?'<div class="warn">One rung from Absolute Loss of Control.</div>':(S.rung||0)>=4?'<div class="warn">Absolute Loss of Control: the character passes to the Narrator (Rulebook, Ch. 9). Nothing on this sheet is locked.</div>':''}`}
   <div class="row"><span class="n">Transgression Points <span class="sm">(${S.tsess||0} this session${S.marks?`, ${S.marks} Mark${S.marks>1?'s':''}`:''})</span></span>${step('trans',S.trans)}</div>
   ${(S.trl||[]).length?`<details class="trl"><summary class="sm">Where the points came from</summary>${S.trl.slice(0,8).map(x=>`<div class="sm">+${x.n} · ${esc(x.w||'—')} · ${esc(new Date(x.at).toLocaleDateString(_lc()))}</div>`).join('')}</details>`:''}
   <div class="row"><span class="n">Difficulty against Loss of Control</span><span class="v"><b>${m.autoFail?'auto fail':m.lod}</b></span></div>
@@ -802,6 +807,7 @@ function gazeC(){const g=S.gaze;return `<div class="card gzc"><h2>Gaze of the Ou
   ${g?`<div class="warn"><p class="u-m0"><b>Something looked back.</b> ${g.at?`<span>${esc(new Date(g.at).toLocaleDateString(_lc()))}</span>`:''}</p><p class="u-m0">1 level of mental damage per day (1 temporary Determination) until you are concealed by the Gray Fog, by a Grade 1 or 0 Sealed Artifact, or by purification of Sequence 4 or higher.</p></div>
   <div class="u-row u-mt8"><button data-act="gzday">A day passed: −1 temporary Determination</button><button data-act="gzend">Concealed: it stops</button></div>`:''}
   <div class="u-row u-mt8"><button data-act="gaze">Roll the gaze (1d10)</button></div><div id="gzout" aria-live="polite"></div></div>`}
+const rgN=()=>window.BM_hideR?'a rung the Narrator keeps secret':RUNGS[S.rung][0];
 function resem(){const a=bnA();if(!a&&!(S.bnr>0))return '';const r=S.bnr||0,P=NSP.find(x=>x[0]===S.bnp);
  return `<div class="card rsm"><h2>Resemblance · ${r}/10</h2>
   <p class="sm">${P?`Bestower: ${esc(P[1])} · ${esc(P[0])} Pathway`:'Choose the pathway of the Boon among the Advantages on the Build tab.'}</p>
@@ -1176,7 +1182,7 @@ function doDrink(d){const cur=d.seq,nx=cur===null?9:cur-1,NP=nextPath(d),key=`${
   if(nx<=5&&!rit){S.trans+=4;if(S.trans>=10){S.trans=0;S.rung=Math.min(4,(S.rung||0)+1);S.marks=(S.marks||0)+1}S.san=(S.san||0)+2;out.push('Skipped Ritual: +4 Transgression Points; the 40 lost digestion becomes 2 Sanity Penalty.');loc=true}}
  S.gain=(S.gain||0)+1;S.dig=0;S.xs=0;S.xl=0;S.spi=null;S.prev=snap;fitDmg();
  const d2=D(),m=M(d2);S.mil=S.mil||[];S.mil.push({q:d2.seq,p:S.path,s:S.sess||1,t:Date.now()});
- if(loc&&S.rung<4){if(m.autoFail){S.rung++;out.push('Loss of Control: automatic failure, down one rung.')}else{const r=rollQ(m.eff,m.lod,'Loss of Control (potion)');html+=r.html;if(r.s>0)out.push('Roll against Loss of Control: held.');else{S.rung++;out.push('Roll against Loss of Control failed: down one rung, to '+RUNGS[S.rung][0]+'.')}}}
+ if(loc&&S.rung<4){if(m.autoFail){S.rung++;out.push('Loss of Control: automatic failure, down one rung.')}else{const r=rollQ(m.eff,m.lod,'Loss of Control (potion)');html+=r.html;if(r.s>0)out.push('Roll against Loss of Control: held.');else{S.rung++;out.push('Roll against Loss of Control failed: down one rung, to '+rgN()+'.')}}}
  out.unshift(`You are now Sequence ${d2.seq}: ${SEQ[S.path][d2.seq]}. Integrity ${d2.integ}, Spirituality ${d2.spiM}.`);
  // Entrada automática no Diário (item 177): o avanço de Sequência fica registrado no idioma da ficha.
  const trL=l=>{try{return localStorage.getItem('bm-sheet-lang')==='pt'&&window.BM_tr?window.BM_tr(l):l}catch(e){return l}};
@@ -1327,9 +1333,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   fitDmg();render();$('#sout').innerHTML=r.html+`<p>${esc(msg)}</p>`;return}
  if(act==='loc'){const m=M(d);let r={html:'',s:0};if(!m.autoFail)r=rollQ(m.eff,m.lod,'Loss of Control');
   const ok=!m.autoFail&&r.s>0;if(!ok)S.rung=Math.min(4,(S.rung||0)+1);render();
-  $('#lout').innerHTML=r.html+`<p>${ok?'Held: no change.':'Failed: down one rung, to '+RUNGS[S.rung][0]+'.'}</p>`;return}
+  $('#lout').innerHTML=r.html+`<p>${ok?'Held: no change.':'Failed: down one rung, to '+rgN()+'.'}</p>`;return}
  if(act==='climb'){const m=M(d),r=rollQ(m.eff,8,'Climb back');const ok=r.s>0;if(ok)S.rung=Math.max(0,S.rung-1);render();
-  $('#lout').innerHTML=r.html+`<p>${ok?'Up one rung, to '+RUNGS[S.rung][0]+'.':'No change.'}</p><p class="sm">Only counts if a ritual was done on your behalf, a full Interlude passed and you restored a lost anchor. On rung 3, help from Mind, Purification, Healing or Tranquility powers gives −2 difficulty (ask the GM).</p>`;return}
+  $('#lout').innerHTML=r.html+`<p>${ok?'Up one rung, to '+rgN()+'.':'No change.'}</p><p class="sm">Only counts if a ritual was done on your behalf, a full Interlude passed and you restored a lost anchor. On rung 3, help from Mind, Purification, Healing or Tranquility powers gives −2 difficulty (ask the GM).</p>`;return}
  if(act==='collapse'){S.rung=Math.min(4,(S.rung||0)+1);render();return}
  if(act==='clrc'){S.cnd={};render();return}
  if(act==='cvroll'){const m=M(d),r=rollQ(d.fin('Wisdom')+S.abil.Occult,Math.min(10,6+m.cv),'Convergence');render();
@@ -1497,7 +1503,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   fitDmg();render();$('#fout').innerHTML=r.html+`<p>${msg}</p>`;return}
  if(act==='upkeep'){const cur=S.spi??d.spiM;if(cur>0)S.spi=cur-1;else hit('L',1);S.upk=(S.upk||0)+1;fitDmg();render();$('#fout').innerHTML=`<p class="sm">${cur>0?'1 Spirituality spent':'No Spirituality left: 1 Lethal, no armor'}. +${S.upk} to Loss of Control rolls until the session ends.</p>`;return}
  if(act==='revert'||act==='frevert'){const f=act==='frevert';S.mcf=false;S.mbox=0;hit('B',f?4:2);S.rev1=f?2:1;let h=`<p>Back in human form: ${f?4:2} Bashing, −${f?2:1}d on physical rolls this scene. Spirituality spent in the form only returns after a long rest.</p>`;
-  if(f){fitDmg();const m=M(D()),r=m.autoFail?null:rollQ(m.eff,m.lod,'Loss of Control (forced reversion)');if(!r||r.s<=0){S.rung=Math.min(4,(S.rung||0)+1);h+=(r?r.html:'')+`<p>Loss of Control: down one rung, to ${RUNGS[S.rung][0]}.</p>`}else h+=r.html+'<p>Loss of Control: held.</p>'}
+  if(f){fitDmg();const m=M(D()),r=m.autoFail?null:rollQ(m.eff,m.lod,'Loss of Control (forced reversion)');if(!r||r.s<=0){S.rung=Math.min(4,(S.rung||0)+1);h+=(r?r.html:'')+`<p>Loss of Control: down one rung, to ${rgN()}.</p>`}else h+=r.html+'<p>Loss of Control: held.</p>'}
   fitDmg();render();$('#fout').innerHTML=h;return}
  if(act==='auth'){const sc=SCOPE[d.seq],name=S._au||AUTH[S.path].split(', ')[0];
   if(d.seq===0){S.log.unshift(`Authority of ${name}: automatic maximum successes.`);render();$('#uout').innerHTML=`<p>Sequence 0: the Authority of ${esc(name)} takes hold with automatic maximum successes.</p>`;return}

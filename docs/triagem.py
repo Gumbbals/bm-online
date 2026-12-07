@@ -242,6 +242,8 @@ put('Feito (bm-v107)',[618,641],'Rastreador do Mestre: “Do Volume IV…” põ
 put('Feito (bm-v108)',[212],'Ficha: símbolo do Caminho como marca d’água leve no fundo, com caixa para desligar (guardada no aparelho), fora da impressão (t_v139.py).')
 put('Feito (bm-v108)',[148],'Retrato da ficha com moldura dourada dupla e o símbolo do Caminho no canto (t_v139.py).')
 put('Feito (bm-v108)',[138],'Campo próprio na aba Jogo para idade, aparência e marcas físicas que mudaram com a Semelhança, os distúrbios ou o Estigma Corporal (t_v139.py).')
+put('Feito (bm-v109)',[696],'Ficha: a Dádiva Não Padrão lembra as Linhas e Véus do Volume IV (Cap. 18) quando toca em sexualidade e desejo (Patriarca, Primogênito do Caos), doença e corpo (Segunda Lei, Primogênito do Caos, Semelhança 6 ou mais) ou sacrifício humano (Sequência 4 ou acima) (t_v139.py).')
+put('Feito (bm-v109)',[698],'Campanha: o Mestre marca “Esconder dos jogadores o degrau da Escada da Perda de Controle”; a ficha do jogador troca o degrau por um aviso e as mensagens dizem só que desceu um degrau secreto; o Mestre continua vendo tudo (t_v139.py).')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -250,6 +252,11 @@ JF={
  154:'Ficha: a Armadura da roupa e do equipamento cancela sucessos de dano antes do Vigor, na absorção da aba Jogo (armor(t))',
  789:'Site: erros do Firebase Auth traduzidos em PT e EN (util.js, auth/invalid-credential, auth/too-many-requests e outros)',
  369:'Temas Noite e Papel (bm-v93) com a auditoria de contraste de cor do axe nas rotas principais nos dois temas (t_v128.py).',
+ 401:'A ficha carrega as habilidades de cada Caminho só quando ele é aberto (data/abl/<Caminho>.json, ablNeed); ficha-data.js ficou em ~210 KB, só números.',
+ 402:'Textos longos das habilidades em data/i18n-long.json, carregados depois da ficha pronta (evento bm-trlong), separados dos números.',
+ 403:'Fontes locais em woff2 com subconjunto latino (16 a 26 KB cada, www/fonts), sem CSS de fontes externo.',
+ 408:'Service worker com cache versionado (bm-vN): os dados de Caminho baixados ficam no cache da versão e trocam a cada publicação.',
+ 874:'Firebase num pacote só com Auth e Firestore (vendor/firebase.js), baixado sob demanda só quando a pessoa entra ou abre campanha (t_lazyfb.py).',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
  338:'Ficha: tetos de Atributo por Sequência e Caminho (ACEIL, Volumes I e II) aplicados nos pontos e no avanço.',

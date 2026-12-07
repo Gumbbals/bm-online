@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v109 (2026-12-06)
+
+- Campanha: esconder o degrau da Escada dos jogadores (`hideR`, `bmHideR` em `build/bridge.js`) (698).
+- Dádiva: lembrete de Linhas e Véus do Volume IV (696).
+- Triagem: itens de desempenho já atendidos conferidos (401, 402, 403, 408, 874).
+- Orçamento de `camp.js` 48 KB.
+
 ## bm-v108 (2026-12-06)
 
 - Ficha: marca d’água do Caminho (desligável), retrato com moldura e símbolo, campo de marcas físicas (138, 148, 212).
