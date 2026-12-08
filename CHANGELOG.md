@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v154 (2026-12-07)
+
+- Perfil público: símbolo de Caminho como avatar e campanhas em que joga, se a pessoa marcar (744).
+- Galeria da campanha com crédito obrigatório e retratos de NPC (`gal.js`) (668, 655); lista de itens e Artefatos revelados (`rev`) (537).
+- Mapa da campanha com marcadores (`map.js`) (659).
+- `build/t_v171.py`, `build/t_v172.py`.
+
 ## bm-v153 (2026-12-07)
 
 - Sessão zero guiada e registro de consentimento, privados entre jogador e Mestre (`s0.js`, `addS0`) (695, 699).

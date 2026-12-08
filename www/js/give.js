@@ -31,7 +31,7 @@ export function mount(box,{id,store,C,sheets}){if(!box)return null;const $=q=>bo
   if(k!=='rung'&&!v){toast(GV().bad);return}
   const sh=sheets(),us=to_==='*'?[...new Set(sh.map(h=>h.owner).filter(Boolean))]:[to_];const G=Object.assign({},C().give||{});const at=Date.now();
   us.forEach((u,i)=>{G[u]=[...(G[u]||[]),{id:at.toString(36)+i+Math.random().toString(36).slice(2,6),k,v:k==='rung'?'':(['item','clue'].includes(k)?v.slice(0,300):String(Math.max(0,Math.min(99,Math.floor(+v||0))))),w,at}].slice(-20)});
-  try{await store.updateCampaign(id,{give:G});toast(GV().ok);$('#gvv').value=['item','clue'].includes(k)?'':'1';$('#gvw').value=''}catch(x){console.warn(x);toast(t().sheet.err)}};
+  try{await store.updateCampaign(id,{give:G,...(k==='item'?{rev:[...new Set([...(C().rev||[]),v.slice(0,120)])].slice(-100)}:{})});toast(GV().ok);$('#gvv').value=['item','clue'].includes(k)?'':'1';$('#gvw').value=''}catch(x){console.warn(x);toast(t().sheet.err)}};
  to();return {to:()=>{to();advq()},rq}}
 
 // Resumo da sessão (itens 632 e 633): rolagens das últimas 12 horas que o Mestre marcou com 🔥, Sucessos Perfeitos, Falhas Catastróficas,
