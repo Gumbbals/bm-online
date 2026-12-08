@@ -68,11 +68,12 @@ onLang(()=>{frame();render(true)});
 // ---------- rotas ----------
 const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
 let lastKey='',firstView=true;
+let booted=false,BOOTP=null;
 async function render(langOnly){
  const r=route(),key=r.join('/');
  // A ficha aberta não recarrega só por troca de idioma (a própria ficha traduz).
  if(langOnly&&r[0]==='ficha'){sheetbarText();return}
- const tok=++TOKEN;curTok=tok;
+ const tok=++TOKEN;curTok=tok;if(r[0]&&!booted&&!EARLY.includes(r[0]))boot();
  cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[];
  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');frame();
  if(!langOnly&&key!==lastKey){scrollTo(0,0)}lastKey=key;
@@ -152,7 +153,9 @@ async function home(el){const s=t().home,h2=t().home2;
 // ---------- login ----------
 async function login(el,_,c){const s=t().auth;
  if(store.user()){location.hash='#/fichas';return}
- if(c.mode!=='cloud'){el.innerHTML=`<div class="auth"><h1>${esc(s.title)}</h1><p class="notice">${esc(s.local)}</p><a class="btn" href="#/fichas">${esc(t().nav.sheets)}</a></div>`;return}
+ // a conta ainda está carregando (o Firebase só baixa quando precisa): espera, em vez de dizer que o login não existe
+ if(c.mode===undefined){el.innerHTML=`<p class="empty"><span class="spin"></span> ${esc(t().load)}</p>`;await boot();if(store.user()){location.hash='#/fichas';return}}
+ if(c.mode!=='cloud'){const cf=window.BM_FIREBASE&&window.BM_FIREBASE.apiKey;el.innerHTML=`<div class="auth"><h1>${esc(s.title)}</h1><p class="notice">${esc(cf?(L==='pt'?'Não foi possível conectar ao serviço de login agora. Confira a internet ou se um bloqueador está impedindo o site, e tente de novo. Suas fichas deste aparelho continuam salvas.':'Could not reach the sign-in service right now. Check your connection or whether a blocker is stopping the site, and try again. Sheets on this device are still saved.'):s.local)}</p>${cf?`<button class="btn" type="button" onclick="location.reload()">${L==='pt'?'Tentar de novo':'Try again'}</button> `:''}<a class="btn" href="#/fichas">${esc(t().nav.sheets)}</a></div>`;return}
  let up=false,keepM='';
  // itens 818, 926, 939: o erro aparece junto do campo que o causou, ligado por aria-describedby e aria-invalid; o e-mail digitado fica ao trocar entre entrar e criar conta
  const FLD={'auth/invalid-email':'em','auth/user-not-found':'em','auth/email-already-in-use':'em','auth/missing-email':'em','auth/wrong-password':'pw','auth/weak-password':'pw','auth/missing-password':'pw','auth/invalid-credential':'pw'};
@@ -439,8 +442,8 @@ const EARLY=['','compendio','sobre','privacidade','creditos','teste','novidades'
 if(EARLY.includes(route()[0]||'')){early=true;render()}
 // Quem nunca entrou e chega por uma tela pública não baixa o Firebase até ir para uma tela de conta.
 async function lazyFB(){try{if(!early||localStorage.getItem('bm-authed'))return false;if(!indexedDB.databases)return false;const d=await indexedDB.databases();return !d.some(x=>/firebase/i.test(x.name||''))}catch(e){return false}}
-let booted=false;
-async function boot(){if(booted)return;booted=true;MODE=await store.init();let first=true;store.onUser(()=>{eng.sync(store).then(()=>{if((route()[0]||'')==='perfil'&&store.user())render()});if(first){first=false;return}frame();const r=route()[0]||'';if(['entrar','conta','fichas','ficha','criar','campanhas','campanha'].includes(r))render()});if(early&&EARLY.includes(route()[0]||''))frame();else render()}
+function boot(){if(booted)return BOOTP;booted=true;return BOOTP=boot0()}
+async function boot0(){MODE=await store.init();let first=true;store.onUser(()=>{eng.sync(store).then(()=>{if((route()[0]||'')==='perfil'&&store.user())render()});if(first){first=false;return}frame();const r=route()[0]||'';if(['entrar','conta','fichas','ficha','criar','campanhas','campanha'].includes(r))render()});if(early&&EARLY.includes(route()[0]||''))frame();else render()}
 lazyFB().then(l=>{if(!l)return boot();const go=()=>{if(!EARLY.includes(route()[0]||'')){removeEventListener('hashchange',go);boot()}};document.addEventListener('click',e=>{const b=e.target.closest('#hcb,#easyb');if(!b)return;const k=b.id==='hcb'?'hc':'easyf',on=!document.documentElement.classList.contains(k);document.documentElement.classList.toggle(k,on);try{localStorage.setItem(k==='hc'?'bm-hc':'bm-easyf',on?'1':'0')}catch(x){}b.setAttribute('aria-pressed',String(on))});document.addEventListener('click',e=>{const b=e.target.closest('#notips');if(!b)return;const on=!document.documentElement.classList.contains('notips');
  try{localStorage.setItem('bm-notips',on?'1':'0');if(on){localStorage.setItem('bm-tour-done','1');localStorage.setItem('bm-tarot-seen','1')}}catch(x){}
  document.documentElement.classList.toggle('notips',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?(L==='pt'?'Ligar as dicas':'Turn tips on'):(L==='pt'?'Desligar as dicas':'Turn tips off');toast(on?(L==='pt'?'Dicas desligadas.':'Tips turned off.'):(L==='pt'?'Dicas ligadas.':'Tips turned on.'))});

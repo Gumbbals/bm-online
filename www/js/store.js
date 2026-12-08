@@ -20,7 +20,7 @@ export async function init(){
   app=FB.initializeApp(cfg);auth=FB.getAuth(app);
   try{db=FB.initializeFirestore(app,{localCache:FB.persistentLocalCache({tabManager:FB.persistentMultipleTabManager()})})}catch(e){db=FB.initializeFirestore(app,{})}
   if(window.BM_EMULATOR){FB.connectAuthEmulator(auth,'http://127.0.0.1:9099');FB.connectFirestoreEmulator(db,'127.0.0.1',8080)}
-  await new Promise(res=>{let first=true;FB.onAuthStateChanged(auth,u=>{try{u?localStorage.setItem('bm-authed','1'):localStorage.removeItem('bm-authed')}catch(e){}U=u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0]||'Beyonder',email:u.email||'',photo:u.photoURL||''}:null;emit();if(first){first=false;res()}})});
+  await new Promise(res=>{setTimeout(res,8000);let first=true;FB.onAuthStateChanged(auth,u=>{try{u?localStorage.setItem('bm-authed','1'):localStorage.removeItem('bm-authed')}catch(e){}U=u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0]||'Beyonder',email:u.email||'',photo:u.photoURL||''}:null;emit();if(first){first=false;res()}})});
   return 'cloud'
  }catch(e){console.error('Firebase',e);db=null;emit();return 'local'}
 }

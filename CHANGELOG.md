@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v155 (2026-12-07)
+
+- **Correção crítica:** quem chegava pelo início e tocava em Entrar via “o login não está configurado neste site” enquanto o Firebase ainda carregava (só baixa quando precisa). A página Entrar agora espera a conta carregar; se o Firebase não carregar (internet, bloqueador), explica e oferece tentar de novo. O estado de login não prende mais o site se demorar (8 s).
+- Selos opcionais no perfil público (`data/selos.json`) (753, 754).
+- Endereço antigo: 301 das páginas públicas para o novo (976).
+- `build/t_v173.py`.
+
 ## bm-v154 (2026-12-07)
 
 - Perfil público: símbolo de Caminho como avatar e campanhas em que joga, se a pessoa marcar (744).

@@ -29,3 +29,7 @@ O site é estático (`www/`) e fica no Firebase Hosting do projeto `bm-online-cb
 ## Plano B (Cloud Shell)
 
 Se o Actions falhar: `release.sh` gera partes em `dep_bm-vNN/`; envie-as ao Drive, baixe no Cloud Shell, junte com `cat`, extraia e rode `firebase deploy --only hosting --project bm-online-cbd97`.
+
+## Selos do perfil público (itens 753 e 754)
+
+`www/data/selos.json` liga o uid de uma conta aos selos cosméticos: `{"<uid>": {"ap": 1, "er": 1}}` (`ap` = apoiador pelo Apoia.se ou LivePix, `er` = relatou errata). Só acrescente alguém a pedido da própria pessoa; o selo aparece no perfil público apenas se ela também marcar “Mostrar meus selos” no Perfil.

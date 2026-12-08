@@ -322,6 +322,7 @@ put('Feito (bm-v151)',[652,681],'Orçamento do encontro pelo Livro de Regras, ca
 put('Feito (bm-v152)',[669,670,954],'Exportar a campanha num JSON (wiki, notas, ameaças, plano, diário; sem jogadores, convite nem contas) e importar como campanha nova, com o diário virando página da wiki (xcamp.js); guia Seu primeiro Mestre com o Cenário 1 do Livro de Regras; pedido de rolagem a um jogador só, a pedido do dono (t_v168.py)')
 put('Feito (bm-v153)',[695,699,572,573],'Sessão zero guiada com tom, horror, linhas, véus e o que o jogador aceita com aviso, privada entre jogador e Mestre (secret, kind s0) (s0.js); notas pessoais e destaques no compêndio, nas regras e nos guias, na conta (users/{uid}/meta/notes) ou no navegador, com #/notas (notes.js) (t_v169.py, t_v170.py)')
 put('Feito (bm-v154)',[744,668,655,659,537],'Perfil público com símbolo de Caminho como avatar e, se a pessoa marcar, as campanhas em que joga; galeria da campanha com crédito obrigatório (imagens de cena entram sozinhas, retratos de NPC pelo Mestre) (gal.js); mapa a partir de imagem com crédito e marcadores ocultos até revelar (map.js); lista de itens e Artefatos revelados (t_v171.py, t_v172.py)')
+put('Feito (bm-v155)',[753,754,976],'Selos de apoiador e de errata no perfil público, só com a pessoa na lista data/selos.json e a opção ligada por ela; endereço antigo redireciona com 301 as páginas públicas (/caminhos, /en, /discord, /ver, sitemap), mantendo o app lá para Levar meus dados e ir (t_v171.py)')
 put('Feito (bm-v85)',[122],'Barra de atributos com dez pontos, bônus de Sequência e teto marcados nela (t_v115.py).')
 # ---------- Já feito (existia antes desta lista) ----------
 JF={
@@ -354,6 +355,9 @@ JF={
  955:'Cada Sequência no compêndio mostra o Método de Atuação tirado da obra (resumo da Sequência, “Método de atuação”), com aviso quando a obra não dá regra; a ficha mostra o mesmo em “Atuando agora”',
  956:'As habilidades em que o Volume compara o romance com a mesa trazem a nota “Adaptação” em bloco próprio (“o cânone dá X, mas não Y”), no compêndio e na ficha (bm-v136)',
  245:'A ficha monta o texto das habilidades a partir dos dados do build atual: quando a errata entra, o texto muda sozinho e as escolhas do jogador ficam',
+ 978:'Os links do Reddit, do Discord e do site já apontam para beyonders-mysteries.web.app; o endereço antigo só aparece na explicação da mudança',
+ 942:'As erratas já creditam quem relatou (ex.: “Relato de Kajmil”) na própria entrada',
+ 360:'Cada versão traz testes Playwright das regras automatizadas (build/t_v*.py), rodados no CI a cada envio',
  934:'Nenhum botão genérico OK/Confirmar: os botões dizem a ação (busca no código, dez/2026)',
  322:'Ficha, aba Jogo: a dificuldade contra Perda de Controle soma diferença de Pontos de Sequência, Atuação, manutenção da Forma, poluição, âncoras, faixa de Estabilidade e Pontos de Transgressão, com teto 10 e piso 3 (M(d).lod).',
  334:'Ficha: o teste de Sequência, a Forma Mítica, a Autoridade, a fabricação e a supressão descontam a Espiritualidade sozinhos, com desfazer geral.',
