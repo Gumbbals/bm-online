@@ -2,6 +2,15 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v156 (2026-12-07)
+
+- Cópias na nuvem das 10 últimas versões de cada ficha e restauração como ficha nova (`bk.js`, `#/copias/<ficha>`) (762, 763).
+- Ameaças: Integridade pelo método dos blocos (Livro de Regras, cap. 10) ao marcar a Sequência, com opção de desligar (648).
+- Histórico de mudanças de cada Caminho a partir das Erratas (588); aviso na ficha quando o Caminho foi revisado depois da última edição (`rv.js`) (235).
+- Guia de estilo interno em `#/estilo` (929).
+- Triagem: 55 itens fechados com motivo (já feitos ou sem fonte nos livros/dados).
+- `build/t_v174.py`.
+
 ## bm-v155 (2026-12-07)
 
 - **Correção crítica:** quem chegava pelo início e tocava em Entrar via “o login não está configurado neste site” enquanto o Firebase ainda carregava (só baixa quando precisa). A página Entrar agora espera a conta carregar; se o Firebase não carregar (internet, bloqueador), explica e oferece tentar de novo. O estado de login não prende mais o site se demorar (8 s).

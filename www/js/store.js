@@ -107,9 +107,18 @@ export async function saveSheet(id,meta,data,opt={}){
  need();const ref=FB.doc(db,'sheets',id);
  if(FB.runTransaction){return FB.runTransaction(db,async tx=>{const snap=await tx.get(ref);const x=snap.exists()?snap.data():{};const r=x.rev||0;
   if(opt.rev!=null&&r!==opt.rev&&!opt.force){if(same(x.data,data))return r;throw conflict({id,...x,updated:tms(x.updated)})}
-  tx.update(ref,{...meta,data,v:SV,rev:r+1,ownerName:U.name,updated:FB.serverTimestamp()});return r+1}).then(v=>{cloudUp();return v})}
- await FB.updateDoc(ref,{...meta,data,v:SV,ownerName:U.name,updated:FB.serverTimestamp()});return opt.rev!=null?opt.rev+1:null;
+  tx.update(ref,{...meta,data,v:SV,rev:r+1,ownerName:U.name,updated:FB.serverTimestamp()});return r+1}).then(v=>{cloudUp();backup(id,meta,data).catch(()=>{});return v})}
+ await FB.updateDoc(ref,{...meta,data,v:SV,ownerName:U.name,updated:FB.serverTimestamp()});backup(id,meta,data).catch(()=>{});return opt.rev!=null?opt.rev+1:null;
 }
+// Itens 762 e 763: cópias na nuvem das 10 últimas versões de cada ficha (uma a cada 30 min de edição, no máximo),
+// em users/{uid}/meta/bk-<ficha>. Ficam só com o dono; restaurar cria uma ficha nova, sem apagar a atual.
+const BKT={};
+async function backup(id,meta,data){if(!U||!db)return;const k='bk-'+id;if(BKT[k]&&Date.now()-BKT[k]<18e5)return;
+ const r=FB.doc(db,'users',U.uid,'meta',k);let h=[];try{const d=await FB.getDoc(r);if(d.exists())h=d.data().h||[]}catch(e){}
+ const last=h[h.length-1];if(last&&Date.now()-last.at<18e5){BKT[k]=last.at;return}
+ h.push({at:Date.now(),m:{name:meta.name||'',path:meta.path||'',seq:meta.seq??null,seqName:meta.seqName||'',tier:meta.tier||''},d:data});h=h.slice(-10);
+ while(h.length>1&&JSON.stringify(h).length>9e5)h.shift();BKT[k]=Date.now();await FB.setDoc(r,{h})}
+export async function listBackups(id){need();const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta','bk-'+id));return d.exists()?(d.data().h||[]):[]}
 export async function deleteSheet(id){
  if(isLocal(id)){const all=lread();if(all[id]){all[id]={...all[id],trashed:now()};lwrite(all)}return}
  need();try{await FB.deleteDoc(FB.doc(db,'showcase',id))}catch(e){}
