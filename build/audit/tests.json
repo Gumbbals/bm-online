@@ -1,20 +1,20 @@
 {
  "total": {
-  "pass": 120,
+  "pass": 436,
   "fail": 0
  },
  "suites": [
+  {
+   "suite": "guias e continuar lendo",
+   "pass": 27,
+   "fail": 0,
+   "s": 5
+  },
   {
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
    "s": 11
-  },
-  {
-   "suite": "não regredir",
-   "pass": 9,
-   "fail": 0,
-   "s": 12
   },
   {
    "suite": "impressão 9 pt",
@@ -23,34 +23,130 @@
    "s": 3
   },
   {
+   "suite": "não regredir",
+   "pass": 9,
+   "fail": 0,
+   "s": 12
+  },
+  {
    "suite": "títulos e origem",
    "pass": 5,
    "fail": 0,
    "s": 10
   },
   {
-   "suite": "excluir campanha e tablet",
-   "pass": 15,
+   "suite": "lápide e leitura",
+   "pass": 9,
+   "fail": 0,
+   "s": 12
+  },
+  {
+   "suite": "Artefatos Selados",
+   "pass": 25,
+   "fail": 0,
+   "s": 15
+  },
+  {
+   "suite": "tema Papel e Termos",
+   "pass": 9,
+   "fail": 0,
+   "s": 36
+  },
+  {
+   "suite": "Volume IV",
+   "pass": 19,
+   "fail": 0,
+   "s": 8
+  },
+  {
+   "suite": "Dádiva Não Padrão",
+   "pass": 20,
+   "fail": 0,
+   "s": 14
+  },
+  {
+   "suite": "abas da conta e livros",
+   "pass": 24,
+   "fail": 0,
+   "s": 16
+  },
+  {
+   "suite": "Livro de Regras",
+   "pass": 42,
+   "fail": 0,
+   "s": 19
+  },
+  {
+   "suite": "barra inferior",
+   "pass": 26,
+   "fail": 0,
+   "s": 24
+  },
+  {
+   "suite": "desfazer, revisão e sem conexão",
+   "pass": 19,
    "fail": 0,
    "s": 32
   },
   {
-   "suite": "imagem de cena",
-   "pass": 21,
+   "suite": "cânone e adaptação",
+   "pass": 8,
    "fail": 0,
-   "s": 55
+   "s": 5
   },
   {
-   "suite": "orçamento e ações declaradas",
-   "pass": 20,
+   "suite": "anular rolagem e registro paginado",
+   "pass": 24,
    "fail": 0,
-   "s": 51
+   "s": 29
+  },
+  {
+   "suite": "descrição das artes",
+   "pass": 19,
+   "fail": 0,
+   "s": 10
+  },
+  {
+   "suite": "preferências da conta",
+   "pass": 14,
+   "fail": 0,
+   "s": 20
+  },
+  {
+   "suite": "offline, OBS e endereços",
+   "pass": 23,
+   "fail": 0,
+   "s": 18
+  },
+  {
+   "suite": "abas no rodapé e filtro de Caminhos",
+   "pass": 17,
+   "fail": 0,
+   "s": 19
+  },
+  {
+   "suite": "peso, tempo e capturas",
+   "pass": 7,
+   "fail": 0,
+   "s": 48
   },
   {
    "suite": "exportar campanha e pedido a um jogador",
    "pass": 30,
    "fail": 0,
-   "s": 47
+   "s": 45
+  },
+  {
+   "suite": "sessão zero",
+   "pass": 13,
+   "fail": 0,
+   "s": 23
+  },
+  {
+   "suite": "notas e destaques",
+   "pass": 27,
+   "fail": 0,
+   "s": 27
   }
  ],
  "falhas": []

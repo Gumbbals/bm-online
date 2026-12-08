@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v153 (2026-12-07)
+
+- Sessão zero guiada e registro de consentimento, privados entre jogador e Mestre (`s0.js`, `addS0`) (695, 699).
+- Notas pessoais e destaques no compêndio, nas regras e nos guias; `#/notas` (`notes.js`, `getMetaDoc`/`setMetaDoc`) (572, 573).
+- Triagem: 27 itens descartados por depender do texto corrido dos Volumes I e II, de versões antigas das habilidades ou de marcações que os dados não trazem.
+- `build/t_v169.py`, `build/t_v170.py`.
+
 ## bm-v152 (2026-12-07)
 
 - Pedir rolagem: escolher “Todos” ou um jogador só (`req.to`, `req.tn`); os outros veem para quem é, sem o botão de rolar (pedido do dono).

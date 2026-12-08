@@ -221,6 +221,8 @@ export async function delJournal(campId,jid){need();await FB.deleteDoc(FB.doc(db
 export async function addRoll(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'rolls'),{uid:U.uid,name:U.name,char:char||'',text:String(text).slice(0,600),at:FB.serverTimestamp()})}
 // Rolagens secretas, Cartão X e perguntas ao Mestre (bm-v94): subcoleções com regras próprias (www/firestore.rules)
 export async function addSecret(campId,text,char){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'secret'),{uid:U.uid,name:U.name,char:char||'',text:String(text).slice(0,600),at:FB.serverTimestamp()})}
+// Itens 695 e 699: sessão zero e consentimento, privados entre o jogador e o Mestre (mesma coleção das mensagens secretas, marcados kind:'s0')
+export async function addS0(campId,s0,text){need();await FB.addDoc(FB.collection(db,'campaigns',campId,'secret'),{uid:U.uid,name:U.name,char:'',kind:'s0',s0,text:String(text).slice(0,600),at:FB.serverTimestamp()})}
 export function watchSecret(campId,all,cb,err){need();const col=FB.collection(db,'campaigns',campId,'secret');const q=all?FB.query(col,FB.orderBy('at','desc'),FB.limit(30)):FB.query(col,FB.where('uid','==',U.uid),FB.limit(30));
  return FB.onSnapshot(q,s=>cb(s.docs.map(d=>({id:d.id,...d.data(),at:tms(d.data().at)||now()})).sort((a,b)=>b.at-a.at)),e=>{console.warn(e);if(err)err(e)})}
 export async function sendX(campId,note){need();const o={at:FB.serverTimestamp()};if(note)o.note=String(note).slice(0,200);await FB.addDoc(FB.collection(db,'campaigns',campId,'xcard'),o)}
@@ -251,6 +253,8 @@ export async function setRecruit(campId,o){need();await FB.setDoc(FB.doc(db,'rec
 export async function delRecruit(campId){need();try{await FB.deleteDoc(FB.doc(db,'recruit',campId))}catch(e){}}
 export async function getRecruit(campId){if(!db)return null;const d=await FB.getDoc(FB.doc(db,'recruit',campId));return d.exists()?d.data():null}
 export async function listRecruit(){if(!db)return [];const s=await FB.getDocs(FB.collection(db,'recruit'));return s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
+export async function getMetaDoc(k){if(!U||!db)return null;const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta',k));return d.exists()?d.data():null}
+export async function setMetaDoc(k,o){if(!U||!db)return;await FB.setDoc(FB.doc(db,'users',U.uid,'meta',k),o)}
 export async function getPrefs(){if(!U||!db)return null;const d=await FB.getDoc(FB.doc(db,'users',U.uid,'meta','prefs'));return d.exists()?d.data():null}
 export async function setPrefs(o){if(!U||!db)return;await FB.setDoc(FB.doc(db,'users',U.uid,'meta','prefs'),o)}
 export async function fb(){return FB}
