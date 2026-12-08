@@ -101,10 +101,11 @@ service cloud.firestore {
       }
     }
 
-    // Itens 985 e 879: diagnóstico anônimo, só de quem ligou em Conta. Sem uid; ninguém lê pelo site (o dono vê no console).
+    // Itens 985 e 879: diagnóstico anônimo, só de quem ligou em Conta; item 997: nota de satisfação (k 'sat', n de 1 a 5), que a pessoa envia por conta própria. Sem uid; ninguém lê pelo site (o dono vê no console).
     match /diag/{d} {
-      allow create: if signed() && request.resource.data.keys().hasOnly(['k', 'm', 's', 'l', 'v', 'r', 'd', 'lcp', 'cls', 'inp', 'at'])
-                    && request.resource.data.k in ['err', 'vit']
+      allow create: if signed() && request.resource.data.keys().hasOnly(['k', 'm', 's', 'l', 'v', 'r', 'd', 'lcp', 'cls', 'inp', 'n', 'at'])
+                    && request.resource.data.k in ['err', 'vit', 'sat']
+                    && (!('n' in request.resource.data) || (request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 5))
                     && (!('m' in request.resource.data) || (request.resource.data.m is string && request.resource.data.m.size() <= 200))
                     && (!('s' in request.resource.data) || (request.resource.data.s is string && request.resource.data.s.size() <= 60))
                     && (!('r' in request.resource.data) || (request.resource.data.r is string && request.resource.data.r.size() <= 30))

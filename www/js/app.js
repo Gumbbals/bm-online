@@ -88,7 +88,7 @@ async function render(langOnly){
  try{await v(view,r.slice(1),ctx)}catch(e){console.error(e);if(tok===TOKEN&&!navigator.onLine){view.innerHTML=offHTML();return}if(tok===TOKEN)view.innerHTML=`<div class="notice bad" role="alert">${esc(t().err)}</div><p class="muted sm">${esc(L==='pt'?'Se continuar, conte no Discord com a rota e a versão do site:':'If it keeps happening, tell us on Discord with the route and the site version:')} <code>#/${esc(key)}</code> · <a href="#/versao">${esc(L==='pt'?'versão do site':'site version')}</a></p><div class="row"><a class="btn ghost" href="#/">${esc(t().nav.home)}</a><a class="btn ghost" href="discord/" data-discord>Discord</a></div>`}
  if(tok!==TOKEN)return;
  const h1=$('h1',view)||$('#nmh',view);document.title=!r[0]?'B&M Online':((h1&&(h1.dataset.title||h1.textContent))||'B&M Online').trim()+' · B&M Online';
- view.classList.add('in');if(/^(compendio|regras|guia)$/.test(r[0]))import('./notes.js').then(m=>tok===TOKEN&&m.attach(view,key,ctx)).catch(()=>{});
+ view.classList.add('in');if(r[0]==='guia'||r[0]==='compendio'&&/^(regras|vol3)$/.test(r[1]||''))import('./gls.js').then(m=>tok===TOKEN&&m.wrap(view)).catch(()=>{});if(/^(compendio|regras|guia)$/.test(r[0]))import('./notes.js').then(m=>tok===TOKEN&&m.attach(view,key,ctx)).catch(()=>{});
 }
 addEventListener('hashchange',()=>render());
 // cópia de segurança diária das fichas do aparelho, quando o navegador estiver ocioso

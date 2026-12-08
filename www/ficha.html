@@ -1564,7 +1564,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.qm!==undefined){S._qm=ds.qm||'';S._qmAuto=0;save();render();const b=document.querySelector(`[data-qm="${S._qm}"]`);if(b)b.focus();return}
  if(ds.cact!==undefined){const x=CACT[+ds.cact];if(!x)return;S._r=Object.assign({},S._r,{ra:x[1],rb:x[2],rd:'6',rt:'1'});S._ro=S._ro??'';render();const rb=document.querySelector('[data-act="roll"]');if(rb){rb.scrollIntoView({block:'center'});rb.focus()}return}
  if(ds.qmr!==undefined){const x=(QM[S._qm]||[])[+ds.qmr];if(!x)return;S._r=Object.assign({},S._r,{ra:x[0],rb:x[1],rd:'6',rt:'1'});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
- if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
+ if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});{const F=[['#ra',x.a],['#rb',x.b||''],['#rd',String(x.d)],['#rt',String(x.t||1)]].map(([q,v])=>[document.querySelector(q),v]);if(F.every(([e,v])=>e&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))){F.forEach(([e,v])=>{e.value=v});const rb=document.querySelector('[data-act="roll"]');if(rb){rb.click();return}}}render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.dot){const [k,n]=ds.dot.split(':');let v=+ds.v;const cur=S[k][n];if(v===cur)v--;S[k][n]=Math.max(+ds.min,v);fitDmg();render();return}
  if(ds.st){const k=ds.st,d=+ds.d;
   if(k.startsWith('ex:')){const a=k.slice(3);S.ex[a]=(+S.ex[a]||0)+d}

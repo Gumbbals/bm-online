@@ -128,6 +128,8 @@ await t('registro: Mestre lê',assertSucceeds(getDocs(collection(G,'campaigns/c1
 await t('diagnóstico: conta envia erro anônimo',assertSucceeds(setDoc(doc(Bo,'diag/d1'),{k:'err',m:'x is not defined',s:'app.js',l:10,v:'bm-v150',r:'fichas',d:'d',at:1})));
 await t('diagnóstico: não aceita uid',assertFails(setDoc(doc(Bo,'diag/d2'),{k:'err',m:'x',uid:'bob',at:1})));
 await t('diagnóstico: mensagem longa é recusada',assertFails(setDoc(doc(Bo,'diag/d3'),{k:'err',m:'x'.repeat(201),at:1})));
+await t('satisfação: nota de 1 a 5',assertSucceeds(setDoc(doc(Bo,'diag/s1'),{k:'sat',n:4,m:'bom',at:1})));
+await t('satisfação: nota fora da faixa é recusada',assertFails(setDoc(doc(Bo,'diag/s2'),{k:'sat',n:9,at:1})));
 await t('diagnóstico: ninguém lê pelo site',assertFails(getDoc(doc(Bo,'diag/d1'))));
 await t('diagnóstico: sem conta não envia',assertFails(setDoc(doc(env.unauthenticatedContext().firestore(),'diag/d4'),{k:'vit',lcp:1,at:1})));
 console.log(`RESULT ${pass} passed, ${fail} failed`);await env.cleanup();process.exit(fail?1:0);

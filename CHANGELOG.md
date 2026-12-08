@@ -2,6 +2,13 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v157 (2026-12-07)
+
+- Pergunta de satisfação opcional e uma vez só (`sat.js`, regra `diag` aceita `k: 'sat'` e `n` de 1 a 5) (997).
+- Termos do Glossário essencial com definição nas páginas de regras (578).
+- Rolagem rápida da ficha sem redesenho prévio: 352 → 128 ms com CPU 4× mais lenta (877).
+- `build/t_v175.py`.
+
 ## bm-v156 (2026-12-07)
 
 - Cópias na nuvem das 10 últimas versões de cada ficha e restauração como ficha nova (`bk.js`, `#/copias/<ficha>`) (762, 763).
