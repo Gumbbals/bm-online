@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v158 (2026-12-07)
+
+- Criar campanha já com nível de partida, Caminhos permitidos e idioma, passados ao convite (`cnew.js`) (601).
+- QR no canto das fichas impressas (`vendor/qr.js`, qrcode-generator, MIT; creditado em Créditos) (201).
+- Ficha: “Cena completa na forma” (+1 Ponto de Transgressão, Livro de Regras, Cap. 5) (306); retirada da Dádiva pelo Doador com confirmação (Volume IV, Cap. 3) (319).
+- Triagem: todos os 1000 itens com destino.
+- `build/t_v176.py`.
+
 ## bm-v157 (2026-12-07)
 
 - Pergunta de satisfação opcional e uma vez só (`sat.js`, regra `diag` aceita `k: 'sat'` e `n` de 1 a 5) (997).

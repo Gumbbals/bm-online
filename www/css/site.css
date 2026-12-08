@@ -768,3 +768,4 @@ html.paper .hero h1{background:linear-gradient(180deg,#2e230e 0%,var(--bm-gold) 
 /* Item 675: imagem de cena */
 .scimg{margin:12px 0;padding:8px}.scimg img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:6px;background:#000}.scimg figcaption{margin-top:6px}
 .ppav{width:1.1em;height:1.1em;vertical-align:-.12em;margin-right:.3em;color:var(--gold);fill:currentColor}
+.prs{position:relative}.prqr{position:absolute;top:6px;right:6px;width:64px;z-index:2;text-align:center;font-size:9px;line-height:1.2;color:#000;background:#fff;padding:4px;border-radius:3px}.prqr svg{width:56px;height:56px;display:block;margin:0 auto 2px}

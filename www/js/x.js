@@ -196,7 +196,8 @@ export async function credits(el){const s=x();const {S}=await core();
   <div class="credgrid">${paths.map(p=>`<figure>${pathArt(p,{sizes:'120px',desc:true})}<figcaption>${esc(pathName(p))}</figcaption></figure>`).join('')}</div>
   <p class="muted">${esc(s.credNo)}</p>
   <h2>${esc(s.credSym)}</h2><p>${esc(s.credSymD)}</p>
-  <h2>${esc(s.credFont)}</h2><p>${esc(s.credFontD)}</p></article>`}
+  <h2>${esc(s.credFont)}</h2><p>${esc(s.credFontD)}</p>
+  <h2>${L==='pt'?'Bibliotecas':'Libraries'}</h2><p>${L==='pt'?'Firebase JS SDK (Google, licença Apache 2.0) para conta e nuvem; qrcode-generator (Kazuhiko Arase, licença MIT) para o QR das fichas impressas.':'Firebase JS SDK (Google, Apache 2.0 license) for accounts and cloud; qrcode-generator (Kazuhiko Arase, MIT license) for the QR on printed sheets.'}</p></article>`}
 
 // Item 454: o Mestre anula uma rolagem com motivo; ela continua no registro, riscada, com o motivo à vista de todos.
 export const VDS=()=>L==='pt'?{b:'Anular',w:'Motivo',ok:'Anular rolagem',x:'Desfazer anulação',n:'Anulada pelo Mestre'}:{b:'Void',w:'Reason',ok:'Void roll',x:'Undo void',n:'Voided by the GM'};
