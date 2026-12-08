@@ -1,6 +1,6 @@
 {
  "total": {
-  "pass": 124,
+  "pass": 251,
   "fail": 0
  },
  "suites": [
@@ -8,7 +8,13 @@
    "suite": "acessibilidade",
    "pass": 19,
    "fail": 0,
-   "s": 11
+   "s": 12
+  },
+  {
+   "suite": "carregamento",
+   "pass": 17,
+   "fail": 0,
+   "s": 21
   },
   {
    "suite": "não regredir",
@@ -20,7 +26,13 @@
    "suite": "impressão 9 pt",
    "pass": 1,
    "fail": 0,
-   "s": 3
+   "s": 4
+  },
+  {
+   "suite": "dados Míticos e nome em inglês",
+   "pass": 10,
+   "fail": 0,
+   "s": 9
   },
   {
    "suite": "títulos e origem",
@@ -29,34 +41,52 @@
    "s": 10
   },
   {
-   "suite": "dados Míticos e nome em inglês",
-   "pass": 10,
+   "suite": "Novidades, faixa e traduções",
+   "pass": 24,
    "fail": 0,
    "s": 8
   },
   {
-   "suite": "retrato da forma e fórmulas",
-   "pass": 19,
+   "suite": "Dádiva Não Padrão",
+   "pass": 20,
    "fail": 0,
-   "s": 10
+   "s": 16
   },
   {
    "suite": "Forma Mítica e fabricação",
    "pass": 22,
    "fail": 0,
-   "s": 20
+   "s": 22
   },
   {
-   "suite": "satisfação, glossário e resposta",
-   "pass": 16,
+   "suite": "marca d’água e retrato",
+   "pass": 22,
    "fail": 0,
-   "s": 29
+   "s": 28
+  },
+  {
+   "suite": "ajuste manual",
+   "pass": 31,
+   "fail": 0,
+   "s": 23
+  },
+  {
+   "suite": "retrato da forma e fórmulas",
+   "pass": 19,
+   "fail": 0,
+   "s": 12
   },
   {
    "suite": "campanha numa tela, QR, forma e Dádiva",
    "pass": 23,
    "fail": 0,
    "s": 31
+  },
+  {
+   "suite": "Caminhos não padrão e Quimera",
+   "pass": 29,
+   "fail": 0,
+   "s": 29
   }
  ],
  "falhas": []

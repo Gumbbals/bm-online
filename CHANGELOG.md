@@ -2,6 +2,14 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v159 (2026-12-08)
+
+- Ficha: os dez Caminhos não padrão do Volume IV, gerados do próprio livro (`build/gen_nsd.py` → `sheet/src/data/NSD.js` e `ABL.js`, com as traduções PT).
+  - Habilidades da Dádiva, da Sequência 9 até a da Dádiva, ao lado das da característica (Cap. 15); Espiritualidade e Integridade pelo maior valor.
+  - Forma de Criatura Mítica com os perfis, Qualidades e Fardos das Tabelas 4.4 e 4.5; Semelhança +1 na primeira vez na forma de cada Caminho.
+- A Quimera (Volume IV, Cap. 4): dificuldade 8, 1 sucesso por forma, 5 de Espiritualidade; Dados Míticos somados até 5 por parada; Caixas Míticas em camadas (a de fora à escolha); Golpe Quimérico; corpos em disputa (exceto vizinhos da Tabela 15.1); cena, manutenção e reversão pelo número de formas (308).
+- `build/t_v177.py`.
+
 ## bm-v158 (2026-12-07)
 
 - Criar campanha já com nível de partida, Caminhos permitidos e idioma, passados ao convite (`cnew.js`) (601).
