@@ -1,5 +1,6 @@
 """bm-v152: exportar a campanha inteira num arquivo (669) e importar a de outro Mestre (670)."""
-import json
+import json,os,tempfile
+BAD=os.path.join(tempfile.mkdtemp(),'bad.json')
 from playwright.sync_api import sync_playwright
 B='http://127.0.0.1:8790/'
 ok=lambda c,m,x='':print('PASS' if c else 'FAIL',m,x)
@@ -32,8 +33,8 @@ with sync_playwright() as p:
     ok(h.startswith('#/campanha/') and nid!=r['id'] and C.get('gm')=='u_gm2' and not C.get('members'),T+' importar cria uma campanha nova, da Mestra que importou, sem jogadores (670)',(h,C.get('gm')))
     ok(any(w['t']=='Tingen' for w in C.get('wiki',[])) and any('Achei uma pista' in w['x'] for w in C.get('wiki',[])),T+' com a wiki e o diário como página da wiki')
     ok(db.get(f'campaigns/{nid}/gm/threats',{}).get('list',[{}])[0].get('n')=='Cultista' and 'padre' in db.get(f'campaigns/{nid}/gm/notes',{}).get('text',''),T+' e as ameaças e notas do Mestre')
-    open('/tmp/claude-0/-home-claude/9f5c37ca-7efc-5956-9cff-968465eeb0a2/scratchpad/bad.json','w').write('{"bm":"fichas"}')
-    pg.goto(B+'index.html#/campanhas');pg.wait_for_selector('#xcim',state='attached',timeout=15000);pg.set_input_files('#xcim','/tmp/claude-0/-home-claude/9f5c37ca-7efc-5956-9cff-968465eeb0a2/scratchpad/bad.json');pg.wait_for_timeout(800)
+    open(BAD,'w').write('{"bm":"fichas"}')
+    pg.goto(B+'index.html#/campanhas');pg.wait_for_selector('#xcim',state='attached',timeout=15000);pg.set_input_files('#xcim',BAD);pg.wait_for_timeout(800)
     ok(pg.evaluate("location.hash")=='#/campanhas',T+' arquivo que não é campanha é recusado com aviso')
     c.close()
   ok(not errs,'sem erros',errs[:2]);b.close()
