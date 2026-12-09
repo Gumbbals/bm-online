@@ -42,29 +42,31 @@ Regra: carmesim nunca decora. Se aparece, alguém pode se machucar.
 ### 1.2 Tipografia (fontes locais, embutidas no PDF)
 | Nível | Fonte | Tamanho / entrelinha | Cor | Observação |
 |---|---|---|---|---|
-| Título de capa | Cinzel Decorative Bold | 40 pt | branco / ouro-claro | "&" em ouro |
+| Título de capa | Cinzel Decorative Bold | 33 pt | branco / ouro-claro | "&" em ouro; sem sombra de texto (a sombra duplica o texto no PDF) |
 | Título de capítulo | Cinzel Decorative Bold | 30/32 pt | branco (abertura escura) | nunca hifeniza |
 | Rótulo de capítulo/Parte | IM Fell English SC | 12 pt, +0,06em | ouro-claro | "Parte III · Capítulo 5" |
 | H2 | Cinzel Bold | 19/22 pt | indigo | filete ornamental de ouro embaixo |
 | H3 | Cinzel SemiBold | 11,5/14 pt | indigo | losango de ouro antes, 9 pt de ar acima |
 | H4 / nome de habilidade | Cinzel Bold | 10/12 pt | indigo | |
 | Lede | EB Garamond Italic | 12/15,5 pt | indigo | capitular Cinzel Decorative de 3 linhas |
-| Corpo | EB Garamond | 10/13,2 pt | tinta | justificado, hifenização pt-BR/en-US, `onum` |
+| Corpo | EB Garamond | 10/13,2 pt | tinta | justificado, hifenização pt-BR/en-US, algarismos alinhados (`lnum`): o estilo antigo faz "1d10" virar "ıdıo" na extração |
 | Citação em destaque | EB Garamond Italic | 13,5/17 pt | indigo | centrada entre filetes de ouro, tirada do próprio texto |
 | Box | EB Garamond | 9,2/12 pt | tinta | |
 | Tabela | EB Garamond | 8,8/11 pt | tinta | cabeçalho Cinzel SemiBold 7,2 pt branco sobre indigo |
-| Legenda (tabela/imagem) | IM Fell English SC | 9 pt | indigo | "Tabela 5.2 · Escada de Verbos" |
+| Legenda de tabela | IM Fell English SC | 9 pt | indigo | "Tabela 5.2 · Escada de Verbos", com filete de ouro |
+| Legenda de imagem | EB Garamond Italic | 8,6/11 pt | cinza | frase curta e concreta, sob a moldura |
 | Rótulo (box, etiqueta) | IM Fell English SC | 8,5 pt, +0,04em | cor do box | |
 | Versalete no corpo | EB Garamond `smcp`/`c2sc` | — | — | nunca letras espaçadas; máx. 0,08em |
 | Cabeçalho corrente | Cinzel Regular | 6,8 pt, +0,08em | cinza | seção real, sem reticências |
-| Fólio | Cinzel Decorative Bold | 9 pt | indigo | dentro de um pequeno mostrador |
+| Fólio | Cinzel Decorative Bold | 9 pt | indigo (ouro-claro em página escura) | dentro de um pequeno mostrador |
 
 Fontes no PDF: instâncias estáticas (`motor/fonts/static/`, geradas das variáveis com fontTools) para que tudo saia como TrueType embutida; fonte variável o Chromium embute como Type 3. Corpo nunca abaixo de 9,5 pt. Títulos, nomes de habilidade, cabeçalhos de tabela e cabeçalhos correntes: `hyphens: none`.
 
 ### 1.3 Página
 - A4 (210 × 297 mm), duas colunas de 82,5 mm, medianiz de 7 mm.
-- Margens: alto 22 mm, pé 22 mm, interna 21 mm, externa 17 mm. Mancha 172 × 253 mm.
-- Cabeçalho corrente a 11 mm do topo; fólio a 10 mm do pé, na margem externa. Margem de segurança de 6 mm em tudo que não sangra.
+- Margens: alto 22 mm, pé 24 mm, interna 21 mm, externa 17 mm. Mancha 172 × 251 mm.
+- Cabeçalho corrente a 11 mm do topo (à esquerda o livro e o capítulo ou Caminho, à direita a seção real da página); fólio de 10 mm a 7 mm do pé, na margem externa, a 7 mm da mancha. Margem de segurança de 6 mm em tudo que não sangra.
+- Espaçamento entre letras: no máximo 0,08em em qualquer rótulo (acima disso a extração separa as letras).
 - Uma coluna larga só em: aberturas (capa, Parte, capítulo, Caminho), referência rápida e créditos das artes.
 
 ## 2. Motivos (SVG/CSS, sem imagem)
@@ -133,5 +135,8 @@ Fecho de capítulo e de Caminho: arte, quadro de marcos ou citação em destaque
 ## 4. Modelos de página
 Capa · contracapa · folha de rosto · abertura de Parte · abertura de capítulo (página ímpar inteira: arte, rótulo, título, lede, "Neste capítulo") · texto em duas colunas · grade de cartões · abertura de Caminho · Sequência · ficha de artefato · referência rápida (página escura) · apêndice e índice · créditos.
 
-## 5. Amostras
+## 5. Paginador
+`motor/paginador.js` distribui cada fluxo (`.fonte` → `.cols` com `data-fluxo` e `data-ordem`): tira hífens opcionais não usados (a busca no PDF funciona), limita a 2 as linhas hifenizadas seguidas, parte parágrafo e lista entre linhas com pelo menos 2 de cada lado, mantém inteiros box, tabela, figura, cartão e cabeçalho de Sequência, não deixa título nos últimos 25% da coluna e abre o bloco de habilidade só depois de nome, etiquetas e 3 linhas. `data-fim="equilibrar"` fecha a seção com colunas equilibradas.
+
+## 6. Amostras
 Os 8 spreads da seção 8 do GUIA ficam em `amostras/` (HTML, PDF e PNG de cada spread), gerados por `motor/amostras.py`. As artes das amostras são as disponíveis no computador do autor e na 1.2; as definitivas saem do `plano_de_arte.csv` quando o caminho de download estiver liberado. Nas amostras, "Neste capítulo" e a Escada não mostram número de página: no livro, esses números vêm da segunda passada do paginador.

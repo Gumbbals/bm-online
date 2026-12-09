@@ -1,6 +1,6 @@
 {
- "etapa": 5,
- "atualizado": "2026-12-09T10:30",
+ "etapa": 6,
+ "atualizado": "2026-12-09T16:50",
  "versao_estudo": "1.2 (pasta 1N_Ku8JNEmvkTdxTWNdRS-kx5ckNSOQg3); texto atual dos Docs exportado em docs/v2/fontes (RB, V3, V4 em 06/dez; V1, V2 em 09/dez). Docs sem edição desde 22/nov.",
  "docs": {
   "RB": {
@@ -32,15 +32,15 @@
   "Conector do Drive marca o Livro de Regras PT com canEdit=false: editar pelo conector do Google Docs na Etapa 7."
  ],
  "contagem": {
-  "RB": 135,
+  "RB": 137,
   "V1": 125,
   "V2": 121,
-  "V3": 46,
-  "V4": 54,
-  "X": 10,
-  "total": 491
+  "V3": 48,
+  "V4": 57,
+  "X": 18,
+  "total": 506
  },
- "proximo": "Etapa 5 (GUIA Fases 0, 2 e 3): ambiente e teste de download de imagem; inventário visual da 1.2 (renderizar PDFs) → itens VIS na lista; plano_de_arte.csv; visual-v2.md; 8 spreads de amostra mandados como prévia. Depois Etapa 6 (verificador independente) e Portão 1.",
+ "proximo": "Etapa 6: ler verificacao/relatorio.md e amostras/auditoria/rubrica_r1.md; corrigir até 95; preencher a planilha do Portão 1; mandar a mensagem do Portão 1 e parar.",
  "estudo": {
   "doc": "https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn",
   "arquivo": "docs/v2/estudo-adaptacao.md"
@@ -96,5 +96,12 @@
    "ritual: rolagens = min(Det + pontos, Espiritualidade), 1 ponto por rolagem"
   ]
  },
- "questoes": "docs/v2/questoes-abertas.md (79 questões dos leitores)"
+ "questoes": "docs/v2/questoes-abertas.md (79 questões dos leitores)",
+ "etapa5": {
+  "visual": "visual-v2.md",
+  "motor": "motor/amostras.py + motor/estilo.css",
+  "amostras": "amostras/ (fora do git)",
+  "plano_de_arte": "plano_de_arte.csv (202 lugares, todos com escolhida)",
+  "planilha_portao1": "https://claude.ai/artifact/GyxJxc7Rm1YNqF62Q9LE3d"
+ }
 }

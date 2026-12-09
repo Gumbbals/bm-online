@@ -101,3 +101,9 @@ Dúvidas que os leitores não conseguiram resolver com confiança A ou B. Não e
 - Cap. 13 › Seq. 9 Xamã › Criação de Território (l. 1796): Território "do tamanho de um quarteirão" e "+1 de dificuldade por quilômetro" fora dele, contra a Área de Efeito de 20 m da Sequência 9. É ritual fixo, e a wiki confirma o enfraquecimento com a distância; não sei se o teto da tabela deve valer.
 - Cap. 2 › Origem (l. 88): o volume explica "por isso só essas três concedem Divindade com facilidade" pela origem dos seis Caminhos padrão; a wiki atribui a influência direta à Lei da Convergência. Não achei a causa explícita na wiki.
 - Cópia da wiki: além dos 4 parágrafos registrados (l. 822, 987, 1301, 1759) e das 5 citações, a comparação EN × wiki achou trechos menores com 7 a 15 palavras iguais (l. 510, 1237, 1442, 1687, 1712, 1956, 2010). Não registrei por serem expressões curtas dentro de texto já adaptado.
+
+## Visual e coleção (Etapa 5)
+
+- **Paleta da 2.0.** O GUIA (seção 8) lista como base papel #F2EADB, tinta #221C17, vinho #5B1A38 e ouro velho #94702E. Medi os PDFs 1.2: essa é só a paleta do Volume IV (o volume rejeitado por não parecer com I e II). Livro de Regras e Volumes I, II e III usam papel #ECE9F0, tinta #17151F, índigo #2C2A5E e ouro #B08C4A (o Volume III tem o catálogo escuro #0A090F). As amostras seguem a paleta dos quatro livros (`visual-v2.md`, seção 0). Se o autor preferir a do GUIA, a troca é só nos tokens de `motor/estilo.css`.
+- **Artes da 1.2 sem crédito individual.** As artes das amostras tiradas da pasta do projeto (Cap. 0137, Cap. 0005, Cap. 1388) só têm crédito pela lista por volume do doc "LotM - Créditos das artes". A decisão de 09/12 permite usá-las marcadas como pendência; confirmar se isso vale também para capa de livro.
+- **Corpo Etérico** (questão do Volume I acima): virou o item X-0018 (definir o termo no Livro de Regras).

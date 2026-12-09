@@ -35,7 +35,7 @@ def fmt(s, hyph=True):
         s = ''.join(p if p.startswith('**') else hy(p) for p in parts)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
-    s = s.replace(' ' + SELO, SELO).replace(SELO, '<span class="selo-adapt">adaptado</span>')
+    s = re.sub(r'([^\s<>]*)\s*' + SELO, lambda m: f'<span class="preso">{m.group(1)}<span class="selo-adapt">adaptado</span></span>', s)
     return s
 
 def esc(t):
@@ -124,7 +124,7 @@ def filete(cor='#B08C4A', w=172):
             f'<line x1="{m+3.2}" y1="1.7" x2="{w}" y2="1.7" stroke="{cor}" stroke-width=".25"/>'
             f'<path d="M{m} .2 {m+1.5} 1.7 {m} 3.2 {m-1.5} 1.7Z" fill="{cor}"/></svg>')
 
-def ceu(w, h, n, seed, fundo='#0A090F'):
+def ceu(w, h, n, seed, fundo='#0A090F', livre=()):
     rnd = random.Random(seed)
     g = [f'<svg class="ceu" viewBox="0 0 {w} {h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">',
          f'<rect width="{w}" height="{h}" fill="{fundo}"/>',
@@ -132,13 +132,18 @@ def ceu(w, h, n, seed, fundo='#0A090F'):
          f'<stop offset="1" stop-color="#2C2A5E" stop-opacity="0"/></radialGradient></defs>',
          f'<ellipse cx="{w*0.7}" cy="{h*0.62}" rx="{w*0.55}" ry="{h*0.22}" fill="url(#neb{seed})"/>',
          f'<ellipse cx="{w*0.2}" cy="{h*0.85}" rx="{w*0.45}" ry="{h*0.18}" fill="url(#neb{seed})"/>']
+    dentro = lambda x, y: any(a <= x <= a + c and b <= y <= b + d for a, b, c, d in livre)
     for _ in range(n):
         x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        if dentro(x, y):
+            continue
         r = rnd.choice([.12, .12, .16, .2, .26, .34])
         o = rnd.uniform(.35, .95)
         g.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="#ECEAF4" opacity="{o:.2f}"/>')
     for _ in range(max(3, n // 70)):
         x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        if dentro(x, y):
+            continue
         g.append(f'<path d="M{x-1.4:.2f} {y:.2f}H{x+1.4:.2f}M{x:.2f} {y-1.4:.2f}V{y+1.4:.2f}" stroke="#D9BC7C" stroke-width=".14" opacity=".8"/>'
                  f'<circle cx="{x:.2f}" cy="{y:.2f}" r=".32" fill="#F4E7C6"/>')
     g.append('</svg>')
@@ -202,11 +207,13 @@ def prep(src, nome, crop=None, alvo_px=None, sat=.92, contraste=1.04, vinheta=0.
 ARTES = {}
 def artes():
     A = DL + '/B&M Artes - para enviar/'
-    ARTES['capa'] = prep(A + 'LotM - Cenas/Cap 0137 - Voce e Deus.jpg', 'capa.jpg', crop=(0, 0.06, 1, 0.06 + 2376/2953))
+    # Clube de Adivinhação (arte promocional oficial segundo os créditos da 1.2; assinatura OSOT fica fora do recorte de capa)
+    ARTES['capa'] = prep(A + 'LotM - Locais/Divination Club.jpg', 'capa.jpg', crop=(2500/7496, 0, (2500 + 3043)/7496, 1), alvo_px=3600)
     ARTES['mausoleu'] = prep(A + 'LotM - Locais/Inverted Mausoleum.jpg', 'mausoleu.jpg', crop=(0.0, 0.0, 0.86, 0.80))
     ARTES['espiritual'] = prep(A + 'LotM - Locais/Spirit World.jpg', 'espiritual.jpg', crop=(0, 0, 1, 1))
+    # recorte 172:76 encostado no pé, para manter o monograma do artista (canto inferior direito)
     ARTES['cartomante'] = prep(A + 'LotM - Cenas/Cap 0005 - Cartomante e as cartas.jpg', 'cartomante.jpg',
-                               crop=(0, 0.13, 1, 0.13 + (3840/2.46)/2160), alvo_px=3000)
+                               crop=(0, 1 - (3840 * 76 / 172) / 2160, 1, 1), alvo_px=3000)
     # Klein no trono (pasta do projeto, Cap. 1388, 4096×2321): recorte retrato que mantém a assinatura do artista
     ARTES['tolo'] = prep(os.path.join(BASE, 'imagens/orig/cap1388_klein_tolo.jpg'), 'tolo.jpg', crop=(520/4096, 0, 1952/4096, 1), sat=.95)
     # Pena de Alzuhod sem moldura (arte oficial OC08, já usada no Volume III 1.2, 1294×2000)
@@ -275,7 +282,7 @@ def p_contracapa():
              'Trilhar o caminho Beyonder é carregar um fardo permanente. A ocupação é exaustiva e, cedo ou tarde, enlouquecedora: o Beyonder vive cara a cara com o desconhecido, com resíduos de divindades e com conhecimentos proibidos que põem em risco a vida e a sanidade.',
              'Os veteranos repetem uma máxima: ser um lunático em potencial é requisito para continuar vivo como Beyonder.']
     colecao = ['Livro de Regras', 'Volume I · Caminhos do Divino', 'Volume II · Caminhos do Divino', 'Volume III · Artefatos Selados', 'Volume IV · Caminhos Não Padrão']
-    c = ceu(210, 297, 420, 7)
+    c = ceu(210, 297, 420, 7, livre=[(26, 52, 158, 160), (20, 270, 170, 18)])
     c += f'<div style="position:absolute;left:35mm;top:46mm;width:140mm;height:140mm;opacity:.08">{mostrador("#D9BC7C", fino=.8)}</div>'
     c += f'<div style="position:absolute;left:0;bottom:0;height:90mm;width:210mm">{nevoa_svg(210, 90, 3, opac=.35, n=11)}</div>'
     c += ('<div style="position:absolute;left:30mm;top:60mm;width:150mm;text-align:center">'
@@ -290,20 +297,19 @@ def p_contracapa():
     return f'<div class="page par escura">{c}</div>'
 
 def p_capa():
-    p, (w, h) = ARTES['capa']
     c = f'<img src="{src("capa")}" style="position:absolute;inset:0;width:210mm;height:297mm;object-fit:cover">'
-    c += ('<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,15,.82) 0,rgba(10,9,15,.15) 30%,rgba(10,9,15,0) 48%,'
-          'rgba(10,9,15,.55) 70%,rgba(10,9,15,.94) 88%)"></div>')
-    c += f'<div style="position:absolute;left:0;top:0;height:60mm;width:210mm">{nevoa_svg(210, 60, 11, cor="#DAD7E6", opac=.28, n=8)}</div>'
-    c += f'<div style="position:absolute;left:47mm;top:176mm;width:116mm;height:116mm;opacity:.17">{mostrador("#D9BC7C", fino=.7)}</div>'
+    c += ('<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,15,.80) 0,rgba(10,9,15,.12) 28%,rgba(10,9,15,0) 46%,'
+          'rgba(10,9,15,.62) 66%,rgba(10,9,15,.95) 84%)"></div>')
+    c += f'<div style="position:absolute;left:0;top:0;height:60mm;width:210mm">{nevoa_svg(210, 60, 11, cor="#DAD7E6", opac=.26, n=8)}</div>'
+    c += f'<div style="position:absolute;left:52mm;top:181mm;width:106mm;height:106mm;opacity:.14">{mostrador("#D9BC7C", ponteiros=False, fino=.7)}</div>'
     c += ('<div style="position:absolute;left:0;right:0;top:22mm;text-align:center">'
-          '<div style="font:400 10pt/1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.12em">um RPG de mesa no mundo de Lord of the Mysteries</div></div>')
+          '<div style="font:400 10pt/1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.06em">um RPG de mesa no mundo de Lord of the Mysteries</div></div>')
     c += ('<div style="position:absolute;left:0;right:0;top:206mm;text-align:center">'
-          '<div style="font:700 33pt/36pt \'Cinzel Decorative\';color:#F4F2FA;letter-spacing:.01em;text-shadow:0 0 6mm rgba(10,9,15,.8)">Beyonders <span style="color:#D9BC7C">&amp;</span> Mysteries</div>'
+          '<div style="font:700 33pt/36pt \'Cinzel Decorative\';color:#F4F2FA;letter-spacing:.01em">Beyonders <span style="color:#D9BC7C">&amp;</span> Mysteries</div>'
           f'<div style="margin:3mm auto 2.6mm;width:96mm">{filete("#D9BC7C", 96)}</div>'
-          '<div style="font:600 14pt/1 Cinzel;color:#ECEAF4;letter-spacing:.22em">LIVRO DE REGRAS</div>'
-          '<div style="font:400 9.5pt/1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.1em;margin-top:5mm">Versão 2.0</div></div>')
-    c += '<div style="position:absolute;left:0;right:0;bottom:11mm;text-align:center;font:400 7.5pt/1 \'IM Fell SC\';color:#B9B5C6;letter-spacing:.08em">Feito por Projeto B&amp;M</div>'
+          '<div style="font:600 15pt/1 Cinzel;color:#ECEAF4;letter-spacing:.08em">Livro de Regras</div>'
+          '<div style="font:400 9.5pt/1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.06em;margin-top:5mm">Versão 2.0</div></div>')
+    c += '<div style="position:absolute;left:0;right:0;bottom:11mm;text-align:center;font:400 7.5pt/1 \'IM Fell SC\';color:#B9B5C6;letter-spacing:.06em">Feito por Projeto B&amp;M</div>'
     return f'<div class="page impar escura">{c}</div>'
 
 def p_fecho_cap4():
@@ -325,79 +331,100 @@ def p_fecho_cap4():
     return pagina('par', m, 86, ('Livro de Regras · Cap. 4', 'Escalas de Alcance'))
 
 def p_abertura_cap5():
-    c = ceu(210, 297, 300, 21)
+    c = ceu(210, 297, 300, 21, livre=[(18, 150, 176, 112)])
     c += f'<img src="{src("espiritual")}" style="position:absolute;left:0;top:0;width:210mm;height:128mm;object-fit:cover">'
     c += '<div style="position:absolute;left:0;top:60mm;width:210mm;height:70mm;background:linear-gradient(180deg,rgba(10,9,15,0),#0A090F)"></div>'
     c += '<div style="position:absolute;left:0;top:0;width:210mm;height:26mm;background:linear-gradient(180deg,rgba(10,9,15,.55),rgba(10,9,15,0))"></div>'
     c += f'<div style="position:absolute;left:0;top:104mm;height:40mm;width:210mm">{nevoa_svg(210, 40, 5, opac=.30, n=8)}</div>'
-    c += f'<div style="position:absolute;left:87mm;top:110mm;width:36mm;height:36mm">{mostrador("#D9BC7C", fino=.9, fundo="#0A090F")}</div>'
+    c += f'<div style="position:absolute;left:87mm;top:110mm;width:36mm;height:36mm">{mostrador("#D9BC7C", ponteiros=False, fino=.9, fundo="#0A090F")}</div>'
     c += '<div style="position:absolute;left:87mm;top:110mm;width:36mm;height:36mm;display:flex;align-items:center;justify-content:center;font:700 15pt/1 \'Cinzel Decorative\';color:#F4F2FA;text-shadow:0 0 2mm #0A090F">V</div>'
     lede = ('Este capítulo mostra como o poder Beyonder age no mundo: pelo Efeito, que manipula a realidade por um mecanismo, e, da Sequência 4 em diante, pela Forma de Criatura Mítica, o corpo da divindade, e pela Autoridade, que reescreve a realidade por decreto.')
     texto = ('<div class="abertura" style="position:absolute;left:21mm;top:153mm;width:172mm">'
              '<div class="rotulo-cap">Parte III · O Poder Beyonder · Capítulo 5</div>'
              '<h1>Efeitos Beyonder</h1>'
              f'<div style="margin:3mm auto 5mm;width:84mm">{filete("#D9BC7C", 84)}</div>'
-             f'<div style="width:132mm;margin:0 auto"><p class="lede"><span class="capitular">E</span>{fmt(lede[1:])}</p>'
+             f'<div style="width:132mm;margin:0 auto"><p class="lede cap">{fmt(lede)}</p>'
              + P('Criando Efeitos vale para qualquer Sequência e traz as tabelas que você vai consultar em quase toda cena. Forma de Criatura Mítica e Autoridades só entra em jogo quando um personagem chega à Sequência 4.', 'sem-recuo')
              + '</div><div class="neste"><div class="rotulo">Neste capítulo</div><ul>'
              '<li>Criando Efeitos</li><li>Tabelas de Efeitos</li><li>Forma de Criatura Mítica e Autoridades</li></ul></div></div>')
     return f'<div class="page impar escura abertura">{c}{texto}</div>'
 
-def p_criando_88():
+FONTES = []          # fluxos montados pelo paginador (motor/paginador.js)
+def fluxo(nome, html_):
+    FONTES.append(f'<div class="fonte" data-fluxo="{nome}">{html_}</div>')
+
+def conteiner(nome, ordem, altura, extra='', fim=''):
+    h = f'height:{altura}mm;' if altura else 'flex:1 1 0;min-height:0;height:auto;'
+    f = f' data-fim="{fim}"' if fim else ''
+    return f'<div class="cols" data-fluxo="{nome}" data-ordem="{ordem}"{f} style="{h}{extra}"></div>'
+
+def p_criando():
     ref = UL(['Narre o que o personagem quer e como canaliza: gesto, palavra, papel, ingrediente.',
               'Domínio, verbo e as três perguntas dão a Sequência do efeito: já passada, dificuldade 4; a própria, 6; uma acima ou uso torcido, 8; duas ou mais acima, 10.',
               'Role 1d10 por ponto de Sequência mais a maior Habilidade-assinatura do Caminho.',
               'Focos e Espiritualidade reduzem a dificuldade até −3. Nenhuma dificuldade fica abaixo de 3.',
               'O primeiro sucesso faz o efeito existir. Os demais compram linhas nas Tabelas de Efeitos.'])
-    etapas = tabela('5.1', 'Etapas e o que cada uma pede', ['Etapa', 'O que se faz'], [
+    etapas = tabela('5.1', 'As cinco etapas da conjuração', ['Etapa', 'O que se faz'], [
         ['**1. Narração**', 'O jogador diz o que quer e como o personagem canaliza: gesto, palavra, papel, ingrediente.'],
-        ['**2. Classificação**', 'Domínio, verbo e as três perguntas dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam.'],
-        ['**3. Teste de Sequência**', '1d10 por ponto de Sequência, mais a Habilidade-assinatura.'],
+        ['**2. Classificação**', 'Domínio, verbo e as três perguntas (Classificar em três perguntas) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (Focos e modificadores).'],
+        ['**3. Teste de Sequência**', '1d10 por ponto de Sequência, mais a Habilidade-assinatura (A parada).'],
         ['**4. Alocação**', 'O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos.'],
-        ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito). O Narrador marca a Exposição e os efeitos mantidos.']],
+        ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito: Defesa). O Narrador marca a Exposição (Manifestação e Exposição) e os efeitos mantidos.']],
         larguras=['30%', '70%'])
-    corpo = (f'<p class="lede"><span class="capitular">E</span>{fmt("feito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.")}</p>'
-             + P('Habilidade descrita na Sequência já vem com uma versão pronta; esta oficina serve para quando o jogador quer fazer com ela algo que a descrição não previu.', 'sem-recuo')
-             + box('ref', ref, 'Conjuração em resumo')
-             + '<div class="citacao">O domínio diz sobre o que o personagem age; o verbo diz o quanto.</div>'
-             + H3('As cinco etapas da conjuração') + etapas
-             + H3('Domínios e a Escada de Verbos')
-             + P('Cada Caminho age sobre os seus **domínios**: as Autoridades listadas na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o verbo diz **o quanto**.'))
-    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("cartomante")}" style="width:172mm;height:76mm;object-fit:cover"></figure>'
-            '<h2>Criando Efeitos</h2>' + filete())
-    m = f'<div class="mancha">{topo}<div class="cols" style="height:160mm">{corpo}</div></div>'
-    return pagina('par', m, 88, ('Livro de Regras · Cap. 5', 'Efeitos Beyonder'))
-
-def p_criando_89():
-    escada = tabela('5.2', 'Escada de Verbos', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
-        ['Baixa (Seq. 9 e 8)', '**Perceber · Fortalecer**', 'Sentir e saber; reforçar o próprio corpo, os sentidos e os instrumentos; efeitos ao toque.'],
-        ['Média (Seq. 7 a 5)', '**Manipular · Projetar**', 'Mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
-        ['Semideus (Seq. 4 e 3)', '**Transformar · Criar**', 'Mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
-        ['Anjo (Seq. 2 e 1)', '**Anular · Conceituar**', 'Negar o domínio em outro; agir sobre o conceito; Autoridade plena pelo procedimento próprio.'],
-        ['Deus (Seq. 0)', '**Decretar**', 'Autoridade absoluta.']], cls='largura-total', larguras=['20%', '22%', '58%'])
-    erro = P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
     perguntas = OL(['**Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.',
                     '**Se não há habilidade escrita, qual é o verbo?** O degrau da Escada de Verbos é a Sequência do efeito naquele domínio.',
-                    '**O domínio é meu?** Domínio de outro Caminho é impossível, salvo domínio emprestado. Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.'])
-    nota = P('O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.')
+                    '**O domínio é meu?** Domínio de outro Caminho é impossível, salvo domínio emprestado (Combinar). Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.'])
+    nota = P('O que o personagem pode criar, e o que pode resistir, está limitado à sua Sequência e às suas Habilidades Beyonder. Cabe ao Narrador avaliar a viabilidade de dano massivo ou de benefício permanente obtido em teste prolongado.')
     mesa = ('<p class="rodada"><b>Cena</b>' + fmt('numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele. O Vidente (Tolo, Seq. 9) quer saber se o rapaz corre perigo de morte.') + '</p>'
             '<p class="rodada"><b>Classificação</b>' + fmt('domínio Destino, verbo Perceber. O Pressentimento de Perigo só avisa de ameaças contra ele ou contra quem ele toca, então esta é a Sequência 9 pela escada: dificuldade 6.') + '</p>'
             '<p class="rodada"><b>Focos</b>' + fmt('a fotografia é ligação (−1) e a leitura de mão é a atuação do papel (−1): dificuldade 4.') + '</p>'
             '<p class="rodada"><b>Rolagem</b>' + fmt('parada 1 + Ocultismo 2 = 3 dados. Saem 7, 4 e 1: 1 sucesso (88% de chance).') + '</p>'
             '<p class="rodada"><b>Resultado</b>' + fmt('só a existência, que dá a linha 0 de Informação: há uma sombra de morte em volta do rapaz. Com 2 sucessos (69%), ele teria um detalhe: água. Discreto, Exposição 0.') + '</p>')
-    corpo = (escada + box('erro', erro) + H3('Classificar em três perguntas')
-             + P('O Narrador responde, em ordem, e para na primeira resposta que decide:') + perguntas
-             + box('nota', nota)
-             + '<h3 style="break-before:column">A parada: Sequência e assinatura</h3>'
-             + P('O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.')
-             + UL(['Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.',
-                   'Não soma na **Autoridade**: ela não descreve meio, só o resultado.',
-                   'Não soma em testes que usam os pontos de Sequência como dificuldade, nem em testes que a habilidade escrita resolve com outra parada (Percepção + Ocultismo, Sabedoria + Misticismo).',
-                   'Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.'])
-             + P('A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.')
-             + box('na-mesa', mesa, 'o Vidente na feira'))
-    m = f'<div class="mancha"><div class="cols equilibrar">{corpo}</div></div>'
-    return pagina('impar', m, 89, ('Livro de Regras · Cap. 5', 'Criando Efeitos'))
+    focos = tabela('5.3', 'Focos e modificadores', ['Foco', 'Quando vale', 'Redução'], [
+        ['**Espiritualidade**', 'Por ponto gasto, até o investimento máximo (metade da reserva, arredondada para cima)', '−1 por ponto'],
+        ['**Atuação**', 'O efeito é feito dentro do papel da Sequência, e o Narrador reconhece', '−1'],
+        ['**Ligação mística**', 'Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas', '−1'],
+        ['**Preparo**', 'Um minuto de preparo fora de combate: parede de espiritualidade, encantamento, velas', '−1'],
+        ['**Instrumento do Caminho**', 'O objeto simbólico do papel: cartas, pêndulo, espelho, ervas, sementes, livro. Se é ingrediente místico, gasta-se no uso', '−1']],
+        larguras=['26%', '56%', '18%'], centro=(2,))
+    fluxo('efeitos',
+          P('Efeito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.', 'lede cap')
+          + P('Habilidade descrita na Sequência já vem com uma versão pronta; esta oficina serve para quando o jogador quer fazer com ela algo que a descrição não previu.', 'sem-recuo')
+          + box('ref', ref, 'Conjuração em resumo')
+          + box('nota', nota, 'regra de ouro')
+          + H3('As cinco etapas da conjuração') + etapas
+          + H3('Domínios e a Escada de Verbos')
+          + P('Cada Caminho age sobre os seus **domínios**: as Autoridades listadas na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o verbo diz **o quanto**.')
+          + P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
+          + H3('Classificar em três perguntas')
+          + P('O Narrador responde, em ordem, e para na primeira resposta que decide:') + perguntas
+          + P('O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.', 'sem-recuo')
+          + H3('A parada: pontos de Sequência e Habilidade-assinatura')
+          + P('O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.')
+          + UL(['Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.',
+                'Não soma na **Autoridade**: ela não descreve meio, só o resultado.',
+                'Não soma em testes que usam os pontos de Sequência como dificuldade, nem em testes que a habilidade escrita resolve com outra parada (Percepção + Ocultismo, Sabedoria + Misticismo).',
+                'Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.',
+                'Efeito de domínio emprestado usa a assinatura do Caminho de origem, se o personagem a tiver.'])
+          + P('A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.')
+          + box('na-mesa', mesa, 'o Vidente na feira')
+          + H3('Focos e modificadores')
+          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Dentro desse teto:') + focos
+          + P('E o que soma:', 'sem-recuo')
+          + UL(['**efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);',
+                '**ritual interrompido:** +1 por rolagem perdida no ritual de efeito (Ritual de efeito).']))
+    escada = tabela('5.2', 'Escada de Verbos', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
+        ['Baixa (Seq. 9 e 8)', '**Perceber · Fortalecer**', 'Sentir e saber; reforçar o próprio corpo, os sentidos e os instrumentos; efeitos ao toque.'],
+        ['Média (Seq. 7 a 5)', '**Manipular · Projetar**', 'Mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
+        ['Semideus (Seq. 4 e 3)', '**Transformar · Criar**', 'Mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
+        ['Anjo (Seq. 2 e 1)', '**Anular · Conceituar**', 'Negar o domínio em outro; agir sobre o conceito; Autoridade plena pelo procedimento próprio.'],
+        ['Deus (Seq. 0)', '**Decretar**', 'Autoridade absoluta.']], larguras=['20%', '22%', '58%'])
+    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("cartomante")}" style="width:172mm;height:72mm;object-fit:cover"></figure>'
+            '<h2>Criando Efeitos</h2>' + filete())
+    e = f'<div class="mancha">{topo}{conteiner("efeitos", 1, 151)}</div>'
+    d = f'<div class="mancha">{escada}{conteiner("efeitos", 2, 186)}</div>'
+    return (pagina('par', e, 88, ('Livro de Regras · Cap. 5', 'Criando Efeitos')),
+            pagina('impar', d, 89, ('Livro de Regras · Cap. 5', 'Criando Efeitos')))
 
 def cartas_rb(a, b):
     """Itens '  - Nome (N pontos): texto' do Livro de Regras viram cartões."""
@@ -428,21 +455,17 @@ def p_vantagens():
         ['**5 a 6**', '4 a 2', '+1 no Nível de Convergência e caixa de contenção obrigatória. Um Semideus a procura'],
         ['**7**', '1', '+1 no Nível de Convergência, contenção obrigatória, e o Narrador nomeia quem a quer de volta na primeira sessão']],
         larguras=['22%', '18%', '60%'], centro=(0, 1))
-    flow = (H3('Vantagens mentais') + ''.join(cartao(*v) for v in mentais)
-            + H3('Vantagens sobrenaturais') + ''.join(cartao(*v) for v in sob)
-            + '<h3 style="break-before:column">Favor</h3>' + P('Favor é uma vantagem de uso único: alguém lhe deve, e você escolhe quando cobrar. O que a dívida compra depende do investimento.') + favor
-            + H3('Característica Herdada')
-            + P('Você começa a campanha com uma característica Beyonder solta no bolso. Ela não é sua por direito, e a Lei da Conservação garante que alguém sabe disso. O custo paga a Sequência dela.') + herd
-            + P('O uso mecânico da característica está em Leis do Divino (Cap. 6), e a irradiação está em Características Beyonder e Singularidades (Cap. 6). Esta vantagem só concede o objeto.')
-            + f'<div style="margin-top:5mm">{filete("#B08C4A", 82.5)}</div>')
-    return dupla(flow, 46, ('Livro de Regras · Cap. 3', 'Vantagens'), ('Livro de Regras · Cap. 3', 'Vantagens'), 'cartoes')
-
-def dupla(flow, folio_esq, cab_e, cab_d, classe=''):
-    """Um fluxo de 4 colunas (82,5 mm, medianiz 7 mm) atravessa o spread: a página direita mostra as colunas 3 e 4."""
-    inner = f'<div class="cols fluxo4 {classe}" style="column-count:4;column-gap:7mm;width:351mm;height:253mm">{flow}</div>'
-    e = f'<div class="mancha" style="overflow:hidden"><div style="position:absolute;left:0;top:0">{inner}</div></div>'
-    d = f'<div class="mancha" style="overflow:hidden"><div style="position:absolute;left:-179mm;top:0">{inner}</div></div>'
-    return pagina('par', e, folio_esq, cab_e), pagina('impar', d, folio_esq + 1, cab_d)
+    fluxo('vantagens', H3('Vantagens mentais') + ''.join(cartao(*v) for v in mentais)
+          + H3('Vantagens sobrenaturais') + ''.join(cartao(*v) for v in sob))
+    pe = ('<div class="pe-secoes" style="display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin-top:3mm">'
+          '<div>' + H3('Favor') + P('Favor é uma vantagem de uso único: alguém lhe deve, e você escolhe quando cobrar. O que a dívida compra depende do investimento.') + favor + '</div>'
+          '<div>' + H3('Característica Herdada')
+          + P('Você começa a campanha com uma característica Beyonder solta no bolso. Ela não é sua por direito, e a Lei da Conservação garante que alguém sabe disso. O custo paga a Sequência dela.') + herd
+          + P('O uso mecânico da característica está em Leis do Divino (Cap. 6), e a irradiação está em Características Beyonder e Singularidades (Cap. 6). Esta vantagem só concede o objeto.') + '</div></div>')
+    e = f'<div class="mancha">{conteiner("vantagens", 1, 251)}</div>'
+    d = f'<div class="mancha" style="display:flex;flex-direction:column">{conteiner("vantagens", 2, None, fim="equilibrar")}{pe}</div>'
+    return (pagina('par', e, 46, ('Livro de Regras · Cap. 3', 'Vantagens')),
+            pagina('impar', d, 47, ('Livro de Regras · Cap. 3', 'Vantagens')))
 
 def p_tolo_carta():
     c = ceu(210, 297, 380, 33)
@@ -498,22 +521,23 @@ def p_tolo_escada():
               '<div><div style="font:400 9pt/1 \'IM Fell SC\';color:var(--ouro);letter-spacing:.06em">Caminho do</div>'
               '<div style="font:700 30pt/1.05 \'Cinzel Decorative\';color:var(--indigo)">Tolo</div></div></div>' + filete())
     m = f'<div class="mancha">{titulo}{resumo}{tab}{nota}</div>'
-    return pagina('impar', m, 9, ('Volume I · Caminhos do Divino', 'Caminho do Tolo'))
+    return pagina('impar', m, 9, ('Volume I · Caminho do Tolo', 'Escada das Sequências'))
 
-def seq_cab(rom, sobre, nome, dados):
+def seq_cab(rom, sobre, nome, dados, tetos=''):
     d = ''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k, v in dados)
+    t = f'<div class="seq-tetos"><b>Atributos e tetos</b> {fmt(tetos)}</div>' if tetos else ''
     return (f'<div class="seq-cab"><div class="mostrador">{mostrador_seq()}<span>{rom}</span></div>'
-            f'<div><div class="sobre">{esc(sobre)}</div><div class="nome">{esc(nome)}</div></div><div class="seq-dados">{d}</div></div>')
+            f'<div><div class="sobre">{esc(sobre)}</div><div class="nome">{esc(nome)}</div></div><div class="seq-dados">{d}</div>{t}</div>')
 
+# Etiquetas: só o que o texto diz do uso principal da habilidade (GUIA 9.4)
 TAGS9 = {
-    'Visão Espiritual': [('Teste', 'Percepção + Ocultismo, dificuldade 4'), ('Custo', '1 ponto de Espiritualidade por cena'), ('Alcance', '20 metros (1 sucesso)'), ('Duração', 'cena de uso contínuo')],
-    'Pressentimento de Perigo': [('Ação', 'concentração de um turno'), ('Teste', 'Sabedoria + Entendimento, dificuldade 4')],
+    'Visão Espiritual': [('Teste', 'Percepção + Ocultismo, dificuldade 4'), ('Custo', '1 ponto de Espiritualidade por cena'), ('Alcance', '20 metros (1 sucesso)')],
     'Leitura de Vestígios': [('Teste', 'Percepção + Investigação, dificuldade 4')],
-    'Interpretação de Sonhos': [('Teste', 'Inteligência + Ocultismo, dificuldade 4'), ('Limite', 'pergunta ao dormir, 1 vez por sessão')],
+    'Interpretação de Sonhos': [('Teste', 'Inteligência + Ocultismo, dificuldade 4')],
 }
 TAGS8 = {
     'Visão Espiritual': [('Ação', 'livre')],
-    'Intuição de Perigo Imediato': [('Custo', 'nenhum'), ('Teste', 'nenhum'), ('Alcance', '20 metros')],
+    'Pressentimento de Perigo': [('Custo', 'nenhum'), ('Teste', 'nenhum'), ('Alcance', '20 metros')],
 }
 
 def p_seq():
@@ -521,29 +545,29 @@ def p_seq():
     s9 = hab_linhas(L[1:7])
     apr8 = hab_linhas(L[9:13])
     nov8 = hab_linhas(L[14:20])
-    # Errata aprovada (GUIA 6.1.1): Intuição de Perigo Imediato sai de Novas Habilidades e vira aprimoramento.
+    # Errata E01 (aprovada, GUIA 6.1.1): a Intuição de Perigo Imediato sai de Novas Habilidades e vira o
+    # aprimoramento do Pressentimento de Perigo do Vidente.
     intu = [h for h in nov8 if h[0] == 'Intuição de Perigo Imediato']
     nov8 = [h for h in nov8 if h[0] != 'Intuição de Perigo Imediato']
-    apr8 = apr8 + intu
-    c9 = (seq_cab('IX', 'Tolo · Sequência 9', 'Vidente', [('Espiritualidade', '2'), ('Integridade', '8'), ('Tetos P · S · D', '6 · 5 · 5')])
+    apr8 = apr8 + [('Pressentimento de Perigo', t.replace('A Intuição de Perigo do Vidente', 'O Pressentimento de Perigo do Vidente')) for _, t in intu]
+    c9 = (seq_cab('IX', 'Tolo · Sequência 9', 'Vidente', [('Espiritualidade', '2'), ('Integridade', '8'), ('Tetos P · S · D', '6 · 5 · 5')],
+                  '+1 em Percepção, teto 6')
           + '<div class="faixa-grupo"><span>Novas Habilidades</span><span>6</span></div>'
           + ''.join(hab(n, quebra_muro(t), TAGS9.get(n)) for n, t in s9))
-    c8 = (seq_cab('VIII', 'Tolo · Sequência 8', 'Palhaço', [('Espiritualidade', '4'), ('Integridade', '8'), ('Tetos P · S · D', '6 · 6 · 5')])
+    c8 = (seq_cab('VIII', 'Tolo · Sequência 8', 'Palhaço', [('Espiritualidade', '4'), ('Integridade', '8'), ('Tetos P · S · D', '6 · 6 · 5')],
+                  '+1 em Destreza, teto 6')
           + f'<div class="faixa-grupo"><span>Aprimoramentos</span><span>{len(apr8)}</span></div>'
           + ''.join(hab(n, quebra_muro(t), TAGS8.get(n)) for n, t in apr8)
           + f'<div class="faixa-grupo"><span>Novas Habilidades</span><span>{len(nov8)}</span></div>'
-          + ''.join(hab(n, quebra_muro(t), TAGS8.get(n)) for n, t in nov8))
+          + ''.join(hab(n, quebra_muro(t), TAGS8.get(n) if n != 'Visão Espiritual' else None) for n, t in nov8))
     return c9, c8
 
-def p_seq_pages():
+def p_sequencia():
     c9, c8 = p_seq()
     cit = '<div class="citacao">A visão é de via dupla: toda entidade que ele consiga enxergar também o percebe.</div>'
-    # o fluxo único passa pelas duas páginas: o paginador do livro decide; aqui uso um contêiner de 4 colunas
-    flow = c9 + cit + c8
-    return flow
-
-def p_seq_10_11(flow):
-    return dupla(flow, 10, ('Volume I · Caminho do Tolo', 'Sequência 9 · Vidente'), ('Volume I · Caminho do Tolo', 'Sequência 8 · Palhaço'))
+    fluxo('seq', c9 + cit + c8)
+    return (pagina('par', f'<div class="mancha">{conteiner("seq", 1, 251)}</div>', 10, ('Volume I · Caminho do Tolo', 'Sequência 9 · Vidente')),
+            pagina('impar', f'<div class="mancha">{conteiner("seq", 2, 251)}</div>', 11, ('Volume I · Caminho do Tolo', 'Sequência 8 · Palhaço')))
 
 def p_artefato():
     L = fonte('v3pt.md', 1336, 1375)
@@ -552,15 +576,24 @@ def p_artefato():
         m = re.search(r'\*\*' + re.escape(nome) + r'\.\*\*\s*(.+)', txt)
         return m.group(1) if m else ''
     desc = L[13].strip()
-    regras = [l.strip()[2:] for l in L[22:24]]
-    ganchos = [l.strip()[2:] for l in L[28:31]]
+    def itens(titulo):
+        i = next(k for k, l in enumerate(L) if l.strip() == f'**{titulo}**')
+        out = []
+        for l in L[i + 1:]:
+            if l.strip().startswith('- '):
+                out.append(l.strip()[2:])
+            elif out and l.strip():
+                break
+        return out
+    regras = itens('Regras de uso')
+    ganchos = itens('Ganchos de aventura')
     notas = re.search(r'\*\*Notas:\*\*\s*(.+)', txt).group(1)
     fontes_ = re.search(r'\*\*Fonte:\*\*\s*(.+)', txt).group(1)
     origem = [('Origem', 'Caminho do Visionário · Sequência 1: Autor'), ('Modo de origem', 'fusão natural, no fim da Segunda Era'),
               ('Guardião', 'Igreja da Deusa da Noite Eterna (roubada por Ince Zangwill) → Adam, que a destruiu para a própria apoteose.'),
               ('Patamar de uso', 'Sequências 1 e 0 (ninguém, oficialmente)')]
     # esquerda: o objeto (página escura, como o catálogo da 1.2)
-    c = ceu(210, 297, 330, 55, '#0A090F')
+    c = ceu(210, 297, 330, 55, '#0A090F', livre=[(14, 12, 150, 34), (14, 236, 182, 44)])
     c += f'<div style="position:absolute;left:0;top:0;height:60mm;width:210mm">{nevoa_svg(210, 60, 6, opac=.22, n=8)}</div>'
     c += ('<div style="position:absolute;left:17mm;top:16mm;width:150mm">'
           '<div style="font:400 9pt/1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.08em">Catálogo · Grau 0 · Lord of the Mysteries</div>'
@@ -575,15 +608,15 @@ def p_artefato():
     linhas = ''.join(f'<div style="padding:1.3mm 0;border-top:.4pt solid rgba(217,188,124,.45)"><div style="font:400 7.6pt/1.1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.04em">{esc(k)}</div>'
                      f'<div style="font:400 9pt/11.6pt \'EB Garamond\';color:#E6E3F0;margin-top:.6mm">{fmt(v)}</div></div>' for k, v in origem)
     c += f'<div style="position:absolute;left:17mm;top:239mm;width:176mm;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm">{linhas}</div>'
-    pe = f'<div class="page par escura">{c}<div class="folio" style="color:#D9BC7C"><span>54</span></div></div>'
+    pe = (f'<div class="page par escura">{c}<div class="folio" style="color:#D9BC7C">{mostrador("#D9BC7C", numerais=False, ponteiros=False, fino=1.2, opac=.6)}'
+          '<span style="color:#D9BC7C">54</span></div></div>')
     # direita: a ficha
-    defeito = ('<div style="background:var(--carmesim-tint);border-left:2.5pt solid var(--carmesim);padding:2.4mm 3.2mm 2.6mm;margin:1mm 0 3mm;break-inside:avoid">'
-               f'<h3 style="color:var(--carmesim);margin-top:0">Defeito</h3>{"".join(P(x) for x in quebra_muro(campo("Defeito"), 100))}</div>')
+    defeito = ('<h3 class="perigo">Defeito</h3>' + ''.join(P(x, 'perigo') for x in quebra_muro(campo('Defeito'), 100)))
     corpo = (f'<p class="lede">{fmt(desc)}</p>'
              + H3('Efeito Principal') + ''.join(P(x) for x in quebra_muro(campo('Efeito Principal'), 110))
              + defeito + H3('Protocolo de Selagem') + P(campo('Protocolo de Selagem'))
              + H3('Regras de uso') + UL(regras) + H3('Ganchos de aventura') + UL(ganchos)
-             + box('nota', P(notas), 'fontes e uso')
+             + H3('Notas') + P(notas)
              + '<div class="citacao">“Quando você a conhece, ela conhece você.”</div>'
              + f'<p style="font:400 8.4pt/11pt \'IM Fell SC\';color:var(--cinza);text-indent:0;margin-top:2.5mm;letter-spacing:.02em">Fonte · {fmt(fontes_, False)}</p>')
     m = f'<div class="mancha"><div class="cols equilibrar">{corpo}</div></div>'
@@ -606,21 +639,23 @@ def p_creditos():
                 + ''.join(P(x, 'sem-recuo') if i == 0 else P(x) for i, x in enumerate(aviso))
                 + '<div style="margin-top:7mm;padding:3mm 4mm;background:var(--papel-2);border:.5pt solid var(--nevoa-2)">'
                   '<div style="font:400 8.6pt/1 \'IM Fell SC\';color:var(--ouro);letter-spacing:.05em;margin-bottom:2mm">Versão 2.0 · onde encontrar o projeto</div>'
-                  '<p style="text-indent:0;font-size:9.4pt;line-height:13pt">Discord do projeto: discord.gg/bjMBe835Mh<br>Pasta pública: drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ</p></div></div>')
+                  '<p style="text-indent:0;font-size:9.4pt;line-height:13pt">Discord do projeto: <a class="url" href="https://discord.gg/bjMBe835Mh" style="color:inherit">discord.gg/bjMBe835Mh</a><br>'
+                  'Pasta pública do projeto no Google Drive: <a class="url" href="https://drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ" style="color:inherit">abrir a pasta</a></p></div></div>')
     pe = pagina('par', esquerda, 2, ('Livro de Regras', 'Créditos'))
-    artes = [('Capa', 'Homem entra na catedral iluminada', 'Ilustração da pasta do projeto, já usada na 1.2 (“Cap. 0137”). Crédito pela lista “Volume 1 da obra” do doc LotM - Créditos das artes', 'crédito por volume · pendente'),
-             ('p. 86', 'O Mausoléu do Deus da Morte', 'Arte conceitual oficial de Lord of the Mysteries (阅文集团 / Shanghai Xuanting Entertainment, 2018). © Yuewen / Cuttlefish That Loves Diving', 'oficial'),
-             ('p. 87', 'O Mundo Espiritual', 'Arte promocional oficial de Lord of the Mysteries, segundo os créditos da 1.2. © Yuewen / Cuttlefish That Loves Diving', 'oficial · origem a confirmar'),
-             ('p. 88', 'A cartomante e as cartas', 'Ilustração da pasta do projeto, já usada na 1.2 (“Cap. 0005”). Crédito pela lista “Volume 1 da obra”', 'crédito por volume · pendente'),
-             ('V. I, p. 8', 'Klein no trono, sob a névoa', 'Ilustração da pasta do projeto (“Cap. 1388”), com a assinatura do artista na obra. Crédito pela lista “Volume 8 da obra”', 'crédito por volume · pendente'),
-             ('V. III, p. 54', 'A Pena de Alzuhod', 'Arte oficial, ilustração da carta colecionável OC08 (Cardiverse), arquivo sem moldura, já usada no Volume III 1.2. lordofthemysteries.fandom.com/wiki/File:Quill_of_Alzuhod.png. © Yuewen / Cuttlefish That Loves Diving', 'oficial'),
-             ('Todo o livro', 'Sigilos dos 22 Caminhos, mostradores, molduras e céus', 'Desenhados em código e em vetor pelo Projeto B&M para esta edição', 'projeto')]
+    artes = [('Capa', 'O Clube de Adivinhação', 'Arte promocional oficial de Lord of the Mysteries, segundo os créditos da 1.2 (cenários oficiais), com a assinatura OSOT; já usada no Livro de Regras 1.2, Cap. 6. © Yuewen / Cuttlefish That Loves Diving', '', 'oficial'),
+             ('p. 86', 'O Mausoléu do Deus da Morte', 'Arte conceitual oficial de Lord of the Mysteries (Yuewen Group e Shanghai Xuanting Entertainment, 2018), da pasta do projeto, já usada no Livro de Regras 1.2, Cap. 4. © Yuewen / Cuttlefish That Loves Diving', '', 'oficial'),
+             ('p. 87', 'O Mundo Espiritual', 'Arte promocional oficial de Lord of the Mysteries, segundo os créditos da 1.2 (cenários oficiais); já usada no Livro de Regras 1.2, Cap. 5. © Yuewen / Cuttlefish That Loves Diving', '', 'oficial · fonte original a localizar'),
+             ('p. 88', 'A cartomante e as cartas', 'Ilustração de fã da pasta do projeto, já usada na 1.2 (“Cap. 0005”), com o monograma do artista no canto. Crédito pela lista “Volume 1 da obra” do doc “LotM – Créditos das artes”', '', 'crédito por volume · pendente'),
+             ('V. I, p. 8', 'Klein no trono, sob a névoa', 'Ilustração de fã da pasta do projeto (“Cap. 1388”), com a assinatura do artista na obra. Crédito pela lista “Volume 8 da obra”', '', 'crédito por volume · pendente'),
+             ('V. III, p. 54', 'A Pena de Alzuhod', 'Arte oficial, ilustração da carta colecionável OC08 (Cardiverse), arquivo sem moldura, já usada no Volume III 1.2. © Yuewen / Cuttlefish That Loves Diving', 'lordofthemysteries.fandom.com/wiki/File:Quill_of_Alzuhod.png', 'oficial'),
+             ('Todo o livro', 'Sigilos dos 22 Caminhos, mostradores, molduras e céus', 'Desenhados em código e em vetor pelo Projeto B&M para esta edição', '', 'projeto')]
     lin = ''.join(f'<div style="display:grid;grid-template-columns:24mm 1fr;gap:3mm;padding:2.4mm 0;border-bottom:.4pt solid var(--nevoa-2);break-inside:avoid">'
                   f'<span style="font:600 8.6pt/12pt Cinzel;color:var(--ouro)">{esc(p)}</span>'
                   f'<span><span style="display:block;font:600 10.2pt/13pt \'EB Garamond\';color:var(--indigo)">{esc(t)}</span>'
                   f'<span style="display:block;font-size:9.2pt;line-height:12pt">{fmt(d)}</span>'
+                  + (f'<span class="url" style="display:block;font-size:8.6pt;line-height:11pt;color:var(--cinza)">{esc(u)}</span>' if u else '') +
                   f'<span style="display:inline-block;margin-top:1mm;font:400 7.4pt/1 \'IM Fell SC\';letter-spacing:.04em;color:{"#A2122A" if "pendente" in s else "#6E6982"};border:.5pt solid currentColor;border-radius:2mm;padding:.5mm 1.4mm">{esc(s)}</span></span></div>'
-                  for p, t, d, s in artes)
+                  for p, t, d, u, s in artes)
     direita = ('<div class="mancha">'
                '<h2>Créditos das Artes</h2>' + filete()
                + P('Imagem por imagem, na ordem em que aparecem. Arte oficial leva a obra e a edição; arte de fã leva nome, @ e link da publicação original. As marcadas como pendentes ainda esperam o crédito individual e saem do livro se ele não aparecer.', 'sem-recuo')
@@ -637,15 +672,17 @@ SPREADS = ['Capa e contracapa', 'Abertura de capítulo', 'Texto + tabela + box',
 
 def montar():
     artes()
-    pgs = [p_contracapa(), p_capa(), p_fecho_cap4(), p_abertura_cap5(), p_criando_88(), p_criando_89()]
+    FONTES.clear()
+    pgs = [p_contracapa(), p_capa(), p_fecho_cap4(), p_abertura_cap5()]
+    pgs += list(p_criando())
     pgs += list(p_vantagens())
     pgs += [p_tolo_carta(), p_tolo_escada()]
-    pgs += list(p_seq_10_11(p_seq_pages()))
+    pgs += list(p_sequencia())
     pgs += list(p_artefato())
     pgs += list(p_creditos())
     css = open(os.path.join(MOTOR, 'estilo.css'), encoding='utf-8').read().replace('url("fonts/', 'url("../motor/fonts/')
     doc = (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Amostras 2.0</title><style>{css}</style></head>'
-           f'<body>{"".join(pgs)}</body></html>')
+           f'<body>{"".join(pgs)}{"".join(FONTES)}</body></html>')
     path = os.path.join(OUT, 'amostras.html')
     open(path, 'w', encoding='utf-8').write(doc)
     return path
@@ -656,7 +693,6 @@ MEDIR = r"""
   document.querySelectorAll('.page').forEach((pg, i) => {
     const r = {pagina: i + 1, transborda: [], ocupacao: null};
     pg.querySelectorAll('.cols').forEach(c => {
-      if (c.classList.contains('fluxo4')) return;
       if (c.scrollWidth > c.clientWidth + 2) r.transborda.push('colunas');
     });
     const m = pg.querySelector('.mancha');
@@ -689,6 +725,10 @@ def imprimir(path):
         pg.goto('file://' + path)
         pg.wait_for_timeout(600)
         pg.evaluate('document.fonts.ready')
+        pg.add_script_tag(path=os.path.join(MOTOR, 'paginador.js'))
+        sobra = pg.evaluate('paginarTudo()')
+        print('paginador, blocos que continuam no livro:', sobra)
+        pg.wait_for_timeout(200)
         med = pg.evaluate(MEDIR)
         pg.pdf(path=pdf, prefer_css_page_size=True, print_background=True)
         b.close()
