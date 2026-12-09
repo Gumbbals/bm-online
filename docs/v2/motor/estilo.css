@@ -70,7 +70,7 @@ h4{font:700 10pt/12pt "Cinzel",serif;color:var(--indigo);margin:0;break-after:av
 .abertura .lede.cap::first-letter{color:var(--ouro-claro)}
 .capitular-svg{float:left;display:block;margin:4.2pt 2.4mm 0 0}
 .capitular-svg svg{display:block}
-.cap-oculta{display:inline-block;width:0;overflow:visible;color:transparent;white-space:nowrap}
+.cap-oculta{color:transparent}
 .abertura .capitular-svg path{fill:var(--ouro-claro)}
 .lede .capitular{float:left;font:700 37pt/30pt "Cinzel Decorative",serif;color:var(--indigo);
   margin:2.4pt 2.2mm 0 0;font-style:normal}

@@ -356,7 +356,7 @@ def p_abertura_cap5():
              '<div class="rotulo-cap">Parte III · O Poder Beyonder · Capítulo 5</div>'
              '<h1>Efeitos Beyonder</h1>'
              f'<div style="margin:3mm auto 5mm;width:84mm">{filete("#D9BC7C", 84)}</div>'
-             f'<div style="width:132mm;margin:0 auto"><p class="lede cap">{fmt(lede)}</p>'
+             f'<div style="width:132mm;margin:0 auto"><p class="lede">{capitular_svg(lede[0])}{fmt(lede[1:])}</p>'
              + P('Criando Efeitos vale para qualquer Sequência e traz as tabelas que você vai consultar em quase toda cena. Forma de Criatura Mítica e Autoridades só entra em jogo quando um personagem chega à Sequência 4.', 'sem-recuo')
              + '</div><div class="neste"><div class="rotulo">Neste capítulo</div><ul>'
              '<li>Criando Efeitos</li><li>Tabelas de Efeitos</li><li>Forma de Criatura Mítica e Autoridades</li></ul></div></div>')
@@ -381,7 +381,17 @@ def capitular_svg(letra, cor_var='var(--indigo)', pt=37):
     return (f'<span class="capitular-svg" aria-hidden="true" style="width:{w:.2f}pt;height:{h:.2f}pt">'
             f'<svg viewBox="{x0} {-y1} {x1 - x0} {y1 - y0}" width="{w:.2f}pt" height="{h:.2f}pt">'
             f'<path transform="scale(1,-1)" fill="{cor_var}" d="{pen.getCommands()}"/></svg></span>'
-            f'<span class="cap-oculta">{letra}</span>')
+            f'<span class="cap-oculta" style="margin-left:-{_avanco_lede(letra):.4f}em">{letra}</span>')
+
+_LEDEFONT = None
+def _avanco_lede(letra):
+    """Avanço da letra na fonte do lede (EB Garamond itálico), em em: a letra invisível ocupa
+    exatamente o espaço à esquerda do resto da palavra, e a extração lê a palavra inteira."""
+    global _LEDEFONT
+    if _LEDEFONT is None:
+        _LEDEFONT = _TTFont(os.path.join(MOTOR, 'fonts', 'static', 'EBGaramond-Italic-400.ttf'))
+    g = _LEDEFONT.getBestCmap()[ord(letra)]
+    return _LEDEFONT['hmtx'][g][0] / _LEDEFONT['head'].unitsPerEm
 
 FONTES = []          # fluxos montados pelo paginador (motor/paginador.js)
 def fluxo(nome, html_):
@@ -422,7 +432,7 @@ def p_criando():
         ['**Instrumento do Caminho**', 'O objeto simbólico do papel: cartas, pêndulo, espelho, ervas, sementes, livro. Se é ingrediente místico, gasta-se no uso', '−1']],
         larguras=['26%', '56%', '18%'], centro=(2,))
     fluxo('efeitos',
-          P('Efeito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.', 'lede cap')
+          ('<p class="lede">' + capitular_svg('E') + fmt('feito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.') + '</p>')
           + P('Habilidade descrita na Sequência já vem com uma versão pronta; esta oficina serve para quando o jogador quer fazer com ela algo que a descrição não previu.', 'sem-recuo')
           + box('ref', ref, 'Conjuração em resumo')
           + box('nota', nota, 'regra de ouro')
