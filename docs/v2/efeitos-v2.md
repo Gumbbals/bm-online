@@ -89,6 +89,8 @@ O Narrador responde, em ordem, e para na primeira resposta que decide:
 
 O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.
 
+**Na mesa, a pergunta 1 é rápida:** olhe a ficha (as habilidades que o personagem já tem) e o Índice de Habilidades do Volume. Se ninguém achar uma habilidade escrita em meio minuto, passe à pergunta 2. O construtor do site faz a busca sozinho.
+
 ### 3.4 A parada: pontos de Sequência e Habilidade-assinatura
 O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.
 - Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.
@@ -100,7 +102,7 @@ O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **
 A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.
 
 ### 3.5 Focos e modificadores
-Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Dentro desse teto:
+Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo, como o autor decidiu na errata E18. Dentro desse teto:
 
 | Foco | Quando vale | Redução |
 |---|---|---|
@@ -145,13 +147,15 @@ As cinco tabelas da 1.2 continuam, com os ajustes aceitos na lista:
 | 4 | Um segredo guardado por mortais: o esconderijo, o plano, o nome dito em voz baixa. |
 | 5 ou mais | Um segredo guardado por Beyonder: cada sucesso do protetor (Ocultação, antiadivinhação) cancela um sucesso deste efeito. |
 
+**Alcance.** Não se compra com sucessos. Um efeito vai até o teto da Escala de Alcance da Sequência (Cap. 4): Percepção para perceber e comunicar, Área de Efeito para agir, Deslocamento para se mover, salvo o que a habilidade escrita disser. Esticar o alcance escrito de uma habilidade até esse teto é variação sem custo.
+
 Três travas valem para as duas tabelas:
 - **Alcance:** o teto das Escalas de Alcance (Cap. 4) vale também aqui.
 - **Verbo:** o verbo continua mandando. Criar 1 tonelada de pedra do nada é Criar, e Criar é verbo de Semideus.
 - **Fonte da informação:** a adivinhação formal, com pergunta, método e ritual, segue o Cap. 6. Saber algo sobre um ser de Sequência 4 ou mais avançada chama o olhar dele, pela regra de Meio Divino e pelo Teste de Estabilidade (Cap. 9).
 
 ### 3.7 Combinar
-- **Efeito múltiplo** e **efeito conjuntivo** seguem as regras prévias da 1.2. A dificuldade do conjuntivo é a da Sequência mais avançada envolvida (RB-0055), e ele custa ao menos 1 ponto de Espiritualidade.
+- **Efeito múltiplo** e **efeito conjuntivo** seguem as regras prévias da 1.2. A dificuldade do conjuntivo é a da Sequência mais avançada envolvida (RB-0055), e ele custa ao menos 1 ponto de Espiritualidade, que baixa 1 na dificuldade como todo investimento (3.5).
 - **Domínio emprestado.** Um personagem só usa domínio de outro Caminho quando o detém: pela Permutabilidade (Cap. 6), por uma Dádiva ou pela Quimera (Volume IV), ou por um artefato. A Sequência que ele detém naquele Caminho define o verbo, e a costura entre os dois Caminhos soma +1 na dificuldade.
 
 ### 3.8 Habilidades prontas e variações
@@ -186,9 +190,32 @@ Testemunhas comuns de efeito visível ou flagrante fazem Teste de Estabilidade p
 ### 3.10 Defesa: Esquiva, resistência e contra-efeito
 - **Efeito físico:** Esquiva ou bloqueio, como no Cap. 8.
 - **Efeito não físico ou condição mental:** o alvo rola a Determinação máxima efetiva contra dificuldade igual aos pontos de Sequência do conjurador (piso 3), como na Autoridade (RB-0064) e no Cap. 9. Condição física: Vigor ou Destreza, pela mesma dificuldade. Cada sucesso do alvo apaga um sucesso investido na condição.
-- **Condição rebaixada.** Se os sucessos que sobram não pagam a faixa, a condição cai para a faixa que sobra, numa forma mais branda da mesma natureza: Adormecido vira Confuso; Dominado vira Amedrontado. Com zero, ela não pega. Sucessos a mais investidos na condição servem de margem.
+- **Condição rebaixada.** Se os sucessos que sobram não pagam a faixa, a condição cai para a faixa que sobra, numa forma mais branda da mesma natureza, pela tabela abaixo. Com zero, ela não pega. Sucessos a mais investidos na condição servem de margem.
+
+| Condição (faixa) | Sobram 4 | Sobram 3 | Sobram 2 | Sobra 1 |
+|---|---|---|---|---|
+| Caído, Lento, Atordoado, Surdo, Desprevenido (Leve) | — | — | — | não muda |
+| Cego (Moderada) | — | — | não muda | Desprevenido |
+| Silenciado (Moderada) | — | — | não muda | Atordoado |
+| Imobilizado (Moderada) | — | — | não muda | Lento |
+| Amedrontado (Moderada) | — | — | não muda | Atordoado |
+| Confuso (Moderada) | — | — | não muda | Atordoado |
+| Queimando (Moderada) | — | — | não muda | Atordoado |
+| Envenenado, Sangrando (Moderada) | — | — | não muda | Lento |
+| Adormecido (Grave) | — | não muda | Confuso | Atordoado |
+| Encantado (Grave) | — | não muda | Confuso | Desprevenido |
+| Doente (Grave) | — | não muda | Envenenado | Lento |
+| Exausto (Grave) | — | não muda | Lento | Lento |
+| Apático (Grave) | — | não muda | Confuso | Desprevenido |
+| Paralisado (Severa) | não muda | Imobilizado | Imobilizado | Lento |
+| Dominado (Severa) | não muda | Encantado | Amedrontado | Atordoado |
+| Possuído (Extrema) | Dominado | Encantado | Confuso | Atordoado |
+| Enlouquecido (Extrema) | Confuso | Confuso | Confuso | Atordoado |
+| Petrificado (Extrema) | Paralisado | Imobilizado | Imobilizado | Lento |
+
+Onde a faixa que sobra não tem condição da mesma natureza, a tabela já aponta a mais alta abaixo dela que tem.
 - **Contra-efeito.** Um Beyonder que perceba o efeito nascendo (por vê-lo, por ser o alvo, ou pela Visão Espiritual ativa) pode opor-se a ele:
-  - gasta a ação reativa e 1 ponto de Espiritualidade;
+  - gasta a ação reativa e 1 ponto de Espiritualidade, que baixa 1 na dificuldade (3.5);
   - rola o Teste de Sequência, com assinatura, contra dificuldade 6 se um domínio dele faz ou desfaz aquilo (Purificação contra maldição, Luz contra Sombra, Ocultação contra revelação), ou 8 nos demais casos;
   - a dificuldade sobe +1 por Sequência que o conjurador estiver acima dele, até 10;
   - cada sucesso cancela um sucesso do efeito, à escolha do defensor; cancelado o sucesso da existência, o efeito some;
@@ -197,7 +224,7 @@ Testemunhas comuns de efeito visível ou flagrante fazem Teste de Estabilidade p
 
 ### 3.11 Quando dá errado
 - **Falha** (nenhum sucesso líquido): o efeito não acontece. A Espiritualidade gasta se perde, e o instrumento que é ingrediente se gasta.
-- **Falha Catastrófica** (nenhum dado na dificuldade e ao menos um 1): **Ricochete.** O efeito acontece com um sucesso, mas errado, e o Narrador escolhe como: alvo errado, efeito invertido ou efeito contra o conjurador. O peso do Ricochete depende do quanto o personagem esticou o poder, medido pela dificuldade da tabela antes dos focos:
+- **Falha Catastrófica** (nenhum dado na dificuldade e ao menos um 1): **Ricochete.** O efeito acontece errado, com a força de dois sucessos: a existência e um no aspecto principal (1 sucesso de dano: 2 níveis Contundente ou Fatal, ou 1 Agravado; ou a condição pedida na faixa Leve da tabela de rebaixamento). O Narrador escolhe como sai errado: alvo errado, efeito invertido ou efeito contra o conjurador. O peso do Ricochete depende do quanto o personagem esticou o poder, medido pela dificuldade antes dos focos: a da tabela no efeito improvisado, a escrita na habilidade pronta e na variação.
 
 | Dificuldade da tabela | Além do Ricochete |
 |---|---|
@@ -217,16 +244,19 @@ Use o ritual de efeito quando o efeito passa do que um teste compra, como já di
 | Épico | 20 a 30 | 1 hora |
 | Cataclísmico | 30 a 50 | 1 dia |
 
+O ritual de efeito segue esta seção e não a regra geral de teste prolongado (RB-0005): o teto de rolagens, a dificuldade que sobe e o corte pela metade valem só aqui, no padrão da Acomodação Sefirótica que o autor aprovou (errata E03).
+
 - **Teto de rolagens:** Determinação máxima efetiva + pontos de Sequência, e nunca mais que a Espiritualidade disponível.
-- **Custo:** cada rolagem custa 1 ponto de Espiritualidade. Sem reserva, o ritual para.
+- **Focos:** valem para o ritual inteiro e se declaram na primeira rolagem. A Espiritualidade investida como foco se paga uma vez, no começo, e conta no investimento máximo.
+- **Custo:** cada rolagem custa 1 ponto de Espiritualidade. Esse ponto paga o intervalo e não baixa a dificuldade (é a manutenção do ritual, não o ponto mínimo de um teste avulso). Sem reserva, o ritual para.
 - **Rolagem sem sucesso líquido:** soma +1 na dificuldade das rolagens seguintes, até 10.
 - **Falha Catastrófica:** corta o acumulado pela metade, arredondado para baixo (como a errata E03 faz na Acomodação), e traz o Ricochete do seu nível.
-- **Interrupção:** quem sofre dano ou susto rola Determinação máxima efetiva contra 6; na falha, perde a rolagem daquele intervalo. Ritual parado por mais de um intervalo se desfaz, e a Espiritualidade gasta não volta.
+- **Interrupção:** quem sofre dano ou susto rola Determinação máxima efetiva contra 6; na falha, perde a rolagem daquele intervalo. A rolagem perdida não custa Espiritualidade, conta no teto de rolagens e vale como rolagem sem sucesso líquido (+1 na dificuldade). Ritual parado por mais de um intervalo se desfaz, e a Espiritualidade gasta não volta.
 - **Ritual com entidade:** o que pede ajuda a um ser superior ou usa nome honorífico segue a Magia Ritualística (Cap. 6), com a Transgressão Conjuração Acima da Sequência (Cap. 9).
 
 ### 3.13 Travas que continuam
 - A Sequência mínima por condição (Cap. 8) manda acima de qualquer alocação.
-- As Escalas de Alcance (Cap. 4) são teto de área, alcance, massa e informação.
+- As Escalas de Alcance (Cap. 4) são teto de área e alcance. Massa e Informação não têm coluna própria: o verbo (3.2) e a fonte da informação (3.6) são o teto delas.
 - Nenhum efeito contraria uma Lei do Divino nem cria ou destrói característica.
 - Autoridade só pelo procedimento de Autoridades.
 - O mesmo sucesso não compra duas coisas.
@@ -269,7 +299,7 @@ Use o ritual de efeito quando o efeito passa do que um teste compra, como já di
 ## 5. Probabilidades
 Os cálculos são exatos, feitos por `scripts/prob_efeitos2.py`; a saída completa está em `prob/efeitos2.md`. A regra usada é a da 2.0: o 10 vale 2 sucessos em qualquer dificuldade (RB-0001).
 
-**5.1 Nenhuma Sequência fica mais fraca que na 1.2.** Dificuldade 6, P(o efeito existe) · média de sucessos líquidos:
+**5.1 Nenhuma Sequência fica mais fraca que na 1.2.** Dificuldade 6, P(o efeito existe) · média de sucessos líquidos (com piso 0: rolagem negativa conta como 0):
 
 | Seq. | 1.2 | 2.0, assinatura 1 | 2.0, assinatura 3 | 2.0, assinatura 5 |
 |---|---|---|---|---|
@@ -284,7 +314,7 @@ Os cálculos são exatos, feitos por `scripts/prob_efeitos2.py`; a saída comple
 | 1 | 95% · 4.5 | 96% · 5.0 | 98% · 6.0 | 98% · 7.0 |
 | 0 | 96% · 5.0 | 97% · 5.5 | 98% · 6.5 | 99% · 7.5 |
 
-A assinatura pesa mais embaixo, onde a 1.2 falhava (Sequência 9: média de 0,6 para 2,1 com assinatura 3), e quase nada em cima, onde a Sequência já sustenta o efeito (Sequência 2: de 4,0 para 5,5). A curva fica mais plana sem inverter a ordem: um Sequência 5 sem assinatura (2,6) ainda passa um Sequência 9 com assinatura 3 (2,1).
+A assinatura pesa mais embaixo, onde a 1.2 falhava (Sequência 9: média de 0,6 para 2,1 com assinatura 3), e quase nada em cima, onde a Sequência já sustenta o efeito (Sequência 2: de 4,0 para 5,5). A curva fica mais plana, e a ordem pode inverter entre vizinhos: um Sequência 9 com assinatura 5 (90% · 3,0) passa um Sequência 7 com assinatura 1 (2,1) e um Sequência 5 sem assinatura (2,6). É o especialista: quem pôs tudo no ofício humano do Caminho executa melhor, no próprio domínio, que quem subiu sem estudar. A Sequência continua mandando no que cabe no efeito (o verbo) e até onde ele vai (as Escalas); a assinatura só melhora a execução.
 
 **5.2 O preço de esticar.** Chance de Falha Catastrófica, que é quando o Ricochete aparece:
 
@@ -340,7 +370,7 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 | 11 | Mago da Desgraça (Roda, 4) | discreto | acidente "natural", bônus para a fuga |
 | 12 | Sepultador Cataclísmico (Tirano, 4) | flagrante | ritual de efeito sobre habilidade escrita |
 | 13 | Misticologista (Eremita, 4) | dá errado | ritual torcido, dificuldade crescente, corte pela metade |
-| 14 | Bispo do Terror (Escuridão, 3) | combinado | Sequências passadas na dificuldade 4, Encobrir |
+| 14 | Bispo do Terror (Escuridão, 3) | combinado | Sequências passadas, piso 3, improviso sem o pacote escrito, Encobrir |
 | 15 | Feiticeiro Bizarro (Tolo, 4) | visível | variação de habilidade com dificuldade escrita |
 
 **1 · Vidente (Tolo, Seq. 9) · discreto.**
@@ -356,7 +386,7 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 - **Cena:** num cortiço, ele quer saber o humor de quem está na sala dos fundos do prédio vizinho, a 30 metros, atrás da parede.
 - **Classificação:** o Discernimento de Emoções (escrito) só alcança 20 metros e não tem teste de Sequência, então a variação usa a tabela: própria Sequência, dificuldade 6. A atuação calma e racional do papel dá −1: dificuldade 5.
 - **Rolagem:** parada 2 + Entendimento 2 = 4 dados. Saem 9, 6, 3 e 2: 2 sucessos (P 72%).
-- **Alocação:** 1 de existência, que dá o pacote escrito (a emoção dominante); 1 na área sala. Os 30 metros cabem no teto de 50 metros da Sequência 8.
+- **Alocação:** 1 de existência, que dá o pacote escrito (a emoção dominante); 1 na tabela de Informação, linha 1 (um detalhe concreto: quantos são). O alcance não se compra: os 30 metros cabem no teto de Percepção da Sequência 8 (50 metros), e esticar os 20 metros escritos até ali é variação sem custo (Alcance, 3.6).
 - **Resultado:** três homens, medo e raiva. É uma emboscada.
 - **Repercussão:** discreto.
 
@@ -370,8 +400,8 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **4 · Mágico (Tolo, Seq. 7) · combinado.**
 - **Cena:** num armazém, o líder da gangue aponta um revólver. O Mágico faz a chama do lampião crescer numa serpente de fogo, metade ilusão e metade chama real.
-- **Classificação:** Controle de Chamas e Criação de Ilusões, ambas da Sequência 7, num efeito conjuntivo: dificuldade 6 e 1 ponto de Espiritualidade. A atuação ("senhoras e senhores...") dá −1: dificuldade 5.
-- **Rolagem:** parada 3 + Atuação 3 = 6 dados. Saem 8, 7, 3, 5, 6 e 10: 6 sucessos (P 17%, uma rolagem boa).
+- **Classificação:** Controle de Chamas e Criação de Ilusões, ambas da Sequência 7, num efeito conjuntivo: dificuldade 6. O ponto obrigatório do conjuntivo baixa 1 (3.5) e a atuação ("senhoras e senhores") baixa outro: dificuldade 4.
+- **Rolagem:** parada 3 + Atuação 3 = 6 dados. Saem 8, 7, 3, 5, 6 e 10: 6 sucessos (P 26%, uma rolagem boa).
 - **Alocação:** existência 1; 2 alvos (o líder e o braço direito) 1; Amedrontado (Moderada) 2; Duração de 1 turno 1; Dano de 2 Fatal 1 (a serpente morde a mão do revólver).
 - **Resistência:** o medo é condição mental. O líder rola Determinação máxima 3 contra 3, os pontos do Mágico, e tira 1 sucesso. A condição cai a 1, que não paga Moderada: o medo é rebaixado a Atordoado (Leve). Mesmo assim, a mão queimada solta a arma.
 - **Repercussão:** visível, +1 de Exposição.
@@ -388,7 +418,7 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 - **Classificação:** domínio Devoração. A Sombra Devoradora é do Pastor, Sequência 5: duas acima, dificuldade 10.
 - **Focos:** ele pisa na sombra do alvo (ligação, −1) e gasta 2 de Espiritualidade, o máximo da reserva 3: dificuldade 7.
 - **Rolagem:** parada 3 + Briga 2 = 5 dados. Saem 4, 1, 3, 2 e 6: nenhum dado na dificuldade e um 1, Falha Catastrófica (P 4,7%; o efeito existiria 80% das vezes).
-- **Ricochete:** a fome se volta para dentro, e o Asceta devora a própria sombra: 2 níveis Fatal nele.
+- **Ricochete:** a fome se volta para dentro, e o Asceta devora a própria sombra. O Ricochete tem a força de dois sucessos (3.11): a existência e 1 de dano, 2 níveis Fatal nele.
 - **Gatilho estrutural:** a tabela pedia dificuldade 10, então vem o teste contra Perda de Controle. Ele tem Determinação máxima efetiva 4 contra 6 e tira 5, 6, 2 e 9: 2 sucessos, e segura. A Espiritualidade se perdeu.
 
 **7 · Hipnotizador (Visionário, Seq. 6) · discreto.**
@@ -409,18 +439,18 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **9 · Druida (Mãe, Seq. 5) · combinado.**
 - **Cena:** numa estrada de floresta, à noite, cinco bandidos cercam uma diligência.
-- **Classificação:** espinheiros brotam do barranco, prendem e envenenam. É um conjuntivo de Catalisação de Sementes e Criação de Venenos, ambas da Sequência 5: dificuldade 6 e 1 ponto de Espiritualidade. As sementes híbridas dele são instrumento (−1): dificuldade 5.
-- **Rolagem:** parada 5 + Medicina 4 = 9 dados. Saem 6, 9, 10, 4, 7, 5, 1, 8 e 10: 8 sucessos (P 19%).
-- **Alocação:** existência 1; área sala, o trecho da estrada, 1; Imobilizado (Moderada) 2; Envenenado (Moderada) 2; 1 cena 2.
-- **Resistência:** cada bandido rola Vigor ou Destreza contra 5. Quem tira 1 sucesso apaga 1 numa das condições e a rebaixa para Leve: Imobilizado vira Lento.
-- **Lição:** se ele tivesse investido 3 em Imobilizado, o primeiro sucesso de cada bandido seria absorvido pela margem.
+- **Classificação:** espinheiros brotam do barranco, prendem e envenenam. É um conjuntivo de Catalisação de Sementes e Criação de Venenos, ambas da Sequência 5: dificuldade 6. O ponto obrigatório do conjuntivo baixa 1 (3.5), e as sementes híbridas dele são instrumento (−1): dificuldade 4.
+- **Rolagem:** parada 5 + Medicina 4 = 9 dados. Saem 6, 9, 10, 4, 7, 5, 1, 8 e 10: 9 sucessos (P 17%).
+- **Alocação:** existência 1; área sala, o trecho da estrada, 1; Imobilizado (Moderada) 3, com 1 de margem; Envenenado (Moderada) 2; 1 cena 2.
+- **Resistência:** cada bandido rola Vigor ou Destreza contra 5. Contra o Imobilizado, o primeiro sucesso cai na margem; só o segundo o rebaixa para Lento (tabela de rebaixamento). Contra o Envenenado, que não tem margem, 1 sucesso já o rebaixa para Lento.
+- **Lição:** a margem é a defesa do conjurador contra a resistência; aqui ela foi para a condição que segura os bandidos no lugar.
 - **Repercussão:** visível (os passageiros e os bandidos viram), +1 de Exposição.
 
 **10 · Sacerdote da Luz (Sol, Seq. 5) · contra-efeito.**
 - **Cena:** uma Bruxa (Demoníaca, Seq. 7) queima um boneco de palha com Fogo Negro para matar à distância o protegido do Sacerdote. Ele está ao lado do alvo, com a Visão Espiritual aberta, e vê o fio da maldição chegar.
-- **Contra-efeito:** ação reativa e 1 ponto de Espiritualidade. O domínio Purificação desfaz maldição: dificuldade 6, sem acréscimo, porque a Bruxa está abaixo dele.
-- **Rolagem:** parada 5 + Expressão 4 = 9 dados. Saem 7, 5, 9, 2, 6, 8, 1, 4 e 10: 5 sucessos (P 50%).
-- **Resultado:** a maldição tinha 3 sucessos. Ele cancela os 3, e o efeito some. Os 2 que sobram não fazem nada.
+- **Contra-efeito:** ação reativa e 1 ponto de Espiritualidade. O domínio Purificação desfaz maldição: dificuldade 6, sem acréscimo, porque a Bruxa está abaixo dele; o ponto obrigatório baixa 1 (3.5): dificuldade 5.
+- **Rolagem:** parada 5 + Expressão 4 = 9 dados. Saem 7, 5, 9, 2, 6, 8, 1, 4 e 10: 6 sucessos (P 49%; 3 ou mais, o que basta aqui, 89%).
+- **Resultado:** a maldição tinha 3 sucessos. Ele cancela os 3, e o efeito some. Os 3 que sobram não fazem nada.
 - **Na rodada seguinte,** ele pode seguir o fio com a própria Visão Espiritual.
 
 **11 · Mago da Desgraça (Roda da Fortuna, Seq. 4) · discreto.**
@@ -455,10 +485,10 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **14 · Bispo do Terror (Escuridão, Seq. 3) · combinado.**
 - **Cena:** depois de uma luta num cortiço, ele quer que o quarteirão inteiro durma e acorde lembrando de um pesadelo com vazamento de gás.
-- **Classificação:** o sono vem do Poeta da Meia-Noite (Seq. 8) e o pesadelo do Pesadelo (Seq. 7), ambas já passadas. O conjuntivo de Tranquilidade, Sonhos e Ocultação fica na dificuldade 4, com 1 ponto de Espiritualidade.
-- **Rolagem:** parada 7 + Furtividade 5 = 12 dados. Saem 6, 4, 9, 2, 5, 7, 10, 4, 1, 8, 5 e 3: 9 sucessos (P 50%).
-- **Alocação:** existência 1; quarteirão 3; Adormecido 3; 1 cena 2.
-- **Resistência:** os moradores são mortais e, pelos Poemas da Meia-Noite (escrito), não testam contra o sono dele. A variação mantém isso.
+- **Classificação:** o sono vem do Poeta da Meia-Noite (Seq. 8) e o pesadelo do Pesadelo (Seq. 7), ambas já passadas. O conjuntivo improvisado de Tranquilidade, Sonhos e Ocultação fica na dificuldade 4; o ponto obrigatório do conjuntivo baixa 1 (3.5): dificuldade 3, o piso.
+- **Rolagem:** parada 7 + Furtividade 5 = 12 dados. Saem 6, 4, 9, 2, 5, 7, 10, 4, 1, 8, 5 e 3: 10 sucessos (P 54%).
+- **Alocação:** existência 1; quarteirão 3; Adormecido (Grave) 3, com 1 de margem; 1 cena 2.
+- **Resistência:** é improviso, não a habilidade escrita, então não traz a cláusula dos Poemas da Meia-Noite de que mortais não testam (3.8). Cada morador rola a Determinação máxima (2 ou 3 dados) contra 7, os pontos do Bispo. A margem absorve o primeiro sucesso; quem tira 2 ou mais (40% com 3 dados) rebaixa o sono para Confuso: acorda tonto, lembrando do pesadelo pela metade.
 - **Repercussão:** discreto. É também Encobrir: a Exposição da cena da luta cai 1.
 
 **15 · Feiticeiro Bizarro (Tolo, Seq. 4) · visível.**
@@ -534,7 +564,7 @@ Fonte: Livro de Regras, Cap. 4 (Os 22 Caminhos; Distribuição dos caminhos), PT
 | Caminho do Tirano | Corpóreo | Tempestades, Mares, Raios e Fúria Absoluta | Storms, Seas, Lightning, and Absolute Fury | Atletismo e Intimidação / Athletics and Intimidation |
 | Caminho do Enforcado | Corpóreo | Carne e Sangue, Degeneração, Sombra e Devoração | Flesh and Blood, Degeneration, Shadow, and Devouring | Briga e Furtividade / Brawl and Stealth |
 | Caminho da Torre Branca | Místico | Conhecimento, Análise, Simulação e Sabedoria | Knowledge, Analysis, Simulation, and Wisdom | Acadêmicos e Investigação / Academics and Investigation |
-| Caminho da Escuridão | Místico | Ocultação, Sonhos, Tranquilidade e Infortúnio | Concealment, Dreams, Tranquility, and Misfortune | Furtividade e Briga / Stealth and Brawl |
+| Caminho da Escuridão | Místico | Ocultação, Sonhos, Tranquilidade, Infortúnio, Escuridão, Terror e Espiritualidade (V1-0035) | Concealment, Dreams, Tranquility, Misfortune, Darkness, Horror, and Spirituality | Furtividade e Briga / Stealth and Brawl |
 | Caminho da Morte | Místico | Submundo, Mortos-vivos, Decomposição e Sono Eterno | Underworld, Undead, Decomposition, and Eternal Sleep | Medicina e Ocultismo / Medicine and Occult |
 | Caminho do Gigante do Crepúsculo | Corpóreo | Combate, Proteção e Decaimento/Crepúsculo | Combat, Protection, and Decay/Twilight | Armas Brancas e Atletismo / Melee and Athletics |
 | Caminho do Sacerdote Vermelho | Corpóreo | Guerra, Fogo, Táticas e Conflagração | War, Fire, Tactics, and Conflagration | Intimidação e Briga / Intimidation and Brawl |
