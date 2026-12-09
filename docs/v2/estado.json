@@ -32,14 +32,14 @@
   "Conector do Drive marca o Livro de Regras PT com canEdit=false: editar pelo conector do Google Docs na Etapa 7."
  ],
  "contagem": {
-  "RB": 0,
+  "RB": 58,
   "V1": 0,
   "V2": 0,
   "V3": 0,
   "V4": 0,
-  "X": 0
+  "X": 1
  },
- "proximo": "Etapa 3: base matemática e leitura do Livro de Regras",
+ "proximo": "Etapa 3: continuar leitura do Livro de Regras a partir da linha 2866 (Forma de Criatura Mítica) de fontes/rb_pt.md",
  "estudo": {
   "doc": "https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn",
   "arquivo": "docs/v2/estudo-adaptacao.md"
@@ -51,5 +51,24 @@
   "entra_com_ajuste": 4,
   "nao_entra": 4,
   "ja_aplicado": 3
- }
+ },
+ "leitura": {
+  "RB": 2866,
+  "V1": 0,
+  "V2": 0,
+  "V3": 0,
+  "V4": 0
+ },
+ "scripts": {
+  "prob": "scripts/prob.py (tabelas em prob/tabelas.md)",
+  "add": "scripts/add.py (acrescenta itens, stdin JSON)",
+  "fix": "scripts/fix.py (corrige itens)",
+  "cond": "scripts/cond.py arquivo ini fim",
+  "ptendiff": "scripts/ptendiff.py (pouco útil: números batem; ruído de palavras)"
+ },
+ "notas_etapa3": [
+  "PT×EN numérico automático: livros alinhados; PTEN virá de nomes e condições.",
+  "Seção E17 da errata cobre resistência a efeitos: não duplicar.",
+  "E22 cobre guia de pontos de digestão; E24 cobre Convencer."
+ ]
 }

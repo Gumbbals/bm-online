@@ -47,7 +47,7 @@ A 2.0 é construída sobre seis entregas:
    - Nunca use lomworld.com.
    - Se o fetch falhar, abra no navegador ou use o scrape do Firecrawl.
    - Toda afirmação de cânone leva o link da página da wiki.
-5. **Imagens:** a pasta de imagens do projeto (`1mC4N1mK8UhsS_XhIrsYiJyeEJ7TMeCLC`, créditos no doc "LotM - Créditos das artes") mais imagens novas da internet, pesquisadas como manda a Etapa 5. Só arte oficial de LotM ou de artistas famosos da comunidade. Nada gerado por IA.
+5. **Imagens:** a pasta de imagens do projeto (`1mC4N1mK8UhsS_XhIrsYiJyeEJ7TMeCLC`, créditos no doc "LotM - Créditos das artes"), incluindo as artes já usadas nos livros 1.2, mais imagens novas da internet, pesquisadas como manda a seção 7 do GUIA. Só arte oficial de LotM/CoI ou de artistas reconhecidos da comunidade. Nada gerado ou alterado por IA.
 
 ## Regras que não se negociam
 - **Só confiabilidade alta.**
@@ -71,6 +71,19 @@ A 2.0 é construída sobre seis entregas:
 - **Direitos autorais de Mago: A Ascensão.** Estude a estrutura das mecânicas, mas não copie texto, tabelas nem termos próprios do jogo (Esferas, Arete, Paradoxo, Quintessência). Tudo vira mecânica e vocabulário de LotM.
 - **Sem efeito colateral antes da hora.** Até o Portão 2 (ver Etapa 9), não publique nada, não poste no Discord nem nas redes, não substitua PDFs na pasta 1.2. Senhas e códigos de verificação, eu mesmo digito.
 
+## Integração com o GUIA dos PDFs 2.0 (anexo do autor, 09/12/2026)
+O autor mandou `GUIA_PDF_2.0.md` (nesta pasta), escrito pela instância que produziu as versões 1.0 a 1.2. Ele é o roteiro da produção dos PDFs e passa a valer como parte deste prompt.
+- **Ordem.** Etapas 1 a 4 e 6 deste prompt (estudo, erratas, 1000 sugestões, Efeitos) vêm primeiro. A Etapa 5 executa as Fases 0, 2 e 3 do GUIA (ambiente, arte, identidade visual), que não dependem do texto final. Depois do Portão 1, a Etapa 7 executa a Fase 1 do GUIA (conteúdo) e as Fases 4 a 7 (espelho, montagem, auditoria, entrega).
+- **Precedência.** Mensagem do autor no chat > GUIA (nas fases de produção) > este prompt (nas fases de estudo e sugestões). Toda decisão de integração vai para `decisoes_2.0.md`.
+- **Portões.** O Portão 1 continua: a 2.0 muda regras, e quem decide regra é o autor. Do Portão 1 em diante vale a autonomia do GUIA: nada de esperar "continue". As únicas paradas são apagar ou sobrescrever arquivo no Drive e o Portão 2 (anúncios no Discord e nas redes).
+- **Erratas aprovadas pelo autor no GUIA (seção 6.1)** mandam sobre qualquer sugestão que toque a mesma regra. Exemplo: o Ritual de Acomodação Sefirótica fica com meta 30, um teste por sessão ou grande momento, +1d por Âncora viva e Falha Catastrófica cortando o acumulado pela metade; sugestão minha sobre o mesmo ritual só ajusta o que a errata não fixou (a dificuldade).
+- **"Não mude regra" do GUIA** vale depois do congelamento dos manuscritos (fim da Fase 1). Antes disso, as mudanças são as aprovadas no Portão 1.
+- **Arte.** As seções 7.1 a 7.6 do GUIA substituem a pesquisa de imagens deste prompt. **O reuso das artes dos livros 1.2 é permitido (autor, 09/12/2026).** Tente sempre o crédito imagem por imagem (busca reversa e histórico do doc de créditos); se ele não aparecer, a arte antiga pode ficar, creditada pela fonte que o doc "LotM - Créditos das artes" já registra, marcada "crédito por volume" na página de créditos e listada como pendência de crédito no relatório. Imagem nova sem artista identificado continua proibida.
+- **Arquivos.** Os do GUIA valem na produção: `ESTADO_2.0.md` (espelha `estado.json`), `decisoes_2.0.md`, `errata_2.0.tsv`, `plano_de_arte.csv`, `artes_2.0.csv` (substitui `imagens-v2.jsonl`), espelhos, auditorias. A subpasta de imagens é `Artes 2.0`.
+- **Agentes.** Nas fases de produção, use a equipe da seção 10 do GUIA. Quem produz não audita.
+- **Extra deste prompt:** a Ficha de Personagem editável 2.0 (PT e EN) entra na entrega, no mesmo padrão visual.
+- **Respostas longas** ao autor vão também em `.txt`.
+
 ## Arquivos de trabalho (para retomar depois de uma compactação de contexto)
 Mantenha tudo em `bm-online/docs/v2/` e releia `estado.json` antes de recomeçar qualquer etapa:
 - `estado.json`: etapa atual, próximo bloco, contagens, IDs dos Docs, decisões de realocação e pendências.
@@ -79,7 +92,8 @@ Mantenha tudo em `bm-online/docs/v2/` e releia `estado.json` antes de recomeçar
 - `erratas.jsonl`: as erratas e as decisões sobre elas.
 - `efeitos-v2.md`: o desenho do novo sistema de Efeitos Beyonder.
 - `visual-v2.md`: o sistema visual da 2.0.
-- `imagens-v2.jsonl` e a pasta `imagens/` (originais e editadas): as imagens da Etapa 5.
+- `plano_de_arte.csv`, `artes_2.0.csv` e a pasta `imagens/` (originais e tratadas): a arte da Etapa 5, no formato do GUIA.
+- `ESTADO_2.0.md` e `decisoes_2.0.md`: estado e decisões da produção (GUIA 13).
 
 Atualize `estado.json` ao fim de cada bloco.
 
@@ -281,95 +295,14 @@ Essa é a base. A meta é que o jogador consiga **inventar qualquer efeito coere
 - Todas as travas de Sequência mínima continuam valendo.
 - As Habilidades Beyonder dos Volumes não mudam de texto, só ganham como funcionam no sistema novo.
 
-## Etapa 5 — Evolução visual de todo o conteúdo
-1. **Estado atual.**
-   - Abra os PDFs 1.2 (completo e leve) e faça um inventário visual com capturas de página.
-   - Identidade atual:
-     - fontes: Cinzel, Cinzel Decorative, EB Garamond, IM Fell English SC;
-     - cores: tinta #221C17, vinho #5B1A38, ouro velho #94702E, papel #F2EADB, noite #17120F;
-     - página: A4 em duas colunas;
-     - elementos: 22 sigilos de Caminho e abertura de Caminho em página inteira com "Escada das Sequências".
-2. **Referências.**
-   - Estude a diagramação de livros de RPG profissionais (Mago 20th, Vampiro V5, Call of Cthulhu 7e) e a arte oficial de LotM.
-   - Anote o que funciona: hierarquia, caixas de regra, tabelas, navegação, índice e marcadores.
-3. **Sistema visual 2.0 em `visual-v2.md`.**
-   - Evolui a identidade atual, não a substitui.
-   - Define:
-     - escala tipográfica;
-     - grid;
-     - estilos de caixa ("Na Mesa", "Nota do Narrador", "Erro Comum", "Referência Rápida");
-     - tabelas;
-     - aberturas de capítulo e de Caminho;
-     - cabeçalhos e rodapés por seção;
-     - índice remissivo;
-     - marcadores de arte;
-     - a versão leve (sem imagens pesadas).
-   - Regras de página:
-     - cada página única e organizada;
-     - nenhum assunto vazando para a página seguinte;
-     - nenhum texto órfão, quebrado ou escondido;
-     - tabelas e caixas sem transbordar.
-4. **Pesquisa obrigatória de imagens novas na internet.**
-   - **Mapa de lugares de arte.** Liste cada lugar dos livros que pede imagem:
-     - capas;
-     - aberturas de capítulo;
-     - aberturas dos 22 Caminhos e dos 10 não padrão;
-     - Sequências de destaque;
-     - Artefatos Selados;
-     - organizações e locais;
-     - caixas de cena.
+## Etapa 5 — Ambiente, arte e identidade visual (Fases 0, 2 e 3 do GUIA)
+Siga o GUIA, seções 4, 5, 7 e 8, na ordem, com os pontos de controle da tabela 0.1.
+1. **Fase 0 — ambiente e testes (GUIA 5).** Ferramentas, fontes, um caminho de download de imagem testado e gravado em `ESTADO_2.0.md`, um envio de ~20 MB ao Drive testado, os 10 manuscritos exportados em HTML e Markdown.
+2. **Inventário da 1.2.** Renderize os PDFs 1.2 e liste os defeitos visíveis (GUIA 5.3). Essa lista é o mínimo que a 2.0 zera, junto com tudo da seção 4 do GUIA.
+3. **Fase 2 — pesquisa e curadoria de arte (GUIA 7).** `plano_de_arte.csv` com 100% dos lugares obrigatórios, três candidatas por lugar, ordem de fontes da 7.1, resolução da 7.3, tratamento da 7.4 (sem IA, sem apagar assinatura), arquivo e créditos da 7.5 e 7.6. As artes dos livros 1.2 são candidatas válidas (ver Integração).
+4. **Fase 3 — identidade visual (GUIA 8).** Evolui a identidade da 1.2. Registre tokens, componentes e regras em `visual-v2.md`. Produza os 8 spreads de amostra do GUIA, audite com a rubrica (nota ≥ 95 em tipografia, arte e imersão) e mande as amostras ao autor como prévia, sem esperar resposta.
 
-     Para cada lugar: o assunto exato (personagem, local, criatura, objeto) e o formato (página inteira, meia página, faixa, vinheta).
-   - **Pesquisa para cada lugar,** mesmo os que já têm imagem na pasta (a nova só entra se for melhor):
-     - **Arte oficial:** ilustrações da novela, do donghua, do mangá e do jogo, capas, materiais promocionais (Qidian/Webnovel, Tencent Video, bilibili, perfis oficiais).
-     - **Artistas famosos da comunidade de LotM:** com obra reconhecida e perfil público no Pixiv, X, ArtStation, Lofter, DeviantArt ou Pinterest com a origem rastreável.
-     - Prefira a imagem de maior resolução e a postagem original do artista, nunca um repost sem autoria.
-   - **Filtro.**
-     - **Recuse:**
-       - arte gerada por IA;
-       - imagem sem autor identificável;
-       - qualquer obra cujo artista proíba repostagem ou uso;
-       - assunto errado para o lugar (personagem ou Caminho trocado);
-       - resolução baixa demais para o formato.
-     - Confira o assunto contra a wiki: o personagem, o Caminho e a Sequência retratados batem com o conteúdo daquele lugar.
-   - **Registro em `imagens-v2.jsonl`:** um item por imagem, com:
-     - lugar no livro;
-     - arquivo;
-     - URL da postagem original;
-     - autor e perfil;
-     - tipo (oficial ou artista);
-     - resolução;
-     - edições feitas;
-     - texto do crédito.
-
-     As imagens novas vão para uma subpasta "2.0 - novas" dentro da pasta de imagens do projeto, organizadas como as outras (Locais, Personagens, Cenas por volume). O doc "LotM - Créditos das artes" ganha as entradas novas.
-   - **Edição para o lugar correspondente.** Só ajustes de diagramação, nunca alteração da obra:
-     - recorte e enquadramento para o formato do lugar (página inteira, faixa, vinheta), com o assunto no ponto de foco;
-     - redimensionamento para 300 dpi no tamanho de impressão;
-     - ajuste de cor e de tom para conversar com a paleta do sistema visual 2.0;
-     - moldura, sangria ou esmaecimento para texto por cima;
-     - uma versão leve, comprimida, para os PDFs leves.
-
-     **Proibido:**
-     - edição generativa ou por IA;
-     - remover assinatura ou marca d'água;
-     - espelhar ou distorcer a arte;
-     - juntar obras de artistas diferentes numa imagem.
-
-     Guarde o original intacto ao lado da versão editada.
-   - **Crédito.** Cada imagem leva crédito na própria página (autor, em letra pequena) e na página de créditos do fim do livro, com o link.
-   - **Lugares sem imagem.** Um lugar que ficar sem imagem boa depois da pesquisa vai para uma lista, para eu resolver.
-5. **Amostras.** Monte 6 páginas de amostra em PT, com imagens novas editadas, só para o Portão 1:
-   - uma abertura de capítulo;
-   - uma página de regras;
-   - uma tabela grande;
-   - uma abertura de Caminho;
-   - uma página de Sequência;
-   - um Artefato Selado.
-6. **Produção.**
-   - Diagrame em HTML e CSS de impressão e gere os PDFs com o Chromium do Playwright.
-   - Fontes via pacotes `@fontsource` do npm.
-   - Imagens da pasta do projeto e da pesquisa acima, já editadas para cada lugar, com os créditos na página e no fim de cada livro.
+Lugares sem arte boa depois de três buscas registradas recebem ornamento de código (sigilo, relógio, névoa), nunca imagem fraca.
 
 ## Etapa 6 — Verificação antes do Portão 1
 - **Agente verificador em contexto novo.** Recebe 100 sugestões sorteadas (estratificadas por livro), 30 decisões de errata, o `efeitos-v2.md` e as fontes, sem ver o seu raciocínio.
@@ -388,8 +321,8 @@ Mande uma mensagem única com:
 - a planilha (artefato Sheets) com os 1000 itens, ordenados por gravidade (críticos primeiro), filtráveis por livro, categoria e decisão, com a coluna "Minha decisão" vazia;
 - a planilha de erratas com as suas decisões;
 - o resumo do novo sistema de Efeitos Beyonder, com 3 exemplos;
-- as 6 páginas de amostra do visual;
-- a planilha de imagens: lugar, prévia, autor, link, tipo e edição, mais a lista dos lugares que ficaram sem imagem;
+- os 8 spreads de amostra do visual (já mandados como prévia, repetidos aqui);
+- o `plano_de_arte.csv` resumido: lugares cobertos, autores, tipo (oficial ou artista reconhecido), artes reaproveitadas da 1.2 e pendências de crédito;
 - contagens por livro, categoria, gravidade e decisão;
 - as 30 sugestões críticas;
 - os padrões que se repetem;
@@ -397,26 +330,21 @@ Mande uma mensagem única com:
 
 Eu respondo em lotes "1. 2. 3.", ou "aprovado". Sem a minha resposta, não comece a Etapa 7.
 
-## Etapa 7 — Montagem da 2.0
-1. **Ponto de restauração.** Antes de editar, anote a revisão atual de cada Google Doc (histórico de versões do Drive) em `estado.json`.
-2. **Aplicar nos manuscritos existentes, sem criar Docs novos.** Em PT e EN, aplique nos Google Docs:
-   - as erratas aprovadas;
-   - as sugestões aceitas;
-   - o novo Capítulo 5.
+## Etapa 7 — Montagem da 2.0 (Fases 1, 4, 5, 6 e 7 do GUIA)
+Começa logo depois da resposta do Portão 1 e segue sem parar até a entrega.
+1. **Ponto de restauração.** Antes de editar, anote a revisão atual de cada Google Doc em `estado.json` e em `ESTADO_2.0.md`.
+2. **Fase 1 — conteúdo (GUIA 6), nos Docs existentes, PT e EN, pelo método do GUIA 14.2:**
+   - as 3 erratas aprovadas do GUIA 6.1;
+   - as regras do autor do GUIA 6.2 (Permutabilidade na Sequência 4 e no grupo do Senhor dos Mistérios na 3; no Volume IV, Dádiva Não Padrão, Criatura Mítica das vias não padrão e Quimera);
+   - as erratas do Discord aprovadas (`erratas.jsonl`);
+   - as sugestões aprovadas no Portão 1 e o novo Capítulo 5;
+   - a conferência de adaptação do Volume IV (GUIA 6.4).
 
-   Para cada mudança:
-   - reabra o Doc;
-   - aplique;
-   - confira a leitura;
-   - registre no changelog.
-3. **Paridade PT×EN.** Rode de novo o script de pareamento: nenhuma divergência nova.
-4. **PDFs.**
-   - Gere, no sistema visual 2.0, os PDFs completos e leves dos cinco livros em PT e EN, e a Ficha de Personagem editável 2.0 em PT e EN.
-   - Confira página por página com capturas:
-     - nada vazando, cortado ou sobreposto;
-     - índice e referências batendo com as páginas.
-5. **Pasta 2.0.** Crie a subpasta **2.0** na pasta de distribuição e suba os PDFs lá. A pasta 1.2 fica intacta.
-6. **Changelog 2.0 (PT e EN).** Inclui um agradecimento nominal a quem relatou cada errata aceita.
+   Cada edição é conferida reexportando o Doc original. Registre tudo em `errata_2.0.tsv` (`livro ⇥ idioma ⇥ local ⇥ antes ⇥ depois ⇥ origem`, origem = relator, autor ou ID da sugestão). Rode de novo o pareamento PT×EN. Congele os manuscritos com hash.
+3. **Fases 4 a 6 — espelho, montagem e auditoria (GUIA 9 a 11 e 14).** Motor único, paginador próprio, espelho página por página, auditoria em ciclo até zerar, rubrica ≥ 95 em todos os critérios. Comece pelo Volume III; erro achado nele se corrige no motor antes dos outros livros.
+4. **Ficha de Personagem 2.0** editável, PT e EN, no mesmo padrão visual.
+5. **Fase 7 — entrega (GUIA 12).** Pasta `2.0` com o padrão da 1.2, 10 PDFs mais a Edição Completa por idioma, cada um completo e leve; a pasta 1.2 não se toca. Relatório final em `.md` e `.txt`.
+6. **Changelog 2.0 (PT e EN),** com agradecimento nominal a quem relatou cada errata aceita.
 
 ## Etapa 8 — Site (beyonders-mysteries.web.app)
 - Atualize as cópias de texto em `www/data/`:
@@ -442,4 +370,4 @@ Só publique depois do meu "pode publicar".
 ## Ritmo
 - Trabalhe de forma autônoma, etapa após etapa, sem esperar "continue".
 - A cada 100 sugestões, ou ao fim de cada etapa, mande uma linha de progresso: etapa, contagem e o achado mais importante.
-- Só pare nos dois Portões, ou se um achado exigir decidir uma regra central que os livros e os princípios não resolvem. Nesse caso, registre como questão aberta e siga.
+- Só pare nos dois Portões, ou para apagar ou sobrescrever arquivo no Drive. Achado que exija decidir uma regra central que os livros e os princípios não resolvem vira questão aberta, e o trabalho segue.

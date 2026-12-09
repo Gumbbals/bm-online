@@ -1,0 +1,164 @@
+secoes PT 369 EN 369
+
+## PT 339 «Modificadores» / EN 339 «Modifiers»
+  só PT: 2×2@[341, 341]
+
+## PT 621 «Fome, sede e privação de sono» / EN 621 «Hunger, thirst and sleep deprivation»
+  só PT: 0.5×1@[636]
+
+## PT 788 «CRIANDO UM PERSONAGEM PASSO A PASSO» / EN 788 «CREATING A CHARACTER STEP BY STEP»
+  só PT: 2×1@[792]
+  só EN: x2×1@[792]
+
+## PT 1007 «Passo 10 · Laços e a primeira cena» / EN 1005 «Step 10 · Bonds and the first scene»
+  só PT: 2×1@[1009, 1009, 1011]
+
+## PT 1124 «Guia de criação de arquétipo» / EN 1122 «Archetype creation guide»
+  só PT: 2×1@[1134, 1135, 1137]
+
+## PT 1488 «ATRIBUTOS» / EN 1468 «ATTRIBUTES»
+  só PT: 2×1@[1492, 1492, 1500]
+
+## PT 1878 «Perícias» / EN 1858 «Skills»
+  só EN: x2×1@[1873]
+
+## PT 1900 «Conhecimentos» / EN 1880 «Knowledges»
+  só EN: 3×1@[1882, 1889, 1890]
+
+## PT 1955 «Vantagens físicas» / EN 1935 «Physical advantages»
+  só PT: 2×1@[1957, 1958, 1959]
+
+## PT 1995 «Vantagens sobrenaturais» / EN 1975 «Supernatural advantages»
+  só PT: 2×1@[1997, 1998, 2002]
+  só EN: x2×1@[1983]
+
+## PT 2057 «Miopia, Desmembramento, Deformação e Imunidade» / EN 2035 «Nearsightedness, Dismemberment, Deformity, and Imm»
+  só PT: 2×1@[2069, 2070, 2081]
+
+## PT 2468 «PERFIS DE ESCALONAMENTO» / EN 2440 «SCALING PROFILES»
+  só PT: 2×1@[2470]
+
+## PT 2514 «Atributos e Habilidades do perfil» / EN 2486 «Profile Attributes and Abilities»
+  só PT: 2×1@[2518, 2520]
+
+## PT 2824 «Divisão de sucessos, na prática» / EN 2796 «Splitting successes, in practice»
+  só PT: 2×1@[2834, 2836, 2837]
+
+## PT 2852 «FORMA DE CRIATURA MÍTICA E AUTORIDADES» / EN 2824 «MYTHICAL CREATURE FORM AND AUTHORITIES»
+  só PT: 2×1@[2856, 2862]
+
+## PT 2896 «Estágios da forma» / EN 2868 «Stages of the form»
+  só EN: 0.5×1@[2893, 2900]
+
+## PT 2930 «Dados Míticos, Transbordo e Caixas Míticas» / EN 2902 «Mythic Dice, Overflow and Mythic Boxes»
+  só PT: 2×1@[2935, 2935, 2935]
+
+## PT 2950 «Perfis Míticos dos 22 caminhos» / EN 2922 «Mythic Profiles of the 22 pathways»
+  só PT: 2×1@[2952, 2959, 2959]
+  só EN: x2×1@[2951]
+
+## PT 3032 «Simbologia da forma por grupo» / EN 3004 «Symbology of the form by group»
+  só PT: 2×1@[3043]
+  só EN: x2×1@[3015]
+
+## PT 3101 «Supressão e conflito» / EN 3073 «Suppression and conflict»
+  só PT: 2×1@[3105]
+
+## PT 3531 «Travessia» / EN 3503 «Crossing»
+  só PT: 2×1@[3533, 3540, 3541]
+
+## PT 3624 «MAGIA RITUALÍSTICA E ADIVINHAÇÃO» / EN 3596 «RITUALISTIC MAGIC AND DIVINATION»
+  só PT: 2×1@[3628, 3628]
+
+## PT 3740 «Sacrifício» / EN 3712 «Sacrifice»
+  só PT: 2×1@[3758]
+  só EN: x2×1@[3730]
+
+## PT 3858 «Nomes verdadeiros» / EN 3830 «True names»
+  só PT: 2×2@[3862, 3863, 3865]
+
+## PT 3943 «Ressurreição e persistência» / EN 3915 «Resurrection and persistence»
+  só PT: 0.5×1@[3951]
+
+## PT 3955 «A alma como recurso e como alvo» / EN 3927 «The soul as resource and as target»
+  só PT: 2×1@[3961]
+
+## PT 3979 «Carga, Espaços e Sobrecarga» / EN 3951 «Load, Slots, and Overload»
+  só PT: 0.5×1@[4009]
+  só EN: x2×1@[4004]
+
+## PT 4036 «Disponibilidade, preço e procedência» / EN 4008 «Availability, price, and provenance»
+  só EN: x2×2@[4038, 4062], x3×1@[4062]
+
+## PT 4189 «Armas de fogo e projéteis» / EN 4161 «Firearms and projectiles»
+  só EN: x2×1@[4170, 4182]
+
+## PT 4236 «Empunhadura, alcance e propriedades» / EN 4208 «Grip, reach, and properties»
+  só PT: 2×1@[4238, 4238, 4238]
+
+## PT 4410 «Anatomia: Efeito, Defeito e Protocolo» / EN 4382 «Anatomy: Effect, Flaw, and Protocol»
+  só PT: 2×2@[4425, 4431, 4433]
+  só EN: x2×2@[4397, 4422]
+
+## PT 4506 «Convergência» / EN 4478 «Convergence»
+  só PT: 2×1@[4508, 4508, 4508]
+
+## PT 4534 «Iniciativa e fases» / EN 4506 «Initiative and phases»
+  só PT: 2×1@[4536, 4538, 4566]
+
+## PT 4929 «Quando usar o combate social» / EN 4901 «When to use social combat»
+  só PT: 2×1@[4931, 4933]
+
+## PT 4970 «Iniciativa social e rodadas» / EN 4942 «Social initiative and rounds»
+  só PT: 2×1@[4974, 4982]
+
+## PT 5171 «Iniciativa naval e turnos pessoais» / EN 5143 «Naval initiative and personal turns»
+  só PT: 2×1@[5173, 5177]
+
+## PT 5196 «Manobras navais» / EN 5168 «Naval maneuvers»
+  só PT: 0.5×1@[5209, 5211]
+
+## PT 5312 «CAPÍTULO 9 · ESTABILIDADE» / EN 5284 «CHAPTER 9 · STABILITY»
+  só PT: 2×1@[5314, 5318]
+  só EN: x2×1@[5296]
+
+## PT 5364 «A ESCALA DE ESTABILIDADE» / EN 5336 «THE STABILITY SCALE»
+  só PT: 2×1@[5375, 5376, 5377]
+
+## PT 5521 «RECUPERAÇÃO» / EN 5493 «RECOVERY»
+  só PT: 0.5×1@[5534]
+
+## PT 5638 «ÂNCORAS» / EN 5610 «ANCHORS»
+  só EN: x2×1@[5634]
+
+## PT 5791 «Transgressões contra as Leis do Divino» / EN 5763 «Transgressions against the Laws of the Divine»
+  só EN: 0.5×1@[5772]
+
+## PT 5974 «GERENCIANDO O PODER» / EN 5946 «MANAGING POWER»
+  só PT: 2×2@[5985, 5989, 5991]
+
+## PT 6079 «FACÇÕES COMO ALIADAS E COMO AMEAÇA» / EN 6051 «FACTIONS AS ALLIES AND AS THREATS»
+  só PT: 2×1@[6081, 6093]
+
+## PT 6099 «CENÁRIOS PRONTOS» / EN 6071 «READY-MADE SETTINGS»
+  só PT: 2×1@[6135, 6165, 6210], 0.5×1@[6184]
+
+## PT 6279 «ATRIBUTOS DE ORGANIZAÇÃO» / EN 6251 «ORGANIZATION ATTRIBUTES»
+  só PT: 2×1@[6288, 6289, 6302]
+  só EN: 5×1@[6253, 6259, 6260], x2×1@[6276]
+
+## PT 6324 «DOWNTIME ORGANIZACIONAL» / EN 6296 «ORGANIZATIONAL DOWNTIME»
+  só PT: 0.5×1@[6326]
+
+## PT 6397 «GUERRAS SECRETAS» / EN 6369 «SECRET WARS»
+  só PT: 2×1@[6399, 6401, 6418]
+
+## PT 6548 «GERANDO BEYONDERS DESCONTROLADOS» / EN 6520 «GENERATING OUT-OF-CONTROL BEYONDERS»
+  só PT: 0.5×1@[6563]
+
+## PT 6588 «CALIBRANDO A DIFICULDADE» / EN 6560 «CALIBRATING DIFFICULTY»
+  só EN: 0.5×1@[6569, 6570, 6571]
+
+## PT 6797 «PALAVRA FINAL» / EN 6769 «FINAL WORD»
+  só PT: 2×1@[6807], 5×2@[6807, 6807], 6×1@[6807]
+  só EN: 57×1@[6779], 4×1@[6779], 8×2@[6779, 6779, 6779]
