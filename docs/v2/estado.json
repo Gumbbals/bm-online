@@ -1,6 +1,6 @@
 {
- "etapa": 3,
- "atualizado": "2026-12-09T05:20",
+ "etapa": 5,
+ "atualizado": "2026-12-09T10:30",
  "versao_estudo": "1.2 (pasta 1N_Ku8JNEmvkTdxTWNdRS-kx5ckNSOQg3); texto atual dos Docs exportado em docs/v2/fontes (RB, V3, V4 em 06/dez; V1, V2 em 09/dez). Docs sem edição desde 22/nov.",
  "docs": {
   "RB": {
@@ -35,12 +35,12 @@
   "RB": 135,
   "V1": 125,
   "V2": 121,
-  "V3": 32,
+  "V3": 46,
   "V4": 54,
   "X": 10,
-  "total": 477
+  "total": 491
  },
- "proximo": "1) Curar leitor-v3b quando terminar. 2) Lançar leitores: v3c (V3 Cap. 4–7, linhas 1216–2440), v4b (V4 Cap. 5–14, linhas 481–2053, grade por Sequência como V1/V2), x (consistência entre livros PT/EN: nomes oficiais, condições, habilidades citadas no RB com números diferentes dos Volumes), rb-mes (RB: ordem de resolução, resumos, exemplos, PRO). 3) Consolidar candidatos/*-questoes.md em questoes-abertas.md. 4) Etapa 4: escrever efeitos-v2.md (desenho já definido: parada = pontos de Sequência + Habilidade-assinatura; tabelas; 15 exemplos; probabilidades de prob/efeitos.md; mudanças na ficha/site; compatibilidade).",
+ "proximo": "Etapa 5 (GUIA Fases 0, 2 e 3): ambiente e teste de download de imagem; inventário visual da 1.2 (renderizar PDFs) → itens VIS na lista; plano_de_arte.csv; visual-v2.md; 8 spreads de amostra mandados como prévia. Depois Etapa 6 (verificador independente) e Portão 1.",
  "estudo": {
   "doc": "https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn",
   "arquivo": "docs/v2/estudo-adaptacao.md"
@@ -57,7 +57,7 @@
   "RB": "completa (1ª passada Cap. 1–10 e Apêndice A; 2ª passada Cap. 8–10)",
   "V1": "leitor-v1a/v1b curados (paralelos fundidos em V1-0028, 0037, 0058, 0063, X-0009, X-0010)",
   "V2": "leitor-v2a/v2b curados (paralelos fundidos em V2-0041)",
-  "V3": "leitor-v3 (Cap. 1–3); leitor-v3b lendo Cap. 8 (linhas 2440–8697), em execução; Cap. 4–7 (catálogo Graus 0–3, linhas 1216–2440) sem leitura completa",
+  "V3": "leitor-v3 (Cap. 1–3) e leitor-v3b (Cap. 8) curados; catálogo Cap. 4–7 sem leitura dedicada (coleta encerrada por decisão do autor: sem cota)",
   "V4": "leitor-v4 (54 itens; Caminhos dos Cap. 5–14 só 1–4 itens cada)"
  },
  "scripts": {
@@ -84,5 +84,17 @@
   "RB-0049 (investimento = metade da reserva arredondada para CIMA) obriga a recalcular todo item de teto de gasto: V1-0060 e V2-0003 refeitos (saíram Furacão de Luz, Jaula, Druida); V1a #51 (Bardo) e #52 (Suplicante) descartados por ficarem sem objeto; V1a #3 ajustado (Cantor máx. 4).",
   "Curadoria V1a/V2a: 136 candidatos → 126 itens novos + 7 fusões em itens existentes; V2a #41 descartado (duplica X-0010). Checkquote 477/477 ok.",
   "Realocação de cota: RB secou em 135 de 330 (leitura completa + 2ª passada). Sobra vai para V3 (catálogo Cap. 4–7 e Cap. 8), V4 (Caminhos Cap. 5–14) e X (consistência entre livros)."
- ]
+ ],
+ "etapa4": {
+  "arquivo": "docs/v2/efeitos-v2.md",
+  "prob": "prob/efeitos2.md (scripts/prob_efeitos2.py)",
+  "estado": "desenho completo: estudo de Mago com links, tradução, regras 3.1–3.13, vocabulário PT/EN, probabilidades, 15 exemplos, ficha/site, compatibilidade, Anexo A",
+  "decisoes": [
+   "assinatura = a maior das duas (RB-0048 atualizado)",
+   "domínios = Autoridades da tabela Os 22 Caminhos",
+   "resistência mental contra os pontos de Sequência do conjurador",
+   "ritual: rolagens = min(Det + pontos, Espiritualidade), 1 ponto por rolagem"
+  ]
+ },
+ "questoes": "docs/v2/questoes-abertas.md (79 questões dos leitores)"
 }

@@ -3,7 +3,7 @@ Atribui id por livro se ausente, valida campos e imprime contagens."""
 import sys, json, os, collections
 P = os.path.join(os.path.dirname(__file__), '..', 'livros-1000.jsonl')
 REQ = ["livro","local","idioma","cat","grav","problema","evidencia","sugestao","porque","conf","impacto","site","liga","decisao","motivo_decisao"]
-CATS = set("CON XLV PTEN MAT LAC AMB EQU CAN FID TER REF PRO EFE MES EST".split())
+CATS = set("CON XLV PTEN MAT LAC AMB EQU CAN FID TER REF PRO EFE MES EST VIS".split())
 def load():
     return [json.loads(l) for l in open(P, encoding='utf-8')] if os.path.exists(P) else []
 def stats(items):

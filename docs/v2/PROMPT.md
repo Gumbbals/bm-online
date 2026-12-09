@@ -1,4 +1,4 @@
-# Beyonders & Mysteries 2.0 — estudo, 1000 sugestões lógicas, erratas, Efeitos Beyonder e visual novo
+# Beyonders & Mysteries 2.0 — estudo, sugestões de aprimoramento, erratas, Efeitos Beyonder e visual novo
 
 ## Papel e objetivo
 Você é o editor-chefe da versão 2.0 de Beyonders & Mysteries (B&M), o TTRPG de Lord of the Mysteries. Seu trabalho tem quatro frentes:
@@ -16,7 +16,7 @@ O resultado final é a **versão 2.0** de todo o material, em PT-BR e EN:
 
 A 2.0 é construída sobre seis entregas:
 1. um estudo profundo de como adaptar LotM para RPG, fiel à base que já existe;
-2. 1000 sugestões de aprimoramento lógico;
+2. sugestões de aprimoramento — de regra, de texto e de visual — sem número fixo (100 boas já bastam; a meta antiga de 1000 caiu em 09/12/2026);
 3. a triagem das erratas relatadas no servidor do Discord;
 4. um capítulo de Efeitos Beyonder aprofundado, com uma experiência de conjuração tão aberta quanto a de Mago: A Ascensão;
 5. a evolução visual de todo o conteúdo;
@@ -52,7 +52,7 @@ A 2.0 é construída sobre seis entregas:
 ## Regras que não se negociam
 - **Só confiabilidade alta.**
   - Todo item leva nível **A** (provado pelo texto ou por cálculo) ou **B** (leitura direta e única da regra, ou cânone confirmado na wiki).
-  - Itens C ou D vão para uma lista de "questões abertas" e não contam para os 1000.
+  - Itens C ou D vão para uma lista de "questões abertas" e não entram na lista de sugestões.
 - **Nada inventado no lugar do cânone.**
   - Nenhuma habilidade nova no lugar de habilidade canônica.
   - Conteúdo não canônico leva `[Adaptação]` / `[Adaptation]`.
@@ -73,7 +73,7 @@ A 2.0 é construída sobre seis entregas:
 
 ## Integração com o GUIA dos PDFs 2.0 (anexo do autor, 09/12/2026)
 O autor mandou `GUIA_PDF_2.0.md` (nesta pasta), escrito pela instância que produziu as versões 1.0 a 1.2. Ele é o roteiro da produção dos PDFs e passa a valer como parte deste prompt.
-- **Ordem.** Etapas 1 a 4 e 6 deste prompt (estudo, erratas, 1000 sugestões, Efeitos) vêm primeiro. A Etapa 5 executa as Fases 0, 2 e 3 do GUIA (ambiente, arte, identidade visual), que não dependem do texto final. Depois do Portão 1, a Etapa 7 executa a Fase 1 do GUIA (conteúdo) e as Fases 4 a 7 (espelho, montagem, auditoria, entrega).
+- **Ordem.** Etapas 1 a 4 e 6 deste prompt (estudo, erratas, sugestões, Efeitos) vêm primeiro. A Etapa 5 executa as Fases 0, 2 e 3 do GUIA (ambiente, arte, identidade visual), que não dependem do texto final. Depois do Portão 1, a Etapa 7 executa a Fase 1 do GUIA (conteúdo) e as Fases 4 a 7 (espelho, montagem, auditoria, entrega).
 - **Precedência.** Mensagem do autor no chat > GUIA (nas fases de produção) > este prompt (nas fases de estudo e sugestões). Toda decisão de integração vai para `decisoes_2.0.md`.
 - **Portões.** O Portão 1 continua: a 2.0 muda regras, e quem decide regra é o autor. Do Portão 1 em diante vale a autonomia do GUIA: nada de esperar "continue". As únicas paradas são apagar ou sobrescrever arquivo no Drive e o Portão 2 (anúncios no Discord e nas redes).
 - **Erratas aprovadas pelo autor no GUIA (seção 6.1)** mandam sobre qualquer sugestão que toque a mesma regra. Exemplo: o Ritual de Acomodação Sefirótica fica com meta 30, um teste por sessão ou grande momento, +1d por Âncora viva e Falha Catastrófica cortando o acumulado pela metade; sugestão minha sobre o mesmo ritual só ajusta o que a errata não fixou (a dificuldade).
@@ -88,7 +88,7 @@ O autor mandou `GUIA_PDF_2.0.md` (nesta pasta), escrito pela instância que prod
 Mantenha tudo em `bm-online/docs/v2/` e releia `estado.json` antes de recomeçar qualquer etapa:
 - `estado.json`: etapa atual, próximo bloco, contagens, IDs dos Docs, decisões de realocação e pendências.
 - `estudo-adaptacao.md`: o estudo da Etapa 1, fonte do Docs.
-- `livros-1000.jsonl`: as sugestões, uma por linha.
+- `livros-1000.jsonl`: as sugestões, uma por linha (o nome do arquivo ficou da meta antiga).
 - `erratas.jsonl`: as erratas e as decisões sobre elas.
 - `efeitos-v2.md`: o desenho do novo sistema de Efeitos Beyonder.
 - `visual-v2.md`: o sistema visual da 2.0.
@@ -165,10 +165,10 @@ Um estudo que guia todas as outras etapas. Faça antes de qualquer sugestão.
      - a Falha Catastrófica corta o acumulado pela metade;
      - opção "sandbox" no site para pular o ritual.
    - Tudo o que está em `erratas.json`.
-5. Erratas não contam para os 1000.
+5. Erratas não entram na lista de sugestões (têm planilha própria).
 
-## Etapa 3 — 1000 sugestões de aprimoramento lógico
-"Lógico" aqui significa que a sugestão muda o funcionamento, a coerência ou a clareza de uma regra. Diagramação e arte ficam para a Etapa 5. Ajuste de redação só entra quando a frase admite duas leituras de regra.
+## Etapa 3 — Sugestões de aprimoramento
+Uma sugestão entra quando muda o funcionamento, a coerência ou a clareza de uma regra, **ou quando melhora o livro como objeto de leitura e de mesa**: diagramação, tipografia, arte, legibilidade, navegação, tabelas, ficha. Sugestões visuais usam o código VIS e nascem sobretudo do inventário da 1.2 (Etapa 5); elas também precisam de evidência (página do PDF 1.2 ou trecho do Doc) e de uma correção pronta para aplicar. Ajuste de redação só entra quando a frase admite duas leituras de regra ou atrapalha a leitura na mesa.
 
 ### Categorias (use exatamente estes códigos)
 | Código | O que procurar |
@@ -188,20 +188,12 @@ Um estudo que guia todas as outras etapas. Faça antes de qualquer sugestão.
 | EFE | Efeitos Beyonder: o que limita ou atrapalha a conjuração livre (alimenta a Etapa 4) |
 | MES | Usabilidade na mesa: regra certa, mas que exige consultar 3 lugares, faltam exemplo, resumo ou ordem de resolução |
 | EST | Estrutura lógica: regra no capítulo errado, dependência usada antes de ser explicada, texto órfão, cortado ou escondido |
+| VIS | Visual e editorial: página, tipografia, arte, tabela, ícone, sumário, índice, ficha ou navegação que atrapalha a leitura ou a consulta na mesa |
 
-### Cotas
-| Livro | Cota |
-|---|---|
-| Livro de Regras | 330 |
-| Volume I | 150 |
-| Volume II | 150 |
-| Volume III | 120 |
-| Volume IV | 150 |
-| Entre livros (XLV, PTEN e TER transversais) | 100 |
-
+### Quantidade
+- **Sem cota.** A meta de 1000 caiu (decisão do autor, 09/12/2026): 100 sugestões boas já bastam. Com 477 itens de regra registrados, a coleta de regra está encerrada; não abra leitores novos só para somar itens. Leitura já em andamento é curada normalmente.
 - **Teto por categoria:** nenhuma passa de 25% do total, e MES + EST somadas não passam de 20%.
-- **Se um livro secar antes da cota**, registre o motivo e realoque a sobra.
-- **Nunca complete a cota com item fraco.** Se 1000 itens reais não aparecerem depois da leitura completa, pare e informe quantos existem.
+- **Nunca registre item fraco** para inflar a contagem.
 
 ### Formato de cada item (uma linha de `livros-1000.jsonl`)
 ```
@@ -318,7 +310,7 @@ Lugares sem arte boa depois de três buscas registradas recebem ornamento de có
 ## Portão 1 — revisão minha (pare e espere)
 Mande uma mensagem única com:
 - o link do estudo (Docs);
-- a planilha (artefato Sheets) com os 1000 itens, ordenados por gravidade (críticos primeiro), filtráveis por livro, categoria e decisão, com a coluna "Minha decisão" vazia;
+- a planilha (artefato Sheets) com todos os itens, ordenados por gravidade (críticos primeiro), filtráveis por livro, categoria e decisão, com a coluna "Minha decisão" vazia;
 - a planilha de erratas com as suas decisões;
 - o resumo do novo sistema de Efeitos Beyonder, com 3 exemplos;
 - os 8 spreads de amostra do visual (já mandados como prévia, repetidos aqui);

@@ -1,7 +1,7 @@
 # ESTADO 2.0
 
 - **Atualizado:** 09/12/2026
-- **Etapa atual:** 3 (1000 sugestões). 477 itens (RB 135, V1 125, V2 121, V3 32, V4 54, X 10). RB lido por completo; V1 e V2 curados; leitor-v3b no Cap. 8 do Volume III. Próximos passos em `estado.json` › `proximo`.
+- **Etapa atual:** 5 (ambiente, arte e identidade visual). Etapa 3 encerrada com 491 itens (sem cota, decisão do autor de 09/12); Etapa 4 pronta em `efeitos-v2.md`; questões abertas em `questoes-abertas.md`.
 - **Pausa:** retomada marcada para 09/12 às 06:05 (horário de Brasília).
 - **Contagem:** ver `python3 scripts/add.py stats`.
 - **Estado de máquina:** `estado.json` (IDs dos Docs, pastas, contagens).
