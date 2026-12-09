@@ -97,12 +97,12 @@ O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **
 - Não soma na **Autoridade**: ela não descreve meio, só o resultado.
 - Não soma em testes que usam os pontos de Sequência como dificuldade, nem em testes que a habilidade escrita resolve com outra parada (Percepção + Ocultismo, Sabedoria + Misticismo).
 - Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.
-- Efeito de domínio emprestado usa a assinatura do Caminho de origem, se o personagem a tiver.
+- Efeito de domínio emprestado soma a maior das duas Habilidades-assinatura do Caminho de origem do domínio, se o personagem tiver pontos nela; sem nenhuma, rola só os pontos de Sequência.
 
 A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.
 
 ### 3.5 Focos e modificadores
-Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo, como o autor decidiu na errata E18. Dentro desse teto:
+Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo, como o autor decidiu na errata E18. A exceção é o ponto que paga cada rolagem do ritual de efeito (3.12), que é manutenção. Dentro desse teto:
 
 | Foco | Quando vale | Redução |
 |---|---|---|
@@ -150,13 +150,13 @@ As cinco tabelas da 1.2 continuam, com os ajustes aceitos na lista:
 **Alcance.** Não se compra com sucessos. Um efeito vai até o teto da Escala de Alcance da Sequência (Cap. 4): Percepção para perceber e comunicar, Área de Efeito para agir, Deslocamento para se mover, salvo o que a habilidade escrita disser. Esticar o alcance escrito de uma habilidade até esse teto é variação sem custo.
 
 Três travas valem para as duas tabelas:
-- **Alcance:** o teto das Escalas de Alcance (Cap. 4) vale também aqui.
+- **Alcance:** o efeito só chega até onde o Alcance (acima) deixa. A quantidade movida e o que se sabe não têm teto de escala: o teto deles é o verbo e a fonte.
 - **Verbo:** o verbo continua mandando. Criar 1 tonelada de pedra do nada é Criar, e Criar é verbo de Semideus.
 - **Fonte da informação:** a adivinhação formal, com pergunta, método e ritual, segue o Cap. 6. Saber algo sobre um ser de Sequência 4 ou mais avançada chama o olhar dele, pela regra de Meio Divino e pelo Teste de Estabilidade (Cap. 9).
 
 ### 3.7 Combinar
 - **Efeito múltiplo** e **efeito conjuntivo** seguem as regras prévias da 1.2. A dificuldade do conjuntivo é a da Sequência mais avançada envolvida (RB-0055), e ele custa ao menos 1 ponto de Espiritualidade, que baixa 1 na dificuldade como todo investimento (3.5).
-- **Domínio emprestado.** Um personagem só usa domínio de outro Caminho quando o detém: pela Permutabilidade (Cap. 6), por uma Dádiva ou pela Quimera (Volume IV), ou por um artefato. A Sequência que ele detém naquele Caminho define o verbo, e a costura entre os dois Caminhos soma +1 na dificuldade.
+- **Domínio emprestado.** Um personagem só usa domínio de outro Caminho quando o detém: pela Permutabilidade (Cap. 6), por uma Dádiva ou pela Quimera (Volume IV), ou por um artefato. A Sequência que ele detém naquele Caminho define o verbo, e a costura entre os dois Caminhos soma +1 na dificuldade. Num artefato, o verbo é o que a ficha do artefato descreve; ele não sobe com a Sequência de quem o usa.
 
 ### 3.8 Habilidades prontas e variações
 - **Como está escrita:** a habilidade do Volume usa o próprio texto e a própria dificuldade (V2-0001). O primeiro sucesso paga o pacote escrito.
@@ -176,12 +176,12 @@ Ao aplicar, o Narrador classifica o que o mundo viu.
 
 **Encobrir.** Um efeito de Mente, Sonhos ou Ocultação que alcance as testemunhas baixa a Exposição da cena em 1.
 
-**Exposição** é um contador que o Narrador mantém para cada cidade ou região. Ele cai 1 por semana sem novo efeito visível.
+**Exposição** é um contador que o Narrador mantém para cada cidade ou região. Ele cai 1 por semana sem novo efeito visível. O contador é da cidade, não do grupo: a trilha de Exposição da organização dos personagens (Como Criar sua Organização Beyonder, Cap. 10) continua à parte e sobe pela regra dela.
 
 | Exposição | O que acontece |
 |---|---|
 | 1–2 · Boato | Conversa de taverna e jornal sensacionalista. |
-| 3–4 · Investigação | A organização oficial local (Igreja, Nighthawks, Punidores, Mandatários, polícia) abre um caso; alguém vai fazer perguntas nos próximos dias. |
+| 3–4 · Investigação | A organização oficial local (Igreja, Falcões da Noite, Punidores Mandatários, polícia) abre um caso; alguém vai fazer perguntas nos próximos dias. |
 | 5–6 · Caçada | Uma equipe oficial ou rival procura o responsável; adivinhações miram nele. |
 | 7 ou mais · O olhar | Algo maior presta atenção: um Beyonder de Sequência alta, um ser oculto, a Lei da Convergência puxando encontros. O Narrador pode pedir Teste de Estabilidade de dificuldade 8 ou trazer um antagonista um patamar acima. |
 
@@ -224,7 +224,7 @@ Onde a faixa que sobra não tem condição da mesma natureza, a tabela já apont
 
 ### 3.11 Quando dá errado
 - **Falha** (nenhum sucesso líquido): o efeito não acontece. A Espiritualidade gasta se perde, e o instrumento que é ingrediente se gasta.
-- **Falha Catastrófica** (nenhum dado na dificuldade e ao menos um 1): **Ricochete.** O efeito acontece errado, com a força de dois sucessos: a existência e um no aspecto principal (1 sucesso de dano: 2 níveis Contundente ou Fatal, ou 1 Agravado; ou a condição pedida na faixa Leve da tabela de rebaixamento). O Narrador escolhe como sai errado: alvo errado, efeito invertido ou efeito contra o conjurador. O peso do Ricochete depende do quanto o personagem esticou o poder, medido pela dificuldade antes dos focos: a da tabela no efeito improvisado, a escrita na habilidade pronta e na variação.
+- **Falha Catastrófica** (nenhum dado na dificuldade e ao menos um 1): **Ricochete.** O efeito acontece errado, com a força de dois sucessos: a existência e um no aspecto principal (1 sucesso de dano: 2 níveis Contundente ou Fatal, ou 1 Agravado, que aqui não pede gasto de Espiritualidade, porque é o poder voltando e não uma conjuração; ou a condição pedida na faixa Leve da tabela de rebaixamento). O Narrador escolhe como sai errado: alvo errado, efeito invertido ou efeito contra o conjurador. O peso do Ricochete depende do quanto o personagem esticou o poder, medido pela dificuldade antes dos focos: a da tabela no efeito improvisado, a escrita na habilidade pronta e na variação.
 
 | Dificuldade da tabela | Além do Ricochete |
 |---|---|
@@ -246,7 +246,7 @@ Use o ritual de efeito quando o efeito passa do que um teste compra, como já di
 
 O ritual de efeito segue esta seção e não a regra geral de teste prolongado (RB-0005): o teto de rolagens, a dificuldade que sobe e o corte pela metade valem só aqui, no padrão da Acomodação Sefirótica que o autor aprovou (errata E03).
 
-- **Teto de rolagens:** Determinação máxima efetiva + pontos de Sequência, e nunca mais que a Espiritualidade disponível.
+- **Teto de rolagens:** Determinação máxima efetiva + pontos de Sequência, e nunca mais que a Espiritualidade que sobra depois de pagar os focos.
 - **Focos:** valem para o ritual inteiro e se declaram na primeira rolagem. A Espiritualidade investida como foco se paga uma vez, no começo, e conta no investimento máximo.
 - **Custo:** cada rolagem custa 1 ponto de Espiritualidade. Esse ponto paga o intervalo e não baixa a dificuldade (é a manutenção do ritual, não o ponto mínimo de um teste avulso). Sem reserva, o ritual para.
 - **Rolagem sem sucesso líquido:** soma +1 na dificuldade das rolagens seguintes, até 10.
@@ -316,12 +316,12 @@ The Sequence roll for a Beyonder Effect uses 1d10 per Sequence point **plus the 
 - It does not add to **Authority**, which describes no means, only the result.
 - It does not add to rolls that use Sequence points as the difficulty, nor to rolls that the written ability resolves with another pool (Perception + Occult, Wisdom + Mysticism).
 - The additional Sequence dice of the Mythical Creature Form add on top, as they already do.
-- A borrowed-Domain effect uses the signature Ability of the pathway of origin, if the character has it.
+- A borrowed-Domain effect adds the higher of the two signature Abilities of the Domain's pathway of origin, if the character has points in it; with neither, they roll only their Sequence points.
 
 The Ability describes the human craft behind the power: the Seer who understands the occult reads fate better, and the Twilight Giant who masters Melee forges a better blade of light.
 
 ### 3.5 Foci and modifiers
-Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). The ceiling covers every reduction, wherever it comes from: the foci below, the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment, as the author decided in erratum E18. Within that ceiling:
+Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). The ceiling covers every reduction, wherever it comes from: the foci below, the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment, as the author decided in erratum E18. The exception is the point that pays for each roll of an effect ritual (3.12), which is upkeep. Within that ceiling:
 
 | Focus | When it applies | Reduction |
 |---|---|---|
@@ -369,13 +369,13 @@ The five tables of 1.2 remain, with the adjustments accepted in the list:
 **Range.** Range is not bought with successes. An effect reaches up to the ceiling of the Sequence's Range Scale (Ch. 4): Perception, Communication and Divination to perceive and communicate, Area of Effect to act, Movement to move, unless the written ability says otherwise. Stretching an ability's written range up to that ceiling is a Variation at no cost.
 
 Three locks apply to both tables:
-- **Range:** the ceiling of the Range Scales (Ch. 4) applies here too.
+- **Range:** the effect only reaches as far as Range (above) allows. The amount moved and what is learned have no scale ceiling: their ceiling is the verb and the source.
 - **Verb:** the verb still rules. Creating 1 metric ton of stone out of nothing is Create, and Create is a Demigod verb.
 - **Source of the information:** formal divination, with a question, a method and a ritual, follows Ch. 6. Learning something about a being of Sequence 4 or more advanced draws that being's gaze, through the Divine Medium rule and the Stability roll (Ch. 9).
 
 ### 3.7 Combining
 - **Multiple effects** and **conjunctive effects** follow the Preliminary rules of 1.2. The difficulty of a conjunctive effect is that of the most advanced Sequence involved (RB-0055), and it costs at least 1 point of Spirituality, which lowers the difficulty by 1 like any investment (3.5).
-- **Borrowed Domain.** A character only uses another pathway's Domain when they hold it: through Permutability (Ch. 6), through a Boon or the Chimera (Volume IV), or through an artifact. The Sequence they hold in that pathway sets the verb, and stitching the two pathways together adds +1 to the difficulty.
+- **Borrowed Domain.** A character only uses another pathway's Domain when they hold it: through Permutability (Ch. 6), through a Boon or the Chimera (Volume IV), or through an artifact. The Sequence they hold in that pathway sets the verb, and stitching the two pathways together adds +1 to the difficulty. With an artifact, the verb is the one the artifact's sheet describes; it does not rise with the user's Sequence.
 
 ### 3.8 Ready-made abilities and variations
 - **As written:** the Volume's ability uses its own text and its own difficulty (V2-0001). The first success pays for the written package.
@@ -395,7 +395,7 @@ On application, the Narrator classifies what the world saw.
 
 **Cover up.** An effect of Mind, Dreams or Concealment that reaches the witnesses lowers the scene's Exposure by 1.
 
-**Exposure** is a counter the Narrator keeps for each city or region. It drops by 1 per week without a new visible effect.
+**Exposure** is a counter the Narrator keeps for each city or region. It drops by 1 per week without a new visible effect. The counter belongs to the city, not to the group: the Exposure track of the characters' organization (How to Create Your Beyonder Organization, Ch. 10) stays separate and rises by its own rule.
 
 | Exposure | What happens |
 |---|---|
@@ -443,7 +443,7 @@ Where the remaining band has no condition of the same nature, the table already 
 
 ### 3.11 When it goes wrong
 - **Failure** (no net successes): the effect does not happen. The Spirituality spent is lost, and an instrument that is an ingredient is used up.
-- **Catastrophic Failure** (no die reaches the difficulty, and at least one die shows a 1): **Backlash.** The effect happens wrong, with the force of two successes: existence and one in the main aspect (1 success of damage: 2 levels of Bashing or Lethal, or 1 Aggravated; or the requested condition in the Light band of the downgrade table). The Narrator chooses how it goes wrong: wrong target, inverted effect or effect against the caster. How heavy the Backlash is depends on how far the character stretched their power, measured by the difficulty before foci: the table difficulty for an improvised effect, the written difficulty for a ready-made ability and for a Variation.
+- **Catastrophic Failure** (no die reaches the difficulty, and at least one die shows a 1): **Backlash.** The effect happens wrong, with the force of two successes: existence and one in the main aspect (1 success of damage: 2 levels of Bashing or Lethal, or 1 Aggravated, which here requires no Spirituality, because it is the power snapping back and not a casting; or the requested condition in the Light band of the downgrade table). The Narrator chooses how it goes wrong: wrong target, inverted effect or effect against the caster. How heavy the Backlash is depends on how far the character stretched their power, measured by the difficulty before foci: the table difficulty for an improvised effect, the written difficulty for a ready-made ability and for a Variation.
 
 | Table difficulty | On top of the Backlash |
 |---|---|
@@ -465,7 +465,7 @@ Use the effect ritual when the effect goes beyond what one roll can buy, as Effe
 
 The effect ritual follows this section and not the general extended roll rule (RB-0005): the roll ceiling, the rising difficulty and the halving apply only here, following the pattern of the Sefirotic Accommodation the author approved (erratum E03).
 
-- **Roll ceiling:** effective maximum Determination + Sequence points, and never more than the Spirituality available.
+- **Roll ceiling:** effective maximum Determination + Sequence points, and never more than the Spirituality left after paying for the foci.
 - **Foci:** they apply to the whole ritual and are declared on the first roll. Spirituality invested as a focus is paid once, at the start, and counts toward the maximum investment.
 - **Cost:** each roll costs 1 point of Spirituality. That point pays for the interval and does not lower the difficulty (it is the ritual's upkeep, not the minimum point of a standalone roll). With no reserve left, the ritual stops.
 - **Roll with no net success:** adds +1 to the difficulty of the following rolls, up to 10.
@@ -783,7 +783,7 @@ Fonte: Livro de Regras, Cap. 4 (Os 22 Caminhos; Distribuição dos caminhos), PT
 | Caminho do Tirano | Corpóreo | Tempestades, Mares, Raios e Fúria Absoluta | Storms, Seas, Lightning, and Absolute Fury | Atletismo e Intimidação / Athletics and Intimidation |
 | Caminho do Enforcado | Corpóreo | Carne e Sangue, Degeneração, Sombra e Devoração | Flesh and Blood, Degeneration, Shadow, and Devouring | Briga e Furtividade / Brawl and Stealth |
 | Caminho da Torre Branca | Místico | Conhecimento, Análise, Simulação e Sabedoria | Knowledge, Analysis, Simulation, and Wisdom | Acadêmicos e Investigação / Academics and Investigation |
-| Caminho da Escuridão | Místico | Ocultação, Sonhos, Tranquilidade, Infortúnio, Escuridão, Terror e Espiritualidade (V1-0035) | Concealment, Dreams, Tranquility, Misfortune, Darkness, Horror, and Spirituality | Furtividade e Briga / Stealth and Brawl |
+| Caminho da Escuridão | Místico | Ocultação, Sonhos, Tranquilidade, Infortúnio, Escuridão, Terror e Corpo Espiritual (V1-0035) | Concealment, Dreams, Tranquility, Misfortune, Darkness, Horror, and Spirit Body | Furtividade e Briga / Stealth and Brawl |
 | Caminho da Morte | Místico | Submundo, Mortos-vivos, Decomposição e Sono Eterno | Underworld, Undead, Decomposition, and Eternal Sleep | Medicina e Ocultismo / Medicine and Occult |
 | Caminho do Gigante do Crepúsculo | Corpóreo | Combate, Proteção e Decaimento/Crepúsculo | Combat, Protection, and Decay/Twilight | Armas Brancas e Atletismo / Melee and Athletics |
 | Caminho do Sacerdote Vermelho | Corpóreo | Guerra, Fogo, Táticas e Conflagração | War, Fire, Tactics, and Conflagration | Intimidação e Briga / Intimidation and Brawl |
