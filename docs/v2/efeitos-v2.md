@@ -261,6 +261,225 @@ O ritual de efeito segue esta seção e não a regra geral de teste prolongado (
 - Autoridade só pelo procedimento de Autoridades.
 - O mesmo sucesso não compra duas coisas.
 
+## 3-EN. Rules (English text for Chapter 5, Creating Effects)
+
+> **Nota de termos do EN.** Os termos da §4 e do Livro de Regras EN 1.2 (`rb_en.md`) entram como estão. Escolhas e criações desta seção:
+> - **Foci**: plural de Focus, que a §4 só dá no singular; é o plural usado em Mage: The Ascension.
+> - **Low Sequence · Mid Sequence · Demigod · Angel · God**: patamares da Escada de Verbos, com os nomes de patamar do rb_en (Cap. 1 e Cap. 3).
+> - **Classification** e **Application and fallout**: etapas 2 e 5 (novos; "fallout" traduz "repercussão"). Allocation, Narration e "What is done" vêm de The four steps of casting (rb_en).
+> - **Acting** para Atuação quando é foco (§4); **Performance** quando é a perícia usada em Disfarçar (rb_en, Abilities). Pelo rb_en: Lábia → Subterfuge, Prestidigitação → Sleight of Hand, Armas Brancas → Melee, Ocultismo → Occult, Misticismo → Mysticism.
+> - Condições e faixas pela tabela Imposing conditions do rb_en, com **Grave → Serious**.
+> - **Beyonder Ability Index** para "Índice de Habilidades do Volume": não existe em nenhuma fonte. "Beyonder Ability" segue o rb_en (Cap. 5) e evita confusão com Ability, a perícia.
+> - **downgrade table**, **unchanged**, **Improvising from scratch**, **roll ceiling**, **Ritual with an entity**: novos, descritivos.
+> - **Rumor · Investigation · Hunt · The Gaze**: faixas da Exposição (novos; "gaze" segue The gaze upon the form, do rb_en).
+> - **Mandated Punishers** para "Punidores, Mandatários": o rb_en (Cap. 1) tem uma organização só com esse nome.
+> - Do rb_en e do V1 EN: **additional Sequence dice** (Dados de Sequência da Forma), **reaction** (ação reativa), **reactive roll** (Mágico, V1), **anti-divination**, **spirituality wall**, **Casting Above the Sequence**, **Sefirotic Accommodation**, **extended roll**, **success target**, **Pyrokinesis**, **The Eight Tricks**, **Trickmaster**.
+> - **Band** para a "Faixa" do ritual, como o rb_en faz nas condições; **erratum** é o singular inglês de "errata".
+> - **1 metric ton** para "1 tonelada": "ton" sozinho seria a tonelada curta americana.
+
+### 3.1 The five steps of casting
+| Step | What is done |
+|---|---|
+| 1. Narration | The player says what they want and how the character channels it: gesture, word, role, ingredient. |
+| 2. Classification | Domain, verb and the three questions (3.3) give the effect's Sequence and the difficulty. Foci and Spirituality adjust it (3.5). |
+| 3. Sequence roll | 1d10 per Sequence point, plus the signature Ability (3.4). |
+| 4. Allocation | The first success makes the effect exist; the rest buy rows in the Effect Tables (3.6). |
+| 5. Application and fallout | The target defends (Dodge, resistance or counter-effect, 3.10). The Narrator marks Exposure (3.9) and any sustained effects. |
+
+### 3.2 Domains and the Verb Ladder
+Each pathway acts on its **Domains**: the Authorities listed in The 22 Pathways table (Ch. 4) and in Annex A. A Seer does not "have" the Authority of Fate; they touch the edge of the same concept that becomes absolute Authority at Sequence 0. The Domain says **what** the character acts on; the verb says **how much**.
+
+| Tier | Verbs | What fits in the Domain |
+|---|---|---|
+| Low Sequence (Seq. 9 and 8) | **Perceive · Strengthen** | Sensing and knowing; reinforcing the character's own body, senses and instruments; effects by touch. |
+| Mid Sequence (Seq. 7 to 5) | **Manipulate · Project** | Moving, shaping and directing what the Domain already has in the world; carrying the Domain over a distance; conditions within their Minimum Sequence. |
+| Demigod (Seq. 4 and 3) | **Transform · Create** | Changing the nature of something; bringing forth matter or beings of the Domain; the glimpse and partial Authority follow the Authority procedure. |
+| Angel (Seq. 2 and 1) | **Nullify · Conceptualize** | Negating the Domain in someone else; acting on the concept itself; full Authority through its own procedure. |
+| God (Seq. 0) | **Decree** | Absolute Authority. |
+
+The ladder is the default. When a written ability of the pathway already does something before its rung, the written ability wins: the Pyromaniac creates fire at Sequence 7 because Pyrokinesis says so, and the Trickmaster lights flames at 8 through The Eight Tricks.
+
+### 3.3 Classifying with three questions
+The Narrator answers them in order and stops at the first answer that settles the matter:
+
+1. **Does any written ability of my pathway do this, or something of the same kind?** That ability's Sequence is the effect's Sequence. A Sequence you have already passed gives difficulty 4; your own, 6; one above, 8; two or more above, 10.
+2. **If there is no written ability, what is the verb?** The verb's rung on the Verb Ladder is the effect's Sequence in that Domain.
+3. **Is the Domain mine?** Another pathway's Domain is impossible, except as a borrowed Domain (3.7). Using your own Domain for something it does not usually do is a **twisted use**: difficulty 8.
+
+The player may ask before rolling. When two readings are possible, use the one more favorable to the caster. The rule exists so that nobody stops the game to argue about plausibility.
+
+**At the table, question 1 is quick:** check the sheet (the abilities the character already has) and the Volume's Beyonder Ability Index. If nobody finds a written ability within half a minute, move on to question 2. The site's builder runs the search on its own.
+
+### 3.4 The pool: Sequence points and signature Ability
+The Sequence roll for a Beyonder Effect uses 1d10 per Sequence point **plus the higher of the pathway's two signature Abilities** (Pathway distribution, Ch. 4), for up to +5 dice.
+- It applies to improvised effects and to written abilities that call for a Sequence roll.
+- It does not add to **Authority**, which describes no means, only the result.
+- It does not add to rolls that use Sequence points as the difficulty, nor to rolls that the written ability resolves with another pool (Perception + Occult, Wisdom + Mysticism).
+- The additional Sequence dice of the Mythical Creature Form add on top, as they already do.
+- A borrowed-Domain effect uses the signature Ability of the pathway of origin, if the character has it.
+
+The Ability describes the human craft behind the power: the Seer who understands the occult reads fate better, and the Twilight Giant who masters Melee forges a better blade of light.
+
+### 3.5 Foci and modifiers
+Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). The ceiling covers every reduction, wherever it comes from: the foci below, the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment, as the author decided in erratum E18. Within that ceiling:
+
+| Focus | When it applies | Reduction |
+|---|---|---|
+| Spirituality | Per point spent, up to the maximum investment (half the reserve, rounded up: RB-0049) | −1 per point |
+| Acting | The effect is performed within the Sequence's role, and the Narrator recognizes it | −1 |
+| Mystical link | Blood, hair, an object in regular use, the true name or a portrait of the target (Laws of Similarity and Contagion, Ch. 6). The link gives −1 **or** makes distance not count (When distance does not count, Ch. 4); never both | −1 |
+| Preparation | One minute of preparation outside combat: a spirituality wall, an enchantment, candles | −1 |
+| Pathway instrument | The symbolic object of the role: cards, pendulum, mirror, herbs, seeds, book. If it is a mystical ingredient, it is used up | −1 |
+
+And what adds to it:
+- **sustained effect:** +1 per sustained effect, up to the ceiling of 10 (an existing rule);
+- **interrupted ritual:** +1 per roll lost in the effect ritual (3.12).
+
+### 3.6 Effect Tables
+The five tables of 1.2 remain, with the adjustments accepted in the list:
+- **Targets and area** gains row 0, already included in the base cost (RB-0046);
+- **Duration** gains "1 month" and a cost for permanent (RB-0056);
+- **Bonuses** (Converting successes into bonuses): a guaranteed success costs 2 (RB-0047).
+
+**Two new tables:**
+
+**Mass.** How much the effect moves, holds, creates or transforms.
+
+| Successes | Mass | Example |
+|---|---|---|
+| 0 (in the base cost) | up to 10 kg | a knife, a book, a lantern |
+| 1 | up to 100 kg | a person, an oak door, a small safe |
+| 2 | up to 1 t | a horse, a piano, an empty coach |
+| 3 | up to 10 t | a carriage and its team, a wooden house, a railway wagon |
+| 4 | up to 100 t | a small stone building, a coastal steamer |
+| 5 | up to 1,000 t | a city block of houses, a warship |
+| 6 or more | 10,000 t or more | a neighborhood, an ironclad, a dam |
+
+**Information.** What a perceive, reveal or read effect delivers.
+
+| Successes | What you learn |
+|---|---|
+| 0 (in the base cost) | An impression: yes or no, good or bad, danger or no danger. |
+| 1 | One concrete detail: a color, a direction, a blurred face, the dominant emotion. |
+| 2 | One whole fact about the present: who, where, what. |
+| 3 | A chain: the fact and its cause or immediate consequence; or a fact from days ago or days ahead. |
+| 4 | A secret kept by mortals: the hiding place, the plan, the name spoken in a whisper. |
+| 5 or more | A secret kept by a Beyonder: each success of the protector (Concealment, anti-divination) cancels one success of this effect. |
+
+**Range.** Range is not bought with successes. An effect reaches up to the ceiling of the Sequence's Range Scale (Ch. 4): Perception, Communication and Divination to perceive and communicate, Area of Effect to act, Movement to move, unless the written ability says otherwise. Stretching an ability's written range up to that ceiling is a Variation at no cost.
+
+Three locks apply to both tables:
+- **Range:** the ceiling of the Range Scales (Ch. 4) applies here too.
+- **Verb:** the verb still rules. Creating 1 metric ton of stone out of nothing is Create, and Create is a Demigod verb.
+- **Source of the information:** formal divination, with a question, a method and a ritual, follows Ch. 6. Learning something about a being of Sequence 4 or more advanced draws that being's gaze, through the Divine Medium rule and the Stability roll (Ch. 9).
+
+### 3.7 Combining
+- **Multiple effects** and **conjunctive effects** follow the Preliminary rules of 1.2. The difficulty of a conjunctive effect is that of the most advanced Sequence involved (RB-0055), and it costs at least 1 point of Spirituality, which lowers the difficulty by 1 like any investment (3.5).
+- **Borrowed Domain.** A character only uses another pathway's Domain when they hold it: through Permutability (Ch. 6), through a Boon or the Chimera (Volume IV), or through an artifact. The Sequence they hold in that pathway sets the verb, and stitching the two pathways together adds +1 to the difficulty.
+
+### 3.8 Ready-made abilities and variations
+- **As written:** the Volume's ability uses its own text and its own difficulty (V2-0001). The first success pays for the written package.
+- **Variation:** the character rolls at the written difficulty. The first success pays for the package, and the extra successes buy changes from the tables (more targets, more duration, more damage). If the Variation changes the verb, it stops being a Variation and becomes an improvised effect.
+- **Improvising from scratch:** uses the difficulty table. It sometimes comes out cheaper than the written version, but improvising does not bring the package: every level of damage and every target is bought success by success.
+
+### 3.9 Manifestation and Exposure
+On application, the Narrator classifies what the world saw.
+
+| Manifestation | What it is | Exposure |
+|---|---|---|
+| Discreet | No outsider sees it happen, or the result passes for a natural cause: an accident, someone nodding off, a hunch, something visible only to Spirit Vision. | 0 |
+| Visible | Clearly supernatural, seen by up to 5 ordinary witnesses. | +1 |
+| Flagrant | Seen by many people, or over an area of a city block or more, or impossible to deny. | +2 (+3 if mortals die in plain sight) |
+
+**Disguise.** Right after the effect, a fitting mundane roll lowers the manifestation by one step: Subterfuge, Performance or Sleight of Hand against difficulty 6 ("it was part of the show", "a gas leak").
+
+**Cover up.** An effect of Mind, Dreams or Concealment that reaches the witnesses lowers the scene's Exposure by 1.
+
+**Exposure** is a counter the Narrator keeps for each city or region. It drops by 1 per week without a new visible effect.
+
+| Exposure | What happens |
+|---|---|
+| 1–2 · Rumor | Tavern talk and the sensationalist press. |
+| 3–4 · Investigation | The local official organization (Church, Nighthawks, Mandated Punishers, police) opens a case; someone will come asking questions over the next few days. |
+| 5–6 · Hunt | An official or rival team searches for whoever is responsible; divinations take aim at them. |
+| 7 or more · The Gaze | Something greater takes notice: a high-Sequence Beyonder, a hidden being, the Law of Convergence pulling encounters together. The Narrator may call for a difficulty 8 Stability roll or bring in an antagonist one tier above. |
+
+Ordinary witnesses of a visible or flagrant effect make a Stability roll by the closest row in Ch. 9, usually at difficulty 4 to 6. In the territory of an orthodox Church, being seen casting on a civilian already starts a conflict (Ch. 8).
+
+### 3.10 Defense: Dodge, resistance and counter-effect
+- **Physical effect:** Dodge or block, as in Ch. 8.
+- **Non-physical effect or mental condition:** the target rolls effective maximum Determination against a difficulty equal to the caster's Sequence points (floor 3), as with Authority (RB-0064) and in Ch. 9. Physical condition: Stamina or Dexterity, at the same difficulty. Each of the target's successes erases one success invested in the condition.
+- **Downgraded condition.** If the successes left over do not pay for the band, the condition drops to the band they do pay for, in a milder form of the same nature, per the table below. At zero, it does not take hold. Extra successes invested in the condition serve as a margin.
+
+| Condition (band) | 4 left | 3 left | 2 left | 1 left |
+|---|---|---|---|---|
+| Prone, Slowed, Stunned, Deafened, Off-Guard (Light) | — | — | — | unchanged |
+| Blinded (Moderate) | — | — | unchanged | Off-Guard |
+| Silenced (Moderate) | — | — | unchanged | Stunned |
+| Immobilized (Moderate) | — | — | unchanged | Slowed |
+| Frightened (Moderate) | — | — | unchanged | Stunned |
+| Confused (Moderate) | — | — | unchanged | Stunned |
+| Burning (Moderate) | — | — | unchanged | Stunned |
+| Poisoned, Bleeding (Moderate) | — | — | unchanged | Slowed |
+| Asleep (Serious) | — | unchanged | Confused | Stunned |
+| Charmed (Serious) | — | unchanged | Confused | Off-Guard |
+| Sick (Serious) | — | unchanged | Poisoned | Slowed |
+| Exhausted (Serious) | — | unchanged | Slowed | Slowed |
+| Apathetic (Serious) | — | unchanged | Confused | Off-Guard |
+| Paralyzed (Severe) | unchanged | Immobilized | Immobilized | Slowed |
+| Dominated (Severe) | unchanged | Charmed | Frightened | Stunned |
+| Possessed (Extreme) | Dominated | Charmed | Confused | Stunned |
+| Maddened (Extreme) | Confused | Confused | Confused | Stunned |
+| Petrified (Extreme) | Paralyzed | Immobilized | Immobilized | Slowed |
+
+Where the remaining band has no condition of the same nature, the table already points to the highest one below it that does.
+- **Counter-effect.** A Beyonder who perceives the effect taking shape (by seeing it, by being its target, or through active Spirit Vision) can oppose it:
+  - they spend their reaction and 1 point of Spirituality, which lowers the difficulty by 1 (3.5);
+  - they make the Sequence roll, signature Ability included, against difficulty 6 if one of their Domains does or undoes that thing (Purification against a curse, Light against Shadow, Concealment against revelation), or 8 in any other case;
+  - the difficulty rises +1 for each Sequence the caster stands above them, up to 10;
+  - each success cancels one success of the effect, chosen by the defender; once the success of existence is canceled, the effect vanishes;
+  - there is no counter-effect against Authority (only another Authority negates it), and a Beyonder suppressed by their own pathway's Authority cannot use one either;
+  - the defender can protect another target within their own Area of Effect (Range Scales).
+
+### 3.11 When it goes wrong
+- **Failure** (no net successes): the effect does not happen. The Spirituality spent is lost, and an instrument that is an ingredient is used up.
+- **Catastrophic Failure** (no die reaches the difficulty, and at least one die shows a 1): **Backlash.** The effect happens wrong, with the force of two successes: existence and one in the main aspect (1 success of damage: 2 levels of Bashing or Lethal, or 1 Aggravated; or the requested condition in the Light band of the downgrade table). The Narrator chooses how it goes wrong: wrong target, inverted effect or effect against the caster. How heavy the Backlash is depends on how far the character stretched their power, measured by the difficulty before foci: the table difficulty for an improvised effect, the written difficulty for a ready-made ability and for a Variation.
+
+| Table difficulty | On top of the Backlash |
+|---|---|
+| 4 or 6 | Nothing. |
+| 8 (one above or twisted use) | Stability roll, difficulty 8; on a failure, 1 Sanity Penalty. |
+| 10 (two or more above) | Structural trigger: roll against Loss of Control (Ch. 9). The characteristic answers the abuse. |
+
+A Backlash from a visible or flagrant effect adds +1 Exposure.
+
+### 3.12 Effect ritual (extended rolls)
+Use the effect ritual when the effect goes beyond what one roll can buy, as Effects beyond the tables already says. The Narrator sets the success target by the book's bands:
+
+| Band | Target | Each roll takes |
+|---|---|---|
+| Local | 5 to 10 | 1 turn |
+| Regional | 10 to 20 | 10 minutes |
+| Epic | 20 to 30 | 1 hour |
+| Cataclysmic | 30 to 50 | 1 day |
+
+The effect ritual follows this section and not the general extended roll rule (RB-0005): the roll ceiling, the rising difficulty and the halving apply only here, following the pattern of the Sefirotic Accommodation the author approved (erratum E03).
+
+- **Roll ceiling:** effective maximum Determination + Sequence points, and never more than the Spirituality available.
+- **Foci:** they apply to the whole ritual and are declared on the first roll. Spirituality invested as a focus is paid once, at the start, and counts toward the maximum investment.
+- **Cost:** each roll costs 1 point of Spirituality. That point pays for the interval and does not lower the difficulty (it is the ritual's upkeep, not the minimum point of a standalone roll). With no reserve left, the ritual stops.
+- **Roll with no net success:** adds +1 to the difficulty of the following rolls, up to 10.
+- **Catastrophic Failure:** halves the accumulated total, rounded down (as erratum E03 does for the Accommodation), and brings the Backlash of its level.
+- **Interruption:** whoever suffers damage or a fright rolls effective maximum Determination against 6; on a failure, they lose that interval's roll. The lost roll costs no Spirituality, counts toward the roll ceiling and counts as a roll with no net success (+1 to the difficulty). A ritual halted for more than one interval comes undone, and the Spirituality spent does not come back.
+- **Ritual with an entity:** a ritual that asks a higher being for help or uses an honorific name follows Ritualistic Magic (Ch. 6), with the Casting Above the Sequence Transgression (Ch. 9).
+
+### 3.13 Locks that still apply
+- The Minimum Sequence per condition (Ch. 8) overrides any allocation.
+- The Range Scales (Ch. 4) are the ceiling for area and range. Mass and Information have no column of their own: the verb (3.2) and the source of the information (3.6) are their ceiling.
+- No effect contradicts a Law of the Divine, nor creates or destroys a characteristic.
+- Authority only through the Authority procedure.
+- The same success does not buy two things.
+
 ## 4. Vocabulário PT/EN
 | PT | EN | Observação |
 |---|---|---|
