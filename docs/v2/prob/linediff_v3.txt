@@ -1,0 +1,28 @@
+Lâmpada Mágica dos Desejos PT1315/EN1315: PT+{} EN+{'2': 1} | **Defeito.** Os desejos se realizam de forma torcida, com consequências terríveis; quanto mais perto do nível de um Deus
+Caixa dos Grandes Antigos PT1615/EN1615: PT+{} EN+{'2': 1} |   - A caixa trocou de dono três vezes num mês. Os dois primeiros não morreram: um deles escreve do Abismo.
+Armadura do Berserker PT1719/EN1719: PT+{} EN+{'x2': 1} | **Efeito Principal.** Dá grande força, defesa e velocidade: +3 dados em testes de Força e de combate corpo a corpo, 5 po
+Estátua de Ullamos PT1828/EN1828: PT+{} EN+{'half': 2} | Uma estátua de pedra branco-leitosa, da altura de meia pessoa: uma mulher bonita e seminua, com um braço quebrado e a ou
+Ladrão de Vasos Sanguíneos PT2090/EN2090: PT+{} EN+{'half': 3} | **Defeito.** Rouba a vida de qualquer um que o toque, com proteção ou sem ela; o efeito fica visível depois de cerca de 
+Ladrão de Vasos Sanguíneos PT2092/EN2092: PT+{} EN+{'half': 1} | **Protocolo de Selagem.** O cânone não registra o Protocolo. Em jogo: guardado numa caixa em que fica suspenso por um fi
+Agulha e Tubo PT2533/EN4752: PT+{} EN+{'half': 1} | **Defeito.** Tirar o sangue enfraquece o portador por cerca de 12 horas, e nesse período a transfusão não faz efeito: 1 
+Broche do Sol PT3041/EN5647: PT+{} EN+{'0': 1} | **Defeito.** Enquanto carrega o broche, o portador sente um calor insuportável e constante. O calor existe só na mente: 
+Chapéu Metamorfo PT3283/EN5483: PT+{} EN+{'half': 1} | **Efeito Principal.** O portador se move livremente debaixo d'água por pelo menos meia hora a cada uso, sem teste de nat
+Concerto de Luz e Sombra PT3449/EN3216: PT+{} EN+{'half': 1} | Um relógio de bolso de ferro: metade do mostrador ordenada, na ordem das horas; a outra, caótica, invade a primeira, uni
+Coroa Lunar Escarlate PT3549/EN5308: PT+{} EN+{'x2': 1} | **Efeito Principal.** Enquanto carrega o acessório, o portador é imune à influência da lua cheia. Ativá-lo é ação reflex
+Erupção Solar PT3800/EN3761: PT+{} EN+{'half': 1} | **Defeito.** O portador sente compulsão de cantar: ficar calado numa cena exige teste de Determinação máxima, dificuldad
+Erupção Solar PT3802/EN3763: PT+{} EN+{'half': 1} | **Protocolo de Selagem.** O cânone não registra o Protocolo. Em jogo: tirar o botão antes de meia hora de uso e guardá-l
+Erupção Solar PT3811/EN3772: PT+{} EN+{'half': 1} |   - A equipe precisa do botão contra um morto-vivo, mas a caçada vai passar de meia hora.
+Espada da Deusa PT3955/EN4017: PT+{} EN+{'2': 1} |   - Um dos dois guardas do estojo não tira os olhos da tranca.
+Livro da Calamidade PT4556/EN2840: PT+{'3': 1} EN+{'5': 1} | Imagem: Arte da pasta do projeto — "Leticia Dolera mesmerized by the Book of Calamity" (carta "Five of Cups") — ver a li
+Manto do Viajante PT4840/EN5965: PT+{} EN+{'4': 1} |   - Um cadáver de costelas esmagadas surge a quatrocentos quilômetros de onde estava uma hora antes.
+Mentira PT4894/EN4374: PT+{} EN+{'half': 1} | Quase sempre uma meia-máscara prateada, mas toma a forma de chapéu, brinco ou outro acessório.
+Mentira PT4904/EN4384: PT+{} EN+{'half': 2} |   - Em CoI, posta no altar ancestral de Amon em Milo Village, ganhou por cerca de meio mês um Roubo de alto nível, que a
+Morte Pálida PT5000/EN4884: PT+{} EN+{'3': 1} | **Efeito Principal.** Tudo no alcance da máscara corre para a morte, o que não tem vida incluído: construções se desfaze
+Sinfonia do Ódio PT5896/EN5795: PT+{} EN+{'x2': 1} |   - **Estocada.** Como arma perfurante, é frágil, mas letal: Destreza + Armas Brancas, modificador +1, Fatal. Se causar 
+Vela do Terror Mental PT6086/EN4548: PT+{'4': 1} EN+{} | Imagem: Fan art de cena da pasta do projeto — "Cap 0801 - Vela do Terror Mental" — ver a lista de fontes "Volume 4 da ob
+Viagens de Groselle PT6122/EN4171: PT+{} EN+{'9': 1} | Imagem: Baralho de tarô oficial "Star Phantom Tarot" (merchandising de Lord of the Mysteries) — carta "Nine of Cups" — a
+Óculos da Sondagem de Mistérios PT6240/EN4725: PT+{} EN+{'half': 1} |   - O infiltrado está disfarçado há três horas e meia.
+Bengala do Erudito de Outrora PT6890/EN8261: PT+{} EN+{'3': 1} | Bengala com uma gema longa e transparente na ponta, gravada com símbolos tridimensionais: o Olho sem Pupila e as Linhas 
+Mercúrio Caído PT7912/EN7161: PT+{} EN+{'half': 1} | **Defeito.** Característica viva: faz da maioria dos que a tocam marionetes da sua vontade (Determinação máxima, dificul
+Moedas de Ouro de Klein PT7931/EN7516: PT+{} EN+{'5': 1} | Imagem: Baralho de tarô oficial "Star Phantom Tarot" (merchandising de Lord of the Mysteries) — carta "Five of Pentacles
+Moedas de Ouro de Klein PT7937/EN7522: PT+{} EN+{'x2': 1} | **Defeito.** Extremos de sorte e azar: uma vez por sessão, o Narrador dobra os sucessos de um teste do portador ou torna

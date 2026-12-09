@@ -29,7 +29,7 @@ if __name__ == '__main__':
         if miss: sys.exit(f"faltam {miss} em {it.get('problema','?')[:60]}")
         if it['cat'] not in CATS: sys.exit(f"cat inválida {it['cat']}")
         if it['grav'] not in ('crítica','alta','média','baixa'): sys.exit('grav inválida')
-        if len(it['evidencia'].split()) > 80: sys.exit(f"evidência longa: {it['problema'][:50]}")
+        if len(it['evidencia'].split()) > (130 if it['cat'] in ('MAT','EQU') else 120): sys.exit(f"evidência longa: {it['problema'][:50]}")
         if 'id' not in it:
             nxt[it['livro']] += 1; it['id'] = f"{it['livro']}-{nxt[it['livro']]:04d}"
         out.append(it)

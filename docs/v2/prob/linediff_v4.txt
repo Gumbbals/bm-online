@@ -1,0 +1,7 @@
+405: PT+{'half': 1} EN+{} | | Édito Eterno | O corpo sem olhos tece: uma vez por rodada, o Receptor rola de novo um teste próprio ou obrig
+529: PT+{} EN+{'half': 1} |   - **Feitiço da Profecia:** O Monge prepara uma mistura com ingredientes como a bolsa de veneno de uma cobra 
+530: PT+{} EN+{'half': 1} |   - **Feitiço do Aumento da Sorte:** O Monge concentra o próprio azar num objeto, rezando ao âmbar cinzento, e
+909: PT+{} EN+{'6': 1} |   - **Desejo de Sucesso:** O Agraciado quer vencer e quer ser visto vencendo, pela alta sociedade ou pela mult
+1247: PT+{} EN+{'2': 1} |   - **Processamento de Ingredientes:** Vale também para energia. Com um cutelo e um teste de Destreza + Armas 
+1375: PT+{} EN+{'half': 1} |   - **Vazio Cósmico:** Uma ilusão meio real, feita por lente gravitacional: um vazio negro com brilhos ao fund
+2023: PT+{} EN+{'2': 1} |   - **Forma de Criatura Mítica Completa:** Um ser de três corpos: o esquerdo, sem olhos, tece o destino; o do 

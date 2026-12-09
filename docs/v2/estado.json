@@ -1,6 +1,6 @@
 {
  "etapa": 3,
- "atualizado": "2026-12-09T05:20-03:00",
+ "atualizado": "2026-12-09T05:20",
  "versao_estudo": "1.2 (pasta 1N_Ku8JNEmvkTdxTWNdRS-kx5ckNSOQg3); texto atual dos Docs exportado em docs/v2/fontes (RB, V3, V4 em 06/dez; V1, V2 em 09/dez). Docs sem edição desde 22/nov.",
  "docs": {
   "RB": {
@@ -32,14 +32,15 @@
   "Conector do Drive marca o Livro de Regras PT com canEdit=false: editar pelo conector do Google Docs na Etapa 7."
  ],
  "contagem": {
-  "RB": 58,
-  "V1": 0,
-  "V2": 0,
-  "V3": 0,
-  "V4": 0,
-  "X": 1
+  "RB": 135,
+  "V1": 125,
+  "V2": 121,
+  "V3": 32,
+  "V4": 54,
+  "X": 10,
+  "total": 477
  },
- "proximo": "Etapa 3: continuar leitura do Livro de Regras a partir da linha 2866 (Forma de Criatura Mítica) de fontes/rb_pt.md",
+ "proximo": "1) Curar leitor-v3b quando terminar. 2) Lançar leitores: v3c (V3 Cap. 4–7, linhas 1216–2440), v4b (V4 Cap. 5–14, linhas 481–2053, grade por Sequência como V1/V2), x (consistência entre livros PT/EN: nomes oficiais, condições, habilidades citadas no RB com números diferentes dos Volumes), rb-mes (RB: ordem de resolução, resumos, exemplos, PRO). 3) Consolidar candidatos/*-questoes.md em questoes-abertas.md. 4) Etapa 4: escrever efeitos-v2.md (desenho já definido: parada = pontos de Sequência + Habilidade-assinatura; tabelas; 15 exemplos; probabilidades de prob/efeitos.md; mudanças na ficha/site; compatibilidade).",
  "estudo": {
   "doc": "https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn",
   "arquivo": "docs/v2/estudo-adaptacao.md"
@@ -53,22 +54,35 @@
   "ja_aplicado": 3
  },
  "leitura": {
-  "RB": 2866,
-  "V1": 0,
-  "V2": 0,
-  "V3": 0,
-  "V4": 0
+  "RB": "completa (1ª passada Cap. 1–10 e Apêndice A; 2ª passada Cap. 8–10)",
+  "V1": "leitor-v1a/v1b curados (paralelos fundidos em V1-0028, 0037, 0058, 0063, X-0009, X-0010)",
+  "V2": "leitor-v2a/v2b curados (paralelos fundidos em V2-0041)",
+  "V3": "leitor-v3 (Cap. 1–3); leitor-v3b lendo Cap. 8 (linhas 2440–8697), em execução; Cap. 4–7 (catálogo Graus 0–3, linhas 1216–2440) sem leitura completa",
+  "V4": "leitor-v4 (54 itens; Caminhos dos Cap. 5–14 só 1–4 itens cada)"
  },
  "scripts": {
   "prob": "scripts/prob.py (tabelas em prob/tabelas.md)",
   "add": "scripts/add.py (acrescenta itens, stdin JSON)",
   "fix": "scripts/fix.py (corrige itens)",
   "cond": "scripts/cond.py arquivo ini fim",
-  "ptendiff": "scripts/ptendiff.py (pouco útil: números batem; ruído de palavras)"
+  "ptendiff": "scripts/ptendiff.py (pouco útil: números batem; ruído de palavras)",
+  "checkquote": "scripts/checkquote.py arquivo.jsonl (confere citações literais nas fontes e na wiki)",
+  "refcheck": "scripts/refcheck.py e refcheck2.py (remissões Cap. N; 2ª versão só acusa título em outro capítulo: 0 achados)",
+  "linediff": "scripts/linediff.py pt en (PT×EN linha a linha; V2 e V4 alinhados) — resultados em prob/linediff_*.txt",
+  "v3pair": "scripts/v3pair.py (PT×EN do Volume III pareando fichas pelo nome)",
+  "rbpair": "scripts/rbpair.py (PT×EN do Livro de Regras por seção)",
+  "onde": "scripts/onde.py arquivo linha... (Caminho e Sequência de cada linha)"
  },
  "notas_etapa3": [
   "PT×EN numérico automático: livros alinhados; PTEN virá de nomes e condições.",
   "Seção E17 da errata cobre resistência a efeitos: não duplicar.",
-  "E22 cobre guia de pontos de digestão; E24 cobre Convencer."
+  "E22 cobre guia de pontos de digestão; E24 cobre Convencer.",
+  "PT×EN numérico (linediff/v3pair/rbpair): V2 20 linhas, V3 28, V4 7, RB 50 — quase tudo ruído (duas vezes/twice, meia/half); achados reais: RB-0110 (separador de milhar EN) e V4 'Recipient (Seq. 6)' anunciado e nunca usado (deixar ao leitor-v4; se faltar, criar).",
+  "Remissões (Cap. N) do RB: 0 erros de capítulo; o EN tem uma remissão sem parênteses ('Ch. 4.'), irrelevante.",
+  "2ª passada RB Cap. 8–10 rendeu RB-0111…RB-0124; X-0006 (Época), X-0007 (Singularidade), X-0008 (ação reflexa/completa).",
+  "Cota do RB (330) não será atingida com itens fortes: leitura completa + 2ª passada nos capítulos mais densos deram 124. Realocar a sobra para Volumes e X, com registro (PROMPT: 'Se um livro secar antes da cota').",
+  "RB-0049 (investimento = metade da reserva arredondada para CIMA) obriga a recalcular todo item de teto de gasto: V1-0060 e V2-0003 refeitos (saíram Furacão de Luz, Jaula, Druida); V1a #51 (Bardo) e #52 (Suplicante) descartados por ficarem sem objeto; V1a #3 ajustado (Cantor máx. 4).",
+  "Curadoria V1a/V2a: 136 candidatos → 126 itens novos + 7 fusões em itens existentes; V2a #41 descartado (duplica X-0010). Checkquote 477/477 ok.",
+  "Realocação de cota: RB secou em 135 de 330 (leitura completa + 2ª passada). Sobra vai para V3 (catálogo Cap. 4–7 e Cap. 8), V4 (Caminhos Cap. 5–14) e X (consistência entre livros)."
  ]
 }

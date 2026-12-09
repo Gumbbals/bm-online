@@ -1,0 +1,20 @@
+280: PT+{} EN+{'x2': 1} |   - **Arsenal de Pergaminhos:** Ao digerir a poção, o Professor domina os moldes clássicos do ofício, cada um 
+300: PT+{} EN+{'x2': 1} |   - **Eu Estelar:** O Mestre desfaz o próprio corpo em um fluxo de luz estelar e o reconstitui adiante, passan
+322: PT+{} EN+{'0': 1} |   - **Profecia de Marco:** O avanço para a Sequência 3 está embutido nesta habilidade e deve ser jogado, pois 
+672: PT+{} EN+{'x2': 1} |   - **Ampliar:** O Conde amplia o que já existe em vez de criar algo novo. Escolhendo um objeto, um gesto, um 
+776: PT+{} EN+{'x2': 1} |   - **Reconhecimento e Intuição Sobrenatural:** O Reconhecimento acrescenta uma informação nova à lista, a de 
+853: PT+{} EN+{'x2': 1} |   - **Espada do Julgamento:** A arma conceitual da Sequência. O Caçador manifesta uma lâmina de latão e luz im
+926: PT+{} EN+{'x2': 1} |   - **Mãos que Nutrem:** As Mãos que Nutrem passam a operar sobre tecido animal e humano além do vegetal, perm
+1052: PT+{} EN+{'x2': 1} |   - **Acomodação Preliminar da Singularidade:** A Caminhante da Natureza pode realizar a Acomodação Preliminar
+1112: PT+{} EN+{'3': 1} |   - **Constituição Sanguínea:** Ao se tornar um Sanguíneo, o Vampiro adquire os Atributos Sanguíneos do caminh
+1123: PT+{} EN+{'5': 1} |   - **Constituição Sanguínea:** A Constituição Sanguínea é fortalecida com o posto Sanguíneo de Barão, concede
+1155: PT+{} EN+{'12': 1} |   - **Espiritualidade:** Com a elevação ao patamar de Semideus, a espiritualidade do Rei Xamã se expande para 
+1159: PT+{} EN+{'x2': 1} |   - **Fraquezas Concentradas:** Como contrapartida do corpo quase indestrutível, a vulnerabilidade do Rei Xamã
+1224: PT+{} EN+{'x2': 1} |   - **Acomodação Preliminar da Singularidade:** A Deusa da Beleza pode realizar a Acomodação Preliminar da Sin
+1253: PT+{'half': 1} EN+{} |   - **Corrente Espiritual:** Gastando 1 ponto de Espiritualidade e passando em um teste de Sequência com dific
+1302: PT+{} EN+{'x2': 1} |   - **Espiritualidade:** A espiritualidade do Zumbi recebe um aprimoramento significativo, expandindo a capaci
+1338: PT+{} EN+{'half': 1} |   - **Adivinhação Espectral:** Vivendo meio dentro do Mundo Espiritual, o Espectro lê o que ele reflete. Ele r
+1383: PT+{} EN+{'x2': 1} |   - **Correntes da Realidade:** O Discípulo passa a acorrentar o próprio conceito do caminho, suprimindo parci
+1403: PT+{} EN+{'x2': 1} |   - **Mutação Forçada:** A Ruína Ancestral é a face do Senhor dos Desviantes, e pode reduzir um alvo a uma abe
+1423: PT+{'half': 1} EN+{} |   - **Autoridade de Maldições:** A Abominação amaldiçoa por decreto, sem ritual, elo ou alcance definido, bast
+1516: PT+{} EN+{'x2': 1} |   - **Feitiços de Diabo:** Todos os feitiços do repertório dobram de escala: Lentidão alcança 30 metros e deté

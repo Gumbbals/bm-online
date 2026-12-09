@@ -1,0 +1,50 @@
+PT636/EN636: PT+{'half': 1} EN+{} | Para crianças e adolescentes, todos esses prazos caem pela metade.
+PT1042/EN1040: PT+{'0': 1} EN+{} | ### **Uma ficha pronta, do zero**
+PT1835/EN1815: PT+{} EN+{'2': 1} | Neste mundo, saber custa. Três Conhecimentos descrevem diretamente o que está do outro lado da Névoa, e o livr
+PT1893/EN1873: PT+{} EN+{'x2': 1} | | \*\*Atuação\*\* | Assumir papel, disfarce e emoção fingida. Teatro, infiltração, simular ferimento, fingir i
+PT1912/EN1892: PT+{} EN+{'3': 1} | | \*\*Enigmas\*\* | Quebra-cabeça lógico e problema matemático. Código, charada, padrão visual, mensagem secre
+PT2114/EN2088: PT+{} EN+{'x2': 2} |   - Amante (2 pontos): Um relacionamento proibido e oculto. Combinado com Amor Verdadeiro, a Determinação conc
+PT2236/EN2208: PT+{'1': 1} EN+{} | Pago o custo, aumente em 1 o nível da característica escolhida, ou registre o novo aspecto na ficha.
+PT2893/EN2865: PT+{} EN+{'0': 1} |   - Manutenção: Prolongar a forma além da duração contratada custa 1 ponto de Espiritualidade por rodada e som
+PT2894/EN2866: PT+{} EN+{'x2': 1, '0': 1} |   - Reversão: Ao voltar ao corpo humano, o Beyonder sofre 2 níveis de dano Contundente irredutíveis, fica com 
+PT2921/EN2893: PT+{} EN+{'half': 1, 'x2': 1} | | \*\*Forma Incompleta Estável\*\*\*\*Seq. 3\*\* | Armas comuns não causam dano algum; é preciso arma mística 
+PT3902/EN3874: PT+{} EN+{'0': 1} | Dano mental é contado em níveis sobre a trilha de Determinação temporária, um nível por ponto. Zerada a Determ
+PT3918/EN3890: PT+{} EN+{'0': 1} | Dano espiritual é contado ponto por ponto sobre a Espiritualidade, independentemente de quanto já havia sido g
+PT3920/EN3892: PT+{} EN+{'0': 1} | As três categorias se somam, não se convertem. Um personagem pode estar Incapacitado por dano físico, Alienado
+PT3951/EN3923: PT+{'half': 1} EN+{} |   - Caminho do Acorrentado: A partir da Sequência 5, o Espectro, o portador pode voltar da própria morte uma ú
+PT4009/EN3981: PT+{'half': 1} EN+{} | | \*\*Baú ou suporte de expedição\*\* | \\+16 | Força 5 | Esquivar é impossível, o deslocamento cai à metade e
+PT4032/EN4004: PT+{} EN+{'x2': 1} | | \*\*NA MESA · CONTANDO ESPAÇOS\*\*Uma personagem com Força 2 e Vigor 3 tem Carga Base 5: revólver, adaga, la
+PT4048/EN4020: PT+{} EN+{'x2': 1} | | \*\*Ilegal\*\* | Mercado negro. O preço de tabela dobra, e o vendedor passa a existir como pessoa na trama, 
+PT4066/EN4038: PT+{} EN+{'x2': 1} | | \*\*Espingarda de cano duplo\*\* | 10 Libras | Comum |
+PT4090/EN4062: PT+{} EN+{'x2': 1, 'x3': 1} | | \*\*NOTA DO NARRADOR · PREÇO É TETO\*\*Preço é teto, não oráculo. O Narrador pode dobrar qualquer valor em c
+PT4198/EN4170: PT+{} EN+{'x2': 1} | | \*\*Espingarda de cano duplo\*\* | 2 | Médio, 1,5 a 30 m | \\+3 | Fatal | 2 tiros, 1 ação principal |
+PT4238/EN4210: PT+{'2': 1} EN+{} | Quem exige as duas mãos é a propriedade Duas mãos, não o tamanho: um item sem ela se usa com uma mão mesmo ocu
+PT4469/EN4441: PT+{} EN+{'0': 1} | | \*\*Efeitos de Sequência 4 a 2 em portador de Sequência 9 a 5\*\* | 10 | Determinação temporária zerada e mu
+PT4815/EN4787: PT+{} EN+{'1': 1} | | \*\*Exausto\*\* | Acumula níveis de Exaustão, de 1 a 3, pela escala abaixo; Exausto sem número é o 1º nível 
+PT4990/EN4962: PT+{} EN+{'0': 2} | O defensor pode trocar a defesa padrão por outra que consiga justificar, com aprovação do Narrador. Defender-s
+PT5097/EN5069: PT+{} EN+{'0': 1} | O perdedor que chega à condição Rendido entrega a concessão e perde 1 ponto de Determinação temporária, mais 1
+PT5132/EN5104: PT+{'2000': 1} EN+{'2.000': 1} | | \*\*Cargueiro a vapor\*\* | 50 | 2 | 20 | 12 | 2.000 |
+PT5134/EN5106: PT+{'1200': 1} EN+{'1.200': 1} | | \*\*Encouraçado\*\* | 140 | 5 | 150 | 18 | 1.200 |
+PT5211/EN5183: PT+{'half': 1} EN+{} | | \*\*Zigue-zague\*\* | Rumo irregular contra a pontaria inimiga. Reduz os nós efetivos pela metade nesta roda
+PT5296/EN5268: PT+{} EN+{'x2': 1, '0': 1} | | \*\*Colossal, 9 m ou mais\*\* | Dobra a parada de dano estrutural, ignora metade do Casco, arredondando para
+PT5324/EN5296: PT+{} EN+{'x2': 1} | | \*\*REFERÊNCIA RÁPIDA · A ESTABILIDADE EM UM OLHAR\*\*  - Determinação máxima efetiva = Determinação máxima 
+PT5382/EN5354: PT+{} EN+{'0': 1} | Vale sempre o pior dos dois critérios: a faixa da tabela ou a Determinação máxima efetiva zerada. Por isso inv
+PT5388/EN5360: PT+{} EN+{'0': 1} | | \*\*ERRO COMUM · O COLAPSO NÃO ESPERA A SÉTIMA PENALIDADE\*\*Um personagem com Determinação máxima 4 entra e
+PT5451/EN5423: PT+{} EN+{'x2': 1} | | \*\*Falha Catastrófica\*\* | Nenhum sucesso e ao menos um 1 (Cap. 2) | A perda dobra e o personagem adquire 
+PT5534/EN5506: PT+{'half': 1} EN+{} | | \*\*Acalmar e efeitos equivalentes\*\* | A habilidade Acalmar do Caminho do Visionário, ou efeitos de tranqu
+PT5613/EN5585: PT+{} EN+{'x2': 1} | | \*\*2 · Desestabilização\*\* | \*As características reagem sozinhas e surgem mutações menores e reversíveis:
+PT5662/EN5634: PT+{} EN+{'x2': 1} | | \*\*Comunidade de Fé e Ordem\*\* | Pertencer a uma Igreja ortodoxa, aos Falcões da Noite, à Inquisição ou a 
+PT5683/EN5655: PT+{} EN+{'0': 1} | | \*\*REFERÊNCIA RÁPIDA · TRANSGRESSÃO EM UM OLHAR\*\*  - O Narrador registra Pontos de Transgressão no fim de
+PT5698/EN5670: PT+{} EN+{'0': 1} | | \*\*Ingestão Precipitada\*\* | Consumir a próxima poção antes de digerir integralmente a atual, ou com ingre
+PT5732/EN5704: PT+{} EN+{'0': 1} | | \*\*10 atingido\*\* | Rompimento | Zera o acumulado, desce um degrau da Escada da Perda de Controle e fixa u
+PT5736/EN5708: PT+{} EN+{'0': 1} | **Ao atingir 10.** O acumulado é zerado, o personagem desce imediatamente um degrau da Escada da Perda de Cont
+PT5774/EN5746: PT+{} EN+{'0': 1} | | \*\*Ritual de Purificação\*\* | Magia ritualística dedicada à limpeza do corpo da mente e do coração (Cap. 6
+PT5780/EN5752: PT+{} EN+{'0': 1} | | \*\*Regressão de Sequência\*\* | O último recurso. O personagem expele voluntariamente a característica da S
+PT5800/EN5772: PT+{} EN+{'half': 1} | | \*\*Indestrutibilidade\*\* | Destruir, dissolver ou reduzir uma característica Beyonder é impossível, e o es
+PT5879/EN5851: PT+{} EN+{'2': 1} | Em escala de campanha, o mesmo ciclo se repete num arco de quatro a seis sessões: a primeira é o Gancho, as du
+PT6184/EN6156: PT+{'half': 1} EN+{} | | \*\*Complicação que muda o jogo\*\* | Interromper o ritual pela metade causa o descontrole imediato que o gr
+PT6288/EN6260: PT+{} EN+{'5': 1} | | \*\*Membros\*\* | Três a cinco iniciados, conhecidos pelo nome | Trinta a cinquenta pessoas, dois esquadrões
+PT6326/EN6298: PT+{'half': 1} EN+{} | Entre sessões a Ordem opera sozinha. Cada mês de tempo de jogo concede 1 ação, mais 1 por cada 2 pontos comple
+PT6563/EN6535: PT+{'half': 1} EN+{} | | \*\*6\*\* | Dissolução Parcial | Imune a dano contundente; dano fatal reduzido pela metade, arredondando par
+PT6599/EN6571: PT+{} EN+{'half': 1} | | \*\*Mortal\*\* | Uma vez e meia | Deve ser anunciado em ficção antes de ser jogado, com rota de fuga desenha
+PT6603/EN6575: PT+{} EN+{'2': 1} | Sequências Vantajosas: A vantagem concede sucessos automáticos ao lado de Sequência mais avançada (número meno
