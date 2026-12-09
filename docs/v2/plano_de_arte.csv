@@ -1,0 +1,203 @@
+id	livro	idioma	pagina_espelho	tipo	tema	proporcao	min_px	cand1	cand2	cand3	escolhida	motivo	artista	fonte	tipo_fonte	px	reuso_1_2
+RB-001	RB	PT/EN		capa	Livro de Regras	A4 retrato	2300										
+RB-002	RB	PT/EN		Parte	PARTE I · O MUNDO E O JOGO	A4 retrato	2300										
+RB-003	RB	PT/EN		capítulo	CAPÍTULO 1 · O MUNDO DE LORD OF THE MYSTERIES	A4 retrato (abertura)	2300										
+RB-004	RB	PT/EN		capítulo	CAPÍTULO 2 · REGRAS FUNDAMENTAIS	A4 retrato (abertura)	2300										
+RB-005	RB	PT/EN		seção H2	Resolvendo Rolagens	faixa 16:9 (meia página)	1400										
+RB-006	RB	PT/EN		seção H2	Ações Usando Habilidades	faixa 16:9 (meia página)	1400										
+RB-007	RB	PT/EN		seção H2	Regras E Mecânicas Essenciais	faixa 16:9 (meia página)	1400										
+RB-008	RB	PT/EN		Parte	PARTE II · O PERSONAGEM	A4 retrato	2300										
+RB-009	RB	PT/EN		capítulo	CAPÍTULO 3 · CRIAÇÃO DE PERSONAGEM	A4 retrato (abertura)	2300										
+RB-010	RB	PT/EN		seção H2	Aspectos Pessoais	faixa 16:9 (meia página)	1400										
+RB-011	RB	PT/EN		seção H2	Criando Um Personagem Passo A Passo	faixa 16:9 (meia página)	1400										
+RB-012	RB	PT/EN		seção H2	Arquétipos E Determinação	faixa 16:9 (meia página)	1400										
+RB-013	RB	PT/EN		seção H2	Antecedentes	faixa 16:9 (meia página)	1400										
+RB-014	RB	PT/EN		seção H2	Atributos	faixa 16:9 (meia página)	1400										
+RB-015	RB	PT/EN		seção H2	Habilidades	faixa 16:9 (meia página)	1400										
+RB-016	RB	PT/EN		seção H2	Vantagens	faixa 16:9 (meia página)	1400										
+RB-017	RB	PT/EN		seção H2	Desvantagens	faixa 16:9 (meia página)	1400										
+RB-018	RB	PT/EN		seção H2	Progressão De Experiência	faixa 16:9 (meia página)	1400										
+RB-019	RB	PT/EN		Parte	PARTE III · O PODER BEYONDER	A4 retrato	2300										
+RB-020	RB	PT/EN		capítulo	CAPÍTULO 4 · CAMINHO E SEQUÊNCIA	A4 retrato (abertura)	2300										
+RB-021	RB	PT/EN		seção H2	Os 22 Caminhos	faixa 16:9 (meia página)	1400										
+RB-022	RB	PT/EN		seção H2	Avanço E Atuação	faixa 16:9 (meia página)	1400										
+RB-023	RB	PT/EN		seção H2	Incrementos Por Sequência	faixa 16:9 (meia página)	1400										
+RB-024	RB	PT/EN		seção H2	Perfis De Escalonamento	faixa 16:9 (meia página)	1400										
+RB-025	RB	PT/EN		seção H2	Escalas De Alcance	faixa 16:9 (meia página)	1400										
+RB-026	RB	PT/EN		capítulo	CAPÍTULO 5 · EFEITOS BEYONDER	A4 retrato (abertura)	2300										
+RB-027	RB	PT/EN		seção H2	Criando Efeitos	faixa 16:9 (meia página)	1400										
+RB-028	RB	PT/EN		seção H2	Tabelas De Efeitos	faixa 16:9 (meia página)	1400										
+RB-029	RB	PT/EN		seção H2	Forma De Criatura Mítica E Autoridades	faixa 16:9 (meia página)	1400										
+RB-030	RB	PT/EN		Parte	PARTE IV · MISTICISMO	A4 retrato	2300										
+RB-031	RB	PT/EN		capítulo	CAPÍTULO 6 · MISTICISMO	A4 retrato (abertura)	2300										
+RB-032	RB	PT/EN		seção H2	Leis Do Divino	faixa 16:9 (meia página)	1400										
+RB-033	RB	PT/EN		seção H2	Características Beyonder E Singularidades	faixa 16:9 (meia página)	1400										
+RB-034	RB	PT/EN		seção H2	As Sefirot	faixa 16:9 (meia página)	1400										
+RB-035	RB	PT/EN		seção H2	Meio Divino	faixa 16:9 (meia página)	1400										
+RB-036	RB	PT/EN		seção H2	Magia Ritualística E Adivinhação	faixa 16:9 (meia página)	1400										
+RB-037	RB	PT/EN		seção H2	Alma	faixa 16:9 (meia página)	1400										
+RB-038	RB	PT/EN		Parte	PARTE V · EQUIPAMENTO	A4 retrato	2300										
+RB-039	RB	PT/EN		capítulo	CAPÍTULO 7 · EQUIPAMENTOS E ITENS MÍSTICOS	A4 retrato (abertura)	2300										
+RB-040	RB	PT/EN		seção H2	Carga, Preço E Manufatura	faixa 16:9 (meia página)	1400										
+RB-041	RB	PT/EN		seção H2	Armas E Escudo	faixa 16:9 (meia página)	1400										
+RB-042	RB	PT/EN		seção H2	Vestimenta	faixa 16:9 (meia página)	1400										
+RB-043	RB	PT/EN		seção H2	Itens Místicos E Artefatos Selados	faixa 16:9 (meia página)	1400										
+RB-044	RB	PT/EN		Parte	PARTE VI · CONFLITO	A4 retrato	2300										
+RB-045	RB	PT/EN		capítulo	CAPÍTULO 8 · COMBATE	A4 retrato (abertura)	2300										
+RB-046	RB	PT/EN		seção H2	A Rodada	faixa 16:9 (meia página)	1400										
+RB-047	RB	PT/EN		seção H2	Ataque E Dano	faixa 16:9 (meia página)	1400										
+RB-048	RB	PT/EN		seção H2	Movimento, Posição E Visão	faixa 16:9 (meia página)	1400										
+RB-049	RB	PT/EN		seção H2	Condições	faixa 16:9 (meia página)	1400										
+RB-050	RB	PT/EN		seção H2	Combate Social	faixa 16:9 (meia página)	1400										
+RB-051	RB	PT/EN		seção H2	Combate Marítimo	faixa 16:9 (meia página)	1400										
+RB-052	RB	PT/EN		Parte	PARTE VII · O PREÇO DO PODER	A4 retrato	2300										
+RB-053	RB	PT/EN		capítulo	CAPÍTULO 9 · ESTABILIDADE	A4 retrato (abertura)	2300										
+RB-054	RB	PT/EN		seção H2	O Que É A Estabilidade	faixa 16:9 (meia página)	1400										
+RB-055	RB	PT/EN		seção H2	A Escala De Estabilidade	faixa 16:9 (meia página)	1400										
+RB-056	RB	PT/EN		seção H2	O Teste De Estabilidade	faixa 16:9 (meia página)	1400										
+RB-057	RB	PT/EN		seção H2	Distúrbios	faixa 16:9 (meia página)	1400										
+RB-058	RB	PT/EN		seção H2	Recuperação	faixa 16:9 (meia página)	1400										
+RB-059	RB	PT/EN		seção H2	A Escada Da Perda De Controle	faixa 16:9 (meia página)	1400										
+RB-060	RB	PT/EN		seção H2	Âncoras	faixa 16:9 (meia página)	1400										
+RB-061	RB	PT/EN		seção H2	Transgressões	faixa 16:9 (meia página)	1400										
+RB-062	RB	PT/EN		Parte	PARTE VIII · O NARRADOR	A4 retrato	2300										
+RB-063	RB	PT/EN		capítulo	CAPÍTULO 10 · GUIA DO NARRADOR	A4 retrato (abertura)	2300										
+RB-064	RB	PT/EN		seção H2	História	faixa 16:9 (meia página)	1400										
+RB-065	RB	PT/EN		seção H2	Cenários De Campanha	faixa 16:9 (meia página)	1400										
+RB-066	RB	PT/EN		seção H2	Como Criar Sua Organização Beyonder	faixa 16:9 (meia página)	1400										
+RB-067	RB	PT/EN		seção H2	Montando Ameaças	faixa 16:9 (meia página)	1400										
+RB-068	RB	PT/EN		capítulo	APÊNDICE A · CLASSIFICAÇÃO DE REGRAS	A4 retrato (abertura)	2300										
+V1-001	V1	PT/EN		capa	Volume I — Caminhos do Divino	A4 retrato	2300										
+V1-002	V1	PT/EN		Caminho	Caminho Do Tolo	carta de tarô 5:8 (página inteira)	2300										
+V1-003	V1	PT/EN		Caminho	Caminho Da Porta	carta de tarô 5:8 (página inteira)	2300										
+V1-004	V1	PT/EN		Caminho	Caminho Do Erro	carta de tarô 5:8 (página inteira)	2300										
+V1-005	V1	PT/EN		Caminho	Caminho Do Visionário	carta de tarô 5:8 (página inteira)	2300										
+V1-006	V1	PT/EN		Caminho	Caminho Do Sol	carta de tarô 5:8 (página inteira)	2300										
+V1-007	V1	PT/EN		Caminho	Caminho Do Tirano	carta de tarô 5:8 (página inteira)	2300										
+V1-008	V1	PT/EN		Caminho	Caminho Do Enforcado	carta de tarô 5:8 (página inteira)	2300										
+V1-009	V1	PT/EN		Caminho	Caminho Da Torre Branca	carta de tarô 5:8 (página inteira)	2300										
+V1-010	V1	PT/EN		Caminho	Caminho Da Escuridão	carta de tarô 5:8 (página inteira)	2300										
+V1-011	V1	PT/EN		Caminho	Caminho Da Morte	carta de tarô 5:8 (página inteira)	2300										
+V1-012	V1	PT/EN		Caminho	Caminho Do Gigante Do Crepúsculo	carta de tarô 5:8 (página inteira)	2300										
+V1-013	V1	PT/EN		Caminho	Caminho Do Sacerdote Vermelho	carta de tarô 5:8 (página inteira)	2300										
+V2-001	V2	PT/EN		capa	Volume II — Caminhos do Divino	A4 retrato	2300										
+V2-002	V2	PT/EN		Caminho	Caminho Da Demoníaca	carta de tarô 5:8 (página inteira)	2300										
+V2-003	V2	PT/EN		Caminho	Caminho Do Eremita	carta de tarô 5:8 (página inteira)	2300										
+V2-004	V2	PT/EN		Caminho	Caminho Do Paragon	carta de tarô 5:8 (página inteira)	2300										
+V2-005	V2	PT/EN		Caminho	Caminho Do Imperador Negro	carta de tarô 5:8 (página inteira)	2300										
+V2-006	V2	PT/EN		Caminho	Caminho Do Justiciar	carta de tarô 5:8 (página inteira)	2300										
+V2-007	V2	PT/EN		Caminho	Caminho Da Mãe	carta de tarô 5:8 (página inteira)	2300										
+V2-008	V2	PT/EN		Caminho	Caminho Da Lua	carta de tarô 5:8 (página inteira)	2300										
+V2-009	V2	PT/EN		Caminho	Caminho Do Acorrentado	carta de tarô 5:8 (página inteira)	2300										
+V2-010	V2	PT/EN		Caminho	Caminho Do Abismo	carta de tarô 5:8 (página inteira)	2300										
+V2-011	V2	PT/EN		Caminho	Caminho Da Roda Da Fortuna	carta de tarô 5:8 (página inteira)	2300										
+V3-001	V3	PT/EN		capa	Volume III — Artefatos Selados	A4 retrato	2300										
+V3-002	V3	PT/EN		capítulo	CAPÍTULO 1 · O QUE É UM ARTEFATO SELADO	A4 retrato (abertura)	2300										
+V3-003	V3	PT/EN		seção H2	O Poder Que Ficou No Objeto	faixa 16:9 (meia página)	1400										
+V3-004	V3	PT/EN		seção H2	Por Que As Organizações Os Guardam	faixa 16:9 (meia página)	1400										
+V3-005	V3	PT/EN		seção H2	Este Volume Na Mesa	faixa 16:9 (meia página)	1400										
+V3-006	V3	PT/EN		capítulo	CAPÍTULO 2 · CRIAÇÃO DE ARTEFATOS SELADOS	A4 retrato (abertura)	2300										
+V3-007	V3	PT/EN		seção H2	Fusão Natural	faixa 16:9 (meia página)	1400										
+V3-008	V3	PT/EN		seção H2	A Selagem, Passo A Passo	faixa 16:9 (meia página)	1400										
+V3-009	V3	PT/EN		seção H2	Selagem Comum E Selagem Do Paragon	faixa 16:9 (meia página)	1400										
+V3-010	V3	PT/EN		seção H2	Quem Pode Criar	faixa 16:9 (meia página)	1400										
+V3-011	V3	PT/EN		seção H2	Artefatos Fora Do Padrão	faixa 16:9 (meia página)	1400										
+V3-012	V3	PT/EN		seção H2	Eco Da Característica	faixa 16:9 (meia página)	1400										
+V3-013	V3	PT/EN		seção H2	Defeitos De Selagem	faixa 16:9 (meia página)	1400										
+V3-014	V3	PT/EN		seção H2	Gerador De Protocolos	faixa 16:9 (meia página)	1400										
+V3-015	V3	PT/EN		seção H2	Três Criações Completas	faixa 16:9 (meia página)	1400										
+V3-016	V3	PT/EN		capítulo	CAPÍTULO 3 · USO E CONTENÇÃO	A4 retrato (abertura)	2300										
+V3-017	V3	PT/EN		seção H2	Usar Um Artefato	faixa 16:9 (meia página)	1400										
+V3-018	V3	PT/EN		seção H2	Contaminação E Perda De Controle	faixa 16:9 (meia página)	1400										
+V3-019	V3	PT/EN		seção H2	Negociação Com Artefatos Conscientes	faixa 16:9 (meia página)	1400										
+V3-020	V3	PT/EN		seção H2	Registro, Empréstimo E Convergência	faixa 16:9 (meia página)	1400										
+V3-021	V3	PT/EN		seção H2	Roubo E Mercado Negro	faixa 16:9 (meia página)	1400										
+V3-022	V3	PT/EN		seção H2	Indestrutibilidade	faixa 16:9 (meia página)	1400										
+V3-023	V3	PT/EN		seção H2	Ganchos De Campanha	faixa 16:9 (meia página)	1400										
+V3-024	V3	PT/EN		capítulo	CAPÍTULO 4 · CATÁLOGO: GRAU 0	A4 retrato (abertura)	2300										
+V3-025	V3	PT/EN		artefato Grau 0	0-01 · Estandarte de Sangue de Salinger	meia página (ficha)	1400										
+V3-026	V3	PT/EN		artefato Grau 0	0-02 · Livro de Latão de Trunsoest	meia página (ficha)	1400										
+V3-027	V3	PT/EN		artefato Grau 0	0-05 · Lâmpada Mágica dos Desejos	meia página (ficha)	1400										
+V3-028	V3	PT/EN		artefato Grau 0	0-08 · Pena de Alzuhod	meia página (ficha)	1400										
+V3-029	V3	PT/EN		artefato Grau 0	0-13 · O Último Banquete	meia página (ficha)	1400										
+V3-030	V3	PT/EN		artefato Grau 0	0-15 · O Quarto Sol	meia página (ficha)	1400										
+V3-031	V3	PT/EN		artefato Grau 0	0-17 · Anjo da Ocultação	meia página (ficha)	1400										
+V3-032	V3	PT/EN		artefato Grau 0	0-32 · Teatro das Cortinas que Nunca se Fecham	meia página (ficha)	1400										
+V3-033	V3	PT/EN		artefato Grau 0	0-36 · Coroa de Espinhos	meia página (ficha)	1400										
+V3-034	V3	PT/EN		artefato Grau 0	0-59 · O Reino Divino sem Pessoas	meia página (ficha)	1400										
+V3-035	V3	PT/EN		artefato Grau 0	0-61 · Caixa dos Grandes Antigos	meia página (ficha)	1400										
+V3-036	V3	PT/EN		artefato Grau 0	0-62 · Cajado das Estrelas	meia página (ficha)	1400										
+V3-037	V3	PT/EN		capítulo	CAPÍTULO 5 · CATÁLOGO: GRAU 1	A4 retrato (abertura)	2300										
+V3-038	V3	PT/EN		artefato Grau 1	1-29 · 1-29	meia página (ficha)	1400										
+V3-039	V3	PT/EN		artefato Grau 1	1-42 · Armadura do Berserker	meia página (ficha)	1400										
+V3-040	V3	PT/EN		artefato Grau 1	1-63 · 1-63	meia página (ficha)	1400										
+V3-041	V3	PT/EN		artefato Grau 1	1-80 · 1-80	meia página (ficha)	1400										
+V3-042	V3	PT/EN		artefato Grau 1	1-82 · Estátua de Ullamos	meia página (ficha)	1400										
+V3-043	V3	PT/EN		artefato Grau 1	1-147 · 1-147	meia página (ficha)	1400										
+V3-044	V3	PT/EN		capítulo	CAPÍTULO 6 · CATÁLOGO: GRAU 2	A4 retrato (abertura)	2300										
+V3-045	V3	PT/EN		capítulo	CAPÍTULO 7 · CATÁLOGO: GRAU 3	A4 retrato (abertura)	2300										
+V3-046	V3	PT/EN		capítulo	CAPÍTULO 8 · ARTEFATOS SEM CATÁLOGO E ITENS MÍSTICOS NOTÁVEIS	A4 retrato (abertura)	2300										
+V3-047	V3	PT/EN		capítulo	APÊNDICES	A4 retrato (abertura)	2300										
+V4-001	V4	PT/EN		capa	Volume IV — Caminhos Não Padrão	A4 retrato	2300										
+V4-002	V4	PT/EN		capítulo	CAPÍTULO 1 · O QUE É UM CAMINHO NÃO PADRÃO	A4 retrato (abertura)	2300										
+V4-003	V4	PT/EN		seção H2	O Que Muda Em Relação Aos Caminhos Padrão	faixa 16:9 (meia página)	1400										
+V4-004	V4	PT/EN		seção H2	Por Que Isso É Perigoso	faixa 16:9 (meia página)	1400										
+V4-005	V4	PT/EN		seção H2	Como Ler Este Volume	faixa 16:9 (meia página)	1400										
+V4-006	V4	PT/EN		capítulo	CAPÍTULO 2 · AS DIVINDADES EXTERIORES	A4 retrato (abertura)	2300										
+V4-007	V4	PT/EN		seção H2	Origem	faixa 16:9 (meia página)	1400										
+V4-008	V4	PT/EN		seção H2	O Que Elas Querem	faixa 16:9 (meia página)	1400										
+V4-009	V4	PT/EN		seção H2	O Olhar E A Contaminação	faixa 16:9 (meia página)	1400										
+V4-010	V4	PT/EN		capítulo	CAPÍTULO 3 · COMO SE OBTÉM UM CAMINHO NÃO PADRÃO	A4 retrato (abertura)	2300										
+V4-011	V4	PT/EN		seção H2	A Dádiva	faixa 16:9 (meia página)	1400										
+V4-012	V4	PT/EN		seção H2	Vantagem: Dádiva Não Padrão (2 A 20 Pontos)	faixa 16:9 (meia página)	1400										
+V4-013	V4	PT/EN		seção H2	O Talismã Conferidor Do Continente Ocidental	faixa 16:9 (meia página)	1400										
+V4-014	V4	PT/EN		seção H2	As Características Do Cosmos	faixa 16:9 (meia página)	1400										
+V4-015	V4	PT/EN		capítulo	CAPÍTULO 4 · AS CAMADAS	A4 retrato (abertura)	2300										
+V4-016	V4	PT/EN		seção H2	Da Sequência 9 À 5	faixa 16:9 (meia página)	1400										
+V4-017	V4	PT/EN		seção H2	Semideuses: Sequências 4 E 3	faixa 16:9 (meia página)	1400										
+V4-018	V4	PT/EN		seção H2	Anjos: Sequências 2 E 1	faixa 16:9 (meia página)	1400										
+V4-019	V4	PT/EN		seção H2	Sequência 0	faixa 16:9 (meia página)	1400										
+V4-020	V4	PT/EN		seção H2	Acima Da Sequência	faixa 16:9 (meia página)	1400										
+V4-021	V4	PT/EN		seção H2	Os Três Perfis Deste Volume	faixa 16:9 (meia página)	1400										
+V4-022	V4	PT/EN		seção H2	A Forma De Criatura Mítica Nos Caminhos Não Padrão	faixa 16:9 (meia página)	1400										
+V4-023	V4	PT/EN		seção H2	Duas Ou Mais Formas: A Quimera	faixa 16:9 (meia página)	1400										
+V4-024	V4	PT/EN		Parte	PARTE II · OS DEZ CAMINHOS	A4 retrato	2300										
+V4-025	V4	PT/EN		Caminho não padrão	CAPÍTULO 5 · CAMINHO DO ÉON ETERNO	carta de tarô 5:8 (página inteira)	2300										
+V4-026	V4	PT/EN		Caminho não padrão	CAPÍTULO 6 · CAMINHO DO PRIMOGÊNITO DO CAOS	carta de tarô 5:8 (página inteira)	2300										
+V4-027	V4	PT/EN		Caminho não padrão	CAPÍTULO 7 · CAMINHO DO PATRIARCA	carta de tarô 5:8 (página inteira)	2300										
+V4-028	V4	PT/EN		Caminho não padrão	CAPÍTULO 8 · CAMINHO DA NÉVOA DO CAOS	carta de tarô 5:8 (página inteira)	2300										
+V4-029	V4	PT/EN		Caminho não padrão	CAPÍTULO 9 · CAMINHO DO DEVORADOR DA CAUDA	carta de tarô 5:8 (página inteira)	2300										
+V4-030	V4	PT/EN		Caminho não padrão	CAPÍTULO 10 · CAMINHO DO CONDENSADOR	carta de tarô 5:8 (página inteira)	2300										
+V4-031	V4	PT/EN		Caminho não padrão	CAPÍTULO 11 · CAMINHO DO SEMPITERNO	carta de tarô 5:8 (página inteira)	2300										
+V4-032	V4	PT/EN		Caminho não padrão	CAPÍTULO 12 · CAMINHO DA SEGUNDA LEI	carta de tarô 5:8 (página inteira)	2300										
+V4-033	V4	PT/EN		Caminho não padrão	CAPÍTULO 13 · CAMINHO DO OLHO SUBLUNAR	carta de tarô 5:8 (página inteira)	2300										
+V4-034	V4	PT/EN		Caminho não padrão	CAPÍTULO 14 · CAMINHO DO ÉDITO ETERNO	carta de tarô 5:8 (página inteira)	2300										
+V4-035	V4	PT/EN		Parte	PARTE III · NA MESA	A4 retrato	2300										
+V4-036	V4	PT/EN		capítulo	CAPÍTULO 15 · CONVIVÊNCIA COM OS CAMINHOS PADRÃO	A4 retrato (abertura)	2300										
+V4-037	V4	PT/EN		seção H2	Dádiva Sobre Característica	faixa 16:9 (meia página)	1400										
+V4-038	V4	PT/EN		seção H2	Dádivas Temporárias	faixa 16:9 (meia página)	1400										
+V4-039	V4	PT/EN		seção H2	Pontes E Vizinhos	faixa 16:9 (meia página)	1400										
+V4-040	V4	PT/EN		seção H2	Poderes Que Se Encontram	faixa 16:9 (meia página)	1400										
+V4-041	V4	PT/EN		seção H2	O Que Muda Na Ficha	faixa 16:9 (meia página)	1400										
+V4-042	V4	PT/EN		capítulo	CAPÍTULO 16 · ORGANIZAÇÕES E CULTOS	A4 retrato (abertura)	2300										
+V4-043	V4	PT/EN		seção H2	A Escola Da Verdade	faixa 16:9 (meia página)	1400										
+V4-044	V4	PT/EN		seção H2	A Escola Das Delícias	faixa 16:9 (meia página)	1400										
+V4-045	V4	PT/EN		seção H2	Os Cultos Do Destino	faixa 16:9 (meia página)	1400										
+V4-046	V4	PT/EN		capítulo	CAPÍTULO 17 · AMEAÇAS	A4 retrato (abertura)	2300										
+V4-047	V4	PT/EN		seção H2	Fichas Prontas	faixa 16:9 (meia página)	1400										
+V4-048	V4	PT/EN		capítulo	CAPÍTULO 18 · GUIA DO NARRADOR	A4 retrato (abertura)	2300										
+V4-049	V4	PT/EN		seção H2	Como Introduzir	faixa 16:9 (meia página)	1400										
+V4-050	V4	PT/EN		seção H2	Ritmo	faixa 16:9 (meia página)	1400										
+V4-051	V4	PT/EN		seção H2	Horror Cósmico Sem Quebrar A Mesa	faixa 16:9 (meia página)	1400										
+V4-052	V4	PT/EN		seção H2	Linhas E Véus	faixa 16:9 (meia página)	1400										
+V4-053	V4	PT/EN		seção H2	Ganchos De Campanha	faixa 16:9 (meia página)	1400										
+V4-054	V4	PT/EN		capítulo	APÊNDICE · GLOSSÁRIO, LACUNAS E FONTES	A4 retrato (abertura)	2300										
+V4-055	V4	PT/EN		seção H2	Glossário Pt · En	faixa 16:9 (meia página)	1400										
+V4-056	V4	PT/EN		seção H2	Lacunas Canônicas	faixa 16:9 (meia página)	1400										
+V4-057	V4	PT/EN		seção H2	Fontes	faixa 16:9 (meia página)	1400										
+EC-001	EC	PT/EN		capa	Edição Completa	A4 retrato	2300										
+EC-002	EC	PT/EN		separador	separador: Livro de Regras	A4 retrato	2300										
+EC-003	EC	PT/EN		separador	separador: Volume I	A4 retrato	2300										
+EC-004	EC	PT/EN		separador	separador: Volume II	A4 retrato	2300										
+EC-005	EC	PT/EN		separador	separador: Volume III	A4 retrato	2300										
+EC-006	EC	PT/EN		separador	separador: Volume IV	A4 retrato	2300										

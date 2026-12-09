@@ -1,0 +1,4 @@
+último id concluído: EC-006
+lugares preenchidos: 98/98
+conferência final (09/12/2026): 0 linhas sem escolhida; 0 escolhidas repetidas no mesmo livro (nem entre RB, V1, V2 e EC); 0 URLs de lomworld/Pinterest; URL e px das 98 escolhidas conferidos contra a API da LotM Wiki (0 divergências).
+índice da wiki usado na pesquisa: /tmp/claude-0/-home-claude/9f5c37ca-7efc-5956-9cff-968465eeb0a2/scratchpad/wiki/ (db.json, plano.py, build.py)

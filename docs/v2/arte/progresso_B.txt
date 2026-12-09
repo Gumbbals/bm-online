@@ -1,0 +1,29 @@
+inicio: nenhum id concluido ainda
+09/12 - fase de indexacao da wiki (API via firecrawl). Notas em scratchpad notas.md.
+fase: indexacao concluida; montando plano (plan.py)
+09/12 10:11 - gravado até V3-010 (10 lugares)
+09/12 10:11 - gravado até V3-020 (20 lugares)
+09/12 10:11 - gravado até V3-030 (30 lugares)
+09/12 10:11 - gravado até V3-040 (40 lugares)
+09/12 10:11 - gravado até V4-003 (50 lugares)
+09/12 10:11 - gravado até V4-013 (60 lugares)
+09/12 10:11 - gravado até V4-023 (70 lugares)
+09/12 10:11 - gravado até V4-033 (80 lugares)
+09/12 10:11 - gravado até V4-043 (90 lugares)
+09/12 10:11 - gravado até V4-053 (100 lugares)
+09/12 10:11 - gravado até V4-057 (104 lugares)
+09/12 10:12 - gravado até V3-010 (10 lugares)
+09/12 10:12 - gravado até V3-020 (20 lugares)
+09/12 10:12 - gravado até V3-030 (30 lugares)
+09/12 10:12 - gravado até V3-040 (40 lugares)
+09/12 10:12 - gravado até V4-003 (50 lugares)
+09/12 10:12 - gravado até V4-013 (60 lugares)
+09/12 10:12 - gravado até V4-023 (70 lugares)
+09/12 10:12 - gravado até V4-033 (80 lugares)
+09/12 10:12 - gravado até V4-043 (90 lugares)
+09/12 10:12 - gravado até V4-053 (100 lugares)
+09/12 10:12 - gravado até V4-057 (104 lugares)
+CONCLUÍDO: 104/104 lugares (último id: V4-057). Conferência: nenhuma linha sem escolhida, nenhuma escolhida repetida no mesmo livro, nenhuma URL do lomworld ou do Pinterest.
+Método: API da LotM Wiki (api.php via Firecrawl): dimensões e URL do original lidas em imageinfo; origem lida no texto da página File:.
+Excluídos de propósito: os símbolos 'Symbol2' dos Caminhos não padrão (a página File: diz que vêm do lomworld.com).
+Pendente para a etapa de download: conferir visualmente cada escolhida (o conteúdo foi julgado pelo título, pela descrição e pelas categorias da wiki) e baixar os originais.
