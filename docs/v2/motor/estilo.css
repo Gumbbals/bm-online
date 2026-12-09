@@ -68,6 +68,10 @@ h4{font:700 10pt/12pt "Cinzel",serif;color:var(--indigo);margin:0;break-after:av
 .lede{font:italic 400 12pt/15.5pt "EB Garamond",serif;color:var(--indigo);text-align:justify;hyphens:manual;margin-bottom:3mm}
 .lede.cap::first-letter{float:left;font:700 37pt/30pt "Cinzel Decorative",serif;color:var(--indigo);margin:2.4pt 2.2mm 0 0;font-style:normal}
 .abertura .lede.cap::first-letter{color:var(--ouro-claro)}
+.capitular-svg{float:left;display:block;margin:4.2pt 2.4mm 0 0}
+.capitular-svg svg{display:block}
+.cap-oculta{display:inline-block;width:0;overflow:visible;color:transparent;white-space:nowrap}
+.abertura .capitular-svg path{fill:var(--ouro-claro)}
 .lede .capitular{float:left;font:700 37pt/30pt "Cinzel Decorative",serif;color:var(--indigo);
   margin:2.4pt 2.2mm 0 0;font-style:normal}
 

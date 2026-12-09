@@ -177,13 +177,22 @@ def sigilo(cor, px):
     return s.replace('<svg ', f'<svg style="width:{px}mm;height:{px}mm" ', 1)
 
 # ------------------------------------------------------------------ imagens
-def prep(src, nome, crop=None, alvo_px=None, sat=.92, contraste=1.04, vinheta=0.0):
-    """Recorte, cor e nitidez clássicos (GUIA 7.4). crop em frações (l,t,r,b)."""
-    im = Image.open(src).convert('RGB')
+def prep(src, nome, crop=None, alvo_px=None, sat=.92, contraste=1.04, vinheta=0.0, fundo=None):
+    """Recorte, cor e nitidez clássicos (GUIA 7.4). crop em frações (l,t,r,b) ou em pixels (inteiros).
+    fundo: cor sobre a qual se assenta uma arte recortada (PNG com transparência), como numa página."""
+    im = Image.open(src)
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        base = Image.new('RGBA', im.size, fundo or (10, 9, 15))
+        im = Image.alpha_composite(base, im)
+    im = im.convert('RGB')
     W, H = im.size
     if crop:
         l, t, r, b = crop
-        im = im.crop((round(l * W), round(t * H), round(r * W), round(b * H)))
+        if all(isinstance(v, int) for v in crop):
+            im = im.crop((l, t, r, b))
+        else:
+            im = im.crop((round(l * W), round(t * H), round(r * W), round(b * H)))
     if alvo_px and max(im.size) > alvo_px:
         k = alvo_px / max(im.size)
         im = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS)
@@ -209,13 +218,16 @@ def artes():
     A = DL + '/B&M Artes - para enviar/'
     # Clube de Adivinhação (arte promocional oficial segundo os créditos da 1.2; assinatura OSOT fica fora do recorte de capa)
     ARTES['capa'] = prep(A + 'LotM - Locais/Divination Club.jpg', 'capa.jpg', crop=(2500/7496, 0, (2500 + 3043)/7496, 1), alvo_px=3600)
-    ARTES['mausoleu'] = prep(A + 'LotM - Locais/Inverted Mausoleum.jpg', 'mausoleu.jpg', crop=(0.0, 0.0, 0.86, 0.80))
-    ARTES['espiritual'] = prep(A + 'LotM - Locais/Spirit World.jpg', 'espiritual.jpg', crop=(0, 0, 1, 1))
-    # recorte 172:76 encostado no pé, para manter o monograma do artista (canto inferior direito)
-    ARTES['cartomante'] = prep(A + 'LotM - Cenas/Cap 0005 - Cartomante e as cartas.jpg', 'cartomante.jpg',
-                               crop=(0, 1 - (3840 * 76 / 172) / 2160, 1, 1), alvo_px=3000)
-    # Klein no trono (pasta do projeto, Cap. 1388, 4096×2321): recorte retrato que mantém a assinatura do artista
-    ARTES['tolo'] = prep(os.path.join(BASE, 'imagens/orig/cap1388_klein_tolo.jpg'), 'tolo.jpg', crop=(520/4096, 0, 1952/4096, 1), sat=.95)
+    L = DL + '/LOM/'   # acervo local espelhado da LotM Wiki (mesmos nomes de arquivo da wiki)
+    # Mausoléu: arte oficial de local da Yuewen (wiki, 1777×1080); o recorte deixa de fora a faixa preta, o letreiro e o logotipo
+    ARTES['mausoleu'] = prep(L + 'Official/Inverted_Mausoleum_Official.jpg', 'mausoleu.jpg', crop=(0, 0, 1528, 804))
+    # Abertura do Cap. 5 (plano RB-026): capa da edição taiwanesa, vol. 8 do Arco 2; recorte da frente sem título nem número
+    ARTES['lanevus'] = prep(L + 'Light Novel/Taiwan_Light_Novel_LOTM_Arc_2_Faceless_-_Volume_8_Twight_Hermit_Order_-_Klein_hunting_down_Lanevus_Cover_Art.jpg',
+                            'lanevus.jpg', crop=(0, 0, 2800, 1707))
+    # Criando Efeitos: key visual oficial do ep. 3 do donghua; faixa das mãos e dos fios, sem logotipos
+    ARTES['fios'] = prep(L + 'Uncategorized/Donghua_Key_Visual_Episode_3.jpg', 'fios.jpg', crop=(0, 250, 3000, 1404), sat=1.0)
+    # O Tolo no trono (plano V1-002): arte oficial de personagem, recorte publicado na wiki, assentado sobre o fundo da carta
+    ARTES['tolo'] = prep(L + 'Cropped/The_Fool_Official_Crop.png', 'tolo.jpg', crop=(1080, 300, 3600, 4384), fundo=(18, 15, 30), sat=.95, vinheta=.5)
     # Pena de Alzuhod sem moldura (arte oficial OC08, já usada no Volume III 1.2, 1294×2000)
     ARTES['pena'] = prep(os.path.join(BASE, 'imagens/orig/v3_pena_alzuhod_1-2.jpg'), 'pena.jpg', sat=.95, vinheta=.45)
 
@@ -298,13 +310,14 @@ def p_contracapa():
 
 def p_capa():
     c = f'<img src="{src("capa")}" style="position:absolute;inset:0;width:210mm;height:297mm;object-fit:cover">'
+    # a assinatura OSOT na borda da toalha fica a ~219 mm do topo e 46–57 mm da esquerda: o degradê só escurece abaixo dela
     c += ('<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,15,.80) 0,rgba(10,9,15,.12) 28%,rgba(10,9,15,0) 46%,'
-          'rgba(10,9,15,.62) 66%,rgba(10,9,15,.95) 84%)"></div>')
+          'rgba(10,9,15,.18) 68%,rgba(10,9,15,.28) 75%,rgba(10,9,15,.86) 84%,rgba(10,9,15,.96) 92%)"></div>')
     c += f'<div style="position:absolute;left:0;top:0;height:60mm;width:210mm">{nevoa_svg(210, 60, 11, cor="#DAD7E6", opac=.26, n=8)}</div>'
-    c += f'<div style="position:absolute;left:52mm;top:181mm;width:106mm;height:106mm;opacity:.14">{mostrador("#D9BC7C", ponteiros=False, fino=.7)}</div>'
+    c += f'<div style="position:absolute;left:60mm;top:202mm;width:90mm;height:90mm;opacity:.14">{mostrador("#D9BC7C", ponteiros=False, fino=.7)}</div>'
     c += ('<div style="position:absolute;left:0;right:0;top:22mm;text-align:center">'
           '<div style="font:400 10pt/1 \'IM Fell SC\';color:#D9BC7C;letter-spacing:.06em">um RPG de mesa no mundo de Lord of the Mysteries</div></div>')
-    c += ('<div style="position:absolute;left:0;right:0;top:206mm;text-align:center">'
+    c += ('<div style="position:absolute;left:0;right:0;top:229mm;text-align:center">'
           '<div style="font:700 33pt/36pt \'Cinzel Decorative\';color:#F4F2FA;letter-spacing:.01em">Beyonders <span style="color:#D9BC7C">&amp;</span> Mysteries</div>'
           f'<div style="margin:3mm auto 2.6mm;width:96mm">{filete("#D9BC7C", 96)}</div>'
           '<div style="font:600 15pt/1 Cinzel;color:#ECEAF4;letter-spacing:.08em">Livro de Regras</div>'
@@ -326,13 +339,13 @@ def p_fecho_cap4():
              + UL(itens) + box('erro', erro))
     arte = (f'<figure style="position:absolute;left:0;bottom:0;width:172mm">'
             f'<div class="moldura"><img src="{src("mausoleu")}" style="height:92mm;object-fit:cover"></div>'
-            '<figcaption>O Mausoléu do Deus da Morte, arte conceitual oficial. Há lugares que nenhuma escala de alcance cobre.</figcaption></figure>')
+            '<figcaption>O Mausoléu do Deus da Morte, arte oficial de local. Há lugares que nenhuma escala de alcance cobre.</figcaption></figure>')
     m = f'<div class="mancha"><div class="cols equilibrar">{corpo}</div>{arte}</div>'
     return pagina('par', m, 86, ('Livro de Regras · Cap. 4', 'Escalas de Alcance'))
 
 def p_abertura_cap5():
     c = ceu(210, 297, 300, 21, livre=[(18, 150, 176, 112)])
-    c += f'<img src="{src("espiritual")}" style="position:absolute;left:0;top:0;width:210mm;height:128mm;object-fit:cover">'
+    c += f'<img src="{src("lanevus")}" style="position:absolute;left:0;top:0;width:210mm;height:128mm;object-fit:cover">'
     c += '<div style="position:absolute;left:0;top:60mm;width:210mm;height:70mm;background:linear-gradient(180deg,rgba(10,9,15,0),#0A090F)"></div>'
     c += '<div style="position:absolute;left:0;top:0;width:210mm;height:26mm;background:linear-gradient(180deg,rgba(10,9,15,.55),rgba(10,9,15,0))"></div>'
     c += f'<div style="position:absolute;left:0;top:104mm;height:40mm;width:210mm">{nevoa_svg(210, 40, 5, opac=.30, n=8)}</div>'
@@ -348,6 +361,27 @@ def p_abertura_cap5():
              + '</div><div class="neste"><div class="rotulo">Neste capítulo</div><ul>'
              '<li>Criando Efeitos</li><li>Tabelas de Efeitos</li><li>Forma de Criatura Mítica e Autoridades</li></ul></div></div>')
     return f'<div class="page impar escura abertura">{c}{texto}</div>'
+
+
+# capitular desenhada como contorno (sem texto) + a letra real, invisível e sem largura, no fluxo:
+# a extração do PDF lê "Efeito Beyonder", não "E" e "feito" separados (auditoria r2)
+from fontTools.ttLib import TTFont as _TTFont
+from fontTools.pens.svgPathPen import SVGPathPen as _SVGPen
+_CAPFONT = None
+def capitular_svg(letra, cor_var='var(--indigo)', pt=37):
+    global _CAPFONT
+    if _CAPFONT is None:
+        _CAPFONT = _TTFont(os.path.join(MOTOR, 'fonts', 'CinzelDecorative-Bold.ttf'))
+    gs = _CAPFONT.getGlyphSet(); nome = _CAPFONT.getBestCmap()[ord(letra)]
+    pen = _SVGPen(gs); gs[nome].draw(pen)
+    upm = _CAPFONT['head'].unitsPerEm
+    from fontTools.pens.boundsPen import BoundsPen
+    bp = BoundsPen(gs); gs[nome].draw(bp); x0, y0, x1, y1 = bp.bounds
+    w, h = (x1 - x0) / upm * pt, (y1 - y0) / upm * pt
+    return (f'<span class="capitular-svg" aria-hidden="true" style="width:{w:.2f}pt;height:{h:.2f}pt">'
+            f'<svg viewBox="{x0} {-y1} {x1 - x0} {y1 - y0}" width="{w:.2f}pt" height="{h:.2f}pt">'
+            f'<path transform="scale(1,-1)" fill="{cor_var}" d="{pen.getCommands()}"/></svg></span>'
+            f'<span class="cap-oculta">{letra}</span>')
 
 FONTES = []          # fluxos montados pelo paginador (motor/paginador.js)
 def fluxo(nome, html_):
@@ -407,21 +441,21 @@ def p_criando():
                 'Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.',
                 'Efeito de domínio emprestado usa a assinatura do Caminho de origem, se o personagem a tiver.'])
           + P('A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.')
-          + box('na-mesa', mesa, 'o Vidente na feira')
           + H3('Focos e modificadores')
           + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Dentro desse teto:') + focos
           + P('E o que soma:', 'sem-recuo')
           + UL(['**efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);',
-                '**ritual interrompido:** +1 por rolagem perdida no ritual de efeito (Ritual de efeito).']))
+                '**ritual interrompido:** +1 por rolagem perdida no ritual de efeito (Ritual de efeito).'])
+          + box('na-mesa', mesa, 'o Vidente na feira'))
     escada = tabela('5.2', 'Escada de Verbos', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
         ['Baixa (Seq. 9 e 8)', '**Perceber · Fortalecer**', 'Sentir e saber; reforçar o próprio corpo, os sentidos e os instrumentos; efeitos ao toque.'],
         ['Média (Seq. 7 a 5)', '**Manipular · Projetar**', 'Mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
         ['Semideus (Seq. 4 e 3)', '**Transformar · Criar**', 'Mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
         ['Anjo (Seq. 2 e 1)', '**Anular · Conceituar**', 'Negar o domínio em outro; agir sobre o conceito; Autoridade plena pelo procedimento próprio.'],
         ['Deus (Seq. 0)', '**Decretar**', 'Autoridade absoluta.']], larguras=['20%', '22%', '58%'])
-    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("cartomante")}" style="width:172mm;height:72mm;object-fit:cover"></figure>'
+    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("fios")}" style="width:172mm;height:66mm;object-fit:cover"></figure>'
             '<h2>Criando Efeitos</h2>' + filete())
-    e = f'<div class="mancha">{topo}{conteiner("efeitos", 1, 151)}</div>'
+    e = f'<div class="mancha">{topo}{conteiner("efeitos", 1, 157)}</div>'
     d = f'<div class="mancha">{escada}{conteiner("efeitos", 2, 186)}</div>'
     return (pagina('par', e, 88, ('Livro de Regras · Cap. 5', 'Criando Efeitos')),
             pagina('impar', d, 89, ('Livro de Regras · Cap. 5', 'Criando Efeitos')))
@@ -456,14 +490,17 @@ def p_vantagens():
         ['**7**', '1', '+1 no Nível de Convergência, contenção obrigatória, e o Narrador nomeia quem a quer de volta na primeira sessão']],
         larguras=['22%', '18%', '60%'], centro=(0, 1))
     fluxo('vantagens', H3('Vantagens mentais') + ''.join(cartao(*v) for v in mentais)
-          + H3('Vantagens sobrenaturais') + ''.join(cartao(*v) for v in sob))
-    pe = ('<div class="pe-secoes" style="display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin-top:3mm">'
-          '<div>' + H3('Favor') + P('Favor é uma vantagem de uso único: alguém lhe deve, e você escolhe quando cobrar. O que a dívida compra depende do investimento.') + favor + '</div>'
-          '<div>' + H3('Característica Herdada')
+          + H3('Vantagens sobrenaturais') + ''.join(cartao(*v) for v in sob)
+          + H3('Favor') + P('Favor é uma vantagem de uso único: alguém lhe deve, e você escolhe quando cobrar. O que a dívida compra depende do investimento.') + favor
+          + H3('Característica Herdada')
           + P('Você começa a campanha com uma característica Beyonder solta no bolso. Ela não é sua por direito, e a Lei da Conservação garante que alguém sabe disso. O custo paga a Sequência dela.') + herd
-          + P('O uso mecânico da característica está em Leis do Divino (Cap. 6), e a irradiação está em Características Beyonder e Singularidades (Cap. 6). Esta vantagem só concede o objeto.') + '</div></div>')
+          + P('O uso mecânico da característica está em Leis do Divino (Cap. 6), e a irradiação está em Características Beyonder e Singularidades (Cap. 6). Esta vantagem só concede o objeto.'))
+    # fecho da seção (GUIA 9.3.7): citação tirada do próprio texto da Característica Herdada, no pé da página
+    pe = ('<div style="flex:1 1 0;min-height:34mm;display:flex;flex-direction:column;justify-content:center;padding:5mm 0 2mm">'
+          f'<div style="width:9mm;height:9mm;margin:0 auto 2.5mm;opacity:.75">{mostrador("#B08C4A", ponteiros=False, fino=.8)}</div>'
+          '<div class="citacao" style="margin:0 20mm">“Ela não é sua por direito, e a Lei da Conservação garante que alguém sabe disso.”</div></div>')
     e = f'<div class="mancha">{conteiner("vantagens", 1, 251)}</div>'
-    d = f'<div class="mancha" style="display:flex;flex-direction:column">{conteiner("vantagens", 2, None, fim="equilibrar")}{pe}</div>'
+    d = f'<div class="mancha" style="display:flex;flex-direction:column">{conteiner("vantagens", 2, None, extra="flex:1000 1 0;", fim="equilibrar")}{pe}</div>'
     return (pagina('par', e, 46, ('Livro de Regras · Cap. 3', 'Vantagens')),
             pagina('impar', d, 47, ('Livro de Regras · Cap. 3', 'Vantagens')))
 
@@ -617,9 +654,13 @@ def p_artefato():
              + defeito + H3('Protocolo de Selagem') + P(campo('Protocolo de Selagem'))
              + H3('Regras de uso') + UL(regras) + H3('Ganchos de aventura') + UL(ganchos)
              + H3('Notas') + P(notas)
-             + '<div class="citacao">“Quando você a conhece, ela conhece você.”</div>'
-             + f'<p style="font:400 8.4pt/11pt \'IM Fell SC\';color:var(--cinza);text-indent:0;margin-top:2.5mm;letter-spacing:.02em">Fonte · {fmt(fontes_, False)}</p>')
-    m = f'<div class="mancha"><div class="cols equilibrar">{corpo}</div></div>'
+             )
+    # fecho da ficha (GUIA 9.3.7): selo, citação e fonte no pé, centrados no espaço que sobra abaixo das colunas
+    fecho = ('<div style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6mm 0 0">'
+             f'<div style="width:14mm;height:14mm;margin-bottom:3mm;opacity:.8">{mostrador("#B08C4A", ponteiros=False, fino=.8)}</div>'
+             '<div class="citacao" style="width:110mm">“Quando você a conhece, ela conhece você.”</div>'
+             f'<p style="font:400 8.4pt/11pt \'IM Fell SC\';color:var(--cinza);text-indent:0;margin-top:3mm;letter-spacing:.02em;text-align:center;width:150mm">Fonte · {fmt(fontes_, False)}</p></div>')
+    m = f'<div class="mancha" style="display:flex;flex-direction:column"><div class="cols equilibrar" style="flex:none">{corpo}</div>{fecho}</div>'
     pd = pagina('impar', m, 55, ('Volume III · Catálogo: Grau 0', '0-08 · Pena de Alzuhod'))
     return pe, pd
 
@@ -642,25 +683,26 @@ def p_creditos():
                   '<p style="text-indent:0;font-size:9.4pt;line-height:13pt">Discord do projeto: <a class="url" href="https://discord.gg/bjMBe835Mh" style="color:inherit">discord.gg/bjMBe835Mh</a><br>'
                   'Pasta pública do projeto no Google Drive: <a class="url" href="https://drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ" style="color:inherit">abrir a pasta</a></p></div></div>')
     pe = pagina('par', esquerda, 2, ('Livro de Regras', 'Créditos'))
-    artes = [('Capa', 'O Clube de Adivinhação', 'Arte promocional oficial de Lord of the Mysteries, segundo os créditos da 1.2 (cenários oficiais), com a assinatura OSOT; já usada no Livro de Regras 1.2, Cap. 6. © Yuewen / Cuttlefish That Loves Diving', '', 'oficial'),
-             ('p. 86', 'O Mausoléu do Deus da Morte', 'Arte conceitual oficial de Lord of the Mysteries (Yuewen Group e Shanghai Xuanting Entertainment, 2018), da pasta do projeto, já usada no Livro de Regras 1.2, Cap. 4. © Yuewen / Cuttlefish That Loves Diving', '', 'oficial'),
-             ('p. 87', 'O Mundo Espiritual', 'Arte promocional oficial de Lord of the Mysteries, segundo os créditos da 1.2 (cenários oficiais); já usada no Livro de Regras 1.2, Cap. 5. © Yuewen / Cuttlefish That Loves Diving', '', 'oficial · fonte original a localizar'),
-             ('p. 88', 'A cartomante e as cartas', 'Ilustração de fã da pasta do projeto, já usada na 1.2 (“Cap. 0005”), com o monograma do artista no canto. Crédito pela lista “Volume 1 da obra” do doc “LotM – Créditos das artes”', '', 'crédito por volume · pendente'),
-             ('V. I, p. 8', 'Klein no trono, sob a névoa', 'Ilustração de fã da pasta do projeto (“Cap. 1388”), com a assinatura do artista na obra. Crédito pela lista “Volume 8 da obra”', '', 'crédito por volume · pendente'),
-             ('V. III, p. 54', 'A Pena de Alzuhod', 'Arte oficial, ilustração da carta colecionável OC08 (Cardiverse), arquivo sem moldura, já usada no Volume III 1.2. © Yuewen / Cuttlefish That Loves Diving', 'lordofthemysteries.fandom.com/wiki/File:Quill_of_Alzuhod.png', 'oficial'),
+    W_ = 'lordofthemysteries.fandom.com/wiki/File:'
+    artes = [('Capa', 'O Clube de Adivinhação', 'Ilustração de fã de OSOT, artista conhecido da comunidade da obra, com a assinatura dele na borda da toalha; já usada no Livro de Regras 1.2. A pintura é de OSOT; o mundo e os personagens, da obra.', 'weibo.com/u/6451743068 (@Osot no Weibo)', 'artista reconhecido'),
+             ('p. 86', 'O Mausoléu do Deus da Morte', 'Arte oficial de local da Yuewen Group (© 2018 Shanghai Xuanting Entertainment). O recorte deixa de fora a faixa, o letreiro e o logotipo do original.', W_ + 'Inverted_Mausoleum_Official.jpg', 'oficial'),
+             ('p. 87', 'Klein caça Lanevus', 'Arte oficial: capa do vol. 8 do Arco 2 (“Faceless”) da edição taiwanesa licenciada do romance. Recorte da frente, sem título nem número.', W_ + 'Taiwan_Light_Novel_LOTM_Arc_2_Faceless_-_Volume_8_Twight_Hermit_Order_-_Klein_hunting_down_Lanevus_Cover_Art.jpg', 'oficial'),
+             ('p. 88', 'Os fios do Marionetista', 'Arte oficial: key visual do episódio 3 do donghua (Tencent Video e B.CMAY Pictures). Faixa das mãos e dos fios, sem logotipos.', W_ + 'Donghua_Key_Visual_Episode_3.jpg', 'oficial'),
+             ('V. I, p. 8', 'O Tolo no trono, sob a névoa', 'Arte oficial de personagem, no recorte sem fundo publicado pela LotM Wiki, assentado sobre o fundo da carta.', W_ + 'The_Fool_Official_Crop.png', 'oficial'),
+             ('V. III, p. 54', 'A Pena de Alzuhod', 'Arte oficial, ilustração da carta colecionável OC08 (Cardiverse), arquivo sem moldura, já usada no Volume III 1.2.', W_ + 'Quill_of_Alzuhod.png', 'oficial'),
              ('Todo o livro', 'Sigilos dos 22 Caminhos, mostradores, molduras e céus', 'Desenhados em código e em vetor pelo Projeto B&M para esta edição', '', 'projeto')]
-    lin = ''.join(f'<div style="display:grid;grid-template-columns:24mm 1fr;gap:3mm;padding:2.4mm 0;border-bottom:.4pt solid var(--nevoa-2);break-inside:avoid">'
+    lin = ''.join(f'<div style="display:grid;grid-template-columns:24mm 1fr;gap:3mm;padding:2mm 0;border-bottom:.4pt solid var(--nevoa-2);break-inside:avoid">'
                   f'<span style="font:600 8.6pt/12pt Cinzel;color:var(--ouro)">{esc(p)}</span>'
                   f'<span><span style="display:block;font:600 10.2pt/13pt \'EB Garamond\';color:var(--indigo)">{esc(t)}</span>'
                   f'<span style="display:block;font-size:9.2pt;line-height:12pt">{fmt(d)}</span>'
-                  + (f'<span class="url" style="display:block;font-size:8.6pt;line-height:11pt;color:var(--cinza)">{esc(u)}</span>' if u else '') +
+                  + (f'<a class="url" href="https://{esc(u)}" style="display:block;font-size:8.4pt;line-height:10.6pt;color:var(--cinza);text-decoration:none">{esc(u.replace(W_, "LotM Wiki · File:"))}</a>' if u else '') +
                   f'<span style="display:inline-block;margin-top:1mm;font:400 7.4pt/1 \'IM Fell SC\';letter-spacing:.04em;color:{"#A2122A" if "pendente" in s else "#6E6982"};border:.5pt solid currentColor;border-radius:2mm;padding:.5mm 1.4mm">{esc(s)}</span></span></div>'
                   for p, t, d, u, s in artes)
     direita = ('<div class="mancha">'
                '<h2>Créditos das Artes</h2>' + filete()
-               + P('Imagem por imagem, na ordem em que aparecem. Arte oficial leva a obra e a edição; arte de fã leva nome, @ e link da publicação original. As marcadas como pendentes ainda esperam o crédito individual e saem do livro se ele não aparecer.', 'sem-recuo')
+               + P('Imagem por imagem, na ordem em que aparecem. Arte oficial leva a obra, a edição e o arquivo de origem; arte de fã leva o nome, o @ e o link do artista. Lord of the Mysteries © Yuewen Group e Cuttlefish That Loves Diving; o donghua é da Tencent Video e da B.CMAY Pictures.', 'sem-recuo')
                + f'<div style="margin-top:4mm">{lin}</div>'
-               '<div style="margin-top:9mm;text-align:center">'
+               '<div style="margin-top:6mm;text-align:center">'
                f'<div style="width:20mm;height:20mm;margin:0 auto 3mm;opacity:.6">{mostrador("#2C2A5E", fino=.9)}</div>'
                '<p style="text-align:center;text-indent:0;font:italic 400 9pt/12pt \'EB Garamond\';color:var(--cinza)">Composto em Cinzel, Cinzel Decorative, EB Garamond e IM Fell English SC.<br>Beyonders &amp; Mysteries · Versão 2.0 · dezembro de 2026</p></div></div>')
     pd = pagina('impar', direita, 257, ('Livro de Regras', 'Créditos das Artes'))

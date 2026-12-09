@@ -16,3 +16,49 @@
   - Conector do Drive baixa imagens da pasta de artes do projeto (< 10 MB): testado com "Cap 1388 - Klein como o verdadeiro Tolo.jpg" (4096×2321).
 - **Baseline dos manuscritos (09/12, 16:46 UTC):** Markdown dos 10 em `fontes/*.md`; HTML de 8 em `fontes/html/` (V1–V4, PT e EN). Livro de Regras PT e EN: o Drive recusa a exportação HTML ("File too large for export"); pegar pelo Chrome (`/export?format=html`, vem em .zip) quando o download estiver liberado.
 - **Decisões:** `decisoes_2.0.md`.
+
+
+## Pausa de 09/12/2026, 14:30 (retomada programada para 18:11, horário de Brasília)
+
+**Amostras, rodada 3 (em andamento).** A auditoria r2 deu 1 = 95, 2 = 80, 3 = 92, 4 = 90, 5 = 68, 7 = 94, 9 = 94 e 10 = 95. Os defeitos estão em `amostras/auditoria/defeitos_r2.tsv` e `rubrica_r2.md`.
+
+Já feito nesta rodada:
+- Artes trocadas por oficiais do acervo `LOM/` do computador do autor; o índice está em `arte/lom_indice.json`, e 53 das 202 escolhas do plano já estão lá.
+  - Mausoléu (Yuewen, oficial).
+  - Abertura do Cap. 5: capa do vol. 8 da edição taiwanesa (RB-026).
+  - Criando Efeitos: key visual do ep. 3.
+  - Tolo: Official Crop (V1-002).
+  - A capa continua com a pintura de OSOT, creditada a ele (Weibo @Osot, weibo.com/u/6451743068), com a assinatura visível.
+  - A cartomante e o Klein de fã saíram.
+  - Créditos reescritos, com o arquivo de origem na wiki.
+- Paginador:
+  - Corrigido o charRect, que pegava o retângulo vazio na fronteira de linha e apagava hífens usados: era a causa das linhas frouxas.
+  - Justificação por parágrafo com faixa de espaçamento.
+  - Títulos medidos pela mancha.
+  - Nome de habilidade segue nome + etiquetas + 3 linhas.
+  - Justificação vertical leve e limpeza de hífens em tudo.
+- Composição:
+  - O Na Mesa do Vidente foi para depois de Focos.
+  - Favor e Herdada entraram no fluxo, com citação de fecho na p. 47.
+  - A ficha da Pena fecha com selo, citação e fonte no pé.
+  - A capa tem o título abaixo da assinatura.
+- Medidas próprias com os scripts do auditor:
+  - 0 linhas acima de 0,65 em e 4 acima de 0,50 em; mediana 0,280.
+  - Todas as colunas com 89% ou mais de ocupação e desequilíbrio de no máximo 10 mm.
+  - Nenhum H2 ou H3 no último quarto.
+- `textos_novos_pt.md` e `visual-v2.md` §5 e §6 atualizados; o X-0018 está registrado como texto do Cap. 1 do Livro de Regras.
+
+Falta:
+1. Ligar a capitular em SVG. `capitular_svg()` já está em `motor/amostras.py` e o CSS `.capitular-svg` e `.cap-oculta` já está em `estilo.css`. Falta trocar o `::first-letter` nos dois `lede cap` e conferir que `search_for("Efeito Beyonder é")` acha.
+2. Gerar de novo, olhar os 8 spreads e mandar um auditor novo fazer a rodada 3 (as amostras atuais têm novo md5).
+3. Registrar no plano: RB-001 com a capa de OSOT, a decidir no Portão 1; RB-027 com o KV3, que conflita com RB-019. Pôr isso em `questoes-abertas.md`, "Visual e coleção".
+
+**Corretores.** Terminaram A (RB 1ª metade: 37 itens, 0 recusados), B (RB 2ª metade: 38, 0 recusados) e erratas (29). C (V1), D (V2) e E (V3, V4 e vários) ainda rodavam na pausa. Depois deles:
+- juntar `verificacao/correcoes_*.jsonl` em `livros-1000.jsonl` e `correcoes_erratas.jsonl` em `erratas.jsonl`;
+- abrir itens para "selamento" (rb_pt:3048 "Autoridade do Selamento"; v1pt:239 "Selamento Conceitual") e para "Willpower" no EN (RB-0042);
+- respeitar a ordem RB-0072 antes de RB-0126;
+- verificar de novo, numa amostra nova, até todos os critérios chegarem a 95.
+
+**efeitos-v2.md.** Os exemplos 2, 4, 6, 9, 10 e 14 e o Anexo A já estão corrigidos. Falta o EN da §3 e uma nova checagem do verificador.
+
+Depois: planilha do Portão 1 (artefato GyxJxc7Rm1YNqF62Q9LE3d) e a mensagem única do Portão 1.

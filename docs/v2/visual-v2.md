@@ -136,7 +136,23 @@ Fecho de capítulo e de Caminho: arte, quadro de marcos ou citação em destaque
 Capa · contracapa · folha de rosto · abertura de Parte · abertura de capítulo (página ímpar inteira: arte, rótulo, título, lede, "Neste capítulo") · texto em duas colunas · grade de cartões · abertura de Caminho · Sequência · ficha de artefato · referência rápida (página escura) · apêndice e índice · créditos.
 
 ## 5. Paginador
-`motor/paginador.js` distribui cada fluxo (`.fonte` → `.cols` com `data-fluxo` e `data-ordem`): tira hífens opcionais não usados (a busca no PDF funciona), limita a 2 as linhas hifenizadas seguidas, parte parágrafo e lista entre linhas com pelo menos 2 de cada lado, mantém inteiros box, tabela, figura, cartão e cabeçalho de Sequência, não deixa título nos últimos 25% da coluna e abre o bloco de habilidade só depois de nome, etiquetas e 3 linhas. `data-fim="equilibrar"` fecha a seção com colunas equilibradas.
+`motor/paginador.js` distribui cada fluxo (`.fonte` → `.cols` com `data-fluxo` e `data-ordem`). Em ordem:
+
+1. **Justificação, parágrafo a parágrafo, na largura da coluna.** Limita a 2 as linhas hifenizadas seguidas (GUIA 9.3.10). Se isso, ou a falta de hífen, deixar linha frouxa (espaço médio entre palavras acima de 0,5 em), escolhe o menor ajuste dentro da faixa de justificação: espaçamento de letras de −1,8% a +1,2% e espaço entre palavras até −0,04 em. Só em último caso aceita uma terceira linha hifenizada. Os hífens opcionais que não ficaram em fim de linha saem do texto, para a busca e a cópia funcionarem; isso vale para tudo, inclusive etiquetas, tetos e grades.
+2. **Distribuição.** Parte parágrafo e lista entre linhas, com pelo menos 2 de cada lado. Mantém inteiros box, tabela, figura, cartão e cabeçalho de Sequência.
+3. **Títulos (H2, H3, cabeçalho de Sequência).** Nenhum título com o fundo nos últimos 25% da coluna da página. A coluna se mede do topo ao pé da mancha, mesmo quando o contêiner começa mais abaixo por causa de arte ou título no alto da página, como no GUIA 14.5.
+4. **Nome de habilidade.** Segue o GUIA 9.3.5 e 11.1, não a regra dos 25%: o bloco só abre depois de nome, etiquetas e 3 linhas de efeito juntos. Decisão da rodada 3: aplicar os 25% também ao nome de habilidade abria vãos de 33 a 63 mm no pé das páginas de Sequência (auditoria r2). As páginas de Sequência da 1.2 também chegam cheias ao pé.
+5. **Justificação vertical leve.** Uma coluna pode fechar cedo porque o bloco seguinte não se parte ou porque o título seguinte foi empurrado. Nesse caso, ela ganha até 4 mm a mais entre os seus blocos, sem passar de 60% do vão, e o pé não fica com buraco. Título não ganha espaço depois de si.
+6. **Fim de seção.** `data-fim="equilibrar"` fecha a seção com as colunas equilibradas. O que sobra no pé recebe um fecho, como manda o GUIA 9.3.7: citação tirada do próprio texto, com o mostrador pequeno, ou arte. Na ficha de artefato, o fecho tem selo, citação e linha de fonte.
 
 ## 6. Amostras
-Os 8 spreads da seção 8 do GUIA ficam em `amostras/` (HTML, PDF e PNG de cada spread), gerados por `motor/amostras.py`. As artes das amostras são as disponíveis no computador do autor e na 1.2; as definitivas saem do `plano_de_arte.csv` quando o caminho de download estiver liberado. Nas amostras, "Neste capítulo" e a Escada não mostram número de página: no livro, esses números vêm da segunda passada do paginador.
+Os 8 spreads da seção 8 do GUIA ficam em `amostras/` (HTML, PDF e PNG de cada spread), gerados por `motor/amostras.py`.
+
+**Artes (rodada 3).** As artes vêm do acervo `LOM/` que está no computador do autor. Esse acervo espelha a LotM Wiki com os mesmos nomes de arquivo, e o índice está em `arte/lom_indice.json`. As 53 escolhas do `plano_de_arte.csv` que estão nesse acervo já não dependem de download. Cada arte tem a origem conferida na API da wiki (data de envio, tamanho e categoria):
+- Mausoléu: arte oficial de local da Yuewen, de 2018, enviada à wiki em 2021.
+- Abertura do Cap. 5: capa do vol. 8 da edição taiwanesa (plano RB-026).
+- Criando Efeitos: key visual do episódio 3 do donghua.
+- Tolo: Official Character Images (plano V1-002), assentado sobre o fundo da carta.
+- Capa: continua a pintura do Clube de Adivinhação. Ela não é a imagem oficial de mesmo nome da wiki: é de OSOT (Weibo @Osot, weibo.com/u/6451743068), artista com 83 mil seguidores, e vem com o crédito dele. A assinatura na toalha fica fora do degradê e do título.
+
+A cartomante e o Klein de fã sem autoria identificada saíram. Nas amostras, "Neste capítulo" e a Escada não mostram número de página: no livro, esses números vêm da segunda passada do paginador.
