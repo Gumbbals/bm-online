@@ -1,0 +1,47 @@
+{
+ "etapa": 2,
+ "atualizado": "2026-12-09T04:30-03:00",
+ "versao_estudo": "1.2 (pasta 1N_Ku8JNEmvkTdxTWNdRS-kx5ckNSOQg3); texto atual dos Docs exportado em docs/v2/fontes (RB, V3, V4 em 06/dez; V1, V2 em 09/dez). Docs sem edição desde 22/nov.",
+ "docs": {
+  "RB": {
+   "pt": "1st_zvTM2zIeOqoP9X3u5smEl1y6Ca7G8qBgshA5jVfA",
+   "en": "1pTejc57nMnV4biq7Ur8mnlvNWTiTPrDAn8g9A8tmt3M"
+  },
+  "V1": {
+   "pt": "1jlsrQb1aNPSaQpWKZelo_0zeLL7sB6PlzfhAO04najw",
+   "en": "1evZK_mNE8o1d2LA_dMR8Hg61_aZvE7ZHTUPebw8zuYA"
+  },
+  "V2": {
+   "pt": "1TQhzCpC1OQer2hQ9NTWGFRF5U50ik-qoy4kwxxRrRk8",
+   "en": "1oHmUucmemIk46ENvSE6WD-5DdkYpYs-AO23gPJFqagk"
+  },
+  "V3": {
+   "pt": "11xNNshIkA4tSwwjSwdVbXDGK61iWAsqLZPDF4-L1am4",
+   "en": "1vqGnaEATSQWO87CbbDbVJqR6RaEl6PMUvlmvkUeB8Zk"
+  },
+  "V4": {
+   "pt": "1X2lgHfWN-oWZf7pWPuJVfIO4kbPJp8AI8Dm4ND6Us0U",
+   "en": "1BjN87ilQSf4Up3DtP9PHSrOGijWWSGhR13Ejhj8lUm0"
+  }
+ },
+ "pdf_1_2": {
+  "pasta_pt": "14tvmvbdsSpePdxOSkJDu_wP4640NIhvR",
+  "pasta_en": "12HALw0CubtImksXOBylmzyX4vfVkLT8Q"
+ },
+ "obs": [
+  "Conector do Drive marca o Livro de Regras PT com canEdit=false: editar pelo conector do Google Docs na Etapa 7."
+ ],
+ "contagem": {
+  "RB": 0,
+  "V1": 0,
+  "V2": 0,
+  "V3": 0,
+  "V4": 0,
+  "X": 0
+ },
+ "proximo": "Etapa 2: erratas no Discord (navegador)",
+ "estudo": {
+  "doc": "https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn",
+  "arquivo": "docs/v2/estudo-adaptacao.md"
+ }
+}

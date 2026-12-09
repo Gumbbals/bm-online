@@ -15,3 +15,9 @@ build/audit/dash/
 build/rules_test/node_modules/
 build/audit/shots/
 build/audit/perf-ficha.json
+
+# 2.0: imagens de terceiros não vão para o repositório público
+docs/v2/imagens/
+docs/v2/pdf/
+docs/v2/fontes/
+docs/v2/wiki/
