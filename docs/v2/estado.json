@@ -1,6 +1,6 @@
 {
- "etapa": 2,
- "atualizado": "2026-12-09T04:30-03:00",
+ "etapa": 3,
+ "atualizado": "2026-12-09T05:20-03:00",
  "versao_estudo": "1.2 (pasta 1N_Ku8JNEmvkTdxTWNdRS-kx5ckNSOQg3); texto atual dos Docs exportado em docs/v2/fontes (RB, V3, V4 em 06/dez; V1, V2 em 09/dez). Docs sem edição desde 22/nov.",
  "docs": {
   "RB": {
@@ -39,9 +39,17 @@
   "V4": 0,
   "X": 0
  },
- "proximo": "Etapa 2: erratas no Discord (navegador)",
+ "proximo": "Etapa 3: base matemática e leitura do Livro de Regras",
  "estudo": {
   "doc": "https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn",
   "arquivo": "docs/v2/estudo-adaptacao.md"
+ },
+ "erratas": {
+  "arquivo": "docs/v2/erratas.jsonl",
+  "total": 29,
+  "entra": 18,
+  "entra_com_ajuste": 4,
+  "nao_entra": 4,
+  "ja_aplicado": 3
  }
 }
