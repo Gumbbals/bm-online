@@ -177,7 +177,7 @@ Pedidos do autor que valem daqui em diante:
 
 **Amostras (auditoria r5 e r6).** **Todos os critérios em 99 ou 100 na r6.** Restam três notas baixas: o ar desigual acima da Tabela 5.1 (aceito com registro), "Corpo Etérico" (Portão 1) e o hífen do corte, já corrigido. O PDF final é o de md5 `805f8d05dc99de9a66820f1e85f6824f`; ele saiu depois da r6 e só muda o caractere do hífen em "compo-" (fól. 89). Os 8 `spread_N_hd.png` são desse PDF.
 
-## Ponto de retomada (10/12/2026, 14h20)
+## Ponto de retomada (10/12/2026, 14h27: trabalho parado a pedido do autor)
 O modelo da sessão mudou para o Fable 5.2 às 14h18. Antes de seguir, foi feita uma inspeção do que a sessão produziu:
 - árvore do git limpa e sincronizada com `origin/main`;
 - todos os `.jsonl` válidos, sem id repetido em `livros-1000.jsonl` e `erratas.jsonl`;
@@ -190,7 +190,11 @@ O modelo da sessão mudou para o Fable 5.2 às 14h18. Antes de seguir, foi feita
 **O que já passou (≥ 95 em tudo):** amostras (r6) e efeitos (r5).
 
 **O que falta para o Portão 1:**
-1. **Verificador da lista, rodada 3** (agente `ab67f8ced5b80de84`, retomável por SendMessage; em curso às 14h20). Entrega em `verificacao/r3/`: `relatorio_r3.md`, `notas_sugestoes_r3.tsv`, `notas_erratas_r3.tsv`. Amostra: `verificacao/amostra_r3.jsonl`.
+1. **Verificador da lista, rodada 3** (agente `ab67f8ced5b80de84`, retomável por SendMessage). **Parado às 14h27, a pedido do autor, antes de terminar.** O que ele deixou:
+   - `verificacao/r3/notas_sugestoes_r3_parcial.tsv`: as 100 sugestões da amostra já com nota (colunas: id, a, b, c, d, e, defeito, correção), sem cabeçalho. Médias: a 99,8; b 100; c 98,7; d 99,3; e 99,9. Ele ainda revisava as notas quando parou (estava no RB-0068), então a retomada deve confirmar o arquivo.
+   - **16 itens abaixo de 95:** RB-0038, RB-0057, RB-0068, RB-0131, V1-0016, V1-0036, V1-0061, V1-0073, V1-0125, V2-0006, V2-0039, V2-0065, V4-0045, X-0010, X-0020 e X-0023. O defeito e a correção de cada um estão no arquivo.
+   - **Falta:** as 29 erratas (não há notas gravadas) e o `relatorio_r3.md`.
+   - **Para retomar:** mandar ao agente "continue a rodada 3 de onde parou: confirme as notas das sugestões, avalie as 29 erratas e grave os três arquivos". Se o agente não responder, as notas parciais bastam para corrigir os 16 itens; as erratas pedem um revisor independente. Entrega em `verificacao/r3/`: `relatorio_r3.md`, `notas_sugestoes_r3.tsv`, `notas_erratas_r3.tsv`. Amostra: `verificacao/amostra_r3.jsonl`.
 2. Corrigir cada item abaixo de 95 com o texto pronto do verificador: gravar a linha corrigida no fim do lote do livro (`verificacao/correcoes_[F-L]_*.jsonl`; a última linha de cada id vale) ou em `correcoes_erratas_r3.jsonl`, rodar `scripts/juntar_correcoes.py` e pedir a confirmação ao mesmo agente.
 3. Rodar `scripts/planilha_portao1.py` e importar o `portao1.xlsx` na planilha artefato `GyxJxc7Rm1YNqF62Q9LE3d` (Claude Docs, importFile).
 4. Mandar **uma única** mensagem do Portão 1 ao autor, com um .txt, e **parar**. Conteúdo: link do estudo (https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn), planilha, decisões das erratas, resumo dos efeitos, 8 spreads, plano de arte, contagens, as 30 principais, padrões e todas as perguntas ao autor.
