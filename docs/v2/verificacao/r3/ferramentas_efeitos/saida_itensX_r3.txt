@@ -1,0 +1,16 @@
+===== X-0019 Livro de Regras › Cap. 6 › Magia Ritualística › Referência Rápida · Ritual em resumo (font
+  âncora OK {'rb_pt': 1} :: O ritual produz um Efeito Beyonder de qualquer Sequência e de qualquer caminho.
+  âncora OK {'rb_pt': 1} :: Um ritual produz um Efeito Beyonder, pelas regras de Criando Efeitos (Cap. 5), e
+  âncora OK {'rb_en': 1} :: A ritual produces a Beyonder Effect of any Sequence and any pathway.
+  âncora OK {'rb_en': 1} :: A ritual produces a Beyonder Effect, by the rules of Creating Effects (Ch. 5), a
+===== X-0020 Livro de Regras › Cap. 6 › As leis do misticismo › quadro-resumo (fontes/rb_pt.md:3145 / r
+  âncora OK {'rb_pt': 1} :: −1 de dificuldade com uma imitação convincente da causa.
+  âncora OK {'rb_pt': 1} :: Quando o praticante monta uma imitação convincente da causa, o Narrador reduz em
+  âncora OK {'rb_en': 1} :: −1 difficulty with a convincing imitation of the cause.
+  âncora OK {'rb_en': 1} :: When the practitioner sets up a convincing imitation of the cause, the Narrator 
+===== X-0021 Volume III › Artefatos Selados › Anel de Lilith › Efeito Principal (fontes/v3pt.md:6437 / 
+  âncora OK {'v3pt': 1} :: +1 dado em testes sociais de Aparência e nos testes de Sequência.
+  âncora OK {'v3en': 1} :: +1 die on social Appearance rolls and on Sequence rolls.
+===== X-0022 Volume IV › Quimera › Golpe Quimérico (fontes/v4pt.md:437 / v4en.md:437)
+  âncora OK {'v4pt': 1} :: Uma vez por rodada, a Quimera faz numa só ação um Efeito Beyonder de cada Caminh
+  âncora OK {'v4en': 1} :: Once per round, the Chimera performs in a single action one Beyonder Effect of e

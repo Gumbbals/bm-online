@@ -36,3 +36,13 @@ Legenda: **M** = mudou o mérito (regra, número, problema ou gravidade); **A** 
 | RB-0047 | F | Linha e nota inteiras, PT e EN. | Sem linha; a nota dizia que só a redução custa o dobro. |
 | RB-0048 | F | As duas passagens do Cap. 5 da 1.2 com o texto de efeitos-v2 §3.4. | Texto sem lugar; agora compatível com o novo Cap. 5. |
 | RB-0050 | A | Tabela do RB, tabela 4.2 do V4 e 18 itens Espiritualidade dos caminhos corpóreos (V1, V2, V4), PT e EN; investimento da Abominação 9→8. | Os Volumes repetiam 12, 15 e 18 e ficariam contra a tabela. |
+| RB-0051 | R | Recusada; sugestão “sem mudança”. | O patamar 15 do Perfil Místico é desenho declarado e compensado nos Volumes (v1pt:105, 253, 972, 985; v2pt:347, 527; v4pt:334). |
+| RB-0052 | F | Frase inteira com linha; EN “increase” e “they”. | Fragmento sem linha. |
+| RB-0053 | A | Cabeçalho e as duas frases do parágrafo que repetiam “10 na Seq. 1”. | O parágrafo de rb_pt:2516 tinha o mesmo problema do cabeçalho. |
+| RB-0054 | F | Frase inteira com linha, PT e EN. | Correção proposta da rodada 2 (e 90). |
+| RB-0055 | M | Só a frase do conjuntivo muda; sai a instrução de trocar o termo em todo o livro. | O livro já tem convenção declarada (rb_pt:150); a instrução global não tinha lista e contrariava a convenção. |
+| RB-0056 | A | Linhas da tabela; custo do permanente = investimento máximo; dez habilidades dos Volumes I e II sobem 1 sucesso para apontar à mesma linha. | Os Volumes compram as linhas pelo número e ficariam apontando para outra duração. |
+| RB-0058 | A | Frases inteiras; entra a linha Alquimia do Cap. 2. | A linha pedia teste para toda poção. |
+| RB-0059 | F | Frase inteira com linha; contas com RB-0001. | Fragmento sem linha. |
+| RB-0060 | F | Frase inteira com linha; teto pelo investimento máximo (RB-0049). | Fragmento sem linha. |
+| RB-0061 | F | Frase inteira com linha. | Fragmento sem linha. |
