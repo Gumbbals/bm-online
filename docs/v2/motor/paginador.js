@@ -189,8 +189,8 @@
     const frag = r.extractContents();
     const resto = p.cloneNode(false); resto.classList.add('cont'); resto.appendChild(frag);
     // corte no hífen opcional: o fim desta parte mostra o hífen
-    const hifenar = () => { if (corte.hifen) corte.t.data = corte.t.data.slice(0, -1) + '-'; };
-    const desfazer = () => { if (corte.hifen) corte.t.data = corte.t.data.slice(0, -1) + SHY; p.append(...resto.childNodes); };
+    const hifenar = () => { if (corte.hifen) corte.t.data = corte.t.data.slice(0, -1) + SHY + '\u2010'; };
+    const desfazer = () => { if (corte.hifen) corte.t.data = corte.t.data.slice(0, -2) + SHY; p.append(...resto.childNodes); };
     hifenar();
     // órfã/viúva: pelo menos 2 linhas de cada lado
     const antes = linhasDe(p).length;
