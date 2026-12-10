@@ -440,30 +440,30 @@ def p_criando():
         ['**2. Classificação**', 'Domínio do Caminho, verbo e as três perguntas (Classificar em três perguntas) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (Focos e modificadores).'],
         ['**3. Teste de Sequência**', '1d10 por ponto de Sequência, mais a Habilidade-assinatura (A parada).'],
         ['**4. Alocação**', 'O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos.'],
-        ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito: Defesa). O Narrador marca a Exposição (Manifestação e Exposição) e os efeitos mantidos.']],
+        ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito: Resistindo a um Efeito Beyonder). O Narrador marca a Exposição (Manifestação e Exposição) e os efeitos mantidos.']],
         larguras=(['22%', '78%'] if CRIANDO.get('etapas_larga') else ['30%', '70%']))
-    perguntas = OL(['**Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.',
-                    '**Se não há habilidade escrita, qual é o verbo?** O patamar desse verbo na Escada dos Patamares dá a Sequência do efeito naquele domínio.',
-                    '**O domínio é do meu Caminho?** Se não é, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.'])
+    perguntas = OL(['**O efeito está num domínio do meu Caminho?** Se não está, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Se está, mas o domínio é usado para algo que ele não costuma fazer, é **uso torcido**: dificuldade 8, ou a das perguntas seguintes, se for maior.',
+                    '**Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Se a habilidade aparece aprimorada em várias Sequências, conta a da versão mais antiga que já faz aquilo; o tamanho se compra nas tabelas. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.',
+                    '**Se não há habilidade escrita, qual é o verbo?** A Sequência do efeito é a primeira do patamar desse verbo na Escada dos Patamares: 9 para Perceber e Fortalecer, 7 para Manipular e Projetar, 4 para Transformar e Criar, 2 para Anular e Conceituar, 0 para Decretar.'])
     nota = P('O que o personagem pode criar, e o que pode resistir, está limitado à sua Sequência e às suas Habilidades Beyonder. Cabe ao Narrador avaliar a viabilidade de dano massivo ou de benefício permanente obtido em teste prolongado.')
     mesa = ('<p class="rodada"><b>Cena</b>' + fmt('numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele. O Vidente (Tolo, Seq. 9) quer saber se o rapaz corre perigo de morte.') + '</p>'
-            '<p class="rodada"><b>Classificação</b>' + fmt('domínio Destino, verbo Perceber. O Pressentimento de Perigo só avisa de ameaças contra ele ou contra quem ele toca, então esta é a Sequência 9 pela escada: dificuldade 6.') + '</p>'
+            '<p class="rodada"><b>Classificação</b>' + fmt('domínio Destino, verbo Perceber. As Artes de Adivinhação do Vidente (Seq. 9) são do mesmo tipo, mas a leitura rápida na barraca não é a adivinhação formal do Cap. 6: própria Sequência, dificuldade 6.') + '</p>'
             '<p class="rodada"><b>Focos</b>' + fmt('a fotografia é ligação (−1) e a leitura de mão é a atuação do papel (−1), como em Focos e modificadores, a seguir: dificuldade 4.') + '</p>'
             '<p class="rodada"><b>Rolagem</b>' + fmt('parada 1 + Ocultismo 2 = 3 dados. Saem 7, 4 e 1: 1 sucesso (88% de chance).') + '</p>'
             '<p class="rodada"><b>Resultado</b>' + fmt('só a existência, que dá a linha 0 de Informação: há uma sombra de morte em volta do rapaz. Com 2 sucessos (69%), ele teria um detalhe: água. Discreto, Exposição 0.') + '</p>')
     focos = tabela('5.3', 'Focos e modificadores', ['Foco', 'Quando vale', 'Redução'], [
         ['**Espiritualidade**', 'Por ponto gasto, até o investimento máximo (metade da reserva, arredondada para cima)', '−1 por ponto'],
         ['**Atuação**', 'O efeito é feito dentro do papel da Sequência, e o Narrador reconhece', '−1'],
-        ['**Ligação mística**', 'Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). É um elo com o alvo, não ferramenta de quem conjura. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas', '−1'],
+        ['**Ligação mística**', 'Elo com o alvo: sangue, cabelo, objeto de uso, nome verdadeiro (Lei do Contágio) ou retrato e boneca que o representam (Lei da Similaridade, Cap. 6). Não é ferramenta de quem conjura, e é o próprio desconto da Similaridade, não outro. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4), com as penalidades de intermédio do Contágio; nunca as duas coisas', '−1'],
         ['**Preparo**', 'Um minuto fora de combate para erguer a parede de espiritualidade e firmar o efeito antes de soltá-lo', '−1']],
         larguras=['26%', '56%', '18%'], centro=(2,))
     C = CRIANDO
     pecas = {'ref': box('ref', ref, 'Conjuração em resumo'), 'nota': box('nota', nota, 'regra de ouro'), 'etapas': etapas}
     mesa_box = box('na-mesa', mesa, 'o Vidente na feira')
     sec_class = (H3('Classificar em três perguntas')
-          + P('O Narrador responde, em ordem, e para na primeira resposta que decide:') + perguntas
+          + P('O Narrador responde em ordem. A primeira pergunta é uma trava e vale sempre; das outras duas, vale a primeira que decidir.') + perguntas
           + P('O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.', 'sem-recuo')
-          + P('**Na mesa, a pergunta 1 é rápida:** olhe a ficha (as habilidades que o personagem já tem) e o Índice de Habilidades do Volume. Se ninguém achar uma habilidade escrita em meio minuto, passe à pergunta 2. O construtor do site faz a busca sozinho.'))
+          + P('**Na mesa, a pergunta 2 é rápida:** olhe a ficha (as habilidades que o personagem já tem) e o capítulo do Caminho no Volume. Se ninguém achar uma habilidade escrita em meio minuto, passe à pergunta 3. O construtor do site faz a busca sozinho.'))
     sec_parada = (H3('A parada')
           + P('O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.')
           + UL(['Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.',
@@ -476,7 +476,7 @@ def p_criando():
           + P('Habilidade descrita na Sequência já vem com uma versão pronta; esta oficina serve para quando o jogador quer fazer com ela algo que a descrição não previu.', 'sem-recuo')
           + ''.join(pecas[k] for k in C['ordem88'] if not (k == 'etapas' and C.get('etapas_larga')))
           + H3('Domínios e patamares')
-          + P('O poder de um Beyonder vem da característica que ele bebeu, e ela é de um Caminho só. Cada Caminho age sobre os seus **domínios**: os temas e as Autoridades listados na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Não há domínio comum a todos os Caminhos, e nenhum Beyonder age sobre domínio de outro Caminho. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o patamar diz **o quanto**.')
+          + P('O poder de um Beyonder vem do Caminho que ele trilha, pela característica que bebeu (ou, no Receptor, pela Dádiva: Combinar, e só no próprio Caminho). Cada Caminho age sobre os seus **domínios**: os temas e as Autoridades listados na tabela Os 22 Caminhos (Cap. 4) e na tabela Domínios e assinaturas dos Caminhos, no fim desta seção. Não há domínio comum a todos os Caminhos, e nenhum Beyonder age sobre domínio que o próprio Caminho não tenha; dois Caminhos vizinhos podem dividir um domínio, como a Ocultação da Porta e da Escuridão. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o patamar diz **o quanto**.')
           + P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
           + sec_class + (mesa_box if C['mesa'] == 'classificar' else '')
           + sec_parada + (mesa_box if C['mesa'] == 'parada' else '')
@@ -490,8 +490,8 @@ def p_criando():
     escada = tabela('5.2', 'Escada dos Patamares', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
         ['Sequências Baixas (9 e 8)', '**Perceber · Fortalecer**', 'O papel desperta: sentir e saber; reforçar o próprio corpo e os sentidos; efeitos ao toque.'],
         ['Sequências Médias (7 a 5)', '**Manipular · Projetar**', 'O poder sai do corpo: mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
-        ['Semideus (4 e 3)', '**Transformar · Criar**', 'O corpo já é de Criatura Mítica: mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
-        ['Anjo (2 e 1)', '**Anular · Conceituar**', 'O Anjo vive perto do conceito: negar o domínio em outro; agir sobre o próprio conceito; Autoridade plena pelo procedimento próprio.'],
+        ['Semideus (4 e 3)', '**Transformar · Criar**', 'O corpo já é de Criatura Mítica: mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem Declarando uma Autoridade.'],
+        ['Anjo (2 e 1)', '**Anular · Conceituar**', 'O Anjo vive perto do conceito: negar o domínio em outro; agir sobre o próprio conceito; Autoridade plena, por Declarando uma Autoridade.'],
         ['Deus (0)', '**Decretar**', 'O trono do Caminho: Autoridade absoluta.']], larguras=['22%', '22%', '56%'])
     topo = (f'<figure style="margin:0 0 4mm"><img src="{src("fios")}" style="width:172mm;height:{C["arte"]}mm;object-fit:cover"></figure>'
             '<h2>Criando Efeitos</h2>' + filete())

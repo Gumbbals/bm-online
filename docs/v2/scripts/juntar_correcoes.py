@@ -41,9 +41,12 @@ def juntar(nome, arquivos):
         else:
             saida.append(d)
         decis[saida[-1].get('decisao')] += 1
+    # itens novos (ids que não existiam na lista, como os X criados pela revisão de efeitos) entram no fim
+    novos = [i for i in corr if i not in {d['id'] for d in orig}]
+    for i in novos:
+        saida.append({k: corr[i].get(k, '') for k in campos}); decis[corr[i].get('decisao')] += 1
     gravar(os.path.join(BASE, nome), saida)
-    faltam = [i for i in corr if i not in {d['id'] for d in orig}]
-    print(f'{nome}: {len(orig)} itens, {trocados} corrigidos; decisões {dict(decis)}; ids sem par: {faltam}')
+    print(f'{nome}: {len(saida)} itens, {trocados} corrigidos, {len(novos)} novos {novos}; decisões {dict(decis)}')
 
 juntar('livros-1000.jsonl', sorted(glob.glob(os.path.join(V, 'correcoes_[A-Z]_*.jsonl'))))   # rodadas seguintes sobrepõem as anteriores (ordem do nome)
 juntar('erratas.jsonl', sorted(glob.glob(os.path.join(V, 'correcoes_erratas*.jsonl'))))   # correcoes_erratas, _J, _r3 (ordem do nome)

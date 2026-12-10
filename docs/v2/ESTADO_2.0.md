@@ -85,3 +85,40 @@ Nas amostras, as pp. 88 e 89 receberam o mesmo texto. A arte do topo da p. 88 fi
 A Quimera do Volume IV ficou como questão aberta.
 
 Os verificadores (lista, efeitos) e o auditor r3 tinham parado sem terminar, e foram relançados depois desta mudança.
+
+## 10/12/2026, tarde: rodada 3 das revisões e correções
+Os três revisores independentes terminaram.
+
+**Amostras (auditoria r3).** As notas ficaram entre 86 e 99. Todos os 20 defeitos foram tratados. PDF novo: md5 `0f7beb002db27cd16fa13fd0db3bcd0a`.
+- **Pp. 88–89:**
+  - as frases da §3.3 e da §3.5 que faltavam voltaram;
+  - a composição saiu de uma busca entre 60 arranjos: tabelas largas no pé, nenhum título no último quarto e vão de coluna abaixo de 4 mm.
+- **Colunas:** os pés ficaram iguais nas pp. 47 e 86.
+- **Capitular:** passou a ter 3 linhas.
+- **Arte do Tolo:** a borda serrilhada foi tratada.
+- **Capa taiwanesa:** o recorte ficou sem o letreiro.
+- **Créditos:** agora têm editora, ilustrador e origem; o link de OSOT foi corrigido; os dois critérios de reconhecimento de OSOT estão documentados.
+- **Registros:** `arte/artes_2.0.csv` foi criado, e os textos novos foram registrados.
+- **Imagens:** os PNG em alta foram refeitos.
+
+**Efeitos (verificador r2).** As notas foram 80, 90, 70, 70, 75 e 75. As contas estavam todas certas. Foram aplicadas as correções C1, C2, C4, C5, C6, C9, C10, C11, C12, C13, C14 e C15, mais as erratas E10 e E17:
+- **§3.3:** a pergunta do domínio virou a primeira, como trava;
+- **Ricochete:** passou a ser medido pela distância entre Sequências;
+- **Ritual de efeito:** o teto de rolagens passou a ser a reserva de Espiritualidade, o que tira o teto copiado de Mago;
+- **Referências internas:** saíram do texto de livro;
+- **Exemplos:** os Ex. 1, 2, 5, 7, 9, 11, 12, 13 e 14 foram corrigidos e as probabilidades recalculadas.
+
+Ficam pendentes as erratas E09 e E19, que esperam o corretor K.
+
+As mudanças fora do Cap. 5 viraram itens novos da lista:
+- X-0019: o ritual do Cap. 6;
+- X-0020: a Similaridade;
+- X-0021: o Anel de Lilith;
+- X-0022: o Golpe Quimérico.
+
+**Lista (verificador r2).** 63 sugestões e 8 erratas ficaram abaixo de 95. Seis corretores estão trabalhando:
+- F, G, H e I: os 237 itens nunca reescritos;
+- J: os conflitos entre itens;
+- K: as erratas.
+
+Os lotes estão em `verificacao/lotes_correcao_r3.json`. Depois vêm a junção, uma amostra nova e o verificador da rodada 3.
