@@ -8,11 +8,11 @@ def norm(s):
     return re.sub(r'\s+', ' ', s.replace('**', '').replace(' ', ' ')).strip()
 S = norm(sec3)
 src = open(os.path.join(BASE, 'motor', 'amostras.py'), encoding='utf-8').read()
-ini = src.index('pp. 88')
-strings = re.findall(r"'((?:[^'\\]|\\.){60,})'", src[ini:])
+ini = src.index('def p_criando'); fim = src.index('def cartas_rb')
+strings = [x for x in re.findall(r"'((?:[^'\\]|\\.){60,})'", src[ini:fim]) if not x.startswith('<') and 'style=' not in x]
 tot = falta = 0
 for s in strings:
-    s = norm(s.encode().decode('unicode_escape').encode('latin-1', 'ignore').decode('utf-8', 'ignore')) if '\\u' in s else norm(s)
+    s = norm(s)
     for f in re.split(r'(?<=[.:;])\s+', s):
         if len(f) < 30: continue
         tot += 1

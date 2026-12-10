@@ -46,3 +46,25 @@ Legenda: **M** = mudou o mérito (regra, número, problema ou gravidade); **A** 
 | RB-0059 | F | Frase inteira com linha; contas com RB-0001. | Fragmento sem linha. |
 | RB-0060 | F | Frase inteira com linha; teto pelo investimento máximo (RB-0049). | Fragmento sem linha. |
 | RB-0061 | F | Frase inteira com linha. | Fragmento sem linha. |
+| RB-0063 | F | As três frases inteiras com “Marca da Forma”, PT e EN. | Correção proposta da rodada 2 (e 75). |
+| RB-0064 | F | O passo 4 inteiro, com abertura e fecho, PT e EN; “efetiva” pela E17. | Correção proposta da rodada 2 (e 80). |
+| RB-0066 | A | Três linhas da referência rápida; entra o exemplo do Volume III (v3pt:1114). | O V3 refazia a conta antiga. |
+| RB-0071 | F | Frase inteira no item Ingredientes principais; EN “maximum Determination”. | Fragmento sem linha; o EN usava “Willpower”. |
+| RB-0075 | F | Frase inteira com linha, com as palavras da tabela completa. | Fragmento sem linha. |
+| RB-0076 | M | Espelho fica entre os instrumentos; espelho mágico vira método à parte, sem −1; PERGUNTA AO AUTOR sobre vantagem. | A wiki põe o espelho entre os instrumentos comuns; o −1 contrariava a decisão de 10/12 e não tem fonte. |
+| RB-0078 | A | Entra a frase da Alma (rb_pt:3957). | Correção proposta da rodada 2 (c 85). |
+| RB-0079 | F | Frase inteira, PT e EN, com linha. | Correção proposta da rodada 2 (e 85). |
+| RB-0081 | F | Trocas uma a uma sobre a tabela da RB-0080; sai a nota; PERGUNTA AO AUTOR sobre a Compostura. | O item só dava a lista de nomes; a RB-0080 já reescreve a mesma tabela. |
+| RB-0091 | R | Sugestão “sem mudança”. | Correção proposta da rodada 2 (e 90); a recusa se sustenta. |
+| RB-0094 | F | Linha inteira da tabela, PT e EN. | Fragmento sem linha. |
+| RB-0096 | F | Frase inteira; o limiar 3 e o limite por sessão vão para a coluna Efeito; evidência corrigida (96%, não 99%). | Fragmento sem linha; mudar a coluna “Quando acontece” contrariaria Graus de resultado. |
+| RB-0117 | F | As duas orações com linha; EN “sem mudança” com motivo. | Fragmento sem linha. |
+| RB-0118 | F | Frase inteira depois da tabela, PT e EN. | Sem lugar exato nem linha. |
+| RB-0119 | F | O item inteiro da lista, PT e EN, com linha. | Sem linha. |
+| RB-0120 | F | Frase inteira com linha, como propôs o verificador. | Correção proposta da rodada 2 (c 95, e 85). |
+| RB-0122 | F | Oração inteira, PT e EN, com linha. | Fragmento sem linha. |
+| RB-0124 | F | Frases inteiras, PT e EN, com linha; conta do exemplo conferida. | Fragmento sem linha. |
+| RB-0127 | F | Frase inteira, PT e EN, com linha. | Sem linha. |
+| RB-0132 | F | Parágrafo inteiro com o lugar exato; números marcados como proposta [Adaptação]. | Sem linha. |
+| RB-0134 | A | Célula inteira; entra v3pt:1126; seção do V3 com o nome real (Comprar e vender). | Correção proposta da rodada 2 (c 85, e 90). |
+| RB-0135 | F | Frase inteira com linha, PT e EN. | Sem linha. |
