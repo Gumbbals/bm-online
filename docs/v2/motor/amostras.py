@@ -179,15 +179,30 @@ def sigilo(cor, px):
     return s.replace('<svg ', f'<svg style="width:{px}mm;height:{px}mm" ', 1)
 
 # ------------------------------------------------------------------ imagens
-def prep(src, nome, crop=None, alvo_px=None, sat=.92, contraste=1.04, vinheta=0.0, fundo=None):
+def prep(src, nome, crop=None, alvo_px=None, sat=.92, contraste=1.04, vinheta=0.0, fundo=None, pluma=0, sombra=None):
     """Recorte, cor e nitidez clássicos (GUIA 7.4). crop em frações (l,t,r,b) ou em pixels (inteiros).
-    fundo: cor sobre a qual se assenta uma arte recortada (PNG com transparência), como numa página."""
+    fundo: cor sobre a qual se assenta uma arte recortada (PNG com transparência), como numa página.
+    pluma: suaviza a borda da transparência (px). sombra: (x0, x1, y0, y1, desce, força), em px do original:
+    escurece para a cor do fundo a faixa da borda: mais forte em x0, nula em x1 e 150 px à esquerda de x0, sumindo de y1 a y1+desce."""
     im = Image.open(src)
     if im.mode in ('RGBA', 'LA', 'P'):
         im = im.convert('RGBA')
+        if pluma:
+            a = im.getchannel('A').filter(ImageFilter.MinFilter(2 * (pluma // 2) + 1)).filter(ImageFilter.GaussianBlur(pluma))
+            im.putalpha(a)
         base = Image.new('RGBA', im.size, fundo or (10, 9, 15))
         im = Image.alpha_composite(base, im)
     im = im.convert('RGB')
+    if sombra:
+        import numpy as np
+        x0, x1, y0, y1, desce, forca = sombra
+        W0, H0 = im.size
+        xa = np.arange(W0)   # força plena de x0−150 a x0 (a névoa mais à esquerda fica) e rampa até x1
+        xs = np.minimum(np.clip((xa - (x0 - 190)) / 40, 0, 1), np.clip((x1 - xa) / (x1 - x0), 0, 1))
+        ys = np.where(np.arange(H0) < y0, 0, np.clip(1 - (np.arange(H0) - y1) / desce, 0, 1))
+        m = (np.outer(ys, xs) * forca * 255).astype('uint8')
+        escuro = Image.new('RGB', im.size, fundo or (10, 9, 15))
+        im = Image.composite(escuro, im, Image.fromarray(m, 'L'))
     W, H = im.size
     if crop:
         l, t, r, b = crop
@@ -225,11 +240,13 @@ def artes():
     ARTES['mausoleu'] = prep(L + 'Official/Inverted_Mausoleum_Official.jpg', 'mausoleu.jpg', crop=(0, 0, 1528, 804))
     # Abertura do Cap. 5 (plano RB-026): capa da edição taiwanesa, vol. 8 do Arco 2; recorte da frente sem título nem número
     ARTES['lanevus'] = prep(L + 'Light Novel/Taiwan_Light_Novel_LOTM_Arc_2_Faceless_-_Volume_8_Twight_Hermit_Order_-_Klein_hunting_down_Lanevus_Cover_Art.jpg',
-                            'lanevus.jpg', crop=(0, 0, 2800, 1707))
+                            'lanevus.jpg', crop=(0, 0, 2600, 1585))   # até x 2600: fora o fio diagonal e o traço do letreiro (r3)
     # Criando Efeitos: key visual oficial do ep. 3 do donghua; faixa das mãos e dos fios, sem logotipos
-    ARTES['fios'] = prep(L + 'Uncategorized/Donghua_Key_Visual_Episode_3.jpg', 'fios.jpg', crop=(0, 280, 3000, 1292), sat=1.0)
+    ARTES['fios'] = prep(L + 'Uncategorized/Donghua_Key_Visual_Episode_3.jpg', 'fios.jpg', crop=(0, 240, 3000, 1356), sat=1.0)   # 172 × 64 mm, abaixo do logotipo
     # O Tolo no trono (plano V1-002): arte oficial de personagem, recorte publicado na wiki, assentado sobre o fundo da carta
-    ARTES['tolo'] = prep(L + 'Cropped/The_Fool_Official_Crop.png', 'tolo.jpg', crop=(1080, 300, 3600, 4384), fundo=(18, 15, 30), sat=.95, vinheta=.5)
+    # a borda do recorte da wiki é serrilhada na lateral do encosto: pluma de 4 px e a lateral escurecida até o fundo da carta
+    ARTES['tolo'] = prep(L + 'Cropped/The_Fool_Official_Crop.png', 'tolo.jpg', crop=(1080, 330, 3600, 4414), fundo=(18, 15, 30), sat=.95, vinheta=.5,
+                         pluma=4, sombra=(1965, 2170, 0, 1700, 200, .9))
     # Pena de Alzuhod sem moldura (arte oficial OC08, já usada no Volume III 1.2, 1294×2000)
     ARTES['pena'] = prep(os.path.join(BASE, 'imagens/orig/v3_pena_alzuhod_1-2.jpg'), 'pena.jpg', sat=.95, vinheta=.45)
 
@@ -370,7 +387,10 @@ def p_abertura_cap5():
 from fontTools.ttLib import TTFont as _TTFont
 from fontTools.pens.svgPathPen import SVGPathPen as _SVGPen
 _CAPFONT = None
-def capitular_svg(letra, cor_var='var(--indigo)', pt=37):
+def capitular_svg(letra, cor_var='var(--indigo)', linhas=3, corpo=12.0, entrelinha=15.5):
+    """Capitular de `linhas` linhas (visual-v2 §1.2): o topo da letra na altura de maiúscula da 1ª linha
+    e a base na linha de base da última. Lede em EB Garamond itálico 12/15,5 pt: a altura de maiúscula
+    da fonte (650/1000) fica 4,2 pt abaixo do topo da linha, que é a margem de cima da capitular no CSS."""
     global _CAPFONT
     if _CAPFONT is None:
         _CAPFONT = _TTFont(os.path.join(MOTOR, 'fonts', 'CinzelDecorative-Bold.ttf'))
@@ -379,7 +399,8 @@ def capitular_svg(letra, cor_var='var(--indigo)', pt=37):
     upm = _CAPFONT['head'].unitsPerEm
     from fontTools.pens.boundsPen import BoundsPen
     bp = BoundsPen(gs); gs[nome].draw(bp); x0, y0, x1, y1 = bp.bounds
-    w, h = (x1 - x0) / upm * pt, (y1 - y0) / upm * pt
+    h = (linhas - 1) * entrelinha + 0.650 * corpo          # da altura de maiúscula da 1ª linha à linha de base da última
+    w = h * (x1 - x0) / (y1 - y0)
     return (f'<span class="capitular-svg" aria-hidden="true" style="width:{w:.2f}pt;height:{h:.2f}pt">'
             f'<svg viewBox="{x0} {-y1} {x1 - x0} {y1 - y0}" width="{w:.2f}pt" height="{h:.2f}pt">'
             f'<path transform="scale(1,-1)" fill="{cor_var}" d="{pen.getCommands()}"/></svg></span>'
@@ -404,6 +425,10 @@ def conteiner(nome, ordem, altura, extra='', fim=''):
     f = f' data-fim="{fim}"' if fim else ''
     return f'<div class="cols" data-fluxo="{nome}" data-ordem="{ordem}"{f} style="{h}{extra}"></div>'
 
+# composição das pp. 88–89 (busca de r3: sem título no último quarto e vãos de coluna ≤ 3,3 mm):
+# Tabela 5.1 larga no pé da p. 88, Escada (5.2) larga no pé da p. 89, exemplo Na Mesa depois de A parada
+CRIANDO = {'arte': 64, 'escada': 'pe', 'ordem88': ('ref', 'nota'), 'mesa': 'parada', 'etapas_larga': True}
+
 def p_criando():
     ref = UL(['Narre o que o personagem quer e como o poder sai dele: gesto, palavra, olhar, o papel da Sequência.',
               'Domínio do Caminho, verbo e as três perguntas dão a Sequência do efeito: já passada, dificuldade 4; a própria, 6; uma acima ou uso torcido, 8; duas ou mais acima, 10.',
@@ -416,14 +441,14 @@ def p_criando():
         ['**3. Teste de Sequência**', '1d10 por ponto de Sequência, mais a Habilidade-assinatura (A parada).'],
         ['**4. Alocação**', 'O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos.'],
         ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito: Defesa). O Narrador marca a Exposição (Manifestação e Exposição) e os efeitos mantidos.']],
-        larguras=['30%', '70%'])
+        larguras=(['22%', '78%'] if CRIANDO.get('etapas_larga') else ['30%', '70%']))
     perguntas = OL(['**Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.',
                     '**Se não há habilidade escrita, qual é o verbo?** O patamar desse verbo na Escada dos Patamares dá a Sequência do efeito naquele domínio.',
                     '**O domínio é do meu Caminho?** Se não é, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.'])
     nota = P('O que o personagem pode criar, e o que pode resistir, está limitado à sua Sequência e às suas Habilidades Beyonder. Cabe ao Narrador avaliar a viabilidade de dano massivo ou de benefício permanente obtido em teste prolongado.')
     mesa = ('<p class="rodada"><b>Cena</b>' + fmt('numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele. O Vidente (Tolo, Seq. 9) quer saber se o rapaz corre perigo de morte.') + '</p>'
             '<p class="rodada"><b>Classificação</b>' + fmt('domínio Destino, verbo Perceber. O Pressentimento de Perigo só avisa de ameaças contra ele ou contra quem ele toca, então esta é a Sequência 9 pela escada: dificuldade 6.') + '</p>'
-            '<p class="rodada"><b>Focos</b>' + fmt('a fotografia é ligação (−1) e a leitura de mão é a atuação do papel (−1): dificuldade 4.') + '</p>'
+            '<p class="rodada"><b>Focos</b>' + fmt('a fotografia é ligação (−1) e a leitura de mão é a atuação do papel (−1), como em Focos e modificadores, a seguir: dificuldade 4.') + '</p>'
             '<p class="rodada"><b>Rolagem</b>' + fmt('parada 1 + Ocultismo 2 = 3 dados. Saem 7, 4 e 1: 1 sucesso (88% de chance).') + '</p>'
             '<p class="rodada"><b>Resultado</b>' + fmt('só a existência, que dá a linha 0 de Informação: há uma sombra de morte em volta do rapaz. Com 2 sucessos (69%), ele teria um detalhe: água. Discreto, Exposição 0.') + '</p>')
     focos = tabela('5.3', 'Focos e modificadores', ['Foco', 'Quando vale', 'Redução'], [
@@ -432,41 +457,52 @@ def p_criando():
         ['**Ligação mística**', 'Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). É um elo com o alvo, não ferramenta de quem conjura. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas', '−1'],
         ['**Preparo**', 'Um minuto fora de combate para erguer a parede de espiritualidade e firmar o efeito antes de soltá-lo', '−1']],
         larguras=['26%', '56%', '18%'], centro=(2,))
-    fluxo('efeitos',
-          ('<p class="lede">' + capitular_svg('E') + fmt('feito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.') + '</p>')
-          + P('Habilidade descrita na Sequência já vem com uma versão pronta; esta oficina serve para quando o jogador quer fazer com ela algo que a descrição não previu.', 'sem-recuo')
-          + box('ref', ref, 'Conjuração em resumo')
-          + box('nota', nota, 'regra de ouro')
-          + H3('As cinco etapas da conjuração') + etapas
-          + H3('Domínios e patamares')
-          + P('O poder de um Beyonder vem da característica que ele bebeu, e ela é de um Caminho só. Cada Caminho age sobre os seus **domínios**: os temas e as Autoridades listados na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Não há domínio comum a todos os Caminhos, e nenhum Beyonder age sobre domínio de outro Caminho. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o patamar diz **o quanto**.')
-          + P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
-          + H3('Classificar em três perguntas')
+    C = CRIANDO
+    pecas = {'ref': box('ref', ref, 'Conjuração em resumo'), 'nota': box('nota', nota, 'regra de ouro'), 'etapas': etapas}
+    mesa_box = box('na-mesa', mesa, 'o Vidente na feira')
+    sec_class = (H3('Classificar em três perguntas')
           + P('O Narrador responde, em ordem, e para na primeira resposta que decide:') + perguntas
           + P('O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.', 'sem-recuo')
-          + H3('A parada')
+          + P('**Na mesa, a pergunta 1 é rápida:** olhe a ficha (as habilidades que o personagem já tem) e o Índice de Habilidades do Volume. Se ninguém achar uma habilidade escrita em meio minuto, passe à pergunta 2. O construtor do site faz a busca sozinho.'))
+    sec_parada = (H3('A parada')
           + P('O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.')
           + UL(['Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.',
                 'Não soma na **Autoridade**: ela não descreve meio, só o resultado.',
                 'Não soma em testes que usam os pontos de Sequência como dificuldade, nem em testes que a habilidade escrita resolve com outra parada (Percepção + Ocultismo, Sabedoria + Misticismo).',
                 'Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.'])
-          + P('A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.')
+          + P('A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.'))
+    fluxo('efeitos',
+          ('<p class="lede">' + capitular_svg('E') + fmt('feito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.') + '</p>')
+          + P('Habilidade descrita na Sequência já vem com uma versão pronta; esta oficina serve para quando o jogador quer fazer com ela algo que a descrição não previu.', 'sem-recuo')
+          + ''.join(pecas[k] for k in C['ordem88'] if not (k == 'etapas' and C.get('etapas_larga')))
+          + H3('Domínios e patamares')
+          + P('O poder de um Beyonder vem da característica que ele bebeu, e ela é de um Caminho só. Cada Caminho age sobre os seus **domínios**: os temas e as Autoridades listados na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Não há domínio comum a todos os Caminhos, e nenhum Beyonder age sobre domínio de outro Caminho. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o patamar diz **o quanto**.')
+          + P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
+          + sec_class + (mesa_box if C['mesa'] == 'classificar' else '')
+          + sec_parada + (mesa_box if C['mesa'] == 'parada' else '')
           + H3('Focos e modificadores')
-          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Nenhum objeto entra como foco: em LotM o poder sai da característica, não do que o personagem segura. Dentro desse teto:') + focos
+          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha “reduzir a dificuldade de um teste futuro” da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo).')
+          + P('Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo. A exceção é o ponto que paga cada rolagem do ritual de efeito (Ritual de efeito), que é manutenção. Nenhum objeto entra como foco: em LotM o poder sai da característica, não do que o personagem segura. Dentro desse teto:') + focos
           + P('E o que soma:', 'sem-recuo')
           + UL(['**efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);',
                 '**ritual interrompido:** +1 por rolagem perdida no ritual de efeito (Ritual de efeito).'])
-          + box('na-mesa', mesa, 'o Vidente na feira'))
+          + (mesa_box if C['mesa'] == 'fim' else ''))
     escada = tabela('5.2', 'Escada dos Patamares', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
         ['Sequências Baixas (9 e 8)', '**Perceber · Fortalecer**', 'O papel desperta: sentir e saber; reforçar o próprio corpo e os sentidos; efeitos ao toque.'],
         ['Sequências Médias (7 a 5)', '**Manipular · Projetar**', 'O poder sai do corpo: mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
         ['Semideus (4 e 3)', '**Transformar · Criar**', 'O corpo já é de Criatura Mítica: mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
         ['Anjo (2 e 1)', '**Anular · Conceituar**', 'O Anjo vive perto do conceito: negar o domínio em outro; agir sobre o próprio conceito; Autoridade plena pelo procedimento próprio.'],
         ['Deus (0)', '**Decretar**', 'O trono do Caminho: Autoridade absoluta.']], larguras=['22%', '22%', '56%'])
-    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("fios")}" style="width:172mm;height:58mm;object-fit:cover"></figure>'
+    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("fios")}" style="width:172mm;height:{C["arte"]}mm;object-fit:cover"></figure>'
             '<h2>Criando Efeitos</h2>' + filete())
-    e = f'<div class="mancha">{topo}{conteiner("efeitos", 1, 165)}</div>'
-    d = f'<div class="mancha">{escada}{conteiner("efeitos", 2, 186)}</div>'
+    # os contêineres ocupam o que sobra da mancha depois da arte e da tabela (r3: altura fixa fazia o texto passar do pé);
+    # a tabela larga vai no topo ou no pé da página (GUIA 9.3.4)
+    pe88 = f'<div style="margin-top:4mm">{etapas}</div>' if C.get('etapas_larga') else ''
+    e = f'<div class="mancha" style="display:flex;flex-direction:column">{topo}{conteiner("efeitos", 1, None)}{pe88}</div>'
+    if C['escada'] == 'topo':
+        d = f'<div class="mancha" style="display:flex;flex-direction:column">{escada}{conteiner("efeitos", 2, None)}</div>'
+    else:
+        d = f'<div class="mancha" style="display:flex;flex-direction:column">{conteiner("efeitos", 2, None)}<div style="margin-top:4mm">{escada}</div></div>'
     return (pagina('par', e, 88, ('Livro de Regras · Cap. 5', 'Criando Efeitos')),
             pagina('impar', d, 89, ('Livro de Regras · Cap. 5', 'Criando Efeitos')))
 
@@ -492,13 +528,13 @@ def p_vantagens():
         ['**1 a 2**', 'Um dia de serviços cotidianos, ou um auxílio ilegal discreto: atendimento médico clandestino, papel falsificado'],
         ['**3 a 4**', 'Segredo ou recurso valioso: uma fórmula de Sequência média, ou um crime acobertado por autoridade'],
         ['**5 a 6**', 'Alto escalão: a intervenção direta de um Semideus, ou os recursos de uma facção secreta'],
-        ['**7**', 'Uma figura lendária ou uma organização inteira intercede em seu nome, arriscando tudo']], larguras=['24%', '76%'], centro=(0,))
+        ['**7**', 'Uma figura lendária ou uma organização inteira intercede em seu nome, arriscando tudo']], larguras=['17%', '83%'], centro=(0,))
     herd = tabela('3.22', 'Característica Herdada', ['Pontos', 'Seq.', 'O que vem com ela'], [
         ['**1 a 2**', '9 ou 8', 'Irradiação de 1 metro. Ninguém a procura'],
         ['**3 a 4**', '7 a 5', '+1 no Nível de Convergência. Uma facção pequena registrou a perda'],
         ['**5 a 6**', '4 a 2', '+1 no Nível de Convergência e caixa de contenção obrigatória. Um Semideus a procura'],
         ['**7**', '1', '+1 no Nível de Convergência, contenção obrigatória, e o Narrador nomeia quem a quer de volta na primeira sessão']],
-        larguras=['22%', '18%', '60%'], centro=(0, 1))
+        larguras=['17%', '14%', '69%'], centro=(0, 1))
     fluxo('vantagens', H3('Vantagens mentais') + ''.join(cartao(*v) for v in mentais)
           + H3('Vantagens sobrenaturais') + ''.join(cartao(*v) for v in sob)
           + H3('Favor') + P('Favor é uma vantagem de uso único: alguém lhe deve, e você escolhe quando cobrar. O que a dívida compra depende do investimento.') + favor
@@ -508,7 +544,7 @@ def p_vantagens():
     # fecho da seção (GUIA 9.3.7): citação tirada do próprio texto da Característica Herdada, no pé da página
     pe = ('<div style="flex:1 1 0;min-height:34mm;display:flex;flex-direction:column;justify-content:center;padding:5mm 0 2mm">'
           f'<div style="width:9mm;height:9mm;margin:0 auto 2.5mm;opacity:.75">{mostrador("#B08C4A", ponteiros=False, fino=.8)}</div>'
-          '<div class="citacao" style="margin:0 20mm">“Ela não é sua por direito, e a Lei da Conservação garante que alguém sabe disso.”</div></div>')
+          '<div class="citacao" style="margin:0 20mm;text-wrap:balance">“Ela não é sua por direito, e a Lei da Conservação garante que alguém sabe disso.”</div></div>')
     e = f'<div class="mancha">{conteiner("vantagens", 1, 251)}</div>'
     d = f'<div class="mancha" style="display:flex;flex-direction:column">{conteiner("vantagens", 2, None, extra="flex:1000 1 0;", fim="equilibrar")}{pe}</div>'
     return (pagina('par', e, 46, ('Livro de Regras · Cap. 3', 'Vantagens')),
@@ -694,27 +730,29 @@ def p_creditos():
                   'Pasta pública do projeto no Google Drive: <a class="url" href="https://drive.google.com/drive/folders/1TSLhC0RXWtwCq3kW_er5FbFh6av1NDiZ" style="color:inherit">abrir a pasta</a></p></div></div>')
     pe = pagina('par', esquerda, 2, ('Livro de Regras', 'Créditos'))
     W_ = 'lordofthemysteries.fandom.com/wiki/File:'
-    artes = [('Capa', 'O Clube de Adivinhação', 'Ilustração de fã de OSOT, artista conhecido da comunidade da obra, com a assinatura dele na borda da toalha; já usada no Livro de Regras 1.2. A pintura é de OSOT; o mundo e os personagens, da obra.', 'weibo.com/u/6451743068 (@Osot no Weibo)', 'artista reconhecido'),
-             ('p. 86', 'O Mausoléu do Deus da Morte', 'Arte oficial de local da Yuewen Group (© 2018 Shanghai Xuanting Entertainment). O recorte deixa de fora a faixa, o letreiro e o logotipo do original.', W_ + 'Inverted_Mausoleum_Official.jpg', 'oficial'),
-             ('p. 87', 'Klein caça Lanevus', 'Arte oficial: capa do vol. 8 do Arco 2 (“Faceless”) da edição taiwanesa licenciada do romance. Recorte da frente, sem título nem número.', W_ + 'Taiwan_Light_Novel_LOTM_Arc_2_Faceless_-_Volume_8_Twight_Hermit_Order_-_Klein_hunting_down_Lanevus_Cover_Art.jpg', 'oficial'),
-             ('p. 88', 'Os fios do Marionetista', 'Arte oficial: key visual do episódio 3 do donghua (Tencent Video e B.CMAY Pictures). Faixa das mãos e dos fios, sem logotipos.', W_ + 'Donghua_Key_Visual_Episode_3.jpg', 'oficial'),
-             ('V. I, p. 8', 'O Tolo no trono, sob a névoa', 'Arte oficial de personagem, no recorte sem fundo publicado pela LotM Wiki, assentado sobre o fundo da carta.', W_ + 'The_Fool_Official_Crop.png', 'oficial'),
-             ('V. III, p. 54', 'A Pena de Alzuhod', 'Arte oficial, ilustração da carta colecionável OC08 (Cardiverse), arquivo sem moldura, já usada no Volume III 1.2.', W_ + 'Quill_of_Alzuhod.png', 'oficial'),
-             ('Todo o livro', 'Sigilos dos 22 Caminhos, mostradores, molduras e céus', 'Desenhados em código e em vetor pelo Projeto B&M para esta edição', '', 'projeto')]
+    CJK = lambda t: f'<span style="font-family:\'Noto Serif CJK TC\',serif;font-size:.92em;white-space:nowrap">{t}</span>'
+    # (página, título, descrição, URL sem https://, tipo, rótulo do link)
+    artes = [('Capa', 'O Clube de Adivinhação', 'Ilustração de fã de OSOT (Osot-' + CJK('酒保') + ' no Weibo, conta verificada com cerca de 83 mil seguidores; artista citado em vários tópicos do r/LordofTheMysteries), já usada no Livro de Regras 1.2. O recorte é a faixa central, perto de 40% da largura: ficam de fora as laterais e a assinatura do canto, e a assinatura na borda da toalha continua visível. A pintura é de OSOT; o mundo e os personagens, da obra.', 'weibo.com/u/6451743068', 'artista reconhecido', 'weibo.com/u/6451743068 · @Osot-' + CJK('酒保')),
+             ('p. 86', 'O Mausoléu do Deus da Morte', 'Arte oficial de local da Yuewen Group (© 2018 Shanghai Xuanting Entertainment). O recorte deixa de fora a faixa, o letreiro e o logotipo do original.', W_ + 'Inverted_Mausoleum_Official.jpg', 'oficial', None),
+             ('p. 87', 'Klein caça Lanevus', 'Arte oficial: capa do vol. 8 do Arco 2 (“Faceless”), ' + CJK('黃昏隱士會') + ', da edição de Taiwan licenciada do romance (' + CJK('飛燕文創') + '), ilustração de ' + CJK('阿蟬') + '. Recorte da frente, sem título, número nem letreiro.', W_ + 'Taiwan_Light_Novel_LOTM_Arc_2_Faceless_-_Volume_8_Twight_Hermit_Order_-_Klein_hunting_down_Lanevus_Cover_Art.jpg', 'oficial', None),
+             ('p. 88', 'Os fios do Marionetista', 'Arte oficial: key visual do episódio 3 do donghua (Tencent Video e B.CMAY Pictures). Faixa das mãos e dos fios, abaixo do logotipo.', W_ + 'Donghua_Key_Visual_Episode_3.jpg', 'oficial', None),
+             ('V. I, p. 8', 'O Tolo no trono, sob a névoa', 'Arte oficial de personagem, da série de retratos oficiais de Klein na LotM Wiki (Official Character Images). A wiki publica este arquivo como o recorte sem fundo do retrato The_Fool.jpg e não informa a edição em que a arte saiu. Assentado sobre o fundo da carta, com a borda do recorte suavizada e a lateral do encosto escurecida.', W_ + 'The_Fool_Official_Crop.png', 'oficial', None),
+             ('V. III, p. 54', 'A Pena de Alzuhod', 'Arte oficial, ilustração da carta colecionável OC08 (Cardiverse), arquivo sem moldura, já usada no Volume III 1.2.', W_ + 'Quill_of_Alzuhod.png', 'oficial', None),
+             ('Todo o livro', 'Sigilos dos 22 Caminhos, mostradores, molduras e céus', 'Desenhados em código e em vetor pelo Projeto B&M para esta edição', '', 'projeto', None)]
     lin = ''.join(f'<div style="display:grid;grid-template-columns:24mm 1fr;gap:3mm;padding:2mm 0;border-bottom:.4pt solid var(--nevoa-2);break-inside:avoid">'
                   f'<span style="font:600 8.6pt/12pt Cinzel;color:var(--ouro)">{esc(p)}</span>'
                   f'<span><span style="display:block;font:600 10.2pt/13pt \'EB Garamond\';color:var(--indigo)">{esc(t)}</span>'
-                  f'<span style="display:block;font-size:9.2pt;line-height:12pt">{fmt(d)}</span>'
-                  + (f'<a class="url" href="https://{esc(u)}" style="display:block;font-size:8.4pt;line-height:10.6pt;color:var(--cinza);text-decoration:none">{esc(u.replace(W_, "LotM Wiki · File:"))}</a>' if u else '') +
+                  f'<span style="display:block;font-size:9.2pt;line-height:12pt">{fmt(d) if "<span" not in d else d}</span>'
+                  + (f'<a class="url" href="https://{esc(u)}" style="display:block;font-size:8.4pt;line-height:10.6pt;color:var(--cinza);text-decoration:none">{r or esc(u.replace(W_, "LotM Wiki · File:"))}</a>' if u else '') +
                   f'<span style="display:inline-block;margin-top:1mm;font:400 7.4pt/1 \'IM Fell SC\';letter-spacing:.04em;color:{"#A2122A" if "pendente" in s else "#6E6982"};border:.5pt solid currentColor;border-radius:2mm;padding:.5mm 1.4mm">{esc(s)}</span></span></div>'
-                  for p, t, d, u, s in artes)
+                  for p, t, d, u, s, r in artes)
     direita = ('<div class="mancha">'
                '<h2>Créditos das Artes</h2>' + filete()
                + P('Imagem por imagem, na ordem em que aparecem. Arte oficial leva a obra, a edição e o arquivo de origem; arte de fã leva o nome, o @ e o link do artista. Lord of the Mysteries © Yuewen Group e Cuttlefish That Loves Diving; o donghua é da Tencent Video e da B.CMAY Pictures.', 'sem-recuo')
                + f'<div style="margin-top:4mm">{lin}</div>'
                '<div style="margin-top:6mm;text-align:center">'
                f'<div style="width:20mm;height:20mm;margin:0 auto 3mm;opacity:.6">{mostrador("#2C2A5E", fino=.9)}</div>'
-               '<p style="text-align:center;text-indent:0;font:italic 400 9pt/12pt \'EB Garamond\';color:var(--cinza)">Composto em Cinzel, Cinzel Decorative, EB Garamond e IM Fell English SC.<br>Beyonders &amp; Mysteries · Versão 2.0 · dezembro de 2026</p></div></div>')
+               '<p style="text-align:center;text-indent:0;font:italic 400 9pt/12pt \'EB Garamond\';color:var(--cinza)">Composto em Cinzel, Cinzel Decorative, EB Garamond e IM Fell English SC; nomes em chinês em Noto Serif CJK.<br>Beyonders &amp; Mysteries · Versão 2.0 · dezembro de 2026</p></div></div>')
     pd = pagina('impar', direita, 257, ('Livro de Regras', 'Créditos das Artes'))
     return pe, pd
 

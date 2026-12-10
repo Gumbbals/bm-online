@@ -1,0 +1,36 @@
+item_1	item_2	ligados	linhas em comum
+E03	RB-0070	não	rb_pt:3479
+E06	E07	não	v1pt:1489
+RB-0024	RB-0031	sim	rb_en:912, rb_pt:914
+RB-0046	V1-0055	não	v1en:2022, v1pt:1451
+RB-0046	V1-0097	não	v1en:307, v1pt:217
+RB-0046	V1-0110	não	v1en:670, v1en:672
+RB-0049	V3-0015	sim	v3en:304, v3pt:304
+RB-0083	V1-0094	não	v1pt:194
+RB-0083	V3-0001	sim	rb_en:4377, rb_en:4378, rb_pt:4403, rb_pt:4404, rb_pt:4405, rb_pt:4406, rb_pt:4467, rb_pt:4468, v1pt:194, v3en:1218, v3en:478, v3en:73, v3en:74, v3pt:1218, v3pt:1891, v3pt:2259, v3pt:478, v3pt:71, v3pt:72, v3pt:73, v3pt:74
+RB-0083	V3-0002	sim	v3en:1218, v3en:478, v3pt:1218, v3pt:1891, v3pt:2259, v3pt:478
+V1-0006	X-0004	sim	v1en:1109, v1pt:793
+V1-0044	V1-0055	sim	v1en:2021, v1en:2024
+V1-0044	V1-0056	não	v1en:2039
+V1-0044	V1-0124	não	v1en:1669
+V1-0067	V1-0107	não	v1en:809, v1pt:576
+V1-0091	V1-0101	não	v1pt:168
+V1-0094	V3-0001	não	v1pt:194
+V1-0108	V1-0110	sim	v1en:663
+V2-0003	V2-0047	não	v2en:1773, v2pt:1773
+V2-0003	V2-0048	não	v2en:1773, v2en:1786, v2pt:1773, v2pt:1786
+V2-0005	V2-0007	não	v2en:1371, v2en:1727, v2pt:1371, v2pt:1727
+V2-0014	V2-0015	não	v2en:1001, v2pt:1001
+V2-0025	V2-0065	não	v2en:1184, v2pt:1184
+V2-0047	V2-0048	não	v2en:1773, v2pt:1773
+V2-0065	V2-0075	não	v2en:260, v2pt:260
+V2-0066	V2-0070	não	v2en:134
+V2-0076	V2-0091	não	v2en:229
+V2-0090	V2-0091	não	v2en:368
+V2-0097	V2-0104	não	v2en:496, v2pt:496
+V2-0109	V2-0110	não	v2en:656
+V2-0109	V2-0115	não	v2en:804
+V2-0109	X-0004	não	v2en:656
+V2-0110	X-0004	sim	v2en:656, v2pt:656
+V3-0001	V3-0002	sim	v3en:1218, v3en:478, v3pt:1218, v3pt:1891, v3pt:2259, v3pt:478
+V3-0002	V3-0004	sim	v3en:1231, v3en:1269, v3en:1345, v3en:2702, v3en:3074, v3en:3521, v3en:4169, v3en:4878, v3en:5443, v3pt:1231, v3pt:1269, v3pt:1345, v3pt:2693, v3pt:3511, v3pt:3616, v3pt:4994, v3pt:5918, v3pt:6120

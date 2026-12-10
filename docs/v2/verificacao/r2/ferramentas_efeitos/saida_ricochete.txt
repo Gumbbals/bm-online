@@ -1,0 +1,4 @@
+Seq. 4, assinatura 4, habilidade própria escrita dif 8: 10 dados -> Falha Catastrófica 2.2% por uso, cada uma com Teste de Estabilidade 8
+Seq. 2, assinatura 5, habilidade própria escrita dif 8: 13 dados -> Falha Catastrófica 0.8% por uso, cada uma com Teste de Estabilidade 8
+Seq. 0, assinatura 5, habilidade própria escrita dif 10: 15 dados -> Falha Catastrófica 17.1% por uso, cada uma com gatilho estrutural
+Seq. 0, sem assinatura, dif 10 (Morte Conceitual, v1pt:1254): 10 dados -> Falha Catastrófica 24.1% por uso, cada uma com gatilho estrutural

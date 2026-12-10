@@ -114,10 +114,11 @@
   // (faixa de justificação: entrelinha de letras −1,2% a +0,6%, espaço entre palavras até −0,04 em)
   const VARIANTES = [[0, 0], [-0.006, 0], [0.006, 0], [0, -0.03], [-0.006, -0.03], [-0.012, 0], [-0.012, -0.03], [0, -0.04], [-0.012, -0.04], [0.012, 0], [-0.018, 0], [0.006, -0.03]];
   function justificar(root) {
-    root.querySelectorAll('p, li').forEach(p => {
+    // células de tabela entram também: o limite de 2 linhas hifenizadas seguidas vale nelas (GUIA 9.3.10)
+    root.querySelectorAll('p, li, td:not(:has(p, li)), th:not(:has(p, li))').forEach(p => {
       if (p.dataset.just) return;            // já tratado (fluxos paginados não se mexem depois)
       p.dataset.just = '1';
-      if (getComputedStyle(p).textAlign !== 'justify') { limparNaoUsados(p); return; }
+      if (getComputedStyle(p).textAlign !== 'justify') { limitarHifens(p); limparNaoUsados(p); return; }
       const orig = p.innerHTML;
       const tentar = (ls, ws, limitar) => {
         p.innerHTML = orig;
@@ -279,14 +280,42 @@
       if (vao < 12 * MM) return;
       const alvos = col.slice(0, -1).filter(k => !k.matches('h2, h3, h4, .faixa-grupo, .seq-cab'));
       if (!alvos.length) return;
-      const extra = Math.min(vao * 0.6, 4 * MM * alvos.length) / alvos.length;
+      // até 2,5 mm por intervalo: ar maior que isso fica desigual ao lado da coluna vizinha
+      const extra = Math.min(vao * 0.6, 2.5 * MM * alvos.length) / alvos.length;
       const antes = alvos.map(k => k.style.marginBottom);
       alvos.forEach(k => { k.style.marginBottom = (parseFloat(getComputedStyle(k).marginBottom) + extra) + 'px'; });
       const prim2 = cols[1][0];
-      if (transborda(c) || (n === 0 && prim2 && prim2.getBoundingClientRect().left < meio)) {
+      // a regra dos 25% vale depois do ar: nenhum título pode descer para o último quarto da coluna
+      const tituloBaixo = col.some(k => k.matches('h2, h3, h4, .seq-cab, .faixa-grupo') && colunaGeo(c, k).base > 0.75);
+      if (transborda(c) || tituloBaixo || (n === 0 && prim2 && prim2.getBoundingClientRect().left < meio)) {
         alvos.forEach((k, i) => { k.style.marginBottom = antes[i]; });   // não coube: desfaz
       }
     });
+  }
+
+  // colunas equilibradas com blocos inteiros (cartão, box, item de lista) raramente terminam na mesma altura:
+  // fixa a altura do balanço e reparte a diferença nos intervalos da coluna mais curta (até 2,5 mm por intervalo)
+  function igualarPes(c) {
+    const cr = c.getBoundingClientRect(), meio = cr.left + cr.width / 2;
+    // listas que atravessam as colunas contam item a item
+    const filhos = Array.from(c.children).flatMap(k => k.matches('ul, ol') ? Array.from(k.children) : [k]);
+    const cols = [filhos.filter(k => k.getBoundingClientRect().right <= meio + 1),
+                  filhos.filter(k => k.getBoundingClientRect().left >= meio - 1)];
+    if (!cols[0].length || !cols[1].length) return;
+    const fundo = cols.map(col => Math.max(...col.map(k => k.getBoundingClientRect().bottom)));
+    const curta = fundo[0] < fundo[1] ? 0 : 1, dif = Math.abs(fundo[0] - fundo[1]);
+    if (dif < 1.5 * MM || dif > 14 * MM) return;
+    const alvos = cols[curta].slice(0, -1);
+    if (!alvos.length) return;
+    const extra = Math.min(dif / alvos.length, 2.5 * MM);
+    c.style.height = cr.height + 'px'; c.style.columnFill = 'auto';
+    const antes = alvos.map(k => k.style.marginBottom);
+    alvos.forEach(k => { k.style.marginBottom = (parseFloat(getComputedStyle(k).marginBottom) + extra) + 'px'; });
+    const prim = cols[1][0];
+    if (transborda(c) || prim.getBoundingClientRect().left < meio || (curta === 0 && cols[0].some(k => k.getBoundingClientRect().left >= meio - 1))) {
+      alvos.forEach((k, i) => { k.style.marginBottom = antes[i]; });
+      c.style.height = ''; c.style.columnFill = '';
+    }
   }
 
   window.paginarTudo = function () {
@@ -302,10 +331,11 @@
       const usados = conts.filter(c => c.children.length);
       const ult = usados[usados.length - 1];
       usados.forEach(c => { if (!(c === ult && c.dataset.fim === 'equilibrar')) emplumar(c, c !== ult || rel[id] > 0); });
-      if (ult && ult.dataset.fim === 'equilibrar') { ult.style.columnFill = 'balance'; ult.style.height = 'auto'; ult.style.flex = 'none'; }
+      if (ult && ult.dataset.fim === 'equilibrar') { ult.style.columnFill = 'balance'; ult.style.height = 'auto'; ult.style.flex = 'none'; igualarPes(ult); }
     });
     // fora dos fluxos: justificação dos parágrafos soltos e limpeza de hífens em tudo (etiquetas, grades, tetos)
     document.querySelectorAll('.page').forEach(pg => justificar(pg));
+    document.querySelectorAll('.cols.equilibrar:not([data-fluxo])').forEach(igualarPes);
     limparNaoUsados(document.body);
     return rel;
   };
