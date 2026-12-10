@@ -45,5 +45,5 @@ def juntar(nome, arquivos):
     faltam = [i for i in corr if i not in {d['id'] for d in orig}]
     print(f'{nome}: {len(orig)} itens, {trocados} corrigidos; decisões {dict(decis)}; ids sem par: {faltam}')
 
-juntar('livros-1000.jsonl', sorted(glob.glob(os.path.join(V, 'correcoes_[A-E]_*.jsonl'))))
-juntar('erratas.jsonl', [os.path.join(V, 'correcoes_erratas.jsonl')])
+juntar('livros-1000.jsonl', sorted(glob.glob(os.path.join(V, 'correcoes_[A-Z]_*.jsonl'))))   # rodadas seguintes sobrepõem as anteriores (ordem do nome)
+juntar('erratas.jsonl', sorted(glob.glob(os.path.join(V, 'correcoes_erratas*.jsonl'))))   # correcoes_erratas, _J, _r3 (ordem do nome)

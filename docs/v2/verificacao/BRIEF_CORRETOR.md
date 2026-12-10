@@ -30,3 +30,21 @@ Pasta base: `/home/claude/bm-online/docs/v2/`. Não edite `livros-1000.jsonl` ne
 - `verificacao/correcoes_<LOTE>.md`: uma linha por item: id, o que mudou e por quê.
 
 Responda só com: quantos itens corrigiu, quantos recusou, quantos mudaram de mérito (não só de forma) e o que não conseguiu resolver.
+
+## Rodada 3 (10/12/2026): o que mudou desde o primeiro lote
+O verificador da rodada 2 (`verificacao/r2/relatorio_r2.md`) mostrou que os itens reescritos no formato acima passam (critério e: 99,8), e que todos os itens nunca reescritos ficam abaixo de 95. Os lotes desta rodada estão em `verificacao/lotes_correcao_r3.json`.
+
+Leia também:
+- `verificacao/r2/relatorio_r2.md`, `notas_sugestoes_r2.tsv` e `notas_erratas_r2.tsv`: as notas novas, com "correção proposta" para cada item da amostra que ficou abaixo de 95. Quando o seu item estiver lá, a correção proposta é o ponto de partida.
+- `verificacao/r2/sobreposicoes_r2.tsv`: pares de itens que trocam a mesma linha. Se o seu item troca uma linha que outro item também troca, leia o outro, deixe os dois compatíveis e ponha o id do outro em `liga`.
+- `verificacao/r2/wiki_web/`: páginas da wiki baixadas na rodada 2 (cânone mais recente que `wiki/`).
+
+Regras novas, além das de cima:
+1. **Decisão do autor em 10/12 (vale como decidida):** em Efeitos, o Beyonder só conjura no domínio do próprio Caminho e nenhum objeto ajuda a conjurar (`efeitos-v2.md` §1, §3.2, §3.5 e §3.7). Item que contrarie isso é corrigido ou recusado.
+2. **EN em linguagem neutra (errata E05):** todo texto EN novo usa "they/their" para o jogador ou personagem genérico, nunca "he/his".
+3. **Termos do glossário:** "Defeito/Flaw" (nunca "Maldição/curse" para o Defeito; X-0010 já troca), "Determinação/Determination" (nunca "Willpower"), "selagem/Sealing". Confira o nome de toda Habilidade contra a lista de Habilidades do `rb_pt.md`/`rb_en.md` (por exemplo, "Larceny" não existe se o livro usa outro nome).
+4. **Todas as ocorrências:** antes de fechar um item, busque o trecho e o número que ele troca em todas as fontes (PT e EN, Livro de Regras e os quatro Volumes). Se o mesmo texto ou número aparece em outro lugar, o `local` e a `sugestao` cobrem todos. As ferramentas de busca estão em `verificacao/ferramentas/` (`q.py`).
+5. **Números próprios:** número novo que você propõe tem de bater com as tabelas do sistema (Duração, Alvos e área, Escalas de Alcance) e com `efeitos-v2.md` §3.12 (ritual de efeito).
+6. **Recusada:** quando a recusa se sustenta, o campo `sugestao` fica "sem mudança" e o motivo vai em `motivo_decisao`.
+
+Saída desta rodada: `verificacao/correcoes_<LOTE>.jsonl` e `.md` com o nome do seu lote (F_RB, G_V1, H_V2, I_V3V4X, J_conflitos, K_erratas). O lote K grava as erratas em `verificacao/correcoes_erratas_r3.jsonl`; o lote J grava as erratas dele em `verificacao/correcoes_erratas_J.jsonl` (mesmos campos de `erratas.jsonl`).
