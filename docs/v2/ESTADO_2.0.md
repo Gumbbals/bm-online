@@ -173,14 +173,32 @@ Pedidos do autor que valem daqui em diante:
 - **Remissões:** "(ver Ritual de efeito)".
 - **Registro:** atualizado.
 
-PDF: md5 `37ceab98fbdce4ac5fc31bfbad6d5c10`.
+**Efeitos (verificador r4 e r5).** A r4 deu 90 a 93: a abertura da §3.5 dizia "a única exceção", o que contradizia a Infusão de Sonhos e os componentes do Bruxo. Corrigido com o texto do verificador (A1, B1 a B4), depois de conferir o Bruxo na wiki (Hermit Pathway/Abilities) e no v2pt:260. **A r5 deu 95 nos seis critérios, sem defeito A.** Notas em `verificacao/r3/notas_efeitos_r5.md`.
 
-**Em curso (continuação dos mesmos revisores, sem processo novo):**
-- **Verificador da lista, rodada 3:** amostra de 100 em `verificacao/amostra_r3.jsonl` (os 63 abaixo de 95 na r2, X-0019 a X-0023 e 32 sorteados) e as 29 erratas.
-- **Verificador de efeitos, rodada 4:** confere a aplicação das correções C1 a C9.
-- **Auditor das amostras, rodada 5.**
+**Amostras (auditoria r5 e r6).** **Todos os critérios em 99 ou 100 na r6.** Restam três notas baixas: o ar desigual acima da Tabela 5.1 (aceito com registro), "Corpo Etérico" (Portão 1) e o hífen do corte, já corrigido. O PDF final é o de md5 `805f8d05dc99de9a66820f1e85f6824f`; ele saiu depois da r6 e só muda o caractere do hífen em "compo-" (fól. 89). Os 8 `spread_N_hd.png` são desse PDF.
 
-**Próximos passos:**
-1. Corrigir o que ficar abaixo de 95.
-2. Portão 1: subir o `portao1.xlsx` para a planilha artefato GyxJxc7Rm1YNqF62Q9LE3d.
-3. Mandar uma única mensagem ao autor, com um .txt, e parar.
+## Ponto de retomada (10/12/2026, 14h20)
+O modelo da sessão mudou para o Fable 5.2 às 14h18. Antes de seguir, foi feita uma inspeção do que a sessão produziu:
+- árvore do git limpa e sincronizada com `origin/main`;
+- todos os `.jsonl` válidos, sem id repetido em `livros-1000.jsonl` e `erratas.jsonl`;
+- §3 PT e §3-EN com os mesmos números nas 13 seções;
+- nenhum resto de "foco", "a única exceção", "vizinhos" ou termo proibido no `efeitos-v2.md` e no `amostras.py`;
+- contas do §5.2 refeitas (Falha Catastrófica a 0,61–0,78 com −1; 0,34–0,59 com −2; 0,18–0,42 com −3) e investimento máximo 1 ou 2 nas Sequências 9 e 8, pela tabela de Espiritualidade (rb_pt:2497–2498);
+- mudanças do `paginador.js` relidas linha a linha (corte no hífen opcional, par U+00AD + U+2010, última linha justificada, `emplumar` de 4 e 8 mm, justificação das partes fixas antes dos fluxos);
+- `scripts/planilha_portao1.py` roda e gera `verificacao/portao1.xlsx` com 511 sugestões e 29 erratas.
+
+**O que já passou (≥ 95 em tudo):** amostras (r6) e efeitos (r5).
+
+**O que falta para o Portão 1:**
+1. **Verificador da lista, rodada 3** (agente `ab67f8ced5b80de84`, retomável por SendMessage; em curso às 14h20). Entrega em `verificacao/r3/`: `relatorio_r3.md`, `notas_sugestoes_r3.tsv`, `notas_erratas_r3.tsv`. Amostra: `verificacao/amostra_r3.jsonl`.
+2. Corrigir cada item abaixo de 95 com o texto pronto do verificador: gravar a linha corrigida no fim do lote do livro (`verificacao/correcoes_[F-L]_*.jsonl`; a última linha de cada id vale) ou em `correcoes_erratas_r3.jsonl`, rodar `scripts/juntar_correcoes.py` e pedir a confirmação ao mesmo agente.
+3. Rodar `scripts/planilha_portao1.py` e importar o `portao1.xlsx` na planilha artefato `GyxJxc7Rm1YNqF62Q9LE3d` (Claude Docs, importFile).
+4. Mandar **uma única** mensagem do Portão 1 ao autor, com um .txt, e **parar**. Conteúdo: link do estudo (https://claude.ai/artifact/B3pNyAgvkmZnKCkmTsRyMn), planilha, decisões das erratas, resumo dos efeitos, 8 spreads, plano de arte, contagens, as 30 principais, padrões e todas as perguntas ao autor.
+
+**Perguntas ao autor já reunidas** (50 itens da lista trazem "PERGUNTA AO AUTOR" ou pedem o Portão 1 no campo `motivo_decisao`; buscar por esse texto em `livros-1000.jsonl`), mais:
+- efeitos-v2 §8.5: Similaridade com retrato ou boneca, Anel de Lilith (X-0021), Desempenho de Palco (X-0023), Receptor sem improviso, Quimera;
+- E13 e E14 (propostas);
+- capa de OSOT; partes da alma (RB × wiki); "Corpo Etérico" (X-0018); RB-027 × RB-019;
+- o resto em `questoes-abertas.md`.
+
+**Regras que continuam valendo:** as do `PROMPT.md` e os pedidos de 10/12 acima (LotM primeiro, sem foco, nunca inventar, parar no aviso de 95% do limite semanal). Nenhum processo novo: só retomar os revisores existentes.
