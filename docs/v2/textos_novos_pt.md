@@ -34,7 +34,7 @@ GUIA 9.6: só texto de ligação (abertura, transição, resumo de seção, lege
 ## Livro de Regras 2.0, Cap. 1 (item X-0018, aceito; aguarda o Portão 1)
 | Onde | Texto | Motivo |
 |---|---|---|
-| Cap. 1, Os Beyonders, depois da frase das quatro partes do ser | "O Corpo Espiritual tem uma camada externa, o Corpo Etérico, que a Visão Espiritual alcança primeiro; a Projeção Astral fica nas profundezas dele." E "Corpo Etérico" entra no glossário. | os Volumes usam o termo 8 vezes (a primeira na Visão Espiritual do Palhaço, que está nas amostras) e o Livro de Regras não o definia; a frase só junta o que os Volumes já dizem |
+| Cap. 1, Os Beyonders, depois da frase das quatro partes do ser | "Por fora do Corpo da Mente e do Coração fica o Corpo Etérico, a camada mais externa da alma, ligada à vitalidade e à forma física. A aura que a Visão Espiritual enxerga é a face externa dele, e por isso ela o alcança antes da Projeção Astral, que fica mais para dentro, em volta do Corpo Espiritual. Corpo da Alma é outro nome do Corpo Espiritual." "Corpo Etérico" e "Corpo da Alma" entram no glossário. | os Volumes usam os dois termos e o Livro de Regras não os definia; o texto segue a página Soul da LotM Wiki (conferida em 10/12), que corrigiu a versão anterior (o Corpo Etérico não é camada do Corpo Espiritual, é a mais externa da alma) |
 
 ## Mudanças de forma nas amostras (sem mudar palavras)
 - Remissões internas de `efeitos-v2.md` ("(3.3)", "(3.5)"…) viram o nome da seção do livro ("(Classificar em três perguntas)", "(Focos e modificadores)"…). A referência "RB-0049" da tabela de focos sai (é número de item da lista, não do livro).
