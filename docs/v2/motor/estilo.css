@@ -11,6 +11,7 @@
 @font-face{font-family:"EB Garamond";src:url("fonts/static/EBGaramond-Italic-400.ttf");font-weight:400 500;font-style:italic}
 @font-face{font-family:"EB Garamond";src:url("fonts/static/EBGaramond-Italic-600.ttf");font-weight:600 800;font-style:italic}
 @font-face{font-family:"IM Fell SC";src:url("fonts/IMFeENsc28P.ttf")}
+@font-face{font-family:"BM Serif CJK TC";src:url("fonts/BMSerifCJKTC-sub.ttf")}
 
 :root{
   --papel:#ECE9F0;--papel-2:#F6F5F9;--nevoa:#DAD7E6;--nevoa-2:#B9B5C6;--cinza:#6E6982;

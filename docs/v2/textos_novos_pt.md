@@ -14,7 +14,10 @@ GUIA 9.6: só texto de ligação (abertura, transição, resumo de seção, lege
 | Cap. 5, Criando Efeitos, Referência Rápida "Conjuração em resumo" | cinco itens que resumem as etapas 3.1–3.5 de `efeitos-v2.md` | resumo de seção; substitui o quadro da 1.2, que mandava rolar só os pontos de Sequência |
 | Cap. 5, rótulo do Na Mesa | "o Vidente na feira" | subtítulo do box; o exemplo é o nº 1 de `efeitos-v2.md` (com a Classificação corrigida na rodada 2 de efeitos), condensado sem mudar números |
 | Cap. 5, Na Mesa, linha Modificadores | "a fotografia imita o rapaz (Similaridade, −1), e ele investe 1 de Espiritualidade (−1): dificuldade 4. A mecha de cabelo anula a distância até o navio (Contágio)." | condensação do Ex. 1 de `efeitos-v2.md` depois do pedido de 10/12 (não existe foco de conjuração); mesmos números |
-| Cap. 5, Referência Rápida, item 4 | "A Espiritualidade e a Similaridade reduzem a dificuldade até −3. Nenhuma fica abaixo de 3." | resumo de Modificadores, sem focos |
+| Cap. 5, Referência Rápida, item 4 | "A Espiritualidade, a Similaridade e as reduções escritas reduzem a dificuldade até −3. Nenhuma fica abaixo de 3." | resumo de Modificadores, sem focos; as reduções escritas entraram na auditoria r4, para o resumo citar os três redutores |
+| Cap. 5, Referência Rápida, item 2 | "… já passada, 4; a própria, 6; uma acima ou uso torcido, 8; duas ou mais acima, 10." | resumo da §3.3; "duas ou mais" (antes "duas") na auditoria r4, igual à pergunta 2 |
+| Cap. 5, Modificadores, remissões ao ritual | "(ver Ritual de efeito)", nas duas vezes em que a frase já diz "ritual de efeito" | troca de "(3.12)"; o "ver" evita o eco "ritual de efeito (Ritual de efeito)" (auditoria r4) |
+| Cap. 5, Tabela 5.1, linha 4 | "O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos." | sai a remissão "(3.6)": a frase já nomeia as Tabelas de Efeitos (auditoria r4) |
 | Volume I, Escada do Tolo | "As dez Sequências do Tolo" | legenda da tabela |
 | Volume I, Escada do Tolo, nota | "Dados do Livro de Regras: Cap. 4 · Os 22 Caminhos e Perfis de Escalonamento; Cap. 5 · Forma de Criatura Mítica e Autoridades. Tetos de atributo: P = primário, S = secundário, D = demais." | diz de onde vêm os números da tabela e lê as siglas da coluna de tetos |
 | Volume I, citação em destaque | "A visão é de via dupla: toda entidade que ele consiga enxergar também o percebe." | frase tirada da Visão Espiritual |
@@ -37,7 +40,7 @@ GUIA 9.6: só texto de ligação (abertura, transição, resumo de seção, lege
 | Cap. 1, Os Beyonders, depois da frase das quatro partes do ser | "Por fora do Corpo da Mente e do Coração fica o Corpo Etérico, a camada mais externa da alma, ligada à vitalidade e à forma física. A aura que a Visão Espiritual enxerga é a face externa dele, e por isso ela o alcança antes da Projeção Astral, que fica mais para dentro, em volta do Corpo Espiritual. Corpo da Alma é outro nome do Corpo Espiritual." "Corpo Etérico" e "Corpo da Alma" entram no glossário. | os Volumes usam os dois termos e o Livro de Regras não os definia; o texto segue a página Soul da LotM Wiki (conferida em 10/12), que corrigiu a versão anterior (o Corpo Etérico não é camada do Corpo Espiritual, é a mais externa da alma) |
 
 ## Mudanças de forma nas amostras (sem mudar palavras)
-- Remissões internas de `efeitos-v2.md` ("(3.3)", "(3.5)"…) viram o nome da seção do livro ("(Classificar em três perguntas)", "(Focos e modificadores)"…). A referência "RB-0049" da tabela de focos sai (é número de item da lista, não do livro).
+- Remissões internas de `efeitos-v2.md` ("(3.3)", "(3.5)"…) viram o nome da seção do livro ("(Classificar em três perguntas)", "(Modificadores)"…). A referência "RB-0049" da antiga tabela de focos (que saiu em 10/12) sai (é número de item da lista, não do livro).
 - Custo das vantagens: "(N pontos)" vai para o medalhão do cartão como "N pts" ("1 pt").
 - Errata E01 aplicada também ao nome: o aprimoramento do Palhaço se chama "Pressentimento de Perigo" e a frase começa "O Pressentimento de Perigo do Vidente se afia", no lugar de "A Intuição de Perigo do Vidente".
 - O parágrafo "A escada é o padrão…" e o "O jogador pode perguntar…" ficam como texto corrido (como na fonte), não em box.
@@ -50,3 +53,4 @@ GUIA 9.6: só texto de ligação (abertura, transição, resumo de seção, lege
 - Rodada 4: a Tabela 5.1 vai para o pé da p. 88 e a Tabela 5.2 para o pé da p. 89, na largura toda (GUIA 9.3.4). O título "As cinco etapas da conjuração" sai, porque a legenda numerada já diz o mesmo.
 - Rodada 4: o box Erro Comum da p. 86 e os cartões da p. 47 ganham o pé alinhado com a coluna vizinha (ar repartido nos intervalos); o texto não muda.
 - Rodada 3: Favor e Característica Herdada entram no fluxo das colunas, na ordem da fonte, em vez da grade de duas colunas no pé.
+- 10/12, rodada 3 de efeitos (C1, C2): o texto da §3.4 e da §3.5 cresceu. Nas amostras, a seção Modificadores começa na p. 89 e continua na p. 90, fora da amostra, com o Na Mesa "o Vidente na feira", que fecha a seção no livro. O texto não muda por isso.

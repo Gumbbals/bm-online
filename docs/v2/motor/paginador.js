@@ -168,6 +168,9 @@
       while ((m = re.exec(t.data))) {
         const q = charRect(t, m.index);
         if (q && q.left >= lim) { corte = { t, i: m.index }; break; }
+        // palavra hifenizada na virada da coluna: começa dentro e termina fora; o corte vem antes dela
+        const z = m[0].length > 1 ? charRect(t, m.index + m[0].length - 1) : null;
+        if (z && z.left >= lim) { corte = { t, i: m.index }; break; }
       }
       if (corte) break;
     }
@@ -186,6 +189,8 @@
       p.append(...resto.childNodes);
       return 'menos-uma';
     }
+    // o parágrafo continua no contêiner seguinte: a última linha desta parte é linha cheia, justificada
+    if (getComputedStyle(p).textAlign === 'justify') p.style.textAlignLast = 'justify';
     return resto;
   }
   function moverPegajosos(c, alvo) {
@@ -277,7 +282,7 @@
       if (n === 1 && !continua) return;
       const ult = col[col.length - 1];
       const vao = cr.bottom - ult.getBoundingClientRect().bottom;
-      if (vao < 12 * MM) return;
+      if (vao < 4 * MM) return;            // auditoria r4: vão de 4 mm ou mais já se reparte (antes, 12 mm)
       const alvos = col.slice(0, -1).filter(k => !k.matches('h2, h3, h4, .faixa-grupo, .seq-cab'));
       if (!alvos.length) return;
       // até 2,5 mm por intervalo: ar maior que isso fica desigual ao lado da coluna vizinha
@@ -320,6 +325,9 @@
 
   window.paginarTudo = function () {
     const rel = {};
+    // antes dos fluxos: o que já está nas páginas (tabelas de pé, boxes, legendas) recebe a justificação e o limite
+    // de hífens primeiro, porque isso muda a altura delas e, com ela, a dos contêineres que dividem a mancha
+    document.querySelectorAll('.page').forEach(pg => justificar(pg));
     document.querySelectorAll('.fonte').forEach(f => {
       justificar(f);
       const id = f.dataset.fluxo;
@@ -333,7 +341,7 @@
       usados.forEach(c => { if (!(c === ult && c.dataset.fim === 'equilibrar')) emplumar(c, c !== ult || rel[id] > 0); });
       if (ult && ult.dataset.fim === 'equilibrar') { ult.style.columnFill = 'balance'; ult.style.height = 'auto'; ult.style.flex = 'none'; igualarPes(ult); }
     });
-    // fora dos fluxos: justificação dos parágrafos soltos e limpeza de hífens em tudo (etiquetas, grades, tetos)
+    // fora dos fluxos: o que ainda não foi tratado (nada mexe nos fluxos já paginados, marcados com data-just)
     document.querySelectorAll('.page').forEach(pg => justificar(pg));
     document.querySelectorAll('.cols.equilibrar:not([data-fluxo])').forEach(igualarPes);
     limparNaoUsados(document.body);
