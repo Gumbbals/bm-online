@@ -15,8 +15,8 @@ Legenda: **M** = mudou o mérito (regra, número, problema ou gravidade); **A** 
 | RB-0010 | F | Frase inteira com linha e exemplo, PT e EN. | Fragmento sem linha. |
 | RB-0011 | F | Linha inteira da tabela, PT e EN. | Sem linha e sem o EN atual. |
 | RB-0012 | F | Coluna nova com as duas células (Curto e Longo), PT e EN; EN “returns”. | Correção proposta da rodada 2 (c 90, e 80). |
-| RB-0013 | A | Frases inteiras; entra a frase do exemplo do Clube do Tarô (l.712). | Sem o Castelo, o exemplo contrariaria a regra nova. |
-| RB-0016 | A | Parágrafo da cura do Agravado escrito (Inteligência + Medicina, dif. 8); entra a linha da fome (l.631) como exceção; as células da tabela ficam com a RB-0017. | Sugestão em resumo; a linha No peso mínimo curava Agravado com descanso e a tabela era trocada por dois itens. |
+| RB-0013 | A | Frases inteiras; entra a frase do exemplo do Clube do Tarô (l.712), com fonte na wiki (Tarot Club; Sefirot). | Sem o Castelo, o exemplo contrariaria a regra nova. |
+| RB-0016 | A | Parágrafo da cura do Agravado escrito (Inteligência + Medicina, dif. 8); entra a linha da fome (l.631) como exceção, com a taxa que o livro já dá (metade do Vigor no descanso longo); as células da tabela ficam com a RB-0017. | Sugestão em resumo; a linha No peso mínimo curava Agravado com descanso e a tabela era trocada por dois itens. |
 | RB-0017 | F | Células inteiras, PT e EN, já sem a cura de Agravado. | Uma troca só para as mesmas células da RB-0016. |
 | RB-0018 | F | Frase inteira com linha; remete às condições da RB-0068. | Sem linha; os números seguem a regra do autor (Seq. 4; grupo do Senhor dos Mistérios na 3). |
 | RB-0019 | A | Frase inteira com linha; a tabela O que cada recurso compra (E19) ganha o limite. | A E19 descreve o mesmo recurso e ficaria sem o limite. |
@@ -29,13 +29,13 @@ Legenda: **M** = mudou o mérito (regra, número, problema ou gravidade); **A** 
 | RB-0030 | A | As 18 linhas em que o Talento entra numa parada, PT e EN; EN Alertness. | O item só dizia “renomear”. |
 | RB-0034 | F | Frase inteira com linha; “mais/menos avançada” (RB-0055). | Fragmento sem linha. |
 | RB-0037 | F | Frase inteira com linha. | Fragmento sem linha. |
-| RB-0038 | F | Parágrafo inteiro com o lugar exato, PT e EN. | Sem lugar nem linha. |
+| RB-0038 | F | Parágrafo inteiro com o lugar exato, PT e EN; PERGUNTA AO AUTOR sobre a taxa de recompra em XP. | Sem lugar nem linha; a taxa (1:1 ou o dobro, como a Vantagem) não tem fonte. |
 | RB-0041 | F | Frase inteira com linha, na redação da RB-0024. | Fragmento sem linha. |
 | RB-0042 | F | Linhas inteiras; a linha Antecedente já existia e só ganha a exceção; EN “Determination”. | O item mandava acrescentar uma linha que já existe; o EN usava “Willpower”. |
 | RB-0043 | A | Frases inteiras; entra o conselho do Cap. 10 (l.6236). | O Cap. 10 repetia o preço antigo. |
 | RB-0047 | F | Linha e nota inteiras, PT e EN. | Sem linha; a nota dizia que só a redução custa o dobro. |
 | RB-0048 | F | As duas passagens do Cap. 5 da 1.2 com o texto de efeitos-v2 §3.4. | Texto sem lugar; agora compatível com o novo Cap. 5. |
-| RB-0050 | A | Tabela do RB, tabela 4.2 do V4 e 18 itens Espiritualidade dos caminhos corpóreos (V1, V2, V4), PT e EN; investimento da Abominação 9→8. | Os Volumes repetiam 12, 15 e 18 e ficariam contra a tabela. |
+| RB-0050 | A | Tabela do RB e os 15 itens Espiritualidade dos caminhos corpóreos dos Volumes I e II, PT e EN; investimento da Abominação 9→8; o Volume IV fica com a V4-0015, que já faz a mesma troca; ordem de aplicação depois da V1-0124, V1-0017 e V2-0004. | Os Volumes repetiam 12, 15 e 18 e ficariam contra a tabela. |
 | RB-0051 | R | Recusada; sugestão “sem mudança”. | O patamar 15 do Perfil Místico é desenho declarado e compensado nos Volumes (v1pt:105, 253, 972, 985; v2pt:347, 527; v4pt:334). |
 | RB-0052 | F | Frase inteira com linha; EN “increase” e “they”. | Fragmento sem linha. |
 | RB-0053 | A | Cabeçalho e as duas frases do parágrafo que repetiam “10 na Seq. 1”. | O parágrafo de rb_pt:2516 tinha o mesmo problema do cabeçalho. |
@@ -68,3 +68,23 @@ Legenda: **M** = mudou o mérito (regra, número, problema ou gravidade); **A** 
 | RB-0132 | F | Parágrafo inteiro com o lugar exato; números marcados como proposta [Adaptação]. | Sem linha. |
 | RB-0134 | A | Célula inteira; entra v3pt:1126; seção do V3 com o nome real (Comprar e vender). | Correção proposta da rodada 2 (c 85, e 90). |
 | RB-0135 | F | Frase inteira com linha, PT e EN. | Sem linha. |
+
+## Resumo
+
+- **62 itens** gravados: 60 corrigidos e 2 recusados (RB-0051, nova recusa; RB-0091, recusa mantida, agora com “sem mudança”).
+- **Mérito mudou em 7:** RB-0007, RB-0020, RB-0027, RB-0029, RB-0055, RB-0076 e a recusa da RB-0051. Os demais mudaram de forma (F) ou de alcance (A: mais lugares que repetem o mesmo texto ou número).
+- **Regras de 10/12 aplicadas:** nenhum item propõe foco de conjuração, desconto por Atuação ou Preparo; a RB-0076 perdeu o “−1” do espelho mágico; as remissões ao novo Cap. 5 dizem “Modificadores”. EN novo com “they/their” (E05). Nenhum fato de cânone sem fonte: a RB-0013 cita a wiki (Tarot Club, lida em 10/12; Sefirot), a RB-0016 usa a taxa que o livro já dá, e os números que não têm fonte ficaram como PERGUNTA AO AUTOR.
+
+### Ordem de aplicação e ligações com outros lotes
+- RB-0050 depois da V1-0124 (lote J), da V1-0017 (lote G) e da V2-0004; o Volume IV fica com a V4-0015, que já faz a mesma troca.
+- RB-0056 depois da RB-0046 e da V1-0097 (lote J), da V2-0010 e da X-0001 (lote I).
+- RB-0081 depois da RB-0080 (lote A), que reescreve a mesma tabela.
+- RB-0016 e RB-0017: as células de Integridade da tabela de Descanso mudam uma vez só, pela RB-0017; a RB-0012 acrescenta a coluna nas mesmas linhas.
+- RB-0006, RB-0007 e RB-0008 trocam frases diferentes de rb_pt:411.
+- RB-0019 acrescenta o limite de 1 ponto por teste à tabela que a errata E19 cria.
+
+### PERGUNTA AO AUTOR (ficou sem decidir)
+- **RB-0038:** taxa da recompra da desvantagem em XP: 1 XP por ponto (item) ou o dobro, como a Vantagem comprada com XP (rb_pt:2231).
+- **RB-0076:** vantagem mecânica do espelho mágico: nenhuma (texto atual do item), −1 na dificuldade (se a adivinhação ficar fora dos Modificadores) ou 1 sucesso a mais.
+- **RB-0081:** “Abalado/Shaken” continua nomeando a 2ª faixa de Compostura e a faixa 2 da Escala de Estabilidade.
+- **efeitos-v2 §8.4** diz que “o resto dos Volumes não muda de texto”, mas a RB-0050 e a RB-0056 (ambas absorvidas pelo novo Cap. 5) mudam números nos Volumes I e II para não deixá-los contra as tabelas.
