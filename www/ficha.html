@@ -598,7 +598,7 @@ function build(d){
  const attrCard=Object.entries(ATTR).map(([g,list])=>{const r=d.ag[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const role=a===d.pri?'<span class="tag">Primary</span>':a===d.sec?'<span class="tag">Secondary</span>':'';
    return `<div class="row"><span class="n">${a} ${role}${bonusH(BN,a)}</span>${attrDots(a)}</div>
-   <div class="row sm"><span class="n">Sequence +${d.inc(a)}${d.efx(a)?` · <span title="${esc(d.efxOn.filter(e=>e.a===a).map(e=>e.src+' (Seq. '+e.q+')').join(', '))}">abilities +${d.efx(a)}</span>`:''} · extra ${step('ex:'+a,+S.ex[a]||0)}</span><span class="v">= <b style="color:var(--ink);font-size:var(--bm-fs-base)">${d.fin(a)}</b> / ${d.ceil(a)}</span></div>`}).join('')}</div>`}).join('');
+   <div class="row sm"><span class="n"><span title="Creation points: count toward the 7 / 5 / 3">points</span> ${step('cr:'+a,S.attr[a]||0)} · Sequence +${d.inc(a)}${d.efx(a)?` · <span title="${esc(d.efxOn.filter(e=>e.a===a).map(e=>e.src+' (Seq. '+e.q+')').join(', '))}">abilities +${d.efx(a)}</span>`:''} · <span title="Gains the Narrator grants: not part of the 7 / 5 / 3">extra</span> ${step('ex:'+a,+S.ex[a]||0)}</span><span class="v">= <b style="color:var(--ink);font-size:var(--bm-fs-base)">${d.fin(a)}</b> / ${d.ceil(a)}</span></div>`}).join('')}</div>`}).join('');
  const abilCard=Object.entries(ABIL).map(([g,list])=>{const r=d.bg[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const sig=d.sig.includes(a)?` <span class="tag" title="Signature ability">${d.sigRed?'−'+d.sigRed+' diff':'Signature'}</span>`:'';
    const lim=DANGER.includes(a)?dLim(d.seq,a):5;
@@ -646,6 +646,7 @@ function build(d){
  ${authCard(d)}
  <div class="card span"><h2>Attributes <span class="sm u-ffi">· 7 / 5 / 3 points, ranked automatically; extra points cost 5 each · max 5 at creation, 6 for the Supernatural Gift attribute</span></h2>
    <div class="abrow" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px"><button type="button" data-act="autobuild">Suggested build for this Pathway</button><span class="sm">Fills attributes, abilities and backgrounds following the Pathway’s profile. You can adjust everything after.</span></div>
+  <p class="sm u-mb6">Place your 7 / 5 / 3 with the dots or the “points” buttons. “extra” is only for gains the Narrator grants and does not count toward the groups.</p>
   <div class="cols3">${attrCard}</div>
   <label for="gfa">Supernatural Gift (3 points): attribute with ceiling +1</label><select id="gfa" data-sel="giftA" style="max-width:320px"><option value="">— none —</option>${Object.values(ATTR).flat().map(a=>`<option value="${a}" ${S.giftA===a?'selected':''}>${a}</option>`).join('')}</select></div>
  <div class="card span"><h2>Abilities <span class="sm u-ffi">· 13 / 8 / 5 points, ranked automatically; extra points cost 2 each · faded dots are locked</span></h2>
@@ -1603,7 +1604,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});{const F=[['#ra',x.a],['#rb',x.b||''],['#rd',String(x.d)],['#rt',String(x.t||1)]].map(([q,v])=>[document.querySelector(q),v]);if(F.every(([e,v])=>e&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))){F.forEach(([e,v])=>{e.value=v});const rb=document.querySelector('[data-act="roll"]');if(rb){rb.click();return}}}render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.dot){const [k,n]=ds.dot.split(':');let v=+ds.v;const cur=S[k][n];if(v===cur)v--;S[k][n]=Math.max(+ds.min,v);fitDmg();render();return}
  if(ds.st){const k=ds.st,d=+ds.d;
-  if(k.startsWith('ex:')){const a=k.slice(3);S.ex[a]=(+S.ex[a]||0)+d}
+  if(k.startsWith('cr:')){const a=k.slice(3);S.attr[a]=Math.min(S.giftA===a?6:5,Math.max(1,(S.attr[a]||1)+d));fitDmg()}
+  else if(k.startsWith('ex:')){const a=k.slice(3);S.ex[a]=(+S.ex[a]||0)+d}
   else if(k==='det'){S.det=Math.min(10,Math.max(1,S.det+d));S.detT=Math.min(S.det,S.detT+(d>0?1:0))}
   else if(k==='buy'){const T=TIERS[S.tier];S.buy=Math.min(T.cap-T.sp,Math.max(0,S.buy+d))}
   else if(k==='trans'){if(d>0)addTrans(1,'Added by hand');else{S.trans=Math.max(0,S.trans-1);S.tsess=Math.max(0,(S.tsess||0)-1)}}

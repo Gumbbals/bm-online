@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v160 (2026-12-10)
+
+- Ficha e criação guiada: botões “pontos” (+/−) de criação em cada atributo, contando nos 7 / 5 / 3 do grupo (até 5, ou 6 no Dom Sobrenatural); o “extra” ganhou dica e aviso de que não conta nos grupos. Relato de Kajmil (fórum Errors & Suggestions): ele distribuía pelo “extra” e o grupo ficava em 0/7, acusando os 15 pontos livres.
+- `build/t_v178.py`.
+
 ## bm-v159 (2026-12-08)
 
 - Ficha: os dez Caminhos não padrão do Volume IV, gerados do próprio livro (`build/gen_nsd.py` → `sheet/src/data/NSD.js` e `ABL.js`, com as traduções PT).
