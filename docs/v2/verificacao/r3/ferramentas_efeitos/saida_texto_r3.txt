@@ -1,0 +1,42 @@
+== 1) números PT × EN por subseção
+3.1 OK
+3.2 OK
+3.3 OK
+3.4 OK
+3.5 OK
+3.6 OK
+3.7 OK
+3.8 OK
+3.9 OK
+3.10 OK
+3.11 OK
+3.12 OK
+3.13 OK
+
+== 2) referências que não são texto de livro, e restos de foco/Atuação/Preparo
+PT 3.5 -> foco
+EN 3.5 -> focus
+
+== 3) Anexo A × Livro de Regras
+Caminho do Tolo                    domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Porta                   domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Erro                    domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Visionário              domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Sol                     domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Tirano                  domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Enforcado               domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Torre Branca            domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Escuridão               domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Morte                   domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Gigante do Crepúsculo   domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Sacerdote Vermelho      domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Demoníaca               domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Eremita                 domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Paragon                 domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Imperador Negro         domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Justiciar               domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Mãe                     domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Lua                     domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Acorrentado             domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho do Abismo                  domínios PT OK | perfil+assinatura OK | domains EN OK
+Caminho da Roda da Fortuna         domínios PT OK | perfil+assinatura OK | domains EN OK
