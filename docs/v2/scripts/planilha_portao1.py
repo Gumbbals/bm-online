@@ -29,7 +29,7 @@ for d in L:
     pt, _, en = d['sugestao'].partition(' / EN:')
     pt = pt.removeprefix('PT:').strip()
     ws.append([d['id'], LIV.get(d['livro'], d['livro']), d['grav'], CAT.get(d['cat'], d['cat']), None, d['problema'], pt, en.strip(),
-               d['porque'], d['evidencia'], d['local'], d['idioma'], d['conf'], d['impacto'], d['site'], ', '.join(d.get('liga', [])),
+               d['porque'], d['evidencia'], d['local'], d['idioma'], d['conf'], d['impacto'], d['site'], (d.get('liga') if isinstance(d.get('liga'), str) else ', '.join(d.get('liga') or [])),
                d['decisao'], d['motivo_decisao']])
 larg = [10, 15, 11, 20, 16, 60, 60, 50, 50, 50, 40, 9, 10, 40, 10, 14, 13, 45]
 for i, w in enumerate(larg):
