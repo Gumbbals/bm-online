@@ -1,0 +1,60 @@
+ golem: parada 10, dif 6 | faces -> 2 (escrito 2) OK
+furtoS: parada  4, dif 4 | faces -> 4 (escrito 4) OK
+furtoV: parada  3, dif 3 | faces -> 1 (escrito 1) OK
+     1: parada  3, dif 4 | faces -> 1 (escrito 1) OK | P 88.00% (escrito 88%) OK
+    1b: parada  3, dif 4 | P 68.80% (escrito 69%) OK
+     2: parada  4, dif 6 | faces -> 2 (escrito 2) OK | P 62.19% (escrito 62%) OK
+     3: parada  4, dif 4 | faces -> 4 (escrito 4) OK | P 35.17% (escrito 35%) OK
+     4: parada  6, dif 5 | faces -> 6 (escrito 6) OK | P 16.51% (escrito 17%) OK
+     5: parada  6, dif 6 | faces -> 5 (escrito 5) OK | P 22.32% (escrito 22%) OK
+     6: parada  5, dif 8 | faces -> FC (escrito FC) OK | P 9.03% (escrito 9.0%) OK
+    6b: parada  5, dif 8 | P 70.14% (escrito 70%) OK
+  6pdc: parada  4, dif 6 | faces -> 2 (escrito 2) OK
+     7: parada  7, dif 6 | faces -> 6 (escrito 6) OK | P 17.35% (escrito 17%) OK
+  7res: parada  3, dif 4
+     8: parada  7, dif 6 | faces -> 4 (escrito 4) OK | P 50.00% (escrito 50%) OK
+     9: parada  9, dif 3 | faces -> 9 (escrito 9) OK | P 29.77% (escrito 30%) OK
+    10: parada  9, dif 5 | faces -> 6 (escrito 6) OK | P 49.13% (escrito 49%) OK
+   10b: parada  9, dif 5 | P 88.56% (escrito 89%) OK
+    11: parada 10, dif 6 | faces -> 6 (escrito 6) OK | P 42.22% (escrito 42%) OK
+   12a: parada 10, dif 8 | faces -> 4 (escrito 4) OK
+   12b: parada 10, dif 8 | faces -> 0 (escrito 0) OK
+   12c: parada 10, dif 9 | faces -> 4 (escrito 4) OK
+   13a: parada 10, dif 8 | faces -> 3 (escrito 3) OK
+   13b: parada 10, dif 8 | faces -> 0 (escrito 0) OK
+   13c: parada 10, dif 9 | faces -> 3 (escrito 3) OK
+   13d: parada 10, dif 9 | faces -> FC (escrito FC) OK
+    14: parada 12, dif 3 | faces -> 10 (escrito 10) OK | P 53.80% (escrito 54%) OK
+    15: parada 10, dif 8 | faces -> 4 (escrito 4) OK | P 40.54% (escrito 41%) OK
+
+-- alocações (soma = sucessos)
+golem: soma 2 = 2 OK
+1: soma 1 = 1 OK
+2: soma 2 = 2 OK
+3: soma 4 = 4 OK
+4: soma 6 = 6 OK
+5: soma 5 = 5 OK
+7: soma 6 = 6 OK
+8: soma 4 = 4 OK
+9: soma 9 = 9 OK
+11: soma 6 = 6 OK
+14: soma 10 = 10 OK
+15: soma 4 = 4 OK
+
+-- Furto: com 1 dado o máximo é 2 sucessos (10 = 2): nunca 3
+
+-- resistências
+Ex 4: líder Det. 3 contra 3: 1 sucesso -> Amedrontado 2-1 = 1 -> tabela: Atordoado
+Ex 7: vigia Det. 3 contra 4: 1 sucesso -> Adormecido 3-1 = 2 -> tabela: Confuso
+Ex 9: Imobilizado 2+1 de margem = 3; 1 sucesso -> sobra 2 (não muda); 2 -> sobra 1 -> Lento. Envenenado 2: 1 sucesso -> sobra 1 -> Lento
+Ex 14: morador 3 dados contra 7: P(exatamente 2) = 22.8%
+Ex 14: morador 3 dados contra 7: P(exatamente 3) = 12.0%
+Ex 14: P(>=4) = 5.2%
+
+-- rituais
+Ex 12: meta 8, 10d dif 8, 6 rolagens (reserva 9 - 3 do custo escrito): 87.0% (MC 87.0%)
+Ex 13: meta 12, 10d dif 8, 12 rolagens: 86.3%
+Ex 13: dif 10, 10d: média piso0 1.42 | FC 24.1%
+Ex 13 lição: dif 6, meta 12, 10 rolagens (reserva 12 - 2 investidos): 99.813%
+
+DIVERGÊNCIAS: 0
