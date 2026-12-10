@@ -425,38 +425,35 @@ def conteiner(nome, ordem, altura, extra='', fim=''):
     f = f' data-fim="{fim}"' if fim else ''
     return f'<div class="cols" data-fluxo="{nome}" data-ordem="{ordem}"{f} style="{h}{extra}"></div>'
 
-# composição das pp. 88–89 (busca de r3: sem título no último quarto e vãos de coluna ≤ 3,3 mm):
-# Tabela 5.1 larga no pé da p. 88, Escada (5.2) larga no pé da p. 89, exemplo Na Mesa depois de A parada
-CRIANDO = {'arte': 64, 'escada': 'pe', 'ordem88': ('ref', 'nota'), 'mesa': 'parada', 'etapas_larga': True}
+# composição das pp. 88–89 (busca depois do pedido de 10/12, sem focos: sem título no último quarto, vão de coluna ≤ 7,9 mm):
+# Tabela 5.1 larga no pé da p. 88, Escada (5.2) larga no pé da p. 89; o Na Mesa fecha a seção, depois de Modificadores
+CRIANDO = {'arte': 64, 'escada': 'pe', 'ordem88': ('ref', 'nota'), 'mesa': 'fim', 'etapas_larga': True}
 
 def p_criando():
     ref = UL(['Narre o que o personagem quer e como o poder sai dele: gesto, palavra, olhar, o papel da Sequência.',
-              'Domínio do Caminho, verbo e as três perguntas dão a Sequência do efeito: já passada, dificuldade 4; a própria, 6; uma acima ou uso torcido, 8; duas ou mais acima, 10.',
+              'O domínio trava; a habilidade escrita ou o verbo dão a Sequência do efeito: já passada, 4; a própria, 6; uma acima ou uso torcido, 8; duas acima, 10.',
               'Role 1d10 por ponto de Sequência mais a maior Habilidade-assinatura do Caminho.',
-              'Focos e Espiritualidade reduzem a dificuldade até −3. Nenhuma dificuldade fica abaixo de 3.',
+              'A Espiritualidade e a Similaridade reduzem a dificuldade até −3. Nenhuma fica abaixo de 3.',
               'O primeiro sucesso faz o efeito existir. Os demais compram linhas nas Tabelas de Efeitos.'])
     etapas = tabela('5.1', 'As cinco etapas da conjuração', ['Etapa', 'O que se faz'], [
         ['**1. Narração**', 'O jogador diz o que quer e como o poder sai do personagem: gesto, palavra, olhar, o papel da Sequência.'],
-        ['**2. Classificação**', 'Domínio do Caminho, verbo e as três perguntas (Classificar em três perguntas) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (Focos e modificadores).'],
+        ['**2. Classificação**', 'Domínio do Caminho, verbo e as três perguntas (Classificar em três perguntas) dão a Sequência do efeito e a dificuldade. Os modificadores ajustam (Modificadores).'],
         ['**3. Teste de Sequência**', '1d10 por ponto de Sequência, mais a Habilidade-assinatura (A parada).'],
         ['**4. Alocação**', 'O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos.'],
         ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito: Resistindo a um Efeito Beyonder). O Narrador marca a Exposição (Manifestação e Exposição) e os efeitos mantidos.']],
         larguras=(['22%', '78%'] if CRIANDO.get('etapas_larga') else ['30%', '70%']))
-    perguntas = OL(['**O efeito está num domínio do meu Caminho?** Se não está, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Se está, mas o domínio é usado para algo que ele não costuma fazer, é **uso torcido**: dificuldade 8, ou a das perguntas seguintes, se for maior.',
+    perguntas = OL(['**O efeito está num domínio do meu Caminho?** Se não está, o efeito não existe, e nenhum modificador, objeto ou ritual muda isso. Se está, mas o domínio é usado para algo que ele não costuma fazer, é **uso torcido**: dificuldade 8, ou a das perguntas seguintes, se for maior.',
                     '**Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Se a habilidade aparece aprimorada em várias Sequências, conta a da versão mais antiga que já faz aquilo; o tamanho se compra nas tabelas. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.',
                     '**Se não há habilidade escrita, qual é o verbo?** A Sequência do efeito é a primeira do patamar desse verbo na Escada dos Patamares: 9 para Perceber e Fortalecer, 7 para Manipular e Projetar, 4 para Transformar e Criar, 2 para Anular e Conceituar, 0 para Decretar.'])
     nota = P('O que o personagem pode criar, e o que pode resistir, está limitado à sua Sequência e às suas Habilidades Beyonder. Cabe ao Narrador avaliar a viabilidade de dano massivo ou de benefício permanente obtido em teste prolongado.')
-    mesa = ('<p class="rodada"><b>Cena</b>' + fmt('numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele. O Vidente (Tolo, Seq. 9) quer saber se o rapaz corre perigo de morte.') + '</p>'
+    mesa = ('<p class="rodada"><b>Cena</b>' + fmt('numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele e a mecha de cabelo que guarda num medalhão. O Vidente (Tolo, Seq. 9) quer saber se o rapaz corre perigo de morte.') + '</p>'
             '<p class="rodada"><b>Classificação</b>' + fmt('domínio Destino, verbo Perceber. As Artes de Adivinhação do Vidente (Seq. 9) são do mesmo tipo, mas a leitura rápida na barraca não é a adivinhação formal do Cap. 6: própria Sequência, dificuldade 6.') + '</p>'
-            '<p class="rodada"><b>Focos</b>' + fmt('a fotografia é ligação (−1) e a leitura de mão é a atuação do papel (−1), como em Focos e modificadores, a seguir: dificuldade 4.') + '</p>'
+            '<p class="rodada"><b>Modificadores</b>' + fmt('a fotografia imita o rapaz (Similaridade, −1), e ele investe 1 de Espiritualidade (−1): dificuldade 4. A mecha de cabelo anula a distância até o navio (Contágio).') + '</p>'
             '<p class="rodada"><b>Rolagem</b>' + fmt('parada 1 + Ocultismo 2 = 3 dados. Saem 7, 4 e 1: 1 sucesso (88% de chance).') + '</p>'
             '<p class="rodada"><b>Resultado</b>' + fmt('só a existência, que dá a linha 0 de Informação: há uma sombra de morte em volta do rapaz. Com 2 sucessos (69%), ele teria um detalhe: água. Discreto, Exposição 0.') + '</p>')
-    focos = tabela('5.3', 'Focos e modificadores', ['Foco', 'Quando vale', 'Redução'], [
-        ['**Espiritualidade**', 'Por ponto gasto, até o investimento máximo (metade da reserva, arredondada para cima)', '−1 por ponto'],
-        ['**Atuação**', 'O efeito é feito dentro do papel da Sequência, e o Narrador reconhece', '−1'],
-        ['**Ligação mística**', 'Elo com o alvo: sangue, cabelo, objeto de uso, nome verdadeiro (Lei do Contágio) ou retrato e boneca que o representam (Lei da Similaridade, Cap. 6). Não é ferramenta de quem conjura, e é o próprio desconto da Similaridade, não outro. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4), com as penalidades de intermédio do Contágio; nunca as duas coisas', '−1'],
-        ['**Preparo**', 'Um minuto fora de combate para erguer a parede de espiritualidade e firmar o efeito antes de soltá-lo', '−1']],
-        larguras=['26%', '56%', '18%'], centro=(2,))
+    modificadores = UL(['**Espiritualidade investida:** −1 por ponto, até o investimento máximo (metade da reserva, arredondada para cima; Cap. 4). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 e conta no investimento máximo. A exceção é o ponto que paga cada rolagem do ritual de efeito (Ritual de efeito), que é manutenção.',
+                        '**Lei da Similaridade** (Cap. 6): −1 com uma imitação fiel do alvo, como o retrato ou a boneca que o representa.',
+                        '**Reduções escritas:** a linha “reduzir a dificuldade de um teste futuro” da tabela de Bônus e as reduções dos Volumes (por exemplo, o −2 do Mágico em teste reativo).'])
     C = CRIANDO
     pecas = {'ref': box('ref', ref, 'Conjuração em resumo'), 'nota': box('nota', nota, 'regra de ouro'), 'etapas': etapas}
     mesa_box = box('na-mesa', mesa, 'o Vidente na feira')
@@ -480,9 +477,9 @@ def p_criando():
           + P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
           + sec_class + (mesa_box if C['mesa'] == 'classificar' else '')
           + sec_parada + (mesa_box if C['mesa'] == 'parada' else '')
-          + H3('Focos e modificadores')
-          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha “reduzir a dificuldade de um teste futuro” da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo).')
-          + P('Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo. A exceção é o ponto que paga cada rolagem do ritual de efeito (Ritual de efeito), que é manutenção. Nenhum objeto entra como foco: em LotM o poder sai da característica, não do que o personagem segura. Dentro desse teto:') + focos
+          + H3('Modificadores')
+          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Não existe foco de conjuração: o poder sai da característica, e nenhum gesto, objeto ou preparo torna o efeito mais fácil. O que baixa a dificuldade já está no livro, e tudo cabe no mesmo teto:') + modificadores
+          + P('A Lei do Contágio não baixa a dificuldade: com intermédio (sangue, cabelo, objeto de uso, nome verdadeiro), a distância deixa de contar para adivinhação, sonho e comando (Quando a distância não conta, Cap. 4).')
           + P('E o que soma:', 'sem-recuo')
           + UL(['**efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);',
                 '**ritual interrompido:** +1 por rolagem perdida no ritual de efeito (Ritual de efeito).'])

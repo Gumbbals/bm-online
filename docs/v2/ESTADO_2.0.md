@@ -122,3 +122,14 @@ As mudanças fora do Cap. 5 viraram itens novos da lista:
 - K: as erratas.
 
 Os lotes estão em `verificacao/lotes_correcao_r3.json`. Depois vêm a junção, uma amostra nova e o verificador da rodada 3.
+
+## 10/12/2026, 12h11: sem foco de conjuração (pedido do autor)
+O autor lembrou que não existe "foco de conjuração" em LotM.
+- **§3.5:** virou "Modificadores", com três reduções: a Espiritualidade investida, a Lei da Similaridade (imitação fiel do alvo) e as reduções escritas. A Lei do Contágio só faz a distância não contar.
+- **Atuação e Preparo:** saíram como redutores. O Método de Atuação ficou no seu papel de cânone: digerir a poção.
+- **Exemplos:** os Ex. 1, 2, 4, 6, 7, 11 e 13 foram refeitos, com as chances recalculadas (os dados continuam os mesmos):
+  - o Ex. 1 ganhou a mecha de cabelo (Contágio) e 1 ponto de Espiritualidade;
+  - no Ex. 6, a Falha Catastrófica passou a 9,0%.
+- **X-0020:** foi ajustado.
+- **Erratas:** a E09 (box do Furto) e a E19 (custo escrito) foram coladas na §3.8, já com "Modificadores".
+- **Amostras:** a auditoria r4 foi parada para não auditar texto velho, e a composição das pp. 88–89 está sendo refeita.

@@ -2,9 +2,9 @@
 
 Etapa 4 do PROMPT. Este arquivo é o desenho do novo Capítulo 5 (seção Criando Efeitos). Ele vai ao autor no Portão 1 e só entra nos Docs depois da aprovação. As regras da seção 3 estão escritas como texto de livro, prontas para colar em PT; o EN está na seção 3-EN.
 
-**Em uma frase:** a oficina da 1.2 continua igual (1d10 por ponto de Sequência, dificuldade pela distância, o primeiro sucesso faz o efeito existir, os demais compram nas tabelas) e ganha o que faltava para o jogador inventar efeitos com segurança dentro do próprio Caminho: domínios e patamares que dizem o que cabe, a Habilidade-assinatura na parada, focos que trocam preparo por dificuldade, duas tabelas novas (Massa e Informação), regras de contra-efeito, de ricochete, de ritual de efeito e o preço de ser visto.
+**Em uma frase:** a oficina da 1.2 continua igual (1d10 por ponto de Sequência, dificuldade pela distância, o primeiro sucesso faz o efeito existir, os demais compram nas tabelas) e ganha o que faltava para o jogador inventar efeitos com segurança dentro do próprio Caminho: domínios e patamares que dizem o que cabe, a Habilidade-assinatura na parada, duas tabelas novas (Massa e Informação), regras de contra-efeito, de ricochete, de ritual de efeito e o preço de ser visto.
 
-**Mudança de 10/12, a pedido do autor:** o desenho deixou de seguir Mago ao pé da letra e parte só de LotM. Um Beyonder conjura apenas no próprio Caminho: não existe domínio emprestado, e nenhum objeto ajuda a conjurar (saiu o foco Instrumento do Caminho). Mago ficou como inspiração distante, no Anexo B.
+**Mudança de 10/12, a pedido do autor:** o desenho deixou de seguir Mago ao pé da letra e parte só de LotM. Um Beyonder conjura apenas no próprio Caminho: não existe domínio emprestado, e nenhum objeto ajuda a conjurar. Também não existe foco de conjuração, que é peça de Mago: o que baixa a dificuldade é só o que o livro já tem (a Espiritualidade investida, a Lei da Similaridade e as reduções escritas). Mago ficou como inspiração distante, no Anexo B.
 
 **O que não muda:** a tabela de dificuldade (4, 6, 8, 10), o teto de −3 e o piso de 3, as tabelas de Dano, Duração, Alvos, Condições e Bônus (com os ajustes já aceitos na lista), a Sequência mínima por condição, as Escalas de Alcance, o procedimento de Autoridade, as Leis do Divino e o texto das Habilidades Beyonder dos Volumes, salvo o Golpe Quimérico (Volume IV) e o Anel de Lilith (Volume III).
 
@@ -14,9 +14,9 @@ Etapa 4 do PROMPT. Este arquivo é o desenho do novo Capítulo 5 (seção Criand
 Cada regra deste capítulo sai de como o poder funciona em Lord of the Mysteries:
 
 1. **A característica é a fonte.** Na oficina, o poder vem do Caminho que o personagem trilha, pela característica que ele bebeu, e ela é de um Caminho só. Por isso o Beyonder improvisa apenas nos domínios do próprio Caminho. Não há magia comum a todos nem estudo que abra outro Caminho. Artefatos, itens e Dádivas emprestam poder no cânone, e por isso ficam fora da oficina e valem como estão escritos (princípio 8).
-2. **O papel guia o poder.** O nome da Sequência é um papel. Agir dentro dele é o Método de Atuação, que digere a poção e deixa o poder mais dócil: é o foco Atuação.
+2. **O papel guia o poder.** O nome da Sequência é um papel. Agir dentro dele é o Método de Atuação, que digere a poção, estabiliza a espiritualidade e afasta o descontrole (Cap. 1). Ele não torna uma conjuração mais fácil: em LotM não existe foco de conjuração.
 3. **A espiritualidade é o combustível.** Gastar Espiritualidade é pôr algo de si no efeito, e esgotá-la é o limite do dia.
-4. **Elos, não ferramentas.** A Lei do Contágio liga o efeito ao alvo (sangue, cabelo, objeto de uso, nome verdadeiro), e a da Similaridade o imita (retrato, boneca, gesto). Na oficina, só conta o elo com o alvo; o gesto é Atuação, e o objeto que imita o efeito pertence ao ritual (Cap. 6). Esta é uma escolha da 2.0, pedida pelo autor: no cânone, a Similaridade também vale para a imitação do efeito.
+4. **Elos, não ferramentas.** A Lei do Contágio liga o efeito ao alvo (sangue, cabelo, objeto de uso, nome verdadeiro) e faz a distância não contar; a da Similaridade o imita (retrato, boneca) e baixa 1 na dificuldade. Na conjuração, só conta o que liga ou imita o alvo; o gesto não baixa nada, e o objeto que imita o efeito pertence ao ritual (Cap. 6). Esta é uma escolha da 2.0, pedida pelo autor: no cânone, a Similaridade também vale para a imitação do efeito.
 5. **O preço é a perda de controle.** Esticar o poder além da Sequência desperta a característica, e ela responde com a loucura.
 6. **O mundo vigia.** Igrejas, Falcões da Noite, Punidores Mandatários e a Lei da Convergência fazem de cada efeito visto uma consequência.
 7. **Patamares.** Sequências Baixas, Médias, Semideus, Anjo e Deus: cada patamar muda o que o Beyonder consegue fazer com os domínios que já tem.
@@ -30,7 +30,7 @@ Cada regra deste capítulo sai de como o poder funciona em Lord of the Mysteries
 | **Escada dos Patamares** | Sequências Baixas, Médias, Semideus, Anjo e Deus | Patamares (Cap. 1 e 3); Forma de Criatura Mítica (Cap. 5) |
 | **Classificar em três perguntas** | O domínio do Caminho é a trava; a habilidade escrita diz o que cabe antes de qualquer debate | A base existente manda (estudo de adaptação, princípio 12) |
 | **Parada:** pontos de Sequência + Habilidade-assinatura | A Sequência é o poder; o ofício humano do papel refina a execução | RB-0048; Distribuição dos caminhos (Cap. 4) |
-| **Focos:** Espiritualidade, Atuação, Ligação mística e Preparo | Combustível, Método de Atuação, Similaridade e Contágio, parede de espiritualidade | Cap. 6; errata E18 |
+| **Modificadores:** Espiritualidade investida, Lei da Similaridade e reduções escritas; não existe foco de conjuração | A espiritualidade como combustível; as leis do misticismo | Teto de −3 (Apêndice A); Leis do misticismo (Cap. 6); errata E18 |
 | **Manifestação e Exposição** | Sigilo, Igrejas e Convergência | Organizações (Cap. 10) |
 | **Ricochete** | A característica responde ao abuso | Perda de Controle (Cap. 9) |
 | **Massa e Informação** | O quanto um efeito move e o quanto revela | Escalas de Alcance (Cap. 4) |
@@ -44,7 +44,7 @@ Cada regra deste capítulo sai de como o poder funciona em Lord of the Mysteries
 | Etapa | O que se faz |
 |---|---|
 | 1. Narração | O jogador diz o que quer e como o poder sai do personagem: gesto, palavra, olhar, o papel da Sequência. |
-| 2. Classificação | Domínio do Caminho, verbo e as três perguntas (3.3) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (3.5). |
+| 2. Classificação | Domínio do Caminho, verbo e as três perguntas (3.3) dão a Sequência do efeito e a dificuldade. Os modificadores ajustam (3.5). |
 | 3. Teste de Sequência | 1d10 por ponto de Sequência, mais a Habilidade-assinatura (3.4). |
 | 4. Alocação | O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos (3.6). |
 | 5. Aplicação e repercussão | O alvo se defende (Esquiva, resistência ou contra-efeito: Resistindo a um Efeito Beyonder, 3.10). O Narrador marca a Exposição (3.9) e os efeitos mantidos. |
@@ -65,7 +65,7 @@ A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo ant
 ### 3.3 Classificar em três perguntas
 O Narrador responde em ordem. A primeira pergunta é uma trava e vale sempre; das outras duas, vale a primeira que decidir.
 
-1. **O efeito está num domínio do meu Caminho?** Se não está, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Se está, mas o domínio é usado para algo que ele não costuma fazer, é **uso torcido**: dificuldade 8, ou a das perguntas seguintes, se for maior.
+1. **O efeito está num domínio do meu Caminho?** Se não está, o efeito não existe, e nenhum modificador, objeto ou ritual muda isso. Se está, mas o domínio é usado para algo que ele não costuma fazer, é **uso torcido**: dificuldade 8, ou a das perguntas seguintes, se for maior.
 2. **Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Se a habilidade aparece aprimorada em várias Sequências, conta a da versão mais antiga que já faz aquilo; o tamanho se compra nas tabelas. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.
 3. **Se não há habilidade escrita, qual é o verbo?** A Sequência do efeito é a primeira do patamar desse verbo na Escada dos Patamares: 9 para Perceber e Fortalecer, 7 para Manipular e Projetar, 4 para Transformar e Criar, 2 para Anular e Conceituar, 0 para Decretar.
 
@@ -82,15 +82,13 @@ O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **
 
 A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.
 
-### 3.5 Focos e modificadores
-Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo. A exceção é o ponto que paga cada rolagem do ritual de efeito (3.12), que é manutenção. Nenhum objeto entra como foco: em LotM o poder sai da característica, não do que o personagem segura. Dentro desse teto:
+### 3.5 Modificadores
+Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Não existe foco de conjuração: o poder sai da característica, e nenhum gesto, objeto ou preparo torna o efeito mais fácil. O que baixa a dificuldade já está no livro, e tudo cabe no mesmo teto:
+- **Espiritualidade investida:** −1 por ponto, até o investimento máximo (metade da reserva, arredondada para cima; Cap. 4). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 e conta no investimento máximo. A exceção é o ponto que paga cada rolagem do ritual de efeito (3.12), que é manutenção.
+- **Lei da Similaridade** (Cap. 6): −1 com uma imitação fiel do alvo, como o retrato ou a boneca que o representa.
+- **Reduções escritas:** a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções dos Volumes (por exemplo, o −2 do Mágico em teste reativo).
 
-| Foco | Quando vale | Redução |
-|---|---|---|
-| Espiritualidade | Por ponto gasto, até o investimento máximo (metade da reserva, arredondada para cima; Cap. 4) | −1 por ponto |
-| Atuação | O efeito é feito dentro do papel da Sequência, e o Narrador reconhece | −1 |
-| Ligação mística | Elo com o alvo: sangue, cabelo, objeto de uso, nome verdadeiro (Lei do Contágio) ou retrato e boneca que o representam (Lei da Similaridade, Cap. 6). Não é ferramenta de quem conjura, e é o próprio desconto da Similaridade, não outro. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4), com as penalidades de intermédio do Contágio; nunca as duas coisas | −1 |
-| Preparo | Um minuto fora de combate para erguer a parede de espiritualidade e firmar o efeito antes de soltá-lo | −1 |
+A Lei do Contágio não baixa a dificuldade: com intermédio (sangue, cabelo, objeto de uso, nome verdadeiro), a distância deixa de contar para adivinhação, sonho e comando (Quando a distância não conta, Cap. 4).
 
 E o que soma:
 - **efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);
@@ -131,7 +129,7 @@ Três travas valem para as duas tabelas:
 
 ### 3.7 Combinar, e só no próprio Caminho
 - **Efeito múltiplo** e **efeito conjuntivo** seguem as Regras prévias (acima), sempre com domínios do próprio Caminho. A dificuldade do conjuntivo é a da Sequência mais avançada envolvida, e ele custa ao menos 1 ponto de Espiritualidade, que baixa 1 na dificuldade como todo investimento (3.5).
-- **Só o próprio Caminho.** Não existe domínio emprestado. O próprio Caminho é o da característica que o personagem bebeu; quem só tem Dádiva segue a regra do Receptor, abaixo. O que vem de fora do Caminho vale como está escrito e fica fora da oficina: não abre domínio, não reduz dificuldade, não soma dados ao Teste de Sequência de um efeito improvisado e não recebe assinatura, foco nem Espiritualidade investida. Quando a fonte manda rolar o Teste de Sequência do portador, ele rola só os pontos de Sequência.
+- **Só o próprio Caminho.** Não existe domínio emprestado. O próprio Caminho é o da característica que o personagem bebeu; quem só tem Dádiva segue a regra do Receptor, abaixo. O que vem de fora do Caminho vale como está escrito e fica fora da oficina: não abre domínio, não reduz dificuldade, não soma dados ao Teste de Sequência de um efeito improvisado e não recebe assinatura nem Espiritualidade investida. Quando a fonte manda rolar o Teste de Sequência do portador, ele rola só os pontos de Sequência.
   - **Artefato Selado** (Volume III): faz o que a ficha diz, com o custo e o Defeito dela. O que a ficha der a outro teste vale só para o que ela nomeia.
   - **Item místico** (talismã, amuleto, elixir, ferramenta mística; Cap. 7 e Volume III): faz o efeito guardado nele, e nada além disso.
   - **Dádiva** (Volume IV): quem tem característica usa as habilidades escritas da Dádiva e as variações delas (3.8), nunca efeito improvisado nem conjuntivo com o próprio Caminho. O Receptor que só tem Dádiva faz o mesmo no Caminho dela, com a assinatura da Tabela 4.4 do Volume IV, e não improvisa: o poder é emprestado, não é dele. O Talismã Conferidor do Continente Ocidental segue a mesma regra.
@@ -140,11 +138,13 @@ Três travas valem para as duas tabelas:
   - **Troca de Caminho** pela Permutabilidade (Cap. 6): o personagem conjura no Caminho atual; as habilidades que trouxe do anterior valem como estão escritas e em variação, sem improviso a partir delas. As Sequências do Caminho novo que ele não bebeu não contam como já passadas.
 
 ### 3.8 Habilidades prontas e variações
-- **Como está escrita:** a habilidade do Volume usa o próprio texto e a própria dificuldade (V2-0001). O primeiro sucesso paga o pacote escrito.
+- **Como está escrita:** a habilidade do Volume usa o próprio texto e a própria dificuldade. O primeiro sucesso paga o pacote escrito. O custo de Espiritualidade escrito paga a habilidade e não baixa a dificuldade; cada ponto gasto além dele baixa 1, como em qualquer Efeito Beyonder (Modificadores). O ponto que a habilidade escreve só para o dano Agravado, como nos Oito Truques, é o ponto que a regra obriga a gastar e baixa 1.
 - **Variação:** o personagem rola na dificuldade escrita. O primeiro sucesso paga o pacote, e os sucessos extras compram mudanças nas tabelas (mais alvos, mais duração, mais dano). O teto de cada invocação são as travas de sempre (Travas que continuam): as Escalas de Alcance, a Sequência mínima de cada condição e o verbo da habilidade. Dentro delas, o Narrador pode fixar um teto menor para uma habilidade cujo pacote já seja grande, e diz qual é antes da rolagem. Se a variação muda o verbo, ela deixa de ser variação e vira efeito improvisado.
 - **Improviso do zero:** usa a tabela de dificuldade. Às vezes sai mais barato que a versão escrita, mas o improviso não traz o pacote: cada nível de dano e cada alvo se compra sucesso a sucesso.
 
 > **Na Mesa · um golem a mais.** Um Alquimista Antigo (Mãe, Sequência 4) tem 6 pontos de Sequência e Medicina 4. Ele ergue um golem pela Criação de Golem, feitiço da Terra que traz do Druida: teste de Sequência contra dificuldade 6 e 1 ponto de Espiritualidade, e o pacote é um servo de pedra ou barro com Força 5, Vigor 5 e Integridade 8 por 1 dia. Antes da rolagem, o Narrador diz o teto: no máximo dois golens, porque um exército de pedra é trabalho da Criação de Vida Artificial. Ele rola 6 + 4 = 10 dados e tira 9, 3, 5, 2, 6, 4, 7, 3, 1 e 2: 2 sucessos. O primeiro paga o pacote; o segundo compra a linha de 2 alvos em Alvos e área. Dois golens se levantam do barro.
+
+> **Na Mesa · o Furto com assinatura.** Um Saqueador de Sequência 9 tem 1 ponto de Sequência e Prestidigitação 3, a maior das duas Habilidades-assinatura do Erro. No Furto, ele rola 1 + 3 = 4 dados contra a dificuldade escrita, 4, e tira 10, 8, 5 e 3: 4 sucessos. O vigia opõe Percepção 2 + Iniciativa 1 = 3 dados contra 3, os pontos de Sequência do Saqueador levados ao piso, e tira 6, 2 e 2: 1 sucesso. Sobram 3 sucessos líquidos, que alcançam o que está sendo segurado ou vestido: o relógio no pulso do vigia passa a ser do Saqueador, e o vigia perde o vínculo de posse sobre ele. Com 1 dado, sem a assinatura, o Saqueador nunca chegaria a 3 sucessos.
 
 ### 3.9 Manifestação e Exposição
 Ao aplicar, o Narrador classifica o que o mundo viu.
@@ -233,8 +233,8 @@ Use o ritual de efeito quando o efeito passa do que um teste compra, como já di
 
 O ritual de efeito segue esta seção e não a regra geral de teste prolongado (Cap. 2): a dificuldade que sobe e o corte pela metade valem só aqui, como na Acomodação Sefirótica (Cap. 6).
 
-- **Teto de rolagens:** a Espiritualidade que sobra depois de pagar os focos e o custo escrito, se houver. Cada rolagem custa 1 ponto (Custo, abaixo), e o ritual para quando a reserva acaba.
-- **Focos:** valem para o ritual inteiro e se declaram na primeira rolagem. A Espiritualidade investida como foco se paga uma vez, no começo, e conta no investimento máximo.
+- **Teto de rolagens:** a Espiritualidade que sobra depois de pagar a Espiritualidade investida e o custo escrito, se houver. Cada rolagem custa 1 ponto (Custo, abaixo), e o ritual para quando a reserva acaba.
+- **Modificadores:** valem para o ritual inteiro e se declaram na primeira rolagem. A Espiritualidade investida se paga uma vez, no começo, e conta no investimento máximo.
 - **Custo:** cada rolagem custa 1 ponto de Espiritualidade. Esse ponto paga o intervalo e não baixa a dificuldade (é a manutenção do ritual, não o ponto mínimo de um teste avulso). Sem reserva, o ritual para.
 - **Rolagem sem sucesso líquido:** a parede de espiritualidade cede; soma +1 na dificuldade das rolagens seguintes, até 10.
 - **Falha Catastrófica:** corta o acumulado pela metade, arredondado para baixo (como na Acomodação Sefirótica), e traz o Ricochete do seu nível.
@@ -252,10 +252,10 @@ O ritual de efeito segue esta seção e não a regra geral de teste prolongado (
 ## 3-EN. Rules (English text for Chapter 5, Creating Effects)
 
 > **Nota de termos do EN.** Os termos da §4 e do Livro de Regras EN 1.2 (`rb_en.md`) entram como estão. Escolhas e criações desta seção:
-> - **Foci**: plural inglês de focus, que a §4 só dá no singular. As erratas usam o mesmo nome de seção (Foci and modifiers).
+> - **Modifiers** e **Invested Spirituality**: nome da seção 3.5 e do primeiro modificador; não há "focus" nem "foci", porque não existe foco de conjuração.
 > - **Low Sequence · Mid Sequence · Demigod · Angel · God**: patamares da Escada dos Patamares (**Tier Ladder**), com os nomes de patamar do rb_en (Cap. 1 e Cap. 3).
 > - **Classification** e **Application and fallout**: etapas 2 e 5 (novos; "fallout" traduz "repercussão"). Allocation, Narration e "What is done" vêm de The four steps of casting (rb_en).
-> - **Acting** para Atuação quando é foco (§4); **Performance** quando é a perícia usada em Disfarçar (rb_en, Abilities). Pelo rb_en: Lábia → Subterfuge, Prestidigitação → Sleight of Hand, Armas Brancas → Melee, Ocultismo → Occult, Misticismo → Mysticism.
+> - **Performance** para a perícia Atuação (rb_en, Abilities). Pelo rb_en: Lábia → Subterfuge, Prestidigitação → Sleight of Hand, Armas Brancas → Melee, Ocultismo → Occult, Misticismo → Mysticism.
 > - Condições e faixas pela tabela Imposing conditions do rb_en, com **Grave → Serious**.
 > - **the pathway's chapter in the Volume** para "o capítulo do Caminho no Volume".
 > - **downgrade table**, **unchanged**, **Improvising from scratch**, **roll ceiling**, **Ritual with an entity**: novos, descritivos.
@@ -270,7 +270,7 @@ O ritual de efeito segue esta seção e não a regra geral de teste prolongado (
 | Step | What is done |
 |---|---|
 | 1. Narration | The player says what they want and how the power comes out of the character: gesture, word, gaze, the Sequence's role. |
-| 2. Classification | The pathway's Domain, the verb and the three questions (3.3) give the effect's Sequence and the difficulty. Foci and Spirituality adjust it (3.5). |
+| 2. Classification | The pathway's Domain, the verb and the three questions (3.3) give the effect's Sequence and the difficulty. Modifiers adjust it (3.5). |
 | 3. Sequence roll | 1d10 per Sequence point, plus the signature Ability (3.4). |
 | 4. Allocation | The first success makes the effect exist; the rest buy rows in the Effect Tables (3.6). |
 | 5. Application and fallout | The target defends (Dodge, resistance or counter-effect: Resisting a Beyonder Effect, 3.10). The Narrator marks Exposure (3.9) and any sustained effects. |
@@ -291,7 +291,7 @@ The ladder is the default. When a written ability of the pathway already does so
 ### 3.3 Classifying with three questions
 The Narrator answers them in order. The first question is a lock and always applies; of the other two, the first one that settles the matter counts.
 
-1. **Is the effect within a Domain of my pathway?** If it is not, the effect does not exist, and no focus, object or ritual changes that. If it is, but the Domain is being used for something it does not usually do, it is a **twisted use**: difficulty 8, or that of the following questions if higher.
+1. **Is the effect within a Domain of my pathway?** If it is not, the effect does not exist, and no modifier, object or ritual changes that. If it is, but the Domain is being used for something it does not usually do, it is a **twisted use**: difficulty 8, or that of the following questions if higher.
 2. **Does any written ability of my pathway do this, or something of the same kind?** That ability's Sequence is the effect's Sequence. If the ability appears enhanced at several Sequences, use the earliest version that already does it; size is bought on the tables. A Sequence you have already passed gives difficulty 4; your own, 6; one above, 8; two or more above, 10.
 3. **If there is no written ability, what is the verb?** The effect's Sequence is the first Sequence of that verb's tier on the Tier Ladder: 9 for Perceive and Strengthen, 7 for Manipulate and Project, 4 for Transform and Create, 2 for Nullify and Conceptualize, 0 for Decree.
 
@@ -308,15 +308,13 @@ The Sequence roll for a Beyonder Effect uses 1d10 per Sequence point **plus the 
 
 The Ability describes the human craft behind the power: the Seer who understands the occult reads fate better, and the Twilight Giant who masters Melee forges a better blade of light.
 
-### 3.5 Foci and modifiers
-Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). The ceiling covers every reduction, wherever it comes from: the foci below, the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment. The exception is the point that pays for each roll of an effect ritual (3.12), which is upkeep. No object counts as a focus: in LotM the power comes from the characteristic, not from what the character holds. Within that ceiling:
+### 3.5 Modifiers
+Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). There is no casting focus: the power comes from the characteristic, and no gesture, object or preparation makes the effect easier. What lowers the difficulty is already in the book, and all of it falls under the same ceiling:
+- **Invested Spirituality:** −1 per point, up to the maximum investment (half the reserve, rounded up; Ch. 4). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment. The exception is the point that pays for each roll of an effect ritual (3.12), which is upkeep.
+- **Law of Similarity** (Ch. 6): −1 with a faithful imitation of the target, such as a portrait or a doll that stands for them.
+- **Written reductions:** the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll).
 
-| Focus | When it applies | Reduction |
-|---|---|---|
-| Spirituality | Per point spent, up to the maximum investment (half the reserve, rounded up; Ch. 4) | −1 per point |
-| Acting | The effect is performed within the Sequence's role, and the Narrator recognizes it | −1 |
-| Mystical link | A bond with the target: blood, hair, an object in regular use, the true name (Law of Contagion), or a portrait or doll that stands for them (Law of Similarity, Ch. 6). It is not a tool of the caster, and it is Similarity's own discount, not an extra one. The link gives −1 **or** makes distance not count (When distance does not count, Ch. 4), with Contagion's intermediary penalties; never both | −1 |
-| Preparation | One minute outside combat to raise the spirituality wall and steady the effect before releasing it | −1 |
+The Law of Contagion does not lower the difficulty: with a medium (blood, hair, an object in regular use, the true name), distance stops counting for divination, dreams and command (When distance does not count, Ch. 4).
 
 And what adds to it:
 - **sustained effect:** +1 per sustained effect, up to the ceiling of 10 (an existing rule);
@@ -357,7 +355,7 @@ Three locks apply to both tables:
 
 ### 3.7 Combining, and only within your own pathway
 - **Multiple effects** and **conjunctive effects** follow the Preliminary rules (above), always with Domains of the character's own pathway. The difficulty of a conjunctive effect is that of the most advanced Sequence involved, and it costs at least 1 point of Spirituality, which lowers the difficulty by 1 like any investment (3.5).
-- **Only your own pathway.** There is no borrowed Domain. Your own pathway is that of the characteristic you drank; whoever has only a Boon follows the Recipient rule below. Whatever comes from outside the pathway works as written and stays out of the workshop: it opens no Domain, lowers no difficulty, adds no dice to the Sequence roll of an improvised effect, and takes no signature Ability, focus or invested Spirituality. When the source calls for the bearer's Sequence roll, they roll only their Sequence points.
+- **Only your own pathway.** There is no borrowed Domain. Your own pathway is that of the characteristic you drank; whoever has only a Boon follows the Recipient rule below. Whatever comes from outside the pathway works as written and stays out of the workshop: it opens no Domain, lowers no difficulty, adds no dice to the Sequence roll of an improvised effect, and takes no signature Ability or invested Spirituality. When the source calls for the bearer's Sequence roll, they roll only their Sequence points.
   - **Sealed Artifact** (Volume III): does what its sheet says, with that sheet's cost and Flaw. Whatever the sheet grants to another roll applies only to what the sheet names.
   - **Mystical item** (talisman, amulet, elixir, mystical tool; Ch. 7 and Volume III): produces the effect stored in it, and nothing more.
   - **Boon** (Volume IV): a character with a characteristic uses the Boon's written abilities and their Variations (3.8), never an improvised effect nor a conjunctive effect with their own pathway. A Recipient who has only a Boon does the same in the Boon's pathway, with the signature Ability from Volume IV, Table 4.4, and does not improvise: the power is lent, not theirs. The Talisman Bestowal of the Western Continent follows the same rule.
@@ -366,11 +364,13 @@ Three locks apply to both tables:
   - **Changing pathways** through Permutability (Ch. 6): the character casts in their current pathway; the abilities they brought from the previous one work as written and as Variations, with no improvising from them. Sequences of the new pathway the character never drank do not count as passed.
 
 ### 3.8 Ready-made abilities and variations
-- **As written:** the Volume's ability uses its own text and its own difficulty (V2-0001). The first success pays for the written package.
+- **As written:** the Volume's ability uses its own text and its own difficulty. The first success pays for the written package. The written Spirituality cost pays for the ability and does not lower the difficulty; each point spent beyond it lowers it by 1, as in any Beyonder Effect (Modifiers). The point the ability writes only for Aggravated damage, as in The Eight Tricks, is the point the rule requires you to spend, and it lowers the difficulty by 1.
 - **Variation:** the character rolls at the written difficulty. The first success pays for the package, and the extra successes buy changes from the tables (more targets, more duration, more damage). The ceiling of each casting is the usual set of locks (Locks that still apply): the Range Scales, the minimum Sequence of each condition, and the ability's verb. Within them, the Narrator may set a lower ceiling for an ability whose package is already large, and states it before the roll. If the Variation changes the verb, it stops being a Variation and becomes an improvised effect.
 - **Improvising from scratch:** uses the difficulty table. It sometimes comes out cheaper than the written version, but improvising does not bring the package: every level of damage and every target is bought success by success.
 
 > **At the Table · One more golem.** An Ancient Alchemist (Mother, Sequence 4) has 6 Sequence points and Medicine 4. The Alchemist raises a golem with Golem Creation, an Earth spell carried over from the Druid: a Sequence roll against difficulty 6 and 1 point of Spirituality, and the package is a servant of stone or clay with Strength 5, Stamina 5 and Integrity 8 for 1 day. Before the roll, the Narrator states the ceiling: two golems at most, because an army of stone is the work of Artificial Life Creation. The Alchemist rolls 6 + 4 = 10 dice and gets 9, 3, 5, 2, 6, 4, 7, 3, 1 and 2: 2 successes. The first pays for the package; the second buys the 2-target row of Targets and area. Two golems rise from the clay.
+
+> **At the Table · Theft with a signature Ability.** A Sequence 9 Marauder has 1 Sequence point and Sleight of Hand 3, the higher of the Error Pathway's two signature Abilities. For Theft, the Marauder rolls 1 + 3 = 4 dice against the written difficulty, 4, and gets 10, 8, 5 and 3: 4 successes. The guard opposes with Perception 2 + Initiative 1 = 3 dice against 3, the Marauder's Sequence points raised to the minimum, and gets 6, 2 and 2: 1 success. That leaves 3 net successes, which reach whatever is being held or worn: the watch on the guard's wrist becomes the Marauder's, and the guard loses any bond of ownership over it. With 1 die and no signature Ability, the Marauder could never reach 3 successes.
 
 ### 3.9 Manifestation and Exposure
 On application, the Narrator classifies what the world saw.
@@ -459,8 +459,8 @@ Use the effect ritual when the effect goes beyond what one roll can buy, as Effe
 
 The effect ritual follows this section and not the general extended roll rule (Ch. 2): the rising difficulty and the halving apply only here, as in the Sefirotic Accommodation (Ch. 6).
 
-- **Roll ceiling:** the Spirituality left after paying for the foci and any written cost. Each roll costs 1 point (Cost, below), and the ritual stops when the reserve runs out.
-- **Foci:** they apply to the whole ritual and are declared on the first roll. Spirituality invested as a focus is paid once, at the start, and counts toward the maximum investment.
+- **Roll ceiling:** the Spirituality left after paying the invested Spirituality and any written cost. Each roll costs 1 point (Cost, below), and the ritual stops when the reserve runs out.
+- **Modifiers:** they apply to the whole ritual and are declared on the first roll. Invested Spirituality is paid once, at the start, and counts toward the maximum investment.
 - **Cost:** each roll costs 1 point of Spirituality. That point pays for the interval and does not lower the difficulty (it is the ritual's upkeep, not the minimum point of a standalone roll). With no reserve left, the ritual stops.
 - **Roll with no net success:** the spirituality wall gives way; add +1 to the difficulty of the following rolls, up to 10.
 - **Catastrophic Failure:** halves the accumulated total, rounded down (as in the Sefirotic Accommodation), and brings the Backlash of its level.
@@ -489,10 +489,9 @@ The effect ritual follows this section and not the general extended roll rule (C
 | Anular · Conceituar | Nullify · Conceptualize | novo |
 | Decretar | Decree | já usado nas quatro operações |
 | Uso torcido | twisted use | já em uso |
-| Foco | Focus | novo |
-| Atuação | Acting | já em uso |
-| Ligação mística | mystical link | novo; Similaridade e Contágio já existem |
-| Preparo | Preparation | novo |
+| Modificadores | Modifiers | nome da seção; não existe foco de conjuração |
+| Espiritualidade investida | invested Spirituality | já em uso |
+| Lei da Similaridade · Lei do Contágio | Law of Similarity · Law of Contagion | já em uso (Cap. 6) |
 | Massa | Mass | tabela nova |
 | Informação | Information | tabela nova |
 | Habilidade pronta | ready-made ability | já em uso |
@@ -537,7 +536,7 @@ A assinatura pesa mais embaixo, onde a 1.2 falhava (Sequência 9: média de 0,6 
 | 8 | 0,0% | 0,3% | 4,1% | 26,3% |
 | 12 | 0,0% | 0,0% | 1,2% | 21,4% |
 
-Num efeito duas ou mais Sequências acima (dificuldade 10 da tabela), cerca de uma tentativa em quatro traz Ricochete com gatilho estrutural, em qualquer Sequência. Os focos derrubam esse risco pela metade ou mais, porque a Falha Catastrófica é medida na dificuldade final: com −3, ela cai para a coluna de dificuldade 7. É esse o motivo para preparar antes de esticar.
+Num efeito duas ou mais Sequências acima (dificuldade 10 da tabela), cerca de uma tentativa em quatro traz Ricochete com gatilho estrutural, em qualquer Sequência. A Espiritualidade investida derruba esse risco pela metade ou mais, porque a Falha Catastrófica é medida na dificuldade final: com −3, ela cai para a coluna de dificuldade 7. É esse o motivo para investir antes de esticar.
 
 **5.3 Planejar a alocação.** Chance de chegar a N sucessos líquidos:
 
@@ -569,12 +568,12 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 | # | Caminho e Sequência | Tipo | O que mostra |
 |---|---|---|---|
-| 1 | Vidente (Tolo, 9) | discreto | focos e tabela de Informação |
+| 1 | Vidente (Tolo, 9) | discreto | Similaridade, Contágio e tabela de Informação |
 | 2 | Telepata (Visionário, 8) | discreto | variação de habilidade sem teste de Sequência |
 | 3 | Mestre dos Truques (Porta, 8) | flagrante | variação com alvos, Exposição e Disfarçar |
 | 4 | Mágico (Tolo, 7) | combinado | efeito conjuntivo, condição e resistência |
 | 5 | Piromaníaco (Sacerdote Vermelho, 7) | flagrante | habilidade escrita na oficina, área, testemunhas |
-| 6 | Asceta das Sombras (Enforcado, 7) | dá errado | duas acima, focos, Ricochete e gatilho estrutural |
+| 6 | Asceta das Sombras (Enforcado, 7) | dá errado | duas acima, Espiritualidade investida, Ricochete e gatilho estrutural |
 | 7 | Hipnotizador (Visionário, 6) | discreto | condição rebaixada pela resistência |
 | 8 | Paladino da Aurora (Gigante, 6) | flagrante | tabela de Massa |
 | 9 | Druida (Mãe, 5) | combinado | duas condições num conjuntivo, margem |
@@ -586,9 +585,9 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 | 15 | Feiticeiro Bizarro (Tolo, 4) | visível | variação de habilidade com dificuldade escrita |
 
 **1 · Vidente (Tolo, Seq. 9) · discreto.**
-- **Cena:** numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele. O Vidente quer saber se o rapaz corre perigo de morte.
+- **Cena:** numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele e a mecha de cabelo que guarda num medalhão. O Vidente quer saber se o rapaz corre perigo de morte.
 - **Classificação:** domínio Destino, verbo Perceber. As Artes de Adivinhação do Vidente (Seq. 9) são do mesmo tipo, mas a leitura rápida na barraca não é a adivinhação formal do Cap. 6: própria Sequência, dificuldade 6.
-- **Focos:** a fotografia é ligação (−1) e a leitura de mão é a atuação do papel (−1): dificuldade 4.
+- **Modificadores:** a fotografia é imitação fiel do rapaz (Lei da Similaridade, −1), e ele investe 1 de Espiritualidade (−1): dificuldade 4. A mecha de cabelo faz a distância até o navio não contar (Lei do Contágio).
 - **Rolagem:** parada 1 + Ocultismo 2 = 3 dados. Saem 7, 4 e 1: 1 sucesso (P 88%).
 - **Alocação:** só a existência, que dá a linha 0 de Informação. Há uma sombra de morte em volta do rapaz.
 - **Com 2 sucessos** (P 69%), ele teria um detalhe: água.
@@ -596,8 +595,8 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **2 · Telepata (Visionário, Seq. 8) · discreto.**
 - **Cena:** num cortiço, ele quer saber o humor de quem está na sala dos fundos do prédio vizinho, a 30 metros, atrás da parede.
-- **Classificação:** o Discernimento de Emoções (escrito) só alcança 20 metros e não tem teste de Sequência, então a variação usa a tabela: própria Sequência, dificuldade 6. A atuação calma e racional do papel dá −1: dificuldade 5.
-- **Rolagem:** parada 2 + Entendimento 2 = 4 dados. Saem 9, 6, 3 e 2: 2 sucessos (P 72%).
+- **Classificação:** o Discernimento de Emoções (escrito) só alcança 20 metros e não tem teste de Sequência, então a variação usa a tabela: própria Sequência, dificuldade 6.
+- **Rolagem:** parada 2 + Entendimento 2 = 4 dados. Saem 9, 6, 3 e 2: 2 sucessos (P 62%).
 - **Alocação:** 1 de existência, que dá o pacote escrito (a emoção dominante); 1 na tabela de Informação, linha 1 (um detalhe concreto: quantos são). O alcance não se compra: os 30 metros cabem no teto de Percepção, Comunicação e Adivinhação da Sequência 8 (500 metros), e esticar os 20 metros escritos até ali é variação sem custo (Alcance, 3.6).
 - **Resultado:** três homens, medo e raiva. É uma emboscada.
 - **Repercussão:** discreto.
@@ -612,8 +611,8 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **4 · Mágico (Tolo, Seq. 7) · combinado.**
 - **Cena:** num armazém, o líder da gangue aponta um revólver. O Mágico faz a chama do lampião crescer numa serpente de fogo, metade ilusão e metade chama real.
-- **Classificação:** Controle de Chamas e Criação de Ilusões, ambas da Sequência 7, num efeito conjuntivo: dificuldade 6. O ponto obrigatório do conjuntivo baixa 1 (3.5) e a atuação ("senhoras e senhores") baixa outro: dificuldade 4.
-- **Rolagem:** parada 3 + Atuação 3 = 6 dados. Saem 8, 7, 3, 5, 6 e 10: 6 sucessos (P 26%, uma rolagem boa).
+- **Classificação:** Controle de Chamas e Criação de Ilusões, ambas da Sequência 7, num efeito conjuntivo: dificuldade 6. O ponto obrigatório do conjuntivo baixa 1 (3.5): dificuldade 5.
+- **Rolagem:** parada 3 + Atuação 3 = 6 dados. Saem 8, 7, 3, 5, 6 e 10: 6 sucessos (P 17%, uma rolagem boa).
 - **Alocação:** existência 1; 2 alvos (o líder e o braço direito) 1; Amedrontado (Moderada) 2; Duração de 1 turno 1; Dano de 2 Fatal 1 (a serpente morde a mão do revólver).
 - **Resistência:** o medo é condição mental. O líder rola Determinação máxima 3 contra 3, os pontos do Mágico, e tira 1 sucesso. A condição cai a 1, que não paga Moderada: o medo é rebaixado a Atordoado (Leve). Mesmo assim, a mão queimada solta a arma.
 - **Repercussão:** visível, +1 de Exposição.
@@ -628,15 +627,15 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 **6 · Asceta das Sombras (Enforcado, Seq. 7) · dá errado.**
 - **Cena:** encurralado por um caçador de Sequência 7, ele tenta devorar a sombra do inimigo para drenar sua força.
 - **Classificação:** domínio Devoração. A Sombra Devoradora é do Pastor, Sequência 5: duas acima, dificuldade 10.
-- **Focos:** ele pisa na sombra do alvo (a sombra é parte dele: ligação, −1) e gasta 2 de Espiritualidade, o máximo da reserva 3: dificuldade 7.
-- **Rolagem:** parada 3 + Briga 2 = 5 dados. Saem 4, 1, 3, 2 e 6: nenhum dado na dificuldade e um 1, Falha Catastrófica (P 4,7%; o efeito existiria 80% das vezes).
+- **Modificadores:** ele investe 2 de Espiritualidade, o máximo da reserva 3 (−2): dificuldade 8.
+- **Rolagem:** parada 3 + Briga 2 = 5 dados. Saem 4, 1, 3, 2 e 6: nenhum dado na dificuldade e um 1, Falha Catastrófica (P 9,0%; o efeito existiria 70% das vezes).
 - **Ricochete:** a fome se volta para dentro, e o Asceta devora a própria sombra. O Ricochete tem a força de dois sucessos (3.11): a existência e 1 de dano, 2 níveis Fatal nele.
 - **Gatilho estrutural:** o efeito era duas Sequências acima, então vem o teste contra Perda de Controle. Ele tem Determinação máxima efetiva 4 contra 6 e tira 5, 6, 2 e 9: 2 sucessos, e segura. A Espiritualidade se perdeu.
 
 **7 · Hipnotizador (Visionário, Seq. 6) · discreto.**
 - **Cena:** o vigia noturno de um museu cruza o olhar com ele no corredor.
-- **Classificação:** domínio Mente. A Hipnose escrita (Seq. 6) é teste oposto contra a Determinação máxima, com 2 pontos; ele improvisa um efeito do mesmo tipo, sem o pacote nem o custo: própria Sequência, dificuldade 6. A voz mansa de médico é a atuação (−1): dificuldade 5.
-- **Rolagem:** parada 4 + Entendimento 3 = 7 dados. Saem 8, 6, 7, 3, 10, 6 e 2: 6 sucessos (P 27%).
+- **Classificação:** domínio Mente. A Hipnose escrita (Seq. 6) é teste oposto contra a Determinação máxima, com 2 pontos; ele improvisa um efeito do mesmo tipo, sem o pacote nem o custo: própria Sequência, dificuldade 6.
+- **Rolagem:** parada 4 + Entendimento 3 = 7 dados. Saem 8, 6, 7, 3, 10, 6 e 2: 6 sucessos (P 17%).
 - **Alocação:** existência 1; Adormecido (Grave) 3; 1 cena 2. Não sobrou margem.
 - **Resistência:** o vigia rola Determinação 3 contra 4 e tira 1 sucesso. Sobram 2, que não pagam Grave: a condição é rebaixada a Confuso (Moderada) por 1 cena. O vigia fica olhando a parede, e o grupo passa.
 - **Para o sono inteiro**, ele precisava de 1 sucesso de margem. Com a Hipnose escrita, 2 sucessos líquidos no teste oposto já fariam o vigia dormir por uma cena.
@@ -667,9 +666,9 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **11 · Mago da Desgraça (Roda da Fortuna, Seq. 4) · discreto.**
 - **Cena:** um agente rival o segue numa rua estreita e cheia.
-- **Classificação:** domínio Azar. O Azar Imposto do Mago da Desgraça (Seq. 4) já faz acidentes que ameaçam a vida, mas pede 2 pontos, um teste contra a Determinação do alvo, e o pacote é uma cena inteira de azar. Ele quer um acidente só, agora: improviso, na Sequência da habilidade, a própria, dificuldade 6. A atuação do papel, a desgraça que ninguém vê vir, dá −1: dificuldade 5.
-- **Rolagem:** parada 6 + Enigmas 4 = 10 dados. Saem 9, 3, 8, 10, 2, 5, 8, 6, 1 e 7: 7 sucessos (P 43%).
-- **Alocação:** existência 1 (uma cornija se solta); Dano de 4 Contundente 2; Caído 1; e 3 convertidos em +3 dados na Furtividade da fuga (Bônus).
+- **Classificação:** domínio Azar. O Azar Imposto do Mago da Desgraça (Seq. 4) já faz acidentes que ameaçam a vida, mas pede 2 pontos, um teste contra a Determinação do alvo, e o pacote é uma cena inteira de azar. Ele quer um acidente só, agora: improviso, na Sequência da habilidade, a própria, dificuldade 6.
+- **Rolagem:** parada 6 + Enigmas 4 = 10 dados. Saem 9, 3, 8, 10, 2, 5, 8, 6, 1 e 7: 6 sucessos (P 42%).
+- **Alocação:** existência 1 (uma cornija se solta); Dano de 4 Contundente 2; Caído 1; e 2 convertidos em +2 dados na Furtividade da fuga (Bônus).
 - **Defesa:** o agente rola a Esquiva e falha.
 - **Repercussão:** para os passantes foi um acidente: discreto. Quem tiver Visão Espiritual ativa percebe a conjuração (Cap. 8).
 
@@ -693,7 +692,7 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
   - 4ª: 3, 1, 5, 2, 6, 4, 7, 8, 2 e 5 = Falha Catastrófica. O acumulado cai para 3, e a dificuldade sobe para 10.
 - **Ricochete:** o pilar se fecha errado e volta a ser radiância, que desce sobre a ala que ele queria salvar. Como é uso torcido, vem também o Teste de Estabilidade de dificuldade 8.
 - **A escolha:** na dificuldade 10, cada rolagem dele rende em média 1,4 e tem 24% de nova catástrofe. O jogador decide parar. O ritual se desfaz, e os 4 pontos de Espiritualidade se perdem.
-- **Lição:** com preparo (−1) e 1 de Espiritualidade (−1), ele teria começado na dificuldade 6, onde a mesma meta fecha em praticamente 100% dos casos.
+- **Lição:** investindo 2 de Espiritualidade (−2), ele teria começado na dificuldade 6, onde a mesma meta, com as 10 rolagens que sobram da reserva, fecha em praticamente 100% dos casos.
 
 **14 · Bispo do Terror (Escuridão, Seq. 3) · combinado.**
 - **Cena:** depois de uma luta num cortiço, ele quer que o quarteirão inteiro durma e acorde lembrando de um pesadelo com vazamento de gás.
@@ -729,7 +728,7 @@ Cada automação cita o capítulo e pode ser desligada, como manda `nao-regredir
   - contador de efeitos mantidos, que mostra o +1 na dificuldade;
   - Espiritualidade com o investimento máximo calculado (metade, para cima).
 - **Receptor que só tem Dádiva:** o bloco Conjuração mostra as habilidades escritas da Dádiva e as variações, sem o construtor de improviso (3.7).
-- **Ligações guardadas:** lista das ligações místicas que o personagem tem (de quem, o quê), marcando as que se gastam no uso.
+- **Intermédios e imitações guardados:** o que o personagem tem para a Lei do Contágio e a da Similaridade (de quem, o quê), marcando o que se gasta no uso.
 - **Ritual em andamento:** meta, acumulado, dificuldade atual, rolagens restantes e Espiritualidade gasta.
 
 **Ficha do Narrador / compêndio:**
@@ -738,7 +737,7 @@ Cada automação cita o capítulo e pode ser desligada, como manda `nao-regredir
 
 **Construtor de efeitos (site):**
 1. **Domínio e patamar.** O site mostra só os domínios do Caminho do personagem e lista as habilidades escritas do Caminho que tocam aquele domínio e indica a Sequência da versão mais antiga de cada uma, para responder à pergunta 2 de 3.3. Sem habilidade escrita, usa a Escada dos Patamares.
-2. **Focos.** Caixas de marcar, com o teto de −3 e o piso de 3 visíveis. A Espiritualidade respeita o investimento máximo.
+2. **Modificadores.** Espiritualidade investida (até o investimento máximo), Lei da Similaridade e reduções escritas, com o teto de −3 e o piso de 3 visíveis. Não há caixa de foco.
 3. **Parada e chance.** Pontos + assinatura (+ Dados de Sequência da Forma). O site mostra P(existir), P(≥ o que a alocação pede) e P(Ricochete).
 4. **Alocação.** As tabelas são Dano, Duração, Alvos e área (com linha 0), Condições (filtradas pela Sequência mínima), Bônus (sucesso garantido a 2), Massa e Informação. O custo em sucessos é somado ao vivo, e há um aviso de margem nas condições.
 5. **Manifestação.** Discreta, visível ou flagrante: o site soma a Exposição e oferece Disfarçar e Encobrir.
@@ -746,16 +745,15 @@ Cada automação cita o capítulo e pode ser desligada, como manda `nao-regredir
    - contra-efeito: calcula a dificuldade e o número de sucessos cancelados;
    - ajudante de Ricochete: diz o nível pela distância entre as Sequências;
    - rastreador de ritual de efeito.
-7. **Testes novos:** um por regra (verbo, focos e teto, assinatura, linha 0, Massa, Informação, Exposição, contra-efeito, condição rebaixada, Ricochete, ritual).
+7. **Testes novos:** um por regra (verbo, modificadores e teto, assinatura, linha 0, Massa, Informação, Exposição, contra-efeito, condição rebaixada, Ricochete, ritual).
 
 ## 8. Compatibilidade com a 1.2
 1. **Todo efeito da 1.2 dentro do próprio Caminho continua possível:** as tabelas e as dificuldades são as mesmas, e a parada nunca diminui (5.1). Deixam de existir, por pedido do autor: improviso a partir de Dádiva, artefato, item ou do Caminho anterior da Permutabilidade; ritual dirigido a si mesmo com efeito de outro Caminho; desconto por objeto que imita a causa. O Receptor que só tem Dádiva passa a usar só habilidades escritas e variações.
-2. **Custo igual ou menor, e justificado:** a Espiritualidade compra o mesmo. Os focos dão o mesmo −3 sem gastar a reserva, em troca de preparo, ligação ou atuação, que o cânone exige (Semelhança e Contágio, Método de Atuação).
+2. **Custo igual:** a Espiritualidade compra o mesmo que na 1.2, e a Lei da Similaridade dá o −1 que o Cap. 6 já dava. Não existe foco de conjuração: atuação, gesto e preparo não baixam a dificuldade.
 3. **Travas mantidas:** Sequência mínima por condição, Escalas de Alcance, Leis do Divino, Autoridade só pelo procedimento próprio e o investimento máximo (agora arredondado para cima, RB-0049).
 4. **Mudam fora do Cap. 5:** Cap. 6 (Lei da Similaridade; O que o ritual faz; Ritual em resumo), Volume IV (Golpe Quimérico, l. 437) e Volume III (Anel de Lilith), pelos itens X-0019 a X-0022 da lista. O resto dos Volumes não muda de texto: a dificuldade escrita vale (V2-0001, V1-0063, V4-0019, RB-0103), e as habilidades só ganham a assinatura na parada, a variação, o contra-efeito, o Ricochete e o ritual de efeito.
 5. **O que é novo e precisa do aval do autor:**
    - Domínios do Caminho e Escada dos Patamares, com a regra de que só o próprio Caminho conjura;
-   - focos;
    - Massa e Informação;
    - Exposição, Disfarçar e Encobrir;
    - contra-efeito;
@@ -830,7 +828,7 @@ Fontes consultadas:
 **Ficou de fora, porque não é LotM:**
 - **Esferas universais.** Em Mago qualquer mago aprende qualquer Esfera. Em LotM o poder é da característica, e cada Caminho só conhece os próprios domínios.
 - **Combinar Esferas de origens diferentes.** Aqui só se combinam efeitos do próprio Caminho.
-- **Instrumentos e paradigma.** Em Mago o objeto ajuda a canalizar. Em LotM o objeto pode carregar poder próprio (artefato, item), mas não ajuda o Beyonder a conjurar o dele; o que conta na oficina é o elo com o alvo (Contágio e Similaridade).
+- **Focos, instrumentos e paradigma.** Em Mago o objeto, o gesto e o preparo ajudam a canalizar e baixam a dificuldade. Em LotM não existe foco de conjuração: o objeto pode carregar poder próprio (artefato, item), mas não ajuda o Beyonder a conjurar o dele, e o que baixa a dificuldade é a Espiritualidade investida e as leis do misticismo do Cap. 6.
 - **Teto de rolagens de Força de Vontade + Arete.** O ritual de efeito para quando a Espiritualidade acaba, e a dificuldade sobe porque a parede de espiritualidade cede.
 - **Arete.** Quem mede o poder é a Sequência.
 - **Coincidência × vulgar por plausibilidade.** Aqui a habilidade escrita do Caminho decide, e a Exposição só mede quem viu.
