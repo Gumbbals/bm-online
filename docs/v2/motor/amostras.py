@@ -255,10 +255,10 @@ def artes():
     # Criando Efeitos: key visual oficial do ep. 3 do donghua; faixa das mãos e dos fios, sem logotipos
     ARTES['fios'] = prep(L + 'Uncategorized/Donghua_Key_Visual_Episode_3.jpg', 'fios.jpg', crop=(0, 240, 3000, 1356), sat=1.0)   # 172 × 64 mm, abaixo do logotipo
     # O Tolo no trono (plano V1-002): arte oficial de personagem, recorte publicado na wiki, assentado sobre o fundo da carta
-    # a borda do recorte da wiki é serrilhada na lateral do encosto: pluma de 4 px (10 px na lateral do encosto), a lateral escurecida
+    # a borda do recorte da wiki é serrilhada na lateral do encosto: pluma de 4 px (24 px na lateral do encosto, auditoria r5), a lateral escurecida
     # até o fundo da carta, e o recorte começa em y 350 para tirar o entalhe do topo (auditoria r4)
     ARTES['tolo'] = prep(L + 'Cropped/The_Fool_Official_Crop.png', 'tolo.jpg', crop=(1080, 350, 3600, 4414), fundo=(18, 15, 30), sat=.95, vinheta=.5,
-                         pluma=4, sombra=(1965, 2170, 0, 1700, 200, .9), pluma_zona=(1850, 2350, 0, 1950, 10))
+                         pluma=4, sombra=(1965, 2170, 0, 1700, 200, .9), pluma_zona=(1850, 2350, 0, 1950, 24))
     # Pena de Alzuhod sem moldura (arte oficial OC08, já usada no Volume III 1.2, 1294×2000)
     ARTES['pena'] = prep(os.path.join(BASE, 'imagens/orig/v3_pena_alzuhod_1-2.jpg'), 'pena.jpg', sat=.95, vinheta=.45)
 
@@ -492,7 +492,7 @@ def p_criando():
           + sec_class + (mesa_box if C['mesa'] == 'classificar' else '')
           + sec_parada + (mesa_box if C['mesa'] == 'parada' else '')
           + (H3('Modificadores')
-          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Não existe foco de conjuração: o poder sai da característica, e nenhum gesto, preparo ou objeto torna o efeito mais fácil. A única exceção é a imitação fiel do alvo, que não ajuda quem conjura: só liga o efeito àquele alvo (Lei da Similaridade, abaixo). As ferramentas do misticismo (cartas, pêndulo, bola de cristal, velas e componentes) servem à adivinhação e ao ritual do Cap. 6, que não são Efeito Beyonder. Na conjuração, baixa a dificuldade só o que segue, e tudo cabe no mesmo teto:') + modificadores
+          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Não existe foco de conjuração: o poder sai da característica, e nenhum gesto, preparo ou objeto torna o efeito mais fácil. Entre os objetos, só contam os elos com o alvo, que não ajudam quem conjura: a imitação fiel do alvo (Lei da Similaridade, abaixo) e o intermédio do alvo quando a habilidade escrita o premia (Lei do Contágio, abaixo). As ferramentas do misticismo (cartas, pêndulo, bola de cristal, velas e componentes) servem à adivinhação e ao ritual do Cap. 6, que não são Efeito Beyonder. Quando uma habilidade escrita as pede, como os componentes dos feitiços do Bruxo, elas são requisito dessa habilidade e não baixam a dificuldade. Na conjuração, baixa a dificuldade só o que segue, e tudo cabe no mesmo teto:') + modificadores
           + P('A Lei do Contágio não baixa a dificuldade, salvo quando a habilidade escrita diz isso (como a Infusão de Sonhos): com intermédio (sangue, cabelo, objeto de uso pessoal, nome verdadeiro), a distância deixa de contar para adivinhação, sonho e comando (Quando a distância não conta, Cap. 4), com as penalidades de intermédio da Lei do Contágio (Cap. 6).')
           + P('E o que soma:', 'sem-recuo')
           + UL(['**efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);',

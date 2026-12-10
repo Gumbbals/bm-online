@@ -168,9 +168,19 @@
       while ((m = re.exec(t.data))) {
         const q = charRect(t, m.index);
         if (q && q.left >= lim) { corte = { t, i: m.index }; break; }
-        // palavra hifenizada na virada da coluna: começa dentro e termina fora; o corte vem antes dela
+        // palavra hifenizada na virada da coluna: começa dentro e termina fora. O corte vem no hífen opcional que o
+        // navegador usou (a parte de dentro fica com hífen visível), e a última linha desta parte continua cheia
         const z = m[0].length > 1 ? charRect(t, m.index + m[0].length - 1) : null;
-        if (z && z.left >= lim) { corte = { t, i: m.index }; break; }
+        if (z && z.left >= lim) {
+          let k = -1;
+          for (let j = m.index; j < m.index + m[0].length - 1; j++) {
+            if (t.data[j] !== SHY) continue;
+            const w = charRect(t, j + 1);
+            if (w && w.left >= lim) { k = j; break; }
+          }
+          corte = k >= 0 ? { t, i: k + 1, hifen: true } : { t, i: m.index };
+          break;
+        }
       }
       if (corte) break;
     }
@@ -178,15 +188,19 @@
     const r = document.createRange(); r.setStart(corte.t, corte.i); r.setEndAfter(p.lastChild);
     const frag = r.extractContents();
     const resto = p.cloneNode(false); resto.classList.add('cont'); resto.appendChild(frag);
+    // corte no hífen opcional: o fim desta parte mostra o hífen
+    const hifenar = () => { if (corte.hifen) corte.t.data = corte.t.data.slice(0, -1) + '-'; };
+    const desfazer = () => { if (corte.hifen) corte.t.data = corte.t.data.slice(0, -1) + SHY; p.append(...resto.childNodes); };
+    hifenar();
     // órfã/viúva: pelo menos 2 linhas de cada lado
     const antes = linhasDe(p).length;
     p.after(resto);
     const depois = linhasDe(resto).length;
-    if (antes < 2) { p.append(...resto.childNodes); resto.remove(); return 'inteiro'; }
+    if (antes < 2) { desfazer(); resto.remove(); return 'inteiro'; }
     resto.remove();
     if (depois < 2) {
       // devolve uma linha: refaz a quebra uma palavra antes, até sobrar 2 linhas no resto
-      p.append(...resto.childNodes);
+      desfazer();
       return 'menos-uma';
     }
     // o parágrafo continua no contêiner seguinte: a última linha desta parte é linha cheia, justificada
@@ -286,7 +300,8 @@
       const alvos = col.slice(0, -1).filter(k => !k.matches('h2, h3, h4, .faixa-grupo, .seq-cab'));
       if (!alvos.length) return;
       // até 2,5 mm por intervalo: ar maior que isso fica desigual ao lado da coluna vizinha
-      const extra = Math.min(vao * 0.6, 2.5 * MM * alvos.length) / alvos.length;
+      // vão pequeno (até 8 mm) fecha quase todo, deixando 0,5 mm; vão maior fica com 40% de folga (auditoria r5)
+      const extra = Math.min(vao < 8 * MM ? vao - 0.5 * MM : vao * 0.6, 2.5 * MM * alvos.length) / alvos.length;
       const antes = alvos.map(k => k.style.marginBottom);
       alvos.forEach(k => { k.style.marginBottom = (parseFloat(getComputedStyle(k).marginBottom) + extra) + 'px'; });
       const prim2 = cols[1][0];
