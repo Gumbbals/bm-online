@@ -40,7 +40,7 @@ Leia também:
 - `verificacao/r2/wiki_web/`: páginas da wiki baixadas na rodada 2 (cânone mais recente que `wiki/`).
 
 Regras novas, além das de cima:
-1. **Decisão do autor em 10/12 (vale como decidida):** em Efeitos, o Beyonder só conjura no domínio do próprio Caminho e nenhum objeto ajuda a conjurar (`efeitos-v2.md` §1, §3.2, §3.5 e §3.7). Item que contrarie isso é corrigido ou recusado.
+1. **Decisões do autor em 10/12 (valem como decididas):** em Efeitos, o Beyonder só conjura no domínio do próprio Caminho e nenhum objeto ajuda a conjurar (`efeitos-v2.md` §1, §3.2 e §3.7); e não existe "foco de conjuração": a §3.5 se chama "Modificadores" (EN "Modifiers") e só a Espiritualidade investida, a Lei da Similaridade e as reduções escritas baixam a dificuldade. Atuação e Preparo não são redutores. Item que contrarie isso é corrigido ou recusado; remissão a "Focos e modificadores" vira "Modificadores".
 2. **EN em linguagem neutra (errata E05):** todo texto EN novo usa "they/their" para o jogador ou personagem genérico, nunca "he/his".
 3. **Termos do glossário:** "Defeito/Flaw" (nunca "Maldição/curse" para o Defeito; X-0010 já troca), "Determinação/Determination" (nunca "Willpower"), "selagem/Sealing". Confira o nome de toda Habilidade contra a lista de Habilidades do `rb_pt.md`/`rb_en.md` (por exemplo, "Larceny" não existe se o livro usa outro nome).
 4. **Todas as ocorrências:** antes de fechar um item, busque o trecho e o número que ele troca em todas as fontes (PT e EN, Livro de Regras e os quatro Volumes). Se o mesmo texto ou número aparece em outro lugar, o `local` e a `sugestao` cobrem todos. As ferramentas de busca estão em `verificacao/ferramentas/` (`q.py`).
