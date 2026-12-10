@@ -842,7 +842,7 @@ Fontes consultadas:
 **Ficou de fora, porque não é LotM:**
 - **Esferas universais.** Em Mago qualquer mago aprende qualquer Esfera. Em LotM o poder é da característica, e cada Caminho só conhece os próprios domínios.
 - **Combinar Esferas de origens diferentes.** Aqui só se combinam efeitos do próprio Caminho.
-- **Focos, instrumentos e paradigma.** Em Mago o objeto, o gesto e o preparo ajudam a canalizar e baixam a dificuldade. Em LotM não existe foco de conjuração: o objeto pode carregar poder próprio (artefato, item), mas não ajuda o Beyonder a conjurar o dele, e o que baixa a dificuldade é a Espiritualidade investida e a Lei da Similaridade (Cap. 6). O passo Foco do Bruxo do Eremita, no cânone, é concentrar a Espiritualidade; os componentes dele são requisito da habilidade escrita, não desconto.
+- **Focos, instrumentos e paradigma.** Em Mago o objeto, o gesto e o preparo ajudam a canalizar e baixam a dificuldade. Em LotM não existe foco de conjuração: o objeto pode carregar poder próprio (artefato, item), mas não ajuda o Beyonder a conjurar o dele, e o que baixa a dificuldade é a Espiritualidade investida, a Lei da Similaridade (Cap. 6) e as reduções escritas das habilidades. O passo Foco do Bruxo do Eremita, no cânone, é concentrar a Espiritualidade; os componentes dele são requisito da habilidade escrita, não desconto.
 - **Teto de rolagens de Força de Vontade + Arete.** O ritual de efeito para quando a Espiritualidade acaba, e a dificuldade sobe porque a parede de espiritualidade cede.
 - **Arete.** Quem mede o poder é a Sequência.
 - **Coincidência × vulgar por plausibilidade.** Aqui a habilidade escrita do Caminho decide, e a Exposição só mede quem viu.
