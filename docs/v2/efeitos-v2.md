@@ -1,82 +1,64 @@
-# Efeitos Beyonder 2.0 — conjuração aberta no padrão de Mago: A Ascensão
+# Efeitos Beyonder 2.0 — conjuração a partir do Caminho
 
 Etapa 4 do PROMPT. Este arquivo é o desenho do novo Capítulo 5 (seção Criando Efeitos). Ele vai ao autor no Portão 1 e só entra nos Docs depois da aprovação. As regras da seção 3 estão escritas como texto de livro, prontas para colar em PT; o EN sai da tabela de vocabulário da seção 4.
 
-**Em uma frase:** a oficina da 1.2 continua igual (1d10 por ponto de Sequência, dificuldade pela distância, o primeiro sucesso faz o efeito existir, os demais compram nas tabelas) e ganha o que faltava para o jogador inventar efeitos com segurança: domínios e verbos que dizem o que cabe, a Habilidade-assinatura na parada, focos que trocam preparo por dificuldade, duas tabelas novas (Massa e Informação), regras de contra-efeito, de ricochete, de ritual de efeito e o preço de ser visto.
+**Em uma frase:** a oficina da 1.2 continua igual (1d10 por ponto de Sequência, dificuldade pela distância, o primeiro sucesso faz o efeito existir, os demais compram nas tabelas) e ganha o que faltava para o jogador inventar efeitos com segurança dentro do próprio Caminho: domínios e patamares que dizem o que cabe, a Habilidade-assinatura na parada, focos que trocam preparo por dificuldade, duas tabelas novas (Massa e Informação), regras de contra-efeito, de ricochete, de ritual de efeito e o preço de ser visto.
+
+**Mudança de 10/12, a pedido do autor:** o desenho deixou de seguir Mago ao pé da letra e parte só de LotM. Um Beyonder conjura apenas no próprio Caminho: não existe domínio emprestado, e nenhum objeto ajuda a conjurar (saiu o foco Instrumento do Caminho). Mago ficou como inspiração distante, no Anexo B.
 
 **O que não muda:** a tabela de dificuldade (4, 6, 8, 10), o teto de −3 e o piso de 3, as tabelas de Dano, Duração, Alvos, Condições e Bônus (com os ajustes já aceitos na lista), a Sequência mínima por condição, as Escalas de Alcance, o procedimento de Autoridade, as Leis do Divino e o texto das Habilidades Beyonder dos Volumes.
 
 ---
 
-## 1. Estudo de Mago: A Ascensão (estrutura, não texto)
+## 1. O poder vem do Caminho (princípios de LotM)
+Cada regra deste capítulo sai de como o poder funciona em Lord of the Mysteries:
 
-Fontes consultadas:
-- [Coincidental magic](https://whitewolf.fandom.com/wiki/Coincidental_magic) e [Vulgar magic](https://whitewolf.fandom.com/wiki/Vulgar_magic), na White Wolf Wiki;
-- [Arete](https://whitewolf.fandom.com/wiki/Arete_(MTAs)) e [Mind](https://whitewolf.fandom.com/wiki/Mind_(MTAs)) (exemplo de Esfera), na White Wolf Wiki;
-- [Casting Magick](https://owod.acrowinspace.com.de/Mechanical-References/Mage/Casting-Magick) e [Magickal Reference Charts](https://owod.acrowinspace.com.de/Mechanical-References/Mage/Magickal-Reference-Charts), referência mecânica da edição Revised/M20;
-- [Casting Magic](https://wod-dusk.fandom.com/wiki/Casting_Magic), variante comunitária;
-- discussões de mesa sobre coincidência e Paradoxo: [The Impossibility of Discussing Mage](https://forums.tomshardware.com/threads/the-impossibility-of-discussing-mage.164215/), [Canonical Coincidental Magic](https://forums.tomshardware.com/threads/mage-canonical-coincidental-magic.164319/) e [Paradox Debates and Designers Intent](https://forums.tomshardware.com/threads/paradox-debates-and-designers-intent.164434/).
+1. **A característica é a fonte.** Todo poder de um Beyonder vem da característica Beyonder que ele bebeu na poção, e ela é de um Caminho só. Por isso o Beyonder age apenas nos domínios do próprio Caminho. Não há magia comum a todos, estudo que abra outro Caminho, nem objeto que empreste poder.
+2. **O papel guia o poder.** O nome da Sequência é um papel. Agir dentro dele é o Método de Atuação, que digere a poção e deixa o poder mais dócil: é o foco Atuação.
+3. **A espiritualidade é o combustível.** Gastar Espiritualidade é pôr algo de si no efeito, e esgotá-la é o limite do dia.
+4. **Elos, não ferramentas.** As Leis da Similaridade e do Contágio ligam o efeito ao alvo (sangue, cabelo, retrato, nome verdadeiro). O elo é do alvo; não é instrumento de quem conjura.
+5. **O preço é a perda de controle.** Esticar o poder além da Sequência desperta a característica, e ela responde com a loucura.
+6. **O mundo vigia.** Igrejas, Falcões da Noite, Punidores Mandatários e a Lei da Convergência fazem de cada efeito visto uma consequência.
+7. **Patamares.** Sequências Baixas, Médias, Semideus, Anjo e Deus: cada patamar muda o que o Beyonder consegue fazer com os domínios que já tem.
+8. **O que vem de fora do Caminho fica como está escrito.** Artefatos Selados (Volume III), Dádivas e a Quimera (Volume IV) e o ritual que pede ajuda a um ser superior (Magia Ritualística, Cap. 6) têm regra própria. Eles fazem o que a própria ficha ou o próprio ritual diz, e não abrem domínio, não servem de base para efeito improvisado nem somam foco.
 
-### 1.1 Como Mago organiza a magia
-| Peça | Como funciona em Mago (estrutura) | Por que abre a conjuração |
+## 2. De onde vem cada regra
+
+| Regra da 2.0 | Raiz em LotM | Base no livro |
 |---|---|---|
-| Esferas | Nove domínios (Correspondência, Entropia, Forças, Vida, Matéria, Mente, Primórdio, Espírito, Tempo), cada um com níveis 1 a 5. | O jogador sabe o que pode tentar sem consultar lista de magias. |
-| Níveis e verbos | Cada nível libera um verbo: perceber (1), manipular de leve (2), comandar e criar o simples (3), transformar (4), criar e transformar o complexo (5). | O teto de poder fica explícito e cresce com o personagem. |
-| Combinação | Um efeito usa várias Esferas; a dificuldade vem da mais alta usada. | Efeitos ricos sem regra nova. |
-| Teto pela Arete | A parada é a Arete (iluminação), de 1 a 10 dados. | Um número só mede o quanto o mago dobra a realidade. |
-| Coincidente × vulgar | Dificuldade base = Esfera mais alta + 3 (coincidente), + 4 (vulgar sem testemunhas), + 5 (vulgar com testemunhas). | Esconder a magia é mais fácil e mais seguro. |
-| Paradoxo | Vulgar acumula Paradoxo; falha crítica acumula mais (1 + 1 por nível, ou 2 + 2 com testemunhas). | A realidade reage, e o jogador sente o preço. |
-| Modificadores | Instrumentos, tempo, ligação, pressa: teto de ±3 na soma. | Preparar compensa, mas não quebra a curva. |
-| Magnitude por sucessos | Tabelas de dano, duração, alvos e "proezas" (simples 1, padrão 2, difícil 3, impressionante 4, poderosa 5–10, exagerada 10–20, divina 20+). | Cada sucesso compra algo visível. |
-| Rituais estendidos | Máximo de rolagens = Força de Vontade + Arete; cada rolagem falha soma +1 na dificuldade; a primeira falha crítica custa uma rolagem e um sucesso, a segunda arruína o ritual. | Grandes efeitos levam tempo e correm risco crescente. |
-| Feitiços conhecidos × improviso | Rotinas prontas e magia livre usam as mesmas regras. | O improviso é a regra, a rotina é atalho. |
-| Contramagia | Ação de defesa: Arete contra dificuldade 7, exigindo uma Esfera usada pelo ataque; cada sucesso cancela um sucesso do ataque. | A defesa mágica é tão aberta quanto o ataque. |
-
-### 1.2 O que deixa Mago lento na mesa
-- **A negociação da coincidência.** Decidir se um efeito é coincidente depende do "observador médio hipotético" (HAB) ou do "observador onisciente" (HOO). As discussões citadas mostram que a mesa para a cada efeito para debater plausibilidade.
-- **Tabelas espalhadas.** A dificuldade, o Paradoxo, a magnitude e a duração estão em lugares diferentes do livro.
-- **Esferas abstratas.** Correspondência + Matéria + Forças para "atravessar uma parede" exige tradução constante entre ficção e Esfera.
-
-### 1.3 Lição para B&M
-B&M já tem o miolo de Mago: parada que cresce com a Sequência, dificuldade pela ambição, sucessos que compram magnitude, rituais longos. Falta o que torna o improviso **legível**: dizer o que cada Sequência pode tentar em cada domínio, premiar preparo e esconder, punir o abuso e dar defesa ativa. O que não copiamos: a dificuldade pela plausibilidade (B&M decide pela habilidade escrita do Caminho, que é base e cânone ao mesmo tempo) e o acúmulo de Paradoxo como recurso próprio (B&M já tem a Escada da Perda de Controle e o Teste de Estabilidade).
-
-## 2. Tradução para LotM
-
-| Ideia de Mago | B&M 2.0 | Base no cânone e no livro |
-|---|---|---|
-| Esferas | **Domínios do Caminho** = as Autoridades listadas na tabela Os 22 Caminhos (Cap. 4) | Hierarquia Símbolo → Autoridade → Habilidade (estudo, princípio 7) |
-| Níveis e verbos | **Escada de Verbos** por patamar (Baixa, Média, Semideus, Anjo, Deus) | O nome de cada Sequência é um papel que cresce em alcance (princípio 3) |
-| "Isso cabe no meu nível?" | **Classificar em três perguntas**: a habilidade escrita decide antes de qualquer debate | A base existente manda (princípio 12) |
-| Arete | Pontos de Sequência **+ Habilidade-assinatura** (RB-0048) | O Perfil Mítico já nomeia as duas Habilidades de cada Caminho |
-| Instrumentos e paradigma | **Focos**: atuação, ligação mística, preparo e instrumento, com o mesmo teto de −3 da Espiritualidade | Semelhança e Contágio; Método de Atuação; ritual (princípios 2 e 6) |
-| Coincidente × vulgar | **Manifestação discreta, visível ou flagrante**, com **Exposição** | Sigilo como regra do mundo; Igrejas e Convergência (princípio 9) |
-| Paradoxo | **Ricochete** na Falha Catastrófica, que sobe até o gatilho estrutural da Escada | A característica tem vontade; o preço cresce com o alcance (princípios 1 e 4) |
-| Proezas | Tabelas novas de **Massa** e **Informação**, ao lado das cinco que já existem | Escalas de Alcance como teto |
-| Rituais estendidos | **Ritual de efeito**, com máximo de rolagens, dificuldade crescente e corte pela metade na Falha Catastrófica | Magia ritualística (Cap. 6); errata E03 (corte pela metade) |
-| Rotinas | **Habilidades prontas** dos Volumes, com **variação** | Texto dos Volumes intocado (Compatibilidade) |
-| Contramagia | **Contra-efeito** como ação reativa | Mágico, Visão Espiritual (V1 l. 54): −2 em teste reativo contra efeito visto nascer |
+| **Domínios do Caminho** | Cada Caminho tem os seus temas e, no topo, a sua Autoridade (Símbolo → Autoridade → Habilidade) | Tabela Os 22 Caminhos (Cap. 4); Anexo A |
+| **Escada dos Patamares** | Sequências Baixas, Médias, Semideus, Anjo e Deus | Patamares (Cap. 1 e 3); Forma de Criatura Mítica (Cap. 5) |
+| **Classificar em três perguntas** | A habilidade escrita do Caminho diz o que cabe antes de qualquer debate | A base existente manda (princípio 12) |
+| **Parada:** pontos de Sequência + Habilidade-assinatura | A Sequência é o poder; o ofício humano do papel refina a execução | RB-0048; Distribuição dos caminhos (Cap. 4) |
+| **Focos:** Espiritualidade, Atuação, Ligação mística e Preparo | Combustível, Método de Atuação, Similaridade e Contágio, parede de espiritualidade | Cap. 6; errata E18 |
+| **Manifestação e Exposição** | Sigilo, Igrejas e Convergência | Organizações (Cap. 10) |
+| **Ricochete** | A característica responde ao abuso | Perda de Controle (Cap. 9) |
+| **Massa e Informação** | O quanto um efeito move e o quanto revela | Escalas de Alcance (Cap. 4) |
+| **Ritual de efeito** | Rituais longos e arriscados | Magia Ritualística (Cap. 6); errata E03 |
+| **Habilidades prontas e variação** | Os poderes escritos de cada Sequência | Texto dos Volumes intocado (seção 8) |
+| **Contra-efeito** | Beyonders anulam o poder que veem nascer | Mágico, Visão Espiritual (V1 l. 54): −2 em teste reativo |
 
 ## 3. Regras (texto para o Capítulo 5, seção Criando Efeitos)
 
 ### 3.1 As cinco etapas da conjuração
 | Etapa | O que se faz |
 |---|---|
-| 1. Narração | O jogador diz o que quer e como o personagem canaliza: gesto, palavra, papel, ingrediente. |
-| 2. Classificação | Domínio, verbo e as três perguntas (3.3) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (3.5). |
+| 1. Narração | O jogador diz o que quer e como o poder sai do personagem: gesto, palavra, olhar, o papel da Sequência. |
+| 2. Classificação | Domínio do Caminho, verbo e as três perguntas (3.3) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (3.5). |
 | 3. Teste de Sequência | 1d10 por ponto de Sequência, mais a Habilidade-assinatura (3.4). |
 | 4. Alocação | O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos (3.6). |
 | 5. Aplicação e repercussão | O alvo se defende (Esquiva, resistência ou contra-efeito, 3.10). O Narrador marca a Exposição (3.9) e os efeitos mantidos. |
 
-### 3.2 Domínios e a Escada de Verbos
-Cada Caminho age sobre os seus **domínios**: as Autoridades listadas na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Um Vidente não "tem" a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o verbo diz **o quanto**.
+### 3.2 Domínios e patamares
+O poder de um Beyonder vem da característica que ele bebeu, e ela é de um Caminho só. Cada Caminho age sobre os seus **domínios**: os temas e as Autoridades listados na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Não há domínio comum a todos os Caminhos, e nenhum Beyonder age sobre domínio de outro Caminho. Um Vidente não "tem" a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o patamar diz **o quanto**.
 
 | Patamar | Verbos | O que cabe no domínio |
 |---|---|---|
-| Baixa (Seq. 9 e 8) | **Perceber · Fortalecer** | Sentir e saber; reforçar o próprio corpo, os sentidos e os instrumentos; efeitos ao toque. |
-| Média (Seq. 7 a 5) | **Manipular · Projetar** | Mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima. |
-| Semideus (Seq. 4 e 3) | **Transformar · Criar** | Mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades. |
-| Anjo (Seq. 2 e 1) | **Anular · Conceituar** | Negar o domínio em outro; agir sobre o conceito; Autoridade plena pelo procedimento próprio. |
-| Deus (Seq. 0) | **Decretar** | Autoridade absoluta. |
+| Sequências Baixas (9 e 8) | **Perceber · Fortalecer** | O papel desperta: sentir e saber; reforçar o próprio corpo e os sentidos; efeitos ao toque. |
+| Sequências Médias (7 a 5) | **Manipular · Projetar** | O poder sai do corpo: mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima. |
+| Semideus (4 e 3) | **Transformar · Criar** | O corpo já é de Criatura Mítica: mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades. |
+| Anjo (2 e 1) | **Anular · Conceituar** | O Anjo vive perto do conceito: negar o domínio em outro; agir sobre o próprio conceito; Autoridade plena pelo procedimento próprio. |
+| Deus (0) | **Decretar** | O trono do Caminho: Autoridade absoluta. |
 
 A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.
 
@@ -84,33 +66,31 @@ A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo ant
 O Narrador responde, em ordem, e para na primeira resposta que decide:
 
 1. **Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.
-2. **Se não há habilidade escrita, qual é o verbo?** O degrau da Escada de Verbos é a Sequência do efeito naquele domínio.
-3. **O domínio é meu?** Domínio de outro Caminho é impossível, salvo domínio emprestado (3.7). Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.
+2. **Se não há habilidade escrita, qual é o verbo?** O patamar desse verbo na Escada dos Patamares dá a Sequência do efeito naquele domínio.
+3. **O domínio é do meu Caminho?** Se não é, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.
 
 O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.
 
 **Na mesa, a pergunta 1 é rápida:** olhe a ficha (as habilidades que o personagem já tem) e o Índice de Habilidades do Volume. Se ninguém achar uma habilidade escrita em meio minuto, passe à pergunta 2. O construtor do site faz a busca sozinho.
 
-### 3.4 A parada: pontos de Sequência e Habilidade-assinatura
+### 3.4 A parada
 O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.
 - Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.
 - Não soma na **Autoridade**: ela não descreve meio, só o resultado.
 - Não soma em testes que usam os pontos de Sequência como dificuldade, nem em testes que a habilidade escrita resolve com outra parada (Percepção + Ocultismo, Sabedoria + Misticismo).
 - Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.
-- Efeito de domínio emprestado soma a maior das duas Habilidades-assinatura do Caminho de origem do domínio, se o personagem tiver pontos nela; sem nenhuma, rola só os pontos de Sequência.
 
 A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.
 
 ### 3.5 Focos e modificadores
-Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo, como o autor decidiu na errata E18. A exceção é o ponto que paga cada rolagem do ritual de efeito (3.12), que é manutenção. Dentro desse teto:
+Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). O teto vale para toda redução, venha ela de onde vier: os focos abaixo, a linha "reduzir a dificuldade de um teste futuro" da tabela de Bônus e as reduções escritas nos Volumes (por exemplo, o −2 do Mágico em teste reativo). Todo ponto de Espiritualidade que uma regra obriga a gastar (dano Agravado, efeito conjuntivo, contra-efeito) é investimento: baixa 1 na dificuldade e conta no investimento máximo, como o autor decidiu na errata E18. A exceção é o ponto que paga cada rolagem do ritual de efeito (3.12), que é manutenção. Nenhum objeto entra como foco: em LotM o poder sai da característica, não do que o personagem segura. Dentro desse teto:
 
 | Foco | Quando vale | Redução |
 |---|---|---|
 | Espiritualidade | Por ponto gasto, até o investimento máximo (metade da reserva, arredondada para cima: RB-0049) | −1 por ponto |
 | Atuação | O efeito é feito dentro do papel da Sequência, e o Narrador reconhece | −1 |
-| Ligação mística | Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas | −1 |
-| Preparo | Um minuto de preparo fora de combate: parede de espiritualidade, encantamento, velas | −1 |
-| Instrumento do Caminho | O objeto simbólico do papel: cartas, pêndulo, espelho, ervas, sementes, livro. Se é ingrediente místico, gasta-se no uso | −1 |
+| Ligação mística | Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). É um elo com o alvo, não ferramenta de quem conjura. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas | −1 |
+| Preparo | Um minuto fora de combate para erguer a parede de espiritualidade e firmar o efeito antes de soltá-lo | −1 |
 
 E o que soma:
 - **efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);
@@ -154,9 +134,13 @@ Três travas valem para as duas tabelas:
 - **Verbo:** o verbo continua mandando. Criar 1 tonelada de pedra do nada é Criar, e Criar é verbo de Semideus.
 - **Fonte da informação:** a adivinhação formal, com pergunta, método e ritual, segue o Cap. 6. Saber algo sobre um ser de Sequência 4 ou mais avançada chama o olhar dele, pela regra de Meio Divino e pelo Teste de Estabilidade (Cap. 9).
 
-### 3.7 Combinar
-- **Efeito múltiplo** e **efeito conjuntivo** seguem as regras prévias da 1.2. A dificuldade do conjuntivo é a da Sequência mais avançada envolvida (RB-0055), e ele custa ao menos 1 ponto de Espiritualidade, que baixa 1 na dificuldade como todo investimento (3.5).
-- **Domínio emprestado.** Um personagem só usa domínio de outro Caminho quando o detém: pela Permutabilidade (Cap. 6), por uma Dádiva ou pela Quimera (Volume IV), ou por um artefato. A Sequência que ele detém naquele Caminho define o verbo, e a costura entre os dois Caminhos soma +1 na dificuldade. Num artefato, o verbo é o que a ficha do artefato descreve; ele não sobe com a Sequência de quem o usa.
+### 3.7 Combinar, e só no próprio Caminho
+- **Efeito múltiplo** e **efeito conjuntivo** seguem as regras prévias da 1.2, sempre com domínios do próprio Caminho. A dificuldade do conjuntivo é a da Sequência mais avançada envolvida (RB-0055), e ele custa ao menos 1 ponto de Espiritualidade, que baixa 1 na dificuldade como todo investimento (3.5).
+- **Só o próprio Caminho.** Não existe domínio emprestado. O que vem de fora do Caminho vale como está escrito e fica fora da oficina:
+  - **Artefato Selado** (Volume III): faz o que a ficha dele diz, com o custo e o efeito negativo dela. Não abre domínio para quem o porta nem reduz dificuldade.
+  - **Dádiva e Quimera** (Volume IV): usam as habilidades escritas que a Dádiva ou a característica concede, pelas regras do Volume IV. Não servem de base para efeito improvisado nem entram num conjuntivo com o Caminho do personagem.
+  - **Ritual que pede ajuda a um ser superior** (Magia Ritualística, Cap. 6): quem age é o ser invocado, não o personagem.
+  - **Troca de Caminho** pela Permutabilidade (Cap. 6): o personagem conjura no Caminho atual; as habilidades que trouxe do anterior continuam valendo como estão escritas, sem improviso a partir delas.
 
 ### 3.8 Habilidades prontas e variações
 - **Como está escrita:** a habilidade do Volume usa o próprio texto e a própria dificuldade (V2-0001). O primeiro sucesso paga o pacote escrito.
@@ -223,7 +207,7 @@ Onde a faixa que sobra não tem condição da mesma natureza, a tabela já apont
   - o defensor pode proteger outro alvo dentro da própria Área de Efeito (Escalas de Alcance).
 
 ### 3.11 Quando dá errado
-- **Falha** (nenhum sucesso líquido): o efeito não acontece. A Espiritualidade gasta se perde, e o instrumento que é ingrediente se gasta.
+- **Falha** (nenhum sucesso líquido): o efeito não acontece, e a Espiritualidade gasta se perde.
 - **Falha Catastrófica** (nenhum dado na dificuldade e ao menos um 1): **Ricochete.** O efeito acontece errado, com a força de dois sucessos: a existência e um no aspecto principal (1 sucesso de dano: 2 níveis Contundente ou Fatal, ou 1 Agravado, que aqui não pede gasto de Espiritualidade, porque é o poder voltando e não uma conjuração; ou a condição pedida na faixa Leve da tabela de rebaixamento). O Narrador escolhe como sai errado: alvo errado, efeito invertido ou efeito contra o conjurador. O peso do Ricochete depende do quanto o personagem esticou o poder, medido pela dificuldade antes dos focos: a da tabela no efeito improvisado, a escrita na habilidade pronta e na variação.
 
 | Dificuldade da tabela | Além do Ricochete |
@@ -265,7 +249,7 @@ O ritual de efeito segue esta seção e não a regra geral de teste prolongado (
 
 > **Nota de termos do EN.** Os termos da §4 e do Livro de Regras EN 1.2 (`rb_en.md`) entram como estão. Escolhas e criações desta seção:
 > - **Foci**: plural de Focus, que a §4 só dá no singular; é o plural usado em Mage: The Ascension.
-> - **Low Sequence · Mid Sequence · Demigod · Angel · God**: patamares da Escada de Verbos, com os nomes de patamar do rb_en (Cap. 1 e Cap. 3).
+> - **Low Sequence · Mid Sequence · Demigod · Angel · God**: patamares da Escada dos Patamares (**Tier Ladder**), com os nomes de patamar do rb_en (Cap. 1 e Cap. 3).
 > - **Classification** e **Application and fallout**: etapas 2 e 5 (novos; "fallout" traduz "repercussão"). Allocation, Narration e "What is done" vêm de The four steps of casting (rb_en).
 > - **Acting** para Atuação quando é foco (§4); **Performance** quando é a perícia usada em Disfarçar (rb_en, Abilities). Pelo rb_en: Lábia → Subterfuge, Prestidigitação → Sleight of Hand, Armas Brancas → Melee, Ocultismo → Occult, Misticismo → Mysticism.
 > - Condições e faixas pela tabela Imposing conditions do rb_en, com **Grave → Serious**.
@@ -280,22 +264,22 @@ O ritual de efeito segue esta seção e não a regra geral de teste prolongado (
 ### 3.1 The five steps of casting
 | Step | What is done |
 |---|---|
-| 1. Narration | The player says what they want and how the character channels it: gesture, word, role, ingredient. |
-| 2. Classification | Domain, verb and the three questions (3.3) give the effect's Sequence and the difficulty. Foci and Spirituality adjust it (3.5). |
+| 1. Narration | The player says what they want and how the power comes out of the character: gesture, word, gaze, the Sequence's role. |
+| 2. Classification | The pathway's Domain, the verb and the three questions (3.3) give the effect's Sequence and the difficulty. Foci and Spirituality adjust it (3.5). |
 | 3. Sequence roll | 1d10 per Sequence point, plus the signature Ability (3.4). |
 | 4. Allocation | The first success makes the effect exist; the rest buy rows in the Effect Tables (3.6). |
 | 5. Application and fallout | The target defends (Dodge, resistance or counter-effect, 3.10). The Narrator marks Exposure (3.9) and any sustained effects. |
 
-### 3.2 Domains and the Verb Ladder
-Each pathway acts on its **Domains**: the Authorities listed in The 22 Pathways table (Ch. 4) and in Annex A. A Seer does not "have" the Authority of Fate; they touch the edge of the same concept that becomes absolute Authority at Sequence 0. The Domain says **what** the character acts on; the verb says **how much**.
+### 3.2 Domains and tiers
+A Beyonder's power comes from the characteristic they drank, and it belongs to a single pathway. Each pathway acts on its **Domains**: the themes and Authorities listed in The 22 Pathways table (Ch. 4) and in Annex A. No Domain is shared by every pathway, and no Beyonder acts on another pathway's Domain. A Seer does not "have" the Authority of Fate; they touch the edge of the same concept that becomes absolute Authority at Sequence 0. The Domain says **what** the character acts on; the tier says **how much**.
 
 | Tier | Verbs | What fits in the Domain |
 |---|---|---|
-| Low Sequence (Seq. 9 and 8) | **Perceive · Strengthen** | Sensing and knowing; reinforcing the character's own body, senses and instruments; effects by touch. |
-| Mid Sequence (Seq. 7 to 5) | **Manipulate · Project** | Moving, shaping and directing what the Domain already has in the world; carrying the Domain over a distance; conditions within their Minimum Sequence. |
-| Demigod (Seq. 4 and 3) | **Transform · Create** | Changing the nature of something; bringing forth matter or beings of the Domain; the glimpse and partial Authority follow the Authority procedure. |
-| Angel (Seq. 2 and 1) | **Nullify · Conceptualize** | Negating the Domain in someone else; acting on the concept itself; full Authority through its own procedure. |
-| God (Seq. 0) | **Decree** | Absolute Authority. |
+| Low Sequence (9 and 8) | **Perceive · Strengthen** | The role awakens: sensing and knowing; reinforcing the character's own body and senses; effects by touch. |
+| Mid Sequence (7 to 5) | **Manipulate · Project** | The power leaves the body: moving, shaping and directing what the Domain already has in the world; carrying the Domain over a distance; conditions within their Minimum Sequence. |
+| Demigod (4 and 3) | **Transform · Create** | The body is already a Mythical Creature's: changing the nature of something; bringing forth matter or beings of the Domain; the glimpse and partial Authority follow the Authority procedure. |
+| Angel (2 and 1) | **Nullify · Conceptualize** | The Angel lives close to the concept: negating the Domain in someone else; acting on the concept itself; full Authority through its own procedure. |
+| God (0) | **Decree** | The pathway's throne: absolute Authority. |
 
 The ladder is the default. When a written ability of the pathway already does something before its rung, the written ability wins: the Pyromaniac creates fire at Sequence 7 because Pyrokinesis says so, and the Trickmaster lights flames at 8 through The Eight Tricks.
 
@@ -303,33 +287,31 @@ The ladder is the default. When a written ability of the pathway already does so
 The Narrator answers them in order and stops at the first answer that settles the matter:
 
 1. **Does any written ability of my pathway do this, or something of the same kind?** That ability's Sequence is the effect's Sequence. A Sequence you have already passed gives difficulty 4; your own, 6; one above, 8; two or more above, 10.
-2. **If there is no written ability, what is the verb?** The verb's rung on the Verb Ladder is the effect's Sequence in that Domain.
-3. **Is the Domain mine?** Another pathway's Domain is impossible, except as a borrowed Domain (3.7). Using your own Domain for something it does not usually do is a **twisted use**: difficulty 8.
+2. **If there is no written ability, what is the verb?** That verb's tier on the Tier Ladder gives the effect's Sequence in that Domain.
+3. **Is the Domain my pathway's?** If it is not, the effect does not exist, and no focus, object or ritual changes that. Using your own Domain for something it does not usually do is a **twisted use**: difficulty 8.
 
 The player may ask before rolling. When two readings are possible, use the one more favorable to the caster. The rule exists so that nobody stops the game to argue about plausibility.
 
 **At the table, question 1 is quick:** check the sheet (the abilities the character already has) and the Volume's Beyonder Ability Index. If nobody finds a written ability within half a minute, move on to question 2. The site's builder runs the search on its own.
 
-### 3.4 The pool: Sequence points and signature Ability
+### 3.4 The pool
 The Sequence roll for a Beyonder Effect uses 1d10 per Sequence point **plus the higher of the pathway's two signature Abilities** (Pathway distribution, Ch. 4), for up to +5 dice.
 - It applies to improvised effects and to written abilities that call for a Sequence roll.
 - It does not add to **Authority**, which describes no means, only the result.
 - It does not add to rolls that use Sequence points as the difficulty, nor to rolls that the written ability resolves with another pool (Perception + Occult, Wisdom + Mysticism).
 - The additional Sequence dice of the Mythical Creature Form add on top, as they already do.
-- A borrowed-Domain effect adds the higher of the two signature Abilities of the Domain's pathway of origin, if the character has points in it; with neither, they roll only their Sequence points.
 
 The Ability describes the human craft behind the power: the Seer who understands the occult reads fate better, and the Twilight Giant who masters Melee forges a better blade of light.
 
 ### 3.5 Foci and modifiers
-Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). The ceiling covers every reduction, wherever it comes from: the foci below, the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment, as the author decided in erratum E18. The exception is the point that pays for each roll of an effect ritual (3.12), which is upkeep. Within that ceiling:
+Every modifier falls under the book's single ceiling: at most −3, and no difficulty below 3 (Appendix A). The ceiling covers every reduction, wherever it comes from: the foci below, the "Reduce the difficulty of a future roll" row of Converting successes into bonuses, and the reductions written in the Volumes (for example, the Magician's −2 on a reactive roll). Every point of Spirituality that a rule requires you to spend (Aggravated damage, conjunctive effect, counter-effect) is an investment: it lowers the difficulty by 1 and counts toward the maximum investment, as the author decided in erratum E18. The exception is the point that pays for each roll of an effect ritual (3.12), which is upkeep. No object counts as a focus: in LotM the power comes from the characteristic, not from what the character holds. Within that ceiling:
 
 | Focus | When it applies | Reduction |
 |---|---|---|
 | Spirituality | Per point spent, up to the maximum investment (half the reserve, rounded up: RB-0049) | −1 per point |
 | Acting | The effect is performed within the Sequence's role, and the Narrator recognizes it | −1 |
-| Mystical link | Blood, hair, an object in regular use, the true name or a portrait of the target (Laws of Similarity and Contagion, Ch. 6). The link gives −1 **or** makes distance not count (When distance does not count, Ch. 4); never both | −1 |
-| Preparation | One minute of preparation outside combat: a spirituality wall, an enchantment, candles | −1 |
-| Pathway instrument | The symbolic object of the role: cards, pendulum, mirror, herbs, seeds, book. If it is a mystical ingredient, it is used up | −1 |
+| Mystical link | Blood, hair, an object in regular use, the true name or a portrait of the target (Laws of Similarity and Contagion, Ch. 6). It is a bond with the target, not a tool of the caster. The link gives −1 **or** makes distance not count (When distance does not count, Ch. 4); never both | −1 |
+| Preparation | One minute outside combat to raise the spirituality wall and steady the effect before releasing it | −1 |
 
 And what adds to it:
 - **sustained effect:** +1 per sustained effect, up to the ceiling of 10 (an existing rule);
@@ -373,9 +355,13 @@ Three locks apply to both tables:
 - **Verb:** the verb still rules. Creating 1 metric ton of stone out of nothing is Create, and Create is a Demigod verb.
 - **Source of the information:** formal divination, with a question, a method and a ritual, follows Ch. 6. Learning something about a being of Sequence 4 or more advanced draws that being's gaze, through the Divine Medium rule and the Stability roll (Ch. 9).
 
-### 3.7 Combining
-- **Multiple effects** and **conjunctive effects** follow the Preliminary rules of 1.2. The difficulty of a conjunctive effect is that of the most advanced Sequence involved (RB-0055), and it costs at least 1 point of Spirituality, which lowers the difficulty by 1 like any investment (3.5).
-- **Borrowed Domain.** A character only uses another pathway's Domain when they hold it: through Permutability (Ch. 6), through a Boon or the Chimera (Volume IV), or through an artifact. The Sequence they hold in that pathway sets the verb, and stitching the two pathways together adds +1 to the difficulty. With an artifact, the verb is the one the artifact's sheet describes; it does not rise with the user's Sequence.
+### 3.7 Combining, and only within your own pathway
+- **Multiple effects** and **conjunctive effects** follow the Preliminary rules of 1.2, always with Domains of the character's own pathway. The difficulty of a conjunctive effect is that of the most advanced Sequence involved (RB-0055), and it costs at least 1 point of Spirituality, which lowers the difficulty by 1 like any investment (3.5).
+- **Only your own pathway.** There is no borrowed Domain. Whatever comes from outside the pathway works as written and stays out of the workshop:
+  - **Sealed Artifact** (Volume III): does what its sheet says, with that sheet's cost and negative effect. It opens no Domain for its bearer and lowers no difficulty.
+  - **Boon and Chimera** (Volume IV): use the written abilities the Boon or the characteristic grants, under the rules of Volume IV. They are not a basis for improvised effects and do not join a conjunctive effect with the character's pathway.
+  - **Ritual that asks a higher being for help** (Ritualistic Magic, Ch. 6): the being invoked is the one acting, not the character.
+  - **Changing pathways** through Permutability (Ch. 6): the character casts in their current pathway; the abilities they brought from the previous one keep working as written, with no improvising from them.
 
 ### 3.8 Ready-made abilities and variations
 - **As written:** the Volume's ability uses its own text and its own difficulty (V2-0001). The first success pays for the written package.
@@ -442,7 +428,7 @@ Where the remaining band has no condition of the same nature, the table already 
   - the defender can protect another target within their own Area of Effect (Range Scales).
 
 ### 3.11 When it goes wrong
-- **Failure** (no net successes): the effect does not happen. The Spirituality spent is lost, and an instrument that is an ingredient is used up.
+- **Failure** (no net successes): the effect does not happen, and the Spirituality spent is lost.
 - **Catastrophic Failure** (no die reaches the difficulty, and at least one die shows a 1): **Backlash.** The effect happens wrong, with the force of two successes: existence and one in the main aspect (1 success of damage: 2 levels of Bashing or Lethal, or 1 Aggravated, which here requires no Spirituality, because it is the power snapping back and not a casting; or the requested condition in the Light band of the downgrade table). The Narrator chooses how it goes wrong: wrong target, inverted effect or effect against the caster. How heavy the Backlash is depends on how far the character stretched their power, measured by the difficulty before foci: the table difficulty for an improvised effect, the written difficulty for a ready-made ability and for a Variation.
 
 | Table difficulty | On top of the Backlash |
@@ -486,8 +472,8 @@ The effect ritual follows this section and not the general extended roll rule (R
 | Efeito Beyonder | Beyonder Effect | já em uso |
 | Teste de Sequência | Sequence roll | já em uso no EN |
 | Habilidade-assinatura | signature Ability | já em uso |
-| Domínio | Domain | novo; os domínios são as Autoridades da tabela Os 22 Caminhos |
-| Escada de Verbos | Verb Ladder | novo |
+| Domínio | Domain | novo; os domínios são os temas e as Autoridades do próprio Caminho, na tabela Os 22 Caminhos |
+| Escada dos Patamares | Tier Ladder | novo; os patamares já existem no livro (Low Sequence, Mid Sequence, Demigod, Angel, God) |
 | Perceber · Fortalecer | Perceive · Strengthen | novo |
 | Manipular · Projetar | Manipulate · Project | novo |
 | Transformar · Criar | Transform · Create | novo |
@@ -498,10 +484,8 @@ The effect ritual follows this section and not the general extended roll rule (R
 | Atuação | Acting | já em uso |
 | Ligação mística | mystical link | novo; Similaridade e Contágio já existem |
 | Preparo | Preparation | novo |
-| Instrumento do Caminho | Pathway instrument | novo |
 | Massa | Mass | tabela nova |
 | Informação | Information | tabela nova |
-| Domínio emprestado | borrowed Domain | novo |
 | Habilidade pronta | ready-made ability | já em uso |
 | Variação | Variation | novo |
 | Manifestação discreta · visível · flagrante | discreet · visible · flagrant manifestation | novo |
@@ -658,7 +642,7 @@ Convenção dos exemplos: as dificuldades seguem 3.3 e 3.5. Os dados mostram a f
 
 **9 · Druida (Mãe, Seq. 5) · combinado.**
 - **Cena:** numa estrada de floresta, à noite, cinco bandidos cercam uma diligência.
-- **Classificação:** espinheiros brotam do barranco, prendem e envenenam. É um conjuntivo de Catalisação de Sementes e Criação de Venenos, ambas da Sequência 5: dificuldade 6. O ponto obrigatório do conjuntivo baixa 1 (3.5), e as sementes híbridas dele são instrumento (−1): dificuldade 4.
+- **Classificação:** espinheiros brotam do barranco, prendem e envenenam. É um conjuntivo de Catalisação de Sementes e Criação de Venenos, ambas da Sequência 5: dificuldade 6. O ponto obrigatório do conjuntivo baixa 1 (3.5), e ele gasta mais 1 de Espiritualidade (−1): dificuldade 4.
 - **Rolagem:** parada 5 + Medicina 4 = 9 dados. Saem 6, 9, 10, 4, 7, 5, 1, 8 e 10: 9 sucessos (P 17%).
 - **Alocação:** existência 1; área sala, o trecho da estrada, 1; Imobilizado (Moderada) 3, com 1 de margem; Envenenado (Moderada) 2; 1 cena 2.
 - **Resistência:** cada bandido rola Vigor ou Destreza contra 5. Contra o Imobilizado, o primeiro sucesso cai na margem; só o segundo o rebaixa para Lento (tabela de rebaixamento). Contra o Envenenado, que não tem margem, 1 sucesso já o rebaixa para Lento.
@@ -735,7 +719,7 @@ Cada automação cita o capítulo e pode ser desligada, como manda `nao-regredir
   - Parada de Sequência, mostrando as duas parcelas (pontos + assinatura);
   - contador de efeitos mantidos, que mostra o +1 na dificuldade;
   - Espiritualidade com o investimento máximo calculado (metade, para cima).
-- **Focos guardados:** lista de ligações místicas (de quem, o quê) e instrumentos do Caminho, marcando os que se gastam.
+- **Ligações guardadas:** lista das ligações místicas que o personagem tem (de quem, o quê), marcando as que se gastam no uso.
 - **Ritual em andamento:** meta, acumulado, dificuldade atual, rolagens restantes e Espiritualidade gasta.
 
 **Ficha do Narrador / compêndio:**
@@ -743,7 +727,7 @@ Cada automação cita o capítulo e pode ser desligada, como manda `nao-regredir
 - tabela de consequências.
 
 **Construtor de efeitos (site):**
-1. **Domínio e verbo.** O site lista as habilidades escritas do Caminho que tocam aquele domínio e indica a Sequência de cada uma, para responder à pergunta 1 de 3.3. Sem habilidade escrita, usa a Escada de Verbos.
+1. **Domínio e patamar.** O site mostra só os domínios do Caminho do personagem e lista as habilidades escritas do Caminho que tocam aquele domínio e indica a Sequência de cada uma, para responder à pergunta 1 de 3.3. Sem habilidade escrita, usa a Escada dos Patamares.
 2. **Focos.** Caixas de marcar, com o teto de −3 e o piso de 3 visíveis. A Espiritualidade respeita o investimento máximo.
 3. **Parada e chance.** Pontos + assinatura (+ Dados de Sequência da Forma). O site mostra P(existir), P(≥ o que a alocação pede) e P(Ricochete).
 4. **Alocação.** As tabelas são Dano, Duração, Alvos e área (com linha 0), Condições (filtradas pela Sequência mínima), Bônus (sucesso garantido a 2), Massa e Informação. O custo em sucessos é somado ao vivo, e há um aviso de margem nas condições.
@@ -760,7 +744,7 @@ Cada automação cita o capítulo e pode ser desligada, como manda `nao-regredir
 3. **Travas mantidas:** Sequência mínima por condição, Escalas de Alcance, Leis do Divino, Autoridade só pelo procedimento próprio e o investimento máximo (agora arredondado para cima, RB-0049).
 4. **Habilidades dos Volumes sem mudança de texto:** a dificuldade escrita vale (V2-0001, V1-0063, V4-0019, RB-0103). Elas só ganham a assinatura na parada, a variação, o contra-efeito, o Ricochete e o ritual de efeito.
 5. **O que é novo e precisa do aval do autor:**
-   - Domínio e Escada de Verbos;
+   - Domínios do Caminho e Escada dos Patamares, com a regra de que só o próprio Caminho conjura;
    - focos;
    - Massa e Informação;
    - Exposição, Disfarçar e Encobrir;
@@ -798,4 +782,45 @@ Fonte: Livro de Regras, Cap. 4 (Os 22 Caminhos; Distribuição dos caminhos), PT
 | Caminho do Abismo | Misto | Malícia, Corrupção, Percepção de Perigo e Demônio | Malice, Corruption, Danger Perception, and Demon | Lábia e Furtividade / Subterfuge and Stealth |
 | Caminho da Roda da Fortuna | Místico | Sorte, Azar, Probabilidade, Destino e Reinício | Luck, Misfortune, Probability, Fate, and Restart | Enigmas e Esquiva / Enigmas and Dodge |
 
-A Habilidade-assinatura usada na parada é a maior das duas (3.4). Os domínios dão o "sobre o quê"; a Escada de Verbos e as habilidades escritas de cada Sequência dão o "quanto".
+A Habilidade-assinatura usada na parada é a maior das duas (3.4). Os domínios dão o "sobre o quê"; a Escada dos Patamares e as habilidades escritas de cada Sequência dão o "quanto". Cada personagem conjura só na linha do próprio Caminho.
+
+## Anexo B — Inspiração: Mago: A Ascensão (só estrutura, nunca texto nem regra literal)
+
+Fontes consultadas:
+- [Coincidental magic](https://whitewolf.fandom.com/wiki/Coincidental_magic) e [Vulgar magic](https://whitewolf.fandom.com/wiki/Vulgar_magic), na White Wolf Wiki;
+- [Arete](https://whitewolf.fandom.com/wiki/Arete_(MTAs)) e [Mind](https://whitewolf.fandom.com/wiki/Mind_(MTAs)) (exemplo de Esfera), na White Wolf Wiki;
+- [Casting Magick](https://owod.acrowinspace.com.de/Mechanical-References/Mage/Casting-Magick) e [Magickal Reference Charts](https://owod.acrowinspace.com.de/Mechanical-References/Mage/Magickal-Reference-Charts), referência mecânica da edição Revised/M20;
+- [Casting Magic](https://wod-dusk.fandom.com/wiki/Casting_Magic), variante comunitária;
+- discussões de mesa sobre coincidência e Paradoxo: [The Impossibility of Discussing Mage](https://forums.tomshardware.com/threads/the-impossibility-of-discussing-mage.164215/), [Canonical Coincidental Magic](https://forums.tomshardware.com/threads/mage-canonical-coincidental-magic.164319/) e [Paradox Debates and Designers Intent](https://forums.tomshardware.com/threads/paradox-debates-and-designers-intent.164434/).
+
+### B.1 Como Mago organiza a magia
+| Peça | Como funciona em Mago (estrutura) | Por que abre a conjuração |
+|---|---|---|
+| Esferas | Nove domínios (Correspondência, Entropia, Forças, Vida, Matéria, Mente, Primórdio, Espírito, Tempo), cada um com níveis 1 a 5. | O jogador sabe o que pode tentar sem consultar lista de magias. |
+| Níveis e verbos | Cada nível libera um verbo: perceber (1), manipular de leve (2), comandar e criar o simples (3), transformar (4), criar e transformar o complexo (5). | O teto de poder fica explícito e cresce com o personagem. |
+| Combinação | Um efeito usa várias Esferas; a dificuldade vem da mais alta usada. | Efeitos ricos sem regra nova. |
+| Teto pela Arete | A parada é a Arete (iluminação), de 1 a 10 dados. | Um número só mede o quanto o mago dobra a realidade. |
+| Coincidente × vulgar | Dificuldade base = Esfera mais alta + 3 (coincidente), + 4 (vulgar sem testemunhas), + 5 (vulgar com testemunhas). | Esconder a magia é mais fácil e mais seguro. |
+| Paradoxo | Vulgar acumula Paradoxo; falha crítica acumula mais (1 + 1 por nível, ou 2 + 2 com testemunhas). | A realidade reage, e o jogador sente o preço. |
+| Modificadores | Instrumentos, tempo, ligação, pressa: teto de ±3 na soma. | Preparar compensa, mas não quebra a curva. |
+| Magnitude por sucessos | Tabelas de dano, duração, alvos e "proezas" (simples 1, padrão 2, difícil 3, impressionante 4, poderosa 5–10, exagerada 10–20, divina 20+). | Cada sucesso compra algo visível. |
+| Rituais estendidos | Máximo de rolagens = Força de Vontade + Arete; cada rolagem falha soma +1 na dificuldade; a primeira falha crítica custa uma rolagem e um sucesso, a segunda arruína o ritual. | Grandes efeitos levam tempo e correm risco crescente. |
+| Feitiços conhecidos × improviso | Rotinas prontas e magia livre usam as mesmas regras. | O improviso é a regra, a rotina é atalho. |
+| Contramagia | Ação de defesa: Arete contra dificuldade 7, exigindo uma Esfera usada pelo ataque; cada sucesso cancela um sucesso do ataque. | A defesa mágica é tão aberta quanto o ataque. |
+
+### B.2 O que deixa Mago lento na mesa
+- **A negociação da coincidência.** Decidir se um efeito é coincidente depende do "observador médio hipotético" (HAB) ou do "observador onisciente" (HOO). As discussões citadas mostram que a mesa para a cada efeito para debater plausibilidade.
+- **Tabelas espalhadas.** A dificuldade, o Paradoxo, a magnitude e a duração estão em lugares diferentes do livro.
+- **Esferas abstratas.** Correspondência + Matéria + Forças para "atravessar uma parede" exige tradução constante entre ficção e Esfera.
+
+### B.3 O que ficou como ideia e o que ficou de fora
+**Ficou só como ideia:** o improviso legível (saber o que se pode tentar sem lista de magias), os sucessos que compram magnitude (a 1.2 já fazia), os rituais longos com risco crescente e a defesa ativa contra poder.
+
+**Ficou de fora, porque não é LotM:**
+- **Esferas universais.** Em Mago qualquer mago aprende qualquer Esfera. Em LotM o poder é da característica, e cada Caminho só conhece os próprios domínios.
+- **Combinar Esferas de origens diferentes.** Aqui só se combinam efeitos do próprio Caminho.
+- **Instrumentos e paradigma.** Em Mago o objeto ajuda a canalizar. Em LotM nenhum objeto conjura; o que existe é o elo com o alvo (Similaridade e Contágio).
+- **Arete.** Quem mede o poder é a Sequência.
+- **Coincidência × vulgar por plausibilidade.** Aqui a habilidade escrita do Caminho decide, e a Exposição só mede quem viu.
+- **Paradoxo como recurso próprio.** Aqui o preço é a Perda de Controle que já existe no livro.
+- **Quintessência e Avatar.** O combustível é a Espiritualidade.

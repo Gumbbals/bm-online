@@ -42,6 +42,8 @@ def esc(t):
     return html.escape(t, quote=False)
 
 def P(t, cls=''):
+    if t.rstrip().endswith(':') and len(t) < 420:
+        cls = (cls + ' introduz').strip()   # anda junto com a tabela ou lista que apresenta
     c = f' class="{cls}"' if cls else ''
     return f'<p{c}>{fmt(t)}</p>'
 
@@ -225,7 +227,7 @@ def artes():
     ARTES['lanevus'] = prep(L + 'Light Novel/Taiwan_Light_Novel_LOTM_Arc_2_Faceless_-_Volume_8_Twight_Hermit_Order_-_Klein_hunting_down_Lanevus_Cover_Art.jpg',
                             'lanevus.jpg', crop=(0, 0, 2800, 1707))
     # Criando Efeitos: key visual oficial do ep. 3 do donghua; faixa das mãos e dos fios, sem logotipos
-    ARTES['fios'] = prep(L + 'Uncategorized/Donghua_Key_Visual_Episode_3.jpg', 'fios.jpg', crop=(0, 250, 3000, 1404), sat=1.0)
+    ARTES['fios'] = prep(L + 'Uncategorized/Donghua_Key_Visual_Episode_3.jpg', 'fios.jpg', crop=(0, 280, 3000, 1292), sat=1.0)
     # O Tolo no trono (plano V1-002): arte oficial de personagem, recorte publicado na wiki, assentado sobre o fundo da carta
     ARTES['tolo'] = prep(L + 'Cropped/The_Fool_Official_Crop.png', 'tolo.jpg', crop=(1080, 300, 3600, 4384), fundo=(18, 15, 30), sat=.95, vinheta=.5)
     # Pena de Alzuhod sem moldura (arte oficial OC08, já usada no Volume III 1.2, 1294×2000)
@@ -403,21 +405,21 @@ def conteiner(nome, ordem, altura, extra='', fim=''):
     return f'<div class="cols" data-fluxo="{nome}" data-ordem="{ordem}"{f} style="{h}{extra}"></div>'
 
 def p_criando():
-    ref = UL(['Narre o que o personagem quer e como canaliza: gesto, palavra, papel, ingrediente.',
-              'Domínio, verbo e as três perguntas dão a Sequência do efeito: já passada, dificuldade 4; a própria, 6; uma acima ou uso torcido, 8; duas ou mais acima, 10.',
+    ref = UL(['Narre o que o personagem quer e como o poder sai dele: gesto, palavra, olhar, o papel da Sequência.',
+              'Domínio do Caminho, verbo e as três perguntas dão a Sequência do efeito: já passada, dificuldade 4; a própria, 6; uma acima ou uso torcido, 8; duas ou mais acima, 10.',
               'Role 1d10 por ponto de Sequência mais a maior Habilidade-assinatura do Caminho.',
               'Focos e Espiritualidade reduzem a dificuldade até −3. Nenhuma dificuldade fica abaixo de 3.',
               'O primeiro sucesso faz o efeito existir. Os demais compram linhas nas Tabelas de Efeitos.'])
     etapas = tabela('5.1', 'As cinco etapas da conjuração', ['Etapa', 'O que se faz'], [
-        ['**1. Narração**', 'O jogador diz o que quer e como o personagem canaliza: gesto, palavra, papel, ingrediente.'],
-        ['**2. Classificação**', 'Domínio, verbo e as três perguntas (Classificar em três perguntas) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (Focos e modificadores).'],
+        ['**1. Narração**', 'O jogador diz o que quer e como o poder sai do personagem: gesto, palavra, olhar, o papel da Sequência.'],
+        ['**2. Classificação**', 'Domínio do Caminho, verbo e as três perguntas (Classificar em três perguntas) dão a Sequência do efeito e a dificuldade. Focos e Espiritualidade ajustam (Focos e modificadores).'],
         ['**3. Teste de Sequência**', '1d10 por ponto de Sequência, mais a Habilidade-assinatura (A parada).'],
         ['**4. Alocação**', 'O primeiro sucesso faz o efeito existir; os demais compram nas Tabelas de Efeitos.'],
         ['**5. Aplicação e repercussão**', 'O alvo se defende (Esquiva, resistência ou contra-efeito: Defesa). O Narrador marca a Exposição (Manifestação e Exposição) e os efeitos mantidos.']],
         larguras=['30%', '70%'])
     perguntas = OL(['**Alguma habilidade escrita do meu Caminho faz isto, ou algo do mesmo tipo?** A Sequência dessa habilidade é a Sequência do efeito. Uma Sequência já passada dá dificuldade 4; a própria, 6; uma acima, 8; duas ou mais acima, 10.',
-                    '**Se não há habilidade escrita, qual é o verbo?** O degrau da Escada de Verbos é a Sequência do efeito naquele domínio.',
-                    '**O domínio é meu?** Domínio de outro Caminho é impossível, salvo domínio emprestado (Combinar). Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.'])
+                    '**Se não há habilidade escrita, qual é o verbo?** O patamar desse verbo na Escada dos Patamares dá a Sequência do efeito naquele domínio.',
+                    '**O domínio é do meu Caminho?** Se não é, o efeito não existe, e nenhum foco, objeto ou ritual muda isso. Usar o próprio domínio para algo que ele não costuma fazer é **uso torcido**: dificuldade 8.'])
     nota = P('O que o personagem pode criar, e o que pode resistir, está limitado à sua Sequência e às suas Habilidades Beyonder. Cabe ao Narrador avaliar a viabilidade de dano massivo ou de benefício permanente obtido em teste prolongado.')
     mesa = ('<p class="rodada"><b>Cena</b>' + fmt('numa barraca de feira, uma cliente pergunta pelo noivo embarcado e mostra a fotografia dele. O Vidente (Tolo, Seq. 9) quer saber se o rapaz corre perigo de morte.') + '</p>'
             '<p class="rodada"><b>Classificação</b>' + fmt('domínio Destino, verbo Perceber. O Pressentimento de Perigo só avisa de ameaças contra ele ou contra quem ele toca, então esta é a Sequência 9 pela escada: dificuldade 6.') + '</p>'
@@ -427,9 +429,8 @@ def p_criando():
     focos = tabela('5.3', 'Focos e modificadores', ['Foco', 'Quando vale', 'Redução'], [
         ['**Espiritualidade**', 'Por ponto gasto, até o investimento máximo (metade da reserva, arredondada para cima)', '−1 por ponto'],
         ['**Atuação**', 'O efeito é feito dentro do papel da Sequência, e o Narrador reconhece', '−1'],
-        ['**Ligação mística**', 'Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas', '−1'],
-        ['**Preparo**', 'Um minuto de preparo fora de combate: parede de espiritualidade, encantamento, velas', '−1'],
-        ['**Instrumento do Caminho**', 'O objeto simbólico do papel: cartas, pêndulo, espelho, ervas, sementes, livro. Se é ingrediente místico, gasta-se no uso', '−1']],
+        ['**Ligação mística**', 'Sangue, cabelo, objeto de uso, nome verdadeiro ou retrato do alvo (Leis da Similaridade e do Contágio, Cap. 6). É um elo com o alvo, não ferramenta de quem conjura. A ligação dá −1 **ou** faz a distância não contar (Quando a distância não conta, Cap. 4); nunca as duas coisas', '−1'],
+        ['**Preparo**', 'Um minuto fora de combate para erguer a parede de espiritualidade e firmar o efeito antes de soltá-lo', '−1']],
         larguras=['26%', '56%', '18%'], centro=(2,))
     fluxo('efeitos',
           ('<p class="lede">' + capitular_svg('E') + fmt('feito Beyonder é a manifestação prática de uma Habilidade Beyonder. Esta seção é a oficina: como se declara, como se rola, e o que se compra com os sucessos obtidos.') + '</p>')
@@ -437,35 +438,34 @@ def p_criando():
           + box('ref', ref, 'Conjuração em resumo')
           + box('nota', nota, 'regra de ouro')
           + H3('As cinco etapas da conjuração') + etapas
-          + H3('Domínios e a Escada de Verbos')
-          + P('Cada Caminho age sobre os seus **domínios**: as Autoridades listadas na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o verbo diz **o quanto**.')
+          + H3('Domínios e patamares')
+          + P('O poder de um Beyonder vem da característica que ele bebeu, e ela é de um Caminho só. Cada Caminho age sobre os seus **domínios**: os temas e as Autoridades listados na tabela Os 22 Caminhos (Cap. 4) e no Anexo A. Não há domínio comum a todos os Caminhos, e nenhum Beyonder age sobre domínio de outro Caminho. Um Vidente não “tem” a Autoridade do Destino; ele toca a beira do mesmo conceito que, na Sequência 0, será Autoridade absoluta. O domínio diz **sobre o que** o personagem age; o patamar diz **o quanto**.')
           + P('A escada é o padrão. Quando uma habilidade escrita do Caminho já faz algo antes do degrau, a habilidade manda: o Piromaníaco cria fogo na Sequência 7 porque a Piroquinesia diz isso, e o Mestre dos Truques acende chamas na 8 pelos Oito Truques.')
           + H3('Classificar em três perguntas')
           + P('O Narrador responde, em ordem, e para na primeira resposta que decide:') + perguntas
           + P('O jogador pode perguntar antes de rolar. Na dúvida entre duas leituras, vale a mais favorável ao conjurador. A regra existe para que ninguém pare a mesa para debater plausibilidade.', 'sem-recuo')
-          + H3('A parada: pontos de Sequência e Habilidade-assinatura')
+          + H3('A parada')
           + P('O Teste de Sequência de um Efeito Beyonder rola 1d10 por ponto de Sequência **mais a maior das duas Habilidades-assinatura** do Caminho (Distribuição dos caminhos, Cap. 4), até +5 dados.')
           + UL(['Vale para efeito improvisado e para habilidade escrita que peça teste de Sequência.',
                 'Não soma na **Autoridade**: ela não descreve meio, só o resultado.',
                 'Não soma em testes que usam os pontos de Sequência como dificuldade, nem em testes que a habilidade escrita resolve com outra parada (Percepção + Ocultismo, Sabedoria + Misticismo).',
-                'Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.',
-                'Efeito de domínio emprestado usa a assinatura do Caminho de origem, se o personagem a tiver.'])
+                'Os Dados de Sequência da Forma de Criatura Mítica somam por cima, como já somam.'])
           + P('A Habilidade descreve o ofício humano por trás do poder: o Vidente que entende de ocultismo lê melhor o destino, o Gigante que domina armas brancas forja melhor a lâmina de luz.')
           + H3('Focos e modificadores')
-          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Dentro desse teto:') + focos
+          + P('Todo modificador soma no mesmo teto do livro: no máximo −3, e nenhuma dificuldade abaixo de 3 (Apêndice A). Nenhum objeto entra como foco: em LotM o poder sai da característica, não do que o personagem segura. Dentro desse teto:') + focos
           + P('E o que soma:', 'sem-recuo')
           + UL(['**efeito mantido:** +1 por efeito sustentado, até o teto de 10 (regra que já existe);',
                 '**ritual interrompido:** +1 por rolagem perdida no ritual de efeito (Ritual de efeito).'])
           + box('na-mesa', mesa, 'o Vidente na feira'))
-    escada = tabela('5.2', 'Escada de Verbos', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
-        ['Baixa (Seq. 9 e 8)', '**Perceber · Fortalecer**', 'Sentir e saber; reforçar o próprio corpo, os sentidos e os instrumentos; efeitos ao toque.'],
-        ['Média (Seq. 7 a 5)', '**Manipular · Projetar**', 'Mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
-        ['Semideus (Seq. 4 e 3)', '**Transformar · Criar**', 'Mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
-        ['Anjo (Seq. 2 e 1)', '**Anular · Conceituar**', 'Negar o domínio em outro; agir sobre o conceito; Autoridade plena pelo procedimento próprio.'],
-        ['Deus (Seq. 0)', '**Decretar**', 'Autoridade absoluta.']], larguras=['20%', '22%', '58%'])
-    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("fios")}" style="width:172mm;height:66mm;object-fit:cover"></figure>'
+    escada = tabela('5.2', 'Escada dos Patamares', ['Patamar', 'Verbos', 'O que cabe no domínio'], [
+        ['Sequências Baixas (9 e 8)', '**Perceber · Fortalecer**', 'O papel desperta: sentir e saber; reforçar o próprio corpo e os sentidos; efeitos ao toque.'],
+        ['Sequências Médias (7 a 5)', '**Manipular · Projetar**', 'O poder sai do corpo: mover, moldar e dirigir o que o domínio já tem no mundo; levar o domínio à distância; condições dentro da Sequência mínima.'],
+        ['Semideus (4 e 3)', '**Transformar · Criar**', 'O corpo já é de Criatura Mítica: mudar a natureza de algo; fazer surgir matéria ou seres do domínio; o vislumbre e a Autoridade parcial seguem o procedimento de Autoridades.'],
+        ['Anjo (2 e 1)', '**Anular · Conceituar**', 'O Anjo vive perto do conceito: negar o domínio em outro; agir sobre o próprio conceito; Autoridade plena pelo procedimento próprio.'],
+        ['Deus (0)', '**Decretar**', 'O trono do Caminho: Autoridade absoluta.']], larguras=['22%', '22%', '56%'])
+    topo = (f'<figure style="margin:0 0 4mm"><img src="{src("fios")}" style="width:172mm;height:58mm;object-fit:cover"></figure>'
             '<h2>Criando Efeitos</h2>' + filete())
-    e = f'<div class="mancha">{topo}{conteiner("efeitos", 1, 157)}</div>'
+    e = f'<div class="mancha">{topo}{conteiner("efeitos", 1, 165)}</div>'
     d = f'<div class="mancha">{escada}{conteiner("efeitos", 2, 186)}</div>'
     return (pagina('par', e, 88, ('Livro de Regras · Cap. 5', 'Criando Efeitos')),
             pagina('impar', d, 89, ('Livro de Regras · Cap. 5', 'Criando Efeitos')))

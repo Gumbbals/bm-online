@@ -53,7 +53,7 @@ Regra: carmesim nunca decora. Se aparece, alguém pode se machucar.
 | Citação em destaque | EB Garamond Italic | 13,5/17 pt | indigo | centrada entre filetes de ouro, tirada do próprio texto |
 | Box | EB Garamond | 9,2/12 pt | tinta | |
 | Tabela | EB Garamond | 8,8/11 pt | tinta | cabeçalho Cinzel SemiBold 7,2 pt branco sobre indigo |
-| Legenda de tabela | IM Fell English SC | 9 pt | indigo | "Tabela 5.2 · Escada de Verbos", com filete de ouro |
+| Legenda de tabela | IM Fell English SC | 9 pt | indigo | "Tabela 5.2 · Escada dos Patamares", com filete de ouro |
 | Legenda de imagem | EB Garamond Italic | 8,6/11 pt | cinza | frase curta e concreta, sob a moldura |
 | Rótulo (box, etiqueta) | IM Fell English SC | 8,5 pt, +0,04em | cor do box | |
 | Versalete no corpo | EB Garamond `smcp`/`c2sc` | — | — | nunca letras espaçadas; máx. 0,08em |
@@ -94,7 +94,7 @@ Fontes no PDF: instâncias estáticas (`motor/fonts/static/`, geradas das variá
 Rótulo do box em IM Fell English SC na cor da marca. Box nunca se parte entre colunas ou páginas.
 
 ### 3.2 Tabela
-- Legenda numerada acima, presa à tabela: "Tabela 5.2 · Escada de Verbos".
+- Legenda numerada acima, presa à tabela: "Tabela 5.2 · Escada dos Patamares".
 - Cabeçalho indigo, repetido quando a tabela continua; zebra `nevoa` a 55%; filete indigo de 0,75 pt no fim.
 - Tabela larga ocupa as duas colunas, no topo ou no pé da página.
 

@@ -62,3 +62,26 @@ Falta:
 **efeitos-v2.md.** Os exemplos 2, 4, 6, 9, 10 e 14 e o Anexo A já estão corrigidos. Falta o EN da §3 e uma nova checagem do verificador.
 
 Depois: planilha do Portão 1 (artefato GyxJxc7Rm1YNqF62Q9LE3d) e a mensagem única do Portão 1.
+
+
+## 10/12/2026: efeitos refeitos a partir de LotM (pedido do autor)
+O autor pediu que os domínios não fossem Mago ao pé da letra:
+- um Beyonder não conjura efeito de outro Caminho;
+- não faz sentido um objeto ajudar a conjurar.
+
+O que mudou no `efeitos-v2.md`:
+- **§1 e §2:** agora explicam os princípios de LotM e a raiz de cada regra no cânone.
+- **Mago:** foi para o Anexo B, com a lista do que ficou de fora.
+- **Domínios:** a §3.2 passou a "Domínios e patamares". Os domínios são só os do próprio Caminho, e a Escada de Verbos virou Escada dos Patamares.
+- **Pergunta 3 da §3.3:** domínio de outro Caminho não existe.
+- **Focos:** saiu o foco Instrumento do Caminho. O Preparo ficou sem objetos, e a Ligação mística ficou como elo com o alvo.
+- **§3.7:** saiu o domínio emprestado e entrou "Só o próprio Caminho". Artefato, Dádiva, Quimera, ritual com entidade e Permutabilidade valem como estão escritos.
+- **§3.4:** saiu o item de assinatura do domínio emprestado.
+- **Exemplo 9:** a semente-instrumento virou 1 ponto de Espiritualidade, com os mesmos dados e a mesma dificuldade.
+- **Resto do documento:** ficha, construtor, vocabulário e EN foram atualizados.
+
+Nas amostras, as pp. 88 e 89 receberam o mesmo texto. A arte do topo da p. 88 ficou mais baixa (58 mm) para o fluxo fechar sem buraco, e o paginador passou a levar o parágrafo que termina em dois-pontos junto com a tabela que ele apresenta.
+
+A Quimera do Volume IV ficou como questão aberta.
+
+Os verificadores (lista, efeitos) e o auditor r3 tinham parado sem terminar, e foram relançados depois desta mudança.

@@ -13,7 +13,8 @@
  */
 (function () {
   const SHY = '­';
-  const PEGA = 'h2, h3, h4, .faixa-grupo, .seq-cab, .legenda, .tags';
+  // .introduz: parágrafo curto que termina em dois-pontos e apresenta a tabela ou a lista seguinte
+  const PEGA = 'h2, h3, h4, .faixa-grupo, .seq-cab, .legenda, .tags, .introduz';
   const INTEIRO = '.box, .tabela, figure, .cartao, .seq-cab, .citacao, .faixa-grupo, .grade, .inteiro';
 
   function textNodes(el) {
