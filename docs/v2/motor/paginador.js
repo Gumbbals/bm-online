@@ -40,7 +40,8 @@
       while (i >= 0) {
         const a = i > 0 ? charRect(t, i - 1) : null;
         const b = i + 1 < s.length ? charRect(t, i + 1) : null;
-        if (!(a && b && b.top > a.top + 2)) { s = s.slice(0, i) + s.slice(i + 1); }
+        // o par do corte entre contêineres (hífen opcional + U+2010 gravado por partirP) fica, como nos outros fins de linha
+        if (s[i + 1] !== '\u2010' && !(a && b && b.top > a.top + 2)) { s = s.slice(0, i) + s.slice(i + 1); }
         i = s.lastIndexOf(SHY, i - 1);
       }
       if (s !== t.data) t.data = s;
