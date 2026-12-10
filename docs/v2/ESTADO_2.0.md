@@ -133,3 +133,54 @@ O autor lembrou que não existe "foco de conjuração" em LotM.
 - **X-0020:** foi ajustado.
 - **Erratas:** a E09 (box do Furto) e a E19 (custo escrito) foram coladas na §3.8, já com "Modificadores".
 - **Amostras:** a auditoria r4 foi parada para não auditar texto velho, e a composição das pp. 88–89 está sendo refeita.
+
+## 10/12/2026, fim da tarde: rodada 3 aplicada, rodada final das verificações
+Pedidos do autor que valem daqui em diante:
+- 13h30: nunca inventar nada e manter-se fiel ao cânone; corrigir erros e interpretações, sempre pesquisando em fontes, sem recomeçar nem abrir processo novo.
+- 13h32: parar quando o limite semanal chegar a 95%. Só o autor vê esse número (Configurações › Uso); ele avisa, ou aparece aviso de limite. Ao aviso: parar na hora, registrar aqui, commit e push.
+
+**Corretores.** Os sete lotes terminaram:
+
+| Lote | Livro | Corrigidos | Recusados | Perguntas ao autor |
+|---|---|---|---|---|
+| F | RB | 60 | 2 | 4 |
+| G | V1 | 58 | 0 | 9 |
+| H | V2 | 63 | 1 | 17 |
+| I | V3, V4, X | 50 | 3 | 10 |
+| J | conflitos | 40 pares | — | 3 |
+| K | erratas | — | — | — |
+| L | efeitos | — | — | — |
+
+- No lote K, a E13 e a E14 viraram propostas para o Portão 1.
+- O `juntar_correcoes.py` juntou tudo: `livros-1000.jsonl` tem 511 itens (506 corrigidos, X-0019 a X-0023 novos) e `erratas.jsonl` tem 29.
+
+**Efeitos (verificador r3).** Notas: 88, 90, 82, 84, 88 e 86. As correções C1 a C9 foram aplicadas:
+- **§3.5:** a imitação fiel do alvo é a única exceção à regra de que nenhum objeto ajuda, e só liga o efeito àquele alvo. As ferramentas de adivinhação e de ritual ficam no Cap. 6. O Contágio pode baixar a dificuldade só quando a habilidade escrita diz isso (Infusão de Sonhos), e tem as penalidades de intermédio.
+- **§3.4:** a assinatura entra só como dados. Incremento, Arquétipo e dados dados a Atuação não entram no Teste de Sequência.
+- **§3.7, poder copiado ou tomado** (Registro, Imitação, Sifonamento): vale como a habilidade de cópia diz, sem variação e sem improviso.
+- **§3.7, Quimera:** a Quimera feita só de Dádivas segue o Receptor.
+- **§3.7, poder de outro ser:** o poder de outro ser que age sobre o personagem vale como o próprio texto diz, dentro do teto de −3.
+- **Outros pontos:** §5.2 com os números certos, Anexo A sem ID, §8.4 e §8.5, §1.4 e B.3.
+- **X-0023 (Desempenho de Palco):** o −1 vira "um degrau abaixo na Manifestação" (proposta para o Portão 1). O X-0020 ficou sem resto de foco, e a E10 EN ficou igual ao documento.
+- **Paginador:** passou a cortar antes de palavra hifenizada que atravessa a virada da coluna, o que fazia sair uma terceira coluna. O `emplumar` age a partir de 4 mm de vão, e a última linha de um parágrafo partido sai justificada.
+
+**Amostras (auditoria r4).** Notas: 99, 94, 99, 99, 99, 97, 100 e 98. A Composição ficou em 94 por causa do colofão da p. 257. Foi corrigido:
+- **Colofão:** voltou para dentro da mancha.
+- **Pp. 88–89:** a §3 está fechada. A seção Modificadores continua na p. 90, e o Na Mesa vai junto.
+- **Referência Rápida:** "duas ou mais acima"; o item 4 passou a citar as reduções escritas.
+- **Tolo:** recorte a partir de y 350, com pluma só na lateral do encosto.
+- **Nomes em chinês:** viraram TrueType, com um subconjunto da Noto Serif CJK TC, BM Serif CJK TC, OFL.
+- **Remissões:** "(ver Ritual de efeito)".
+- **Registro:** atualizado.
+
+PDF: md5 `37ceab98fbdce4ac5fc31bfbad6d5c10`.
+
+**Em curso (continuação dos mesmos revisores, sem processo novo):**
+- **Verificador da lista, rodada 3:** amostra de 100 em `verificacao/amostra_r3.jsonl` (os 63 abaixo de 95 na r2, X-0019 a X-0023 e 32 sorteados) e as 29 erratas.
+- **Verificador de efeitos, rodada 4:** confere a aplicação das correções C1 a C9.
+- **Auditor das amostras, rodada 5.**
+
+**Próximos passos:**
+1. Corrigir o que ficar abaixo de 95.
+2. Portão 1: subir o `portao1.xlsx` para a planilha artefato GyxJxc7Rm1YNqF62Q9LE3d.
+3. Mandar uma única mensagem ao autor, com um .txt, e parar.
