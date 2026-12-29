@@ -71,6 +71,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # Endereço curto do convite (bm-online-invitation.web.app): cria o site no Hosting só se ele ainda não existir.
+      - name: Site do convite
+        env: {SA: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_BM_ONLINE_CBD97 }}'}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$SA" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          npx -y firebase-tools@13 hosting:sites:get bm-online-invitation --project bm-online-cbd97 || npx -y firebase-tools@13 hosting:sites:create bm-online-invitation --project bm-online-cbd97 --non-interactive
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
