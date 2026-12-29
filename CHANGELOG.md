@@ -2,6 +2,11 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v161 (2026-12-29)
+
+- Apoio: o Ko-fi (ko-fi.com/arthuroluckys) substitui o Apoia.se nos botões do topo, rodapé, início e Apoiadores; aviso de que o link antigo continua valendo. LivePix segue só na interface em português.
+- Convite do Discord em bm-online-invitation.web.app/discord, com página, prévia e imagem em inglês; os endereços antigos seguem funcionando.
+
 ## bm-v160 (2026-12-10)
 
 - Ficha e criação guiada: botões “pontos” (+/−) de criação em cada atributo, contando nos 7 / 5 / 3 do grupo (até 5, ou 6 no Dom Sobrenatural); o “extra” ganhou dica e aviso de que não conta nos grupos. Relato de Kajmil (fórum Errors & Suggestions): ele distribuía pelo “extra” e o grupo ficava em 0/7, acusando os 15 pontos livres.

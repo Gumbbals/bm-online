@@ -32,4 +32,4 @@ Se o Actions falhar: `release.sh` gera partes em `dep_bm-vNN/`; envie-as ao Driv
 
 ## Selos do perfil público (itens 753 e 754)
 
-`www/data/selos.json` liga o uid de uma conta aos selos cosméticos: `{"<uid>": {"ap": 1, "er": 1}}` (`ap` = apoiador pelo Apoia.se ou LivePix, `er` = relatou errata). Só acrescente alguém a pedido da própria pessoa; o selo aparece no perfil público apenas se ela também marcar “Mostrar meus selos” no Perfil.
+`www/data/selos.json` liga o uid de uma conta aos selos cosméticos: `{"<uid>": {"ap": 1, "er": 1}}` (`ap` = apoiador pelo Ko-fi, Apoia.se ou LivePix, `er` = relatou errata). Só acrescente alguém a pedido da própria pessoa; o selo aparece no perfil público apenas se ela também marcar “Mostrar meus selos” no Perfil.
