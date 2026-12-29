@@ -45,7 +45,8 @@ with sync_playwright() as p:
 # rotas com endereço real no Hosting: /fichas e /compendio/... caem no index.html, que leva à rota com #
 import os
 fb=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','www','firebase.json')))
-ok(all(any('fichas' in r['source'] and r['destination']=='/index.html' for r in h.get('rewrites',[])) for h in fb['hosting']),'Hosting reescreve endereços reais nos dois domínios')
+ok(all(any('fichas' in r['source'] and r['destination']=='/index.html' for r in h.get('rewrites',[])) for h in fb['hosting'] if h['site']!='bm-online-invitation'),'Hosting reescreve endereços reais nos dois domínios')
+ok(any(h['site']=='bm-online-invitation' and h['redirects'][0]['destination'].endswith('/discord/') for h in fb['hosting']),'Endereço do convite leva à página do Discord')
 # ficha em português: abre com a parte curta da tradução e recebe os textos longos em seguida
 with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
