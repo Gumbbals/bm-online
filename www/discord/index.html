@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Entrar no Discord · B&amp;M Online</title>
-<meta name="description" content="Convite de uso único para o servidor do Discord de Beyonders & Mysteries, o RPG de Lord of the Mysteries.">
+<title>Join the Discord · B&amp;M Online</title>
+<meta name="description" content="Single-use invite to the Discord server of Beyonders &amp; Mysteries, the Lord of the Mysteries TTRPG.">
 <meta name="theme-color" content="#0d0e16">
-<meta property="og:title" content="Servidor do Discord · Beyonders & Mysteries">
-<meta property="og:description" content="Entre no servidor do RPG de Lord of the Mysteries. Cada link gera um convite novo, só para você.">
+<meta property="og:title" content="Discord Server · Beyonders &amp; Mysteries">
+<meta property="og:description" content="Join the Lord of the Mysteries TTRPG server. Every visit creates a new invite, just for you.">
 <meta property="og:url" content="https://beyonders-mysteries.web.app/discord/">
-<meta property="og:image" content="https://beyonders-mysteries.web.app/img/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://beyonders-mysteries.web.app/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="canonical" href="https://beyonders-mysteries.web.app/discord/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -45,13 +48,13 @@ p{margin:0 0 14px;color:var(--soft)}
 <body>
 <main aria-live="polite">
  <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/><g class="hand"><path d="M50 50V24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><path d="M50 50l12 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg></div>
- <section id="wait"><h1 data-t="wH">Abrindo a porta…</h1><p data-t="wP">Gerando um convite só seu para o servidor de Beyonders &amp; Mysteries.</p></section>
- <section id="ok" hidden><h1 data-t="oH">Convite pronto</h1><p data-t="oP">Se o Discord não abriu sozinho, use o botão.</p>
-  <div class="row"><a class="btn" id="go" href="#" data-t="oB">Entrar no servidor</a></div>
-  <p class="fine" data-t="oF">O convite vale para uma pessoa e expira em 30 minutos.</p></section>
- <section id="err" hidden><h1 data-t="eH">A névoa não abriu</h1><p class="bad" id="why" data-t="eP">Não foi possível gerar o convite agora.</p>
-  <div class="row"><button class="btn" type="button" id="again" data-t="eB">Tentar de novo</button><a class="btn ghost" href="../" data-t="eS">Voltar ao site</a></div></section>
- <noscript><p>Ative o JavaScript para gerar o convite.</p></noscript>
+ <section id="wait"><h1 data-t="wH">Opening the door…</h1><p data-t="wP">Creating an invite just for you to the Beyonders &amp; Mysteries server.</p></section>
+ <section id="ok" hidden><h1 data-t="oH">Invite ready</h1><p data-t="oP">If Discord did not open on its own, use the button.</p>
+  <div class="row"><a class="btn" id="go" href="#" data-t="oB">Join the server</a></div>
+  <p class="fine" data-t="oF">The invite works for one person and expires in 30 minutes.</p></section>
+ <section id="err" hidden><h1 data-t="eH">The fog did not part</h1><p class="bad" id="why" data-t="eP">Could not create the invite right now.</p>
+  <div class="row"><button class="btn" type="button" id="again" data-t="eB">Try again</button><a class="btn ghost" href="../" data-t="eS">Back to the site</a></div></section>
+ <noscript><p>Turn on JavaScript to create the invite.</p></noscript>
 </main>
 <script src="../convite.js"></script>
 <script>
@@ -59,12 +62,13 @@ p{margin:0 0 14px;color:var(--soft)}
  var pt=true;try{var l=localStorage.getItem('bm-lang');pt=l?l==='pt':(navigator.language||'').toLowerCase().indexOf('pt')===0}catch(e){}
  var EN={wH:'Opening the door…',wP:'Creating an invite just for you to the Beyonders & Mysteries server.',oH:'Invite ready',oP:'If Discord did not open on its own, use the button.',oB:'Join the server',oF:'The invite works for one person and expires in 30 minutes.',
   eH:'The fog did not part',eP:'Could not create the invite right now.',eB:'Try again',eS:'Back to the site',busy:'Too many invites in the last few minutes. Wait a little and try again.',off:'The invite generator is not set up yet.'};
- var PT={busy:'Muitos convites nos últimos minutos. Espere um pouco e tente de novo.',off:'O gerador de convites ainda não foi configurado.'};
- if(!pt){document.documentElement.lang='en';document.querySelectorAll('[data-t]').forEach(function(e){if(EN[e.dataset.t])e.textContent=EN[e.dataset.t]});document.title='Join the Discord · B&M Online'}
+ var PT={wH:'Abrindo a porta…',wP:'Gerando um convite só seu para o servidor de Beyonders & Mysteries.',oH:'Convite pronto',oP:'Se o Discord não abriu sozinho, use o botão.',oB:'Entrar no servidor',oF:'O convite vale para uma pessoa e expira em 30 minutos.',eH:'A névoa não abriu',eP:'Não foi possível gerar o convite agora.',eB:'Tentar de novo',eS:'Voltar ao site',
+  busy:'Muitos convites nos últimos minutos. Espere um pouco e tente de novo.',off:'O gerador de convites ainda não foi configurado.'};
+ if(pt){document.documentElement.lang='pt-BR';document.querySelectorAll('[data-t]').forEach(function(e){if(PT[e.dataset.t])e.textContent=PT[e.dataset.t]});document.title='Entrar no Discord · B&M Online'}
  var T=function(k){return (pt?PT:EN)[k]};
  var $=function(i){return document.getElementById(i)};
  function show(id){['wait','ok','err'].forEach(function(s){$(s).hidden=s!==id});document.body.classList.toggle('done',id!=='wait')}
- function fail(k){$('why').textContent=k?T(k):(pt?'Não foi possível gerar o convite agora.':EN.eP);show('err');$('again').focus()}
+ function fail(k){$('why').textContent=k?T(k):T('eP');show('err');$('again').focus()}
  function run(){show('wait');var api=(window.BM_INVITE_API||'').trim();if(!api)return fail('off');
   var c=new AbortController(),tm=setTimeout(function(){c.abort()},15000);
   fetch(api,{signal:c.signal,cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(tm);
