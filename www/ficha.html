@@ -461,9 +461,13 @@ const KEY='bm-sheet-v1';const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const blank=()=>{const a={},b={},g={};Object.values(ATTR).flat().forEach(x=>a[x]=1);Object.values(ABIL).flat().forEach(x=>b[x]=0);BG.forEach(x=>g[x]=0);
  return {sv:2,efxOff:{},efxAsk:[],name:'',player:'',who:'',want:'',stops:'',tier:'Low Sequence',path:'Fool',buy:0,arch1:'',arch2:'',det:1,detT:1,attr:a,ex:{},abil:b,bg:g,adv:[],dis:[],gift:false,giftA:'',pic:'',ico:'',icp:null,acting:false,dmg:[],spi:null,trans:0,dig:0,gear:'',bonds:'',notes:'',log:[],san:0,rung:0,der:'',anch:0,cnd:{},exh:0,tsess:0,marks:0,xp:0,loose:0,cvr:0,uniq:false,sefi:false,cash:0,inv:[],art:[],jr:[],npc:[],clues:'',emb:'',sess:1,gain:0,wear:0,shd:0,ritd:{},xpb:{attr:{},abil:{},bg:{},det:0},xps:0,xph:[],sus:0,mcf:false,mbox:0,upk:0,auu:0,ef:{},prev:null,_id:'',cst:0,scnd:{},pst:{},curse:'',dv:{},perm:[],goo:false,gooR:0,gooS:0,goog:{},gooF:false,myp:'',rt:{},openrit:false}};
+const GIFT='Supernatural Gift',hasGift=()=>(S.adv||[]).some(x=>x&&x.id===GIFT);
+const capA0=a=>S.giftA===a?6:5,xpA=a=>((S.xpb||{}).attr||{})[a]||0,crPts=a=>(S.attr[a]||0)-xpA(a);
+const giftSet=a=>{const o=S.giftA;S.giftA=a;S.gift=!!a||hasGift();if(o&&o!==a&&crPts(o)>5)S.attr[o]=5+xpA(o)};
 function fromRaw(o){const old=!o||!o.sv||o.sv<2;const s=Object.assign(blank(),o||{});if(old){s.sv=2;s.efxMig=true}
  if(!TIERS[s.tier])s.tier='Low Sequence'; // patamar desconhecido (ficha colada à mão ou de outra versão) não derruba a ficha
  const B0=blank();for(const k of Object.keys(s)){if(Array.isArray(B0[k])&&!Array.isArray(s[k]))s[k]=B0[k];else if(B0[k]&&typeof B0[k]==='object'&&!Array.isArray(B0[k])&&(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k])))s[k]=B0[k];if(Array.isArray(s[k])&&s[k].some(x=>x===null||x===undefined))s[k]=s[k].filter(x=>x!==null&&x!==undefined)}
+ {let g=0;if(Array.isArray(s.adv))s.adv=s.adv.filter(x=>!(x&&x.id===GIFT)||!g++);if(g)s.gift=true}
  (Array.isArray(s.inv)?s.inv:[]).forEach(x=>{if(x&&x.w==='home'){x.st=1;delete x.w}});return s}
 let S=blank();
 try{const j=localStorage.getItem(KEY);if(j)S=fromRaw(JSON.parse(j))}catch(e){}
@@ -545,8 +549,8 @@ function D(){
  const priInc=Math.min(5,cnt(prof==='Corporeal'?[9,7,6,5,4]:[9,7,5,3,1])),secInc=cnt([8,6,4]);
  const gb=a=>S.giftA&&S.giftA===a?1:0;
  const acl=a=>seq===null?0:Math.max(0,...segs(seq).map(g=>(((ACEIL[g.p]||{})[g.bot]||{})[a]||0)));
- const ceil=a=>Math.min(10,Math.max((a===pri?5+priInc:a===sec?Math.min(8,5+secInc):5+Math.floor(pts/5))+gb(a),acl(a)));
- const inc=a=>a===pri?priInc:a===sec?secInc:0;
+ const ceil=a=>Math.min(10,Math.max(a===pri?5+gb(a)+priInc:a===sec?Math.min(8,5+secInc)+gb(a):Math.max(5+gb(a),5+Math.floor(pts/5)),acl(a)));
+ const inc=a=>Math.min(a===pri?priInc:a===sec?secInc:0,Math.max(0,10-(S.attr[a]||0)));
  const efxAll=seq===null?[]:segs(seq).flatMap(g=>Object.entries(EFX[g.p]||{}).filter(([q])=>+q<=g.top&&+q>=g.bot).flatMap(([q,L])=>L.map(([a,n,src])=>({a,n,src,p:g.p,q:+q,key:g.p+'-'+q+'-'+a}))));
  if(S.efxMig){S.efxAsk=efxAll.filter(e=>(+S.ex[e.a]||0)>=e.n).map(e=>e.key);S.efxMig=false}
  const efxOn=efxAll.filter(e=>!(S.efxOff||{})[e.key]&&!(S.efxAsk||[]).includes(e.key));
@@ -573,7 +577,8 @@ function D(){
  if(T.sp&&S.buy>T.cap-T.sp)warns.push('More Sequence Points than this tier allows.');
  if((S.perm||[]).length){const ST=pmStart();if(seq===null||seq>ST)warns.push(`Pathway switches need Sequence ${ST} or lower: remove them or buy Sequence Points.`);
   else{const ea=S.perm.find(x=>x.at>ST);if(ea)warns.push(`A pathway switch is set at Sequence ${ea.at}, but this group can only switch from Sequence ${ST}.`);if(S.perm.some(x=>x.at<seq))warns.push(`A pathway switch is set at a Sequence above the current one (Sequence ${seq}).`);if(S.perm.length+1>pmMax(seq))warns.push(`Too many pathways for Sequence ${seq}: up to ${pmMax(seq)}.`)}}
- if(S.gift&&!S.giftA)warns.push('Choose the attribute for Supernatural Gift.');
+ if(hasGift()&&!S.giftA)warns.push('Choose the attribute for Supernatural Gift.');
+ Object.values(ATTR).flat().forEach(a=>{const cr=crPts(a);if(cr>capA0(a)&&fin(a)<=ceil(a))warns.push(`${a} ${cr} is above its creation ceiling ${capA0(a)}: an attribute only reaches 6 with Supernatural Gift.`)});
  {const a=bnA(),q=bnSeq();if(a){if(q===null)warns.push('Non-Standard Boon · use an even number of points from 2 to 20 (Volume IV, Ch. 3)');else{if(q<=7&&S.det<10-q)warns.push(`Non-Standard Boon · from Sequence 7 on, maximum Determination must be at least ${10-q} (Volume IV, Ch. 3)`);if(!NSP.some(x=>x[0]===S.bnp))warns.push('Non-Standard Boon · choose the pathway of the Boon');if((S.bnr||0)<10-q)warns.push(`Non-Standard Boon · Resemblance starts at ${10-q} for Sequence ${q} (Volume IV, Table 3.3)`)}}}
  ['adv','dis'].forEach(k=>S[k].forEach(x=>{const it=x.id&&ADV.find(a=>a.en===x.id);if(it&&(+x.c<it.min||+x.c>it.max||isNaN(+x.c)))warns.push(`Out of range · ${it.en} · ${it.min===it.max?it.min+(it.min===1?' point':' points'):it.min+'–'+it.max+' points'}`)}));
  return {T,pts,seq,pw,prof,pri,sec,sig:[s1,s2],sigRed,ceil,inc,efx,efxAll,efxOn,fin,integ,spiM,integB,spiB,ag,bg,bgTot,bgCost,spent,disR,left,free,cond,warns,
@@ -593,7 +598,7 @@ function build(d){
  const pathOpts=P.map(p=>`<option ${p[0]===S.path?'selected':''}>${p[0]}</option>`).join('');
  const archOpts=v=>'<option value="">—</option>'+ARCH.map(a=>`<option ${a[0]===v?'selected':''}>${a[0]}</option>`).join('');
  const trig=v=>{const a=ARCH.find(x=>x[0]===v);return a?`<div class="sm">Trigger: ${esc(a[1])}</div>`:''};
- const capA=a=>S.giftA===a?6:5;const BN=bonuses(d);
+ const capA=a=>capA0(a)+xpA(a);const BN=bonuses(d);
  const attrDots=a=>{const base=S.attr[a]||0,fin=d.fin(a),ce=d.ceil(a),cap=capA(a);return `<span class="dots d10" role="group" aria-label="${a} ${fin} / ${ce}">${Array.from({length:10},(_,i)=>{const v=i+1,cls=i<base?'f':i<fin?'b':i>=ce?'x':'';return `<button data-dot="attr:${a}" data-v="${v}" data-min="1" ${v>cap?'disabled':''} aria-label="${a} ${v}"><i class="${cls}"></i></button>`}).join('')}</span>`};
  const attrCard=Object.entries(ATTR).map(([g,list])=>{const r=d.ag[g];return `<div><h3>${g} · ${r.used}/${r.allot}${r.over?` <span class="warn">+${r.over} bought</span>`:''}</h3>
   ${list.map(a=>{const role=a===d.pri?'<span class="tag">Primary</span>':a===d.sec?'<span class="tag">Secondary</span>':'';
@@ -608,12 +613,12 @@ function build(d){
  const rng=it=>it.min===it.max?String(it.min):it.min+'–'+it.max;
  const advRow=(k,x,i)=>{const it=x.id?ADV.find(a=>a.en===x.id):null;const bad=it&&(isNaN(+x.c)||+x.c<it.min||+x.c>it.max);const gi=Math.max(0,+x.g||0);
   return `<div class="advrow"><div class="row">${it?`<span class="n an"><b>${esc(it.en)}</b></span>`:`<input type="text" data-li="${k}:${i}:n" value="${esc(x.n)}" placeholder="Custom name" aria-label="Name">`}${it&&it.gr?`<select data-gr="${k}:${i}" style="max-width:190px">${it.gr.map((g,j)=>`<option value="${j}" ${gi===j?'selected':''}>${esc(g.en||rng(g))}</option>`).join('')}</select>`:''}<input type="text" inputmode="numeric" data-li="${k}:${i}:c" value="${esc(x.c)}" style="width:56px${bad?';border-color:var(--bad)':''}" aria-label="Points"><button data-del="${k}:${i}" aria-label="Remove">×</button></div>
-   ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}${it.en===NSB?nsbRow(x):''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
+   ${it?`<div class="sm">${esc(it.d)}</div>${it.gr&&it.gr[gi]?`<div class="sm"><i>${esc(it.gr[gi].e)}</i></div>`:''}${it.min!==it.max?`<div class="sm">Points: ${rng(it)}</div>`:''}${it.en===NSB?nsbRow(x):''}${it.en===GIFT?`<label class="sm" for="gfr">Attribute of the gift</label><select id="gfr" data-sel="giftA"><option value="" ${S.giftA?'':'selected'} disabled>Choose…</option>${Object.values(ATTR).flat().map(a=>`<option value="${a}" ${S.giftA===a?'selected':''}>${a}</option>`).join('')}</select>`:''}`:`<input type="text" data-li="${k}:${i}:e" value="${esc(x.e||'')}" placeholder="Effect (optional)" aria-label="Effect" class="u-mt4">`}</div>`};
  const nsbRow=x=>{const q=bnSeq();return `<div class="nsb"><div class="sm">${q!==null?`${x.c} points = Sequence ${q} · starting Resemblance ${10-q} · ${NSBC[9-q]}`:'Use an even number from 2 to 20: 2 points per Sequence.'}</div>
   <label class="sm" for="bnp">Pathway of the Boon</label><select id="bnp" data-rs2="bnp"><option value="">Choose…</option>${NSP.map(p=>`<option value="${esc(p[0])}" ${S.bnp===p[0]?'selected':''}>${esc(p[0])} Pathway · ${esc(p[1])}</option>`).join('')}</select>
   ${lvNote(q)}
   ${q!==null&&(S.bnr||0)<10-q?`<button type="button" class="u-mt4" data-act="bnstart">Set Resemblance to ${10-q}</button>`:''}<button type="button" class="u-mt4" data-act="bnoff" title="Volume IV, Ch. 3: the Bestower withdraws the Boon whenever it wants">The Bestower withdrew the Boon</button><div id="bnoffo"></div></div>`};
- const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c&&(a.en!==NSB||advOn()||bnA())).map(a=>`<option value="${esc(a.en)}" title="${esc(a.d)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
+ const list=(k,lab)=>`<h3>${lab}</h3>${S[k].map((x,i)=>advRow(k,x,i)).join('')}<div class="row u-gap8 u-mt6"><select class="u-f1 u-mw0" data-pick="${k}" aria-label="${lab}"><option value="">+ Add from the book…</option>${['phys','soc','ment','sup'].map(c=>`<optgroup label="${CATN[c]} ${k==='adv'?'advantages':'disadvantages'}">${ADV.filter(a=>a.k===k&&a.cat===c&&(a.en!==NSB||advOn()||bnA())&&!(a.en===GIFT&&hasGift())).map(a=>`<option value="${esc(a.en)}" title="${esc(a.d)}">${esc(a.en)} · ${rng(a)}</option>`).join('')}</optgroup>`).join('')}</select><button data-add="${k}">+ Custom</button></div>`;
  return `
  <div class="card"><h2>Table and concept</h2>
   <div class="f2"><div><label for="tier">Power tier (the GM chooses)</label><select id="tier" data-sel="tier">${tierOpts}</select></div>
@@ -1604,7 +1609,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.qr!==undefined){const x=qrList()[+ds.qr];if(!x)return;S._r=Object.assign({},S._r,{ra:x.a,rb:x.b||'',rd:String(x.d),rt:String(x.t||1)});{const F=[['#ra',x.a],['#rb',x.b||''],['#rd',String(x.d)],['#rt',String(x.t||1)]].map(([q,v])=>[document.querySelector(q),v]);if(F.every(([e,v])=>e&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))){F.forEach(([e,v])=>{e.value=v});const rb=document.querySelector('[data-act="roll"]');if(rb){rb.click();return}}}render();const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();return}
  if(ds.dot){const [k,n]=ds.dot.split(':');let v=+ds.v;const cur=S[k][n];if(v===cur)v--;S[k][n]=Math.max(+ds.min,v);fitDmg();render();return}
  if(ds.st){const k=ds.st,d=+ds.d;
-  if(k.startsWith('cr:')){const a=k.slice(3);S.attr[a]=Math.min(S.giftA===a?6:5,Math.max(1,(S.attr[a]||1)+d));fitDmg()}
+  if(k.startsWith('cr:')){const a=k.slice(3);S.attr[a]=Math.min(capA0(a)+xpA(a),Math.max(1+xpA(a),(S.attr[a]||1)+d));fitDmg()}
   else if(k.startsWith('ex:')){const a=k.slice(3);S.ex[a]=(+S.ex[a]||0)+d}
   else if(k==='det'){S.det=Math.min(10,Math.max(1,S.det+d));S.detT=Math.min(S.det,S.detT+(d>0?1:0))}
   else if(k==='buy'){const T=TIERS[S.tier];S.buy=Math.min(T.cap-T.sp,Math.max(0,S.buy+d))}
@@ -1634,7 +1639,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(ds.rev){S.rev=Object.assign(S.rev||{},{[ds.rev]:!(S.rev||{})[ds.rev]});render();return}
  if(ds.add){S[ds.add].push({n:'',c:''});render();return}
  if(ds.equip!==undefined){S._wi=+ds.equip;render();return}
- if(ds.del){const [k,i]=ds.del.split(':');const x=S[k][+i];if(x&&x.id==='Supernatural Gift'){S.gift=false;S.giftA=''}S[k].splice(+i,1);render();return}
+ if(ds.del){const [k,i]=ds.del.split(':');const x=S[k][+i];S[k].splice(+i,1);if(x&&x.id===GIFT){giftSet('');fitDmg()}render();return}
  const act=ds.act;const d=D();
  if(ds.cs){const n=+ds.cs;S.cst=(S.cst||0)===n?n-1:n;render();return}
  if(ds.slot){putSlot();const L=slots();if(L[ds.slot]){S=fromRaw(L[ds.slot].d);fitDmg();render()}return}
@@ -1862,6 +1867,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   overlay(`<h2>The character died?</h2><p>The sheet stays as it is, with a memorial at the top of every tab. You can undo this.</p><label for="ripc">How it happened (optional)</label><input type="text" id="ripc" maxlength="200"><div class="u-flex u-mt10"><button class="pri" data-act="dorip">Confirm</button><button data-act="close">Cancel</button></div>`);return}
  if(act==='dorip'){S.rip={at:Date.now(),c:($('#ripc')||{}).value?$('#ripc').value.trim().slice(0,200):''};S.log.unshift('The character died.');close();render();return}
  if(act==='reroll'&&roll.last){const L=roll.last.slice();L[3]=0;L[4]=String(L[4]).replace(/ · reroll$/,'')+' · reroll';roll(...L);return}
+ if(act==='rollany'){S._ga=1;const rb=document.querySelector('[data-act="roll"]');if(rb)rb.click();S._ga=0;return}
  if(act==='roll'){const a=$('#ra').value,ab=$('#rb').value,cat=ab?Object.keys(ABIL).find(k=>ABIL[k].includes(ab)):'';
   let diff=+$('#rd').value,note='';const lv=ab?S.abil[ab]:0;
   if(ab&&lv===0&&cat==='Skills'){diff=Math.min(10,diff+1);note=' (untrained skill +1)'}
@@ -1873,6 +1879,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   S._qr=[{a,b:ab,d:+$('#rd').value,t:+$('#rt').value},...(S._qr||[]).filter(x=>!(x.a===a&&x.b===ab))].slice(0,4);
   const fm=[`<span>${a} ${d.fin(a)}</span>`];if(ab)fm.push(`+ <span>${ab} ${lv}</span>`);if(S._bon)fm.push(`${S._bon>0?'+':'−'} <span>${Math.abs(S._bon)} bonus</span>`);if(phys)fm.push(`− <span>${phys} wound penalty</span>`);if(mo.dice)fm.push(`${mo.dice>0?'+':'−'} <span>${Math.abs(mo.dice)} from conditions</span>`);
   const cv=CVR[S._cv||'']||CVR[''];if(cv[1]){diff=Math.min(10,diff+cv[1]);note+=` (${cv[0].replace(/ \(.*$/,'')} +${cv[1]})`}
+  if(!S._ga&&S.giftA===a&&diff<=4&&!S._xon&&(S._ro===undefined||S._ro===null||S._ro==='')&&(S._ts===undefined||S._ts==='')&&!cv[1]&&!cv[2]){const sec=S._sec?'🔒 ':'';
+   $('#out').innerHTML=`<div class="res rbig">Automatic success · Supernatural Gift</div><p class="sm">Simple rolls of ${a} at difficulty 4 or lower succeed without dice.</p><div class="u-row u-mt8"><button type="button" data-act="rollany" class="sm">Roll anyway</button></div>`;
+   const qo=document.getElementById('qout');if(qo)qo.innerHTML=$('#out').innerHTML;
+   if(auto){S.detT++;const ck=$('#rdet');if(ck)ck.checked=false}
+   S.log.unshift(`${sec}${a}${ab?' + '+ab:''}: automatic success (Supernatural Gift)`);S.log=S.log.slice(0,30);save();const lg=document.querySelector('.log');if(lg)lg.innerHTML=S.log.map(l=>`<div>${esc(l)}</div>`).join('');return}
   let aim=0;if(S._aim){aim=2;S._aim=0;fm.push('+ <span>2 Aim</span>')}
   let asq='';if(autoCalc()&&S._ts!==undefined&&S._ts!==''&&!S._tca){const op=S._ts==='m'?0:10-(+S._ts),gap=d.pts-op;
    if(gap>0){if(phys||mo.dice<0)asq=`Advantageous Sequences suspended: you are under a penalty.`;else{auto+=gap;roll._asq=gap;asq=`Advantageous Sequences: +${gap} automatic success${gap>1?'es':''} (Ch. 8).`}}
@@ -1935,9 +1946,9 @@ document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
 });
 document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(t.id==='d_gm'){const b=document.querySelector('[data-act="dodrink"]');if(b)b.disabled=!t.checked;return}
- if(ds.pick!==undefined){const it=ADV.find(a=>a.en===t.value);if(it){S[ds.pick].push({n:it.en,c:it.min,id:it.en,g:0});if(it.en==='Supernatural Gift')S.gift=true}t.value='';render();return}
+ if(ds.pick!==undefined){const it=ADV.find(a=>a.en===t.value);if(it&&!(it.en===GIFT&&hasGift())){S[ds.pick].push({n:it.en,c:it.min,id:it.en,g:0});if(it.en===GIFT)S.gift=true}t.value='';render();return}
  if(ds.gr){const [k,i]=ds.gr.split(':');const x=S[k][+i],it=ADV.find(a=>a.en===x.id);x.g=+t.value;if(it&&it.gr)x.c=it.gr[x.g].min;render();return}
- if(ds.sel==='giftA'){S.giftA=t.value;S.gift=!!t.value;const has=S.adv.some(x=>x.id==='Supernatural Gift');if(t.value&&!has)S.adv.push({n:'Supernatural Gift',c:3,id:'Supernatural Gift',g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!=='Supernatural Gift');fitDmg();render();return}
+ if(ds.sel==='giftA'){if(t.value&&!hasGift())S.adv.push({n:GIFT,c:3,id:GIFT,g:0});if(!t.value)S.adv=S.adv.filter(x=>x.id!==GIFT);giftSet(t.value);fitDmg();render();return}
  if(ds.sel){S[ds.sel]=t.value;if(ds.sel==='tier'){const T=TIERS[S.tier];S.buy=Math.min(S.buy,Math.max(0,T.cap-T.sp))}if(ds.sel==='path'||ds.sel==='tier')S.spi=null;fitDmg();render()}
  if(t.id==='ennm'){try{localStorage.setItem('bm-ennames',t.checked?'1':'0')}catch(e){}document.documentElement.classList.toggle('ennm',t.checked);return}
  if(t.id==='pps'){try{localStorage.setItem('bm-paper',t.value)}catch(e){}paper(t.value);return}

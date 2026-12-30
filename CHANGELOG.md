@@ -2,6 +2,16 @@
 
 Cada versão corresponde ao nome do cache do service worker (`www/sw.js`). As novidades para jogadores ficam em `#/novidades` (lista `NEWS` em `www/js/eng.js`).
 
+## bm-v162 (2026-12-30)
+
+- Dom Sobrenatural (Livro de Regras, Cap. 3), revisão completa na ficha e na criação guiada:
+  - sucesso automático em rolagem simples do atributo escolhido, dificuldade 4 ou menor (não vale em oposta, estendida, confronto ou alvo com cobertura), com “Rolar mesmo assim”;
+  - trocar o atributo ou remover a vantagem devolve o 6º ponto de criação; antes ele ficava, sem custo;
+  - a vantagem sai da lista depois de escolhida e fichas com ela repetida ficam com uma só; seletor de atributo na própria vantagem;
+  - teto: 6 ou o teto geral da Sequência, o maior (antes somava os dois); o Aumento de Valor de Atributo para em 10 (antes chegava a 11);
+  - aviso para 6 pontos de criação sem a vantagem; o + de criação não derruba mais o nível comprado com XP.
+- `build/t_v179.py`.
+
 ## bm-v161 (2026-12-29)
 
 - Apoio: o Ko-fi (ko-fi.com/arthuroluckys) substitui o Apoia.se nos botões do topo, rodapé, início e Apoiadores; aviso de que o link antigo continua valendo. LivePix segue só na interface em português.
